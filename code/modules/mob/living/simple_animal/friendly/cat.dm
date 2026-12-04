@@ -50,7 +50,7 @@
 
 /mob/living/simple_animal/cat/kitten/Initialize(mapload)
 	. = ..()
-	QDEL_NULL(sexcon)
+	QDEL_NULL(contact)
 
 /mob/living/simple_animal/cat/Runtime
 	name = "Runtime"
@@ -112,7 +112,7 @@
 /mob/living/simple_animal/cat/Life(seconds_per_tick, times_fired)
 	if(!stat && !buckled && !client)
 		if(prob(1))
-			emote("me", 1, pick("stretches out for a belly rub.", "wags its tail.", "lies down."))
+			emote("me", 1, pick("stretches out for a abdomen rub.", "wags its tail.", "lies down."))
 			icon_state = "[icon_living]_rest"
 			set_resting(TRUE)
 		else if(prob(1))

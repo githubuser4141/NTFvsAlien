@@ -17,7 +17,7 @@ export const ChemDispenser = (props) => {
   const { act, data } = useBackend();
   const recording = !!data.recordingRecipe;
   // TODO: Change how this piece of shit is built on server side
-  // It has to be a list, not a fucking OBJECT!
+  // It has to be a list, not a pressing OBJECT!
   const recipes = Object.keys(data.recipes).map((name) => ({
     name,
     contents: data.recipes[name],

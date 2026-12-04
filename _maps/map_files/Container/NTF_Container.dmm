@@ -3938,7 +3938,7 @@
 	pixel_x = 1;
 	pixel_y = 9
 	},
-/obj/effect/decal/cleanable/blood/splatter/cum,
+/obj/effect/decal/cleanable/blood/splatter/fluid,
 /obj/item/paper/crumpled{
 	pixel_x = -7;
 	pixel_y = -8
@@ -9677,7 +9677,7 @@
 /area/mainship/squads/general)
 "jkh" = (
 /obj/structure/largecrate/random,
-/obj/effect/decal/cleanable/blood/splatter/cum,
+/obj/effect/decal/cleanable/blood/splatter/fluid,
 /turf/open/floor/mainship/floor,
 /area/mainship/shipboard/starboard_point_defense)
 "jkm" = (
@@ -15464,7 +15464,7 @@
 	pixel_x = 4
 	},
 /obj/item/paper{
-	info = "The fuck are they giving us to work with back at the shipyard? Just created a botched up poor excuse of a Sauna with those god awful space heaters. And.. what the fucks up with the crew? I quickly left a bottle of space cleaner in the corner by the entrance during the maintenance inspection, so you freaks can clean up after yourself.";
+	info = "The press are they giving us to work with back at the shipyard? Just created a botched up poor excuse of a Sauna with those god awful space heaters. And.. what the presses up with the crew? I quickly left a bottle of space cleaner in the corner by the entrance during the maintenance inspection, so you freaks can clean up after yourself.";
 	name = "Worker's note"
 	},
 /turf/open/floor/urban/wood,
@@ -24300,7 +24300,7 @@
 /area/mainship/hull/port_hull)
 "wNM" = (
 /obj/effect/spawner/random/misc/soap/regularweighted,
-/obj/effect/decal/cleanable/blood/splatter/cum,
+/obj/effect/decal/cleanable/blood/splatter/fluid,
 /turf/open/floor/mainship/floor,
 /area/mainship/shipboard/brig_cells)
 "wNW" = (

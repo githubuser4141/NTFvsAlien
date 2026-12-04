@@ -1,7 +1,7 @@
 #define CRADLE_NOTICE_SUCCESS 1
 #define CRADLE_NOTICE_DEATH 2
 #define CRADLE_NOTICE_NO_POWER 3
-#define CRADLE_NOTICE_XENO_FUCKERY 4
+#define CRADLE_NOTICE_XENO_NONSENSE 4
 #define CRADLE_NOTICE_EARLY_EJECT 5
 //Cradle
 
@@ -87,7 +87,7 @@
 		if(CRADLE_NOTICE_NO_POWER)
 			playsound(src, 'sound/machines/warning-buzzer.ogg', 50, FALSE)
 			reason = "Reason for discharge: Power failure."
-		if(CRADLE_NOTICE_XENO_FUCKERY)
+		if(CRADLE_NOTICE_XENO_NONSENSE)
 			playsound(src, 'sound/machines/warning-buzzer.ogg', 50, FALSE)
 			reason = "Reason for discharge: Unauthorized manual release. Alerting security advised."
 		if(CRADLE_NOTICE_EARLY_EJECT)
@@ -272,7 +272,7 @@
 		playsound(mob_ejecting,'sound/effects/metal_creaking.ogg', 25, 1)
 		if(!do_after(mob_ejecting, 2 SECONDS, NONE, src, BUSY_ICON_DANGER) || !occupant)
 			return
-		perform_eject(CRADLE_NOTICE_XENO_FUCKERY)
+		perform_eject(CRADLE_NOTICE_XENO_NONSENSE)
 		return
 	if(!ishuman(mob_ejecting))
 		return

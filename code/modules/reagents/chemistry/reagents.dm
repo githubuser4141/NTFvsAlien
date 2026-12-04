@@ -35,9 +35,9 @@ GLOBAL_LIST_INIT(name2reagent, build_name2reagent())
 	var/can_synth = TRUE
 	///how fast the reagent is metabolized by the mob
 	var/custom_metabolism = REAGENTS_METABOLISM //how fast the reagent is metabolized by the mob
-	/// You fucked up and this is now triggering its overdose effects, purge that shit quick.
+	/// You pressed up and this is now triggering its overdose effects, purge that shit quick.
 	var/overdosed = FALSE
-	/// You really fucked up and now getting the worst of the worse.
+	/// You really pressed up and now getting the worst of the worse.
 	var/overdosed_crit = FALSE
 	/// above this overdoses happen
 	var/overdose_threshold = 0

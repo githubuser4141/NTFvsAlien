@@ -228,9 +228,9 @@ GLOBAL_LIST_INIT(marking_zone_to_bitflag, list(
 	icon_state = "shark"
 	affected_bodyparts = HEAD | CHEST | LEG_LEFT | LEG_RIGHT
 
-/datum/body_marking/secondary/belly
-	name = "Belly"
-	icon_state = "belly"
+/datum/body_marking/secondary/abdomen
+	name = "Abdomen"
+	icon_state = "abdomen"
 	affected_bodyparts = CHEST
 
 /datum/body_marking/secondary/handsfeet
@@ -268,7 +268,7 @@ GLOBAL_LIST_INIT(marking_zone_to_bitflag, list(
 	affected_bodyparts = CHEST | ARM_LEFT | ARM_RIGHT | HAND_LEFT | HAND_RIGHT | LEG_LEFT | LEG_RIGHT
 
 /datum/body_marking/tertiary/lbelly
-	name = "Light Belly"
+	name = "Light Abdomen"
 	icon_state = "lbelly"
 	affected_bodyparts = CHEST
 

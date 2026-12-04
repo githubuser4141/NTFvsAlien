@@ -65,7 +65,7 @@
 	sundering = 2.15
 
 /datum/ammo/bullet/pistol/heavy/ap
-	name = "heavy armor-penetrating pistol bullet"
+	name = "heavy armor-entering pistol bullet"
 	hud_state = "pistol_ap"
 	damage = 30
 	penetration = 10

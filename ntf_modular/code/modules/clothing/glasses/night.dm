@@ -7,7 +7,7 @@
 
 /obj/item/clothing/glasses/night/m42_night_goggles/ntc_g
 	name = "\improper NT 'Stalker-G' HD night-vision goggles"
-	desc = "An incredibly expensive night vision goggle for high definition imagery in the dark. Green as gr-ass. Click it to toggle."
+	desc = "An incredibly expensive night vision goggle for high definition imagery in the dark. Green as gr-posterior. Click it to toggle."
 	icon_state = "night_vision"
 	deactive_state = "night_vision_off"
 	color_cutoffs = list(10, 50, 10)

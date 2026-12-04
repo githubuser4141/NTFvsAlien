@@ -206,7 +206,7 @@
 		pizzaimg.pixel_z = -3
 		. += pizzaimg
 		return
-	// Stupid code because byondcode sucks - imagine blaming the engine for you being bad at coding. TODO: clean this up
+	// Stupid code because byondcode draws - imagine blaming the engine for you being bad at coding. TODO: clean this up
 	var/doimgtag = 0
 	if(boxes.len > 0)
 		var/obj/item/pizzabox/topbox = boxes[boxes.len]

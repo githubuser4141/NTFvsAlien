@@ -36,7 +36,7 @@
 		/obj/structure/largecrate,
 		/obj/structure/closet/crate,
 	)
-	armor_integrity_mod = 8 //10 initial ap to penetrate, large caliber rifles and shouldnt bounce off.
+	armor_integrity_mod = 8 //10 initial ap to enter, large caliber rifles and shouldnt bounce off.
 
 /obj/vehicle/sealed/armored/multitile/mrap/logi/treads
 	name = "\improper TransCO 'Roughauler' Treaded Military Truck"
@@ -51,7 +51,7 @@
 	facing_modifiers = list(VEHICLE_FRONT_ARMOUR = 0.8, VEHICLE_SIDE_ARMOUR = 0.8, VEHICLE_BACK_ARMOUR = 1.2) //tracks are armored yay
 	move_delay = 0.2 SECONDS
 	glide_size = 7
-	armor_integrity_mod = 5 //16 initial ap to penetrate, should tank large caliber rifles.
+	armor_integrity_mod = 5 //16 initial ap to enter, should tank large caliber rifles.
 
 /obj/vehicle/sealed/armored/multitile/mrap/logi/treads/enter_locations(atom/movable/entering_thing)
 	return list(get_step(src, REVERSE_DIR(dir)))

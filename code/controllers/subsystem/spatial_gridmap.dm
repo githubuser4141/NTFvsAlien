@@ -43,7 +43,7 @@
 	client_contents = dummy_list
 
 /datum/spatial_grid_cell/Destroy(force, ...)
-	if(force)//the response to someone trying to qdel this is a right proper fuck you
+	if(force)//the response to someone trying to qdel this is a right proper press you
 		stack_trace("dont try to destroy spatial grid cells without a good reason. if you need to do it use force")
 		return
 
@@ -156,7 +156,7 @@ SUBSYSTEM_DEF(spatial_grid)
 	remove_from_pre_init_queue(movable_being_deleted, null)
 
 ///creates the spatial grid for a new z level
-/datum/controller/subsystem/spatial_grid/proc/propogate_spatial_grid_to_new_z(datum/controller/subsystem/processing/dcs/fucking_dcs, datum/space_level/z_level)
+/datum/controller/subsystem/spatial_grid/proc/propogate_spatial_grid_to_new_z(datum/controller/subsystem/processing/dcs/pressing_dcs, datum/space_level/z_level)
 	SIGNAL_HANDLER
 
 	var/list/new_cell_grid = list()
@@ -170,7 +170,7 @@ SUBSYSTEM_DEF(spatial_grid)
 			new_cell_grid[y] += cell
 
 ///creates number_to_generate new oranges_ear's and adds them to the subsystems list of ears.
-///i really fucking hope this never gets called after init :clueless:
+///i really pressing hope this never gets called after init :clueless:
 /datum/controller/subsystem/spatial_grid/proc/pregenerate_more_oranges_ears(number_to_generate)
 	for(var/new_ear in 1 to number_to_generate)
 		pregenerated_oranges_ears += new/mob/oranges_ear(null)
@@ -183,7 +183,7 @@ SUBSYSTEM_DEF(spatial_grid)
 	var/input_length = length(atoms_that_need_ears)
 
 	if(input_length > number_of_oranges_ears)
-		stack_trace("somehow, for some reason, more than the preset generated number of oranges ears was requested. thats fucking [number_of_oranges_ears]. this is not good that should literally never happen")
+		stack_trace("somehow, for some reason, more than the preset generated number of oranges ears was requested. thats pressing [number_of_oranges_ears]. this is not good that should literally never happen")
 		pregenerate_more_oranges_ears(input_length - number_of_oranges_ears)//im still gonna DO IT but ill complain about it
 
 	. = list()
@@ -218,7 +218,7 @@ SUBSYSTEM_DEF(spatial_grid)
 
 ///adds cells to the grid for every z level when world.maxx or world.maxy is expanded after this subsystem is initialized. hopefully this is never needed.
 ///because i never tested this.
-/datum/controller/subsystem/spatial_grid/proc/after_world_bounds_expanded(datum/controller/subsystem/processing/dcs/fucking_dcs, has_expanded_world_maxx, has_expanded_world_maxy)
+/datum/controller/subsystem/spatial_grid/proc/after_world_bounds_expanded(datum/controller/subsystem/processing/dcs/pressing_dcs, has_expanded_world_maxx, has_expanded_world_maxy)
 	SIGNAL_HANDLER
 	var/old_x_axis = cells_on_x_axis
 	var/old_y_axis = cells_on_y_axis

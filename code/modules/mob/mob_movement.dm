@@ -63,7 +63,7 @@
 		mob.control_object.forceMove(get_step(mob.control_object, direct))
 
 /client/Move(atom/newloc, direction, glide_size_override)
-	var/mob/living/living_mob  // fuck you im doing it, the comment below. ntf edit
+	var/mob/living/living_mob  // press you im doing it, the comment below. ntf edit
 	if(isliving(mob))
 		living_mob = mob
 

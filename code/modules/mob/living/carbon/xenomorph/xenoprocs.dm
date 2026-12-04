@@ -666,7 +666,7 @@
 		return FALSE
 	return ..()
 
-///Eject the mob inside our belly, and putting it in a cocoon if needed
+///Eject the mob inside our abdomen, and putting it in a cocoon if needed
 /mob/living/carbon/xenomorph/proc/eject_victim(make_cocoon = FALSE, turf/eject_location = loc)
 	if(!eaten_mob)
 		return

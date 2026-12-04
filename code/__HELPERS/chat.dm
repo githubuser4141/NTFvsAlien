@@ -18,17 +18,17 @@ For example if you have the following channels in tgs4 set up
 
 and you make the call:
 
-send2chat("I sniff butts", CONFIG_GET(string/where_to_send_sniff_butts))
+send2chat("I sniff butts", CONFIG_GET(string/where_to_send_sniff_posteriors))
 
 and the config option is set like:
 
-WHERE_TO_SEND_SNIFF_BUTTS asdf
+WHERE_TO_SEND_SNIFF_POSTERIORS asdf
 
 It will be sent to channels 1 and 2
 
 Alternatively if you set the config option to just:
 
-WHERE_TO_SEND_SNIFF_BUTTS
+WHERE_TO_SEND_SNIFF_POSTERIORS
 
 it will be sent to all connected chats.
 

@@ -49,7 +49,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	var/force_hidden = FALSE
 
 	/// If this plane should be scaled by multiz
-	/// Planes with this set should NEVER be relay'd into each other, as that will cause visual fuck
+	/// Planes with this set should NEVER be relay'd into each other, as that will cause visual press
 	var/multiz_scaled = TRUE
 
 	/// Bitfield that describes how this plane master will render if its z layer is being "optimized"

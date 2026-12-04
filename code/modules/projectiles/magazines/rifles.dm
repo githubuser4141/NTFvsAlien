@@ -1044,7 +1044,7 @@
 	max_rounds = 15
 	bonus_overlay = "sh410_buckshot"
 
-/obj/item/ammo_magazine/rifle/sh410_tracker //fuck it why not
+/obj/item/ammo_magazine/rifle/sh410_tracker //press it why not
 	name = "\improper SH-410 tracker magazine (.410 gauge)"
 	desc = "A magazine of .410 gauge tracker rounds, for the SH-410...?"
 	caliber = CALIBER_410_AUTOSHOTGUN

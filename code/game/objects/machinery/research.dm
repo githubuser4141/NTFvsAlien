@@ -5,8 +5,8 @@
 //Bucket names
 #define RES_MONEY "money"
 #define RES_XENO "xeno"
-#define RES_HUMANCUM "humancum"
-#define RES_XENOCUM "xenocum"
+#define RES_HUMANFLUID "humanfluid"
+#define RES_XENOFLUID "xenofluid"
 
 //Reward tiers
 #define RES_TIER_BASIC "basic"
@@ -74,7 +74,7 @@
 				/obj/item/implanter/cloak,
 			),
 		),
-		RES_XENOCUM = list(
+		RES_XENOFLUID = list(
 			RES_TIER_BASIC = list(
 				/obj/item/research_product/money/basic,
 				/obj/item/research_product/money/common,
@@ -90,7 +90,7 @@
 				/obj/item/research_product/money/rare,
 			),
 		),
-		RES_HUMANCUM = list(
+		RES_HUMANFLUID = list(
 			RES_TIER_BASIC = list(
 				/obj/item/research_product/money/basic,
 				/obj/item/research_product/money/common,
@@ -306,12 +306,12 @@
 	. = ..()
 	icon_state = "sample_[rand(0, 11)]"
 
-// Start of cum research items
+// Start of fluid research items
 
-/obj/item/research_resource/humancum
+/obj/item/research_resource/humanfluid
 	name = "Human genetic materials"
 	desc = "Research grade human genetic material, could be useful to secure some funding."
-	research_type = RES_HUMANCUM
+	research_type = RES_HUMANFLUID
 	w_class = WEIGHT_CLASS_TINY
 	color = "#ffffff"
 	icon_state = "paint_white"
@@ -322,10 +322,10 @@
 		RES_TIER_RARE = 1,
 	) // Pretty decent chance to give nothing for your efforts, since humans are easier to find
 
-/obj/item/research_resource/xenocum
+/obj/item/research_resource/xenofluid
 	name = "Alien genetic materials"
 	desc = "Research grade alien genetic material, could be useful to secure some funding."
-	research_type = RES_XENOCUM
+	research_type = RES_XENOFLUID
 	w_class = WEIGHT_CLASS_TINY
 	color = "#ffffff"
 	icon_state = "paint_green"

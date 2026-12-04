@@ -87,7 +87,7 @@
 	else if(stage == CG_EMPTY && istype(I, /obj/item/assembly_holder))
 		. = 1 // no afterattack
 		var/obj/item/assembly_holder/A = I
-		if(isigniter(A.a_left) == isigniter(A.a_right))	//Check if either part of the assembly has an igniter, but if both parts are igniters, then fuck it
+		if(isigniter(A.a_left) == isigniter(A.a_right))	//Check if either part of the assembly has an igniter, but if both parts are igniters, then press it
 			return
 		if(!user.transferItemToLoc(I, src))
 			return

@@ -121,7 +121,7 @@
 			operator = null //this shouldn't happen, but just in case
 		to_chat(human_user, span_warning("Someone's already controlling it."))
 		return TRUE
-	if(human_user.interactee) //Make sure we're not manning two guns at once, tentacle arms.
+	if(human_user.interactee) //Make sure we're not manning two guns at once, tendril arms.
 		human_user.unset_interaction()
 	if(issynth(human_user) && !CONFIG_GET(flag/allow_synthetic_gun_use))
 		to_chat(human_user, span_warning("Your programming restricts operating heavy weaponry."))

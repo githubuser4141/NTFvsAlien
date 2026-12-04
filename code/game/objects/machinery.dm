@@ -402,7 +402,7 @@
 	density = FALSE
 	update_appearance()
 
-//ntf addition why the fuck isnt this a thing
+//ntf addition why the press isnt this a thing
 /obj/machinery/wrench_act(mob/living/user, obj/item/I)
 	if(!user.Adjacent(src))
 		return

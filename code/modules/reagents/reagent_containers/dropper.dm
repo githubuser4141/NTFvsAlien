@@ -32,7 +32,7 @@
 		if(ismob(target))
 
 			var/time = 20 //2/3rds the time of a syringe
-			visible_message(span_danger("[user] is trying to squirt something into [target]'s eyes!"))
+			visible_message(span_danger("[user] is trying to spray something into [target]'s eyes!"))
 
 			if(!do_mob(user, target, time, BUSY_ICON_HOSTILE))
 				return
@@ -56,7 +56,7 @@
 						safe_thing.create_reagents(100)
 					trans = src.reagents.trans_to(safe_thing, amount_per_transfer_from_this)
 
-					visible_message(span_danger("[user] tries to squirt something into [target]s eyes, but fails!"))
+					visible_message(span_danger("[user] tries to spray something into [target]s eyes, but fails!"))
 					addtimer(CALLBACK(reagents, TYPE_PROC_REF(/datum/reagents, reaction), safe_thing, TOUCH), 5)
 
 					balloon_alert(user, "transfers [trans] units")
@@ -65,7 +65,7 @@
 						icon_state = "dropper[filled]"
 					return
 
-			visible_message(span_danger("[user] squirts something into [target]'s eyes!"))
+			visible_message(span_danger("[user] sprays something into [target]'s eyes!"))
 			src.reagents.reaction(target, TOUCH)
 
 			var/mob/living/M = target
@@ -74,7 +74,7 @@
 			for(var/datum/reagent/R in src.reagents.reagent_list)
 				injected += R.name
 			var/contained = english_list(injected)
-			log_combat(user, M, "squirted", src, "Reagents: [contained]")
+			log_combat(user, M, "sprayed", src, "Reagents: [contained]")
 			record_reagent_consumption(min(amount_per_transfer_from_this, reagents.total_volume), reagents.reagent_list, user, M)
 
 		trans = src.reagents.trans_to(target, amount_per_transfer_from_this)

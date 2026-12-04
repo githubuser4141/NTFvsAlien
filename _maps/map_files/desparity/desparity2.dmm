@@ -1883,7 +1883,7 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/engineering)
 "iH" = (
-/obj/structure/bed/bdsm_bed,
+/obj/structure/bed/restraint_bed,
 /obj/item/toy/plush/rouny,
 /turf/open/engineership/engineer_floor7,
 /area/lv624/lazarus/crashed_ship/desparity)
@@ -10550,7 +10550,7 @@
 /turf/open/floor/plating/dmg1,
 /area/lv624/ground/jungle9)
 "Ws" = (
-/obj/structure/bed/bdsm_bed,
+/obj/structure/bed/restraint_bed,
 /turf/open/floor/urban/carpet/carpetgreen,
 /area/lv624/lazarus/research/caves)
 "Wu" = (

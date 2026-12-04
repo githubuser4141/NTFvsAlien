@@ -49,7 +49,7 @@
 
 /obj/structure/xeno/mutation_chamber/veil
 	name = "Veil Chamber"
-	desc = "It bulges with whatever is inside it."
+	desc = "It swellings with whatever is inside it."
 	icon_state = "veil_chamber"
 
 /obj/structure/xeno/mutation_chamber/veil/Initialize(mapload, _hivenumber)

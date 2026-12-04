@@ -14,7 +14,7 @@
   - balance: adjusted puppet speed and health to be less oppressive
   - bugfix: Xenos can no longer devour eachother
   OrbisAnima:
-  - qol: Removes repetition of Sex messages unless the intents are changed.
+  - qol: Removes repetition of Contact messages unless the intents are changed.
 2026-01-09:
   Nokia2Student:
   - balance: Xurrender/xumbit applies godmode to xenos.
@@ -33,7 +33,7 @@
   - bugfix: nests now give pleasure, no longer caretake their victims and they instead
       inject acid in time, they are no longer put marine and forget 1x1 room hellholes,
       they'll end up dying and becoming useless without supervising, use regular nests
-      for keeping people, tentacle for fun and traps. Also tentacles only take 1 second
+      for keeping people, tendril for fun and traps. Also tendrils only take 1 second
       with a cooldown of (30 seconds on fail) to catch people who walk over them instead
       of 10 now so dont stay on it, proper trap.
   Nokia2Student:

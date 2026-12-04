@@ -16,7 +16,7 @@ import {
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
-type SexAction = {
+type ContactAction = {
   name: string;
   ref: string;
   enabled: boolean;
@@ -26,7 +26,7 @@ type SexAction = {
   sortOrder?: number;
 };
 
-type GenitalField = {
+type BodyplanField = {
   id: string;
   label: string;
   value: string;
@@ -37,66 +37,66 @@ type GenitalField = {
   max?: number;
 };
 
-type GenitalControl = {
+type BodyplanControl = {
   slot: string;
   name: string;
   active: boolean;
   visibility: string;
   alwaysAccessible: boolean;
   canArouse: boolean;
-  aroused: number;
+  excited: number;
 };
 
 type MobInteractionData = {
   targetName: string;
   isTargetSelf: boolean;
-  arousal: number;
-  targetArousal: number;
-  maxArousal: number;
+  excitation: number;
+  targetExcitation: number;
+  maxExcitation: number;
   speed: string;
   force: string;
   drainStyle: string;
-  manualArousal: string;
+  manualExcitation: string;
   doUntilFinished: boolean;
   showUnavailableParts: boolean;
   isTargetAdjacent: boolean;
   currentAction: string | null;
-  canUseManualArousal: boolean;
-  actions: SexAction[];
-  genitals: GenitalField[];
-  genitalControls: GenitalControl[];
-  cockStorageVisible: boolean;
+  canUseManualExcitation: boolean;
+  actions: ContactAction[];
+  bodyplan: BodyplanField[];
+  bodyplanControls: BodyplanControl[];
+  protrusionStorageVisible: boolean;
 };
 
-const GENITAL_VISIBILITY_NEVER = 'never';
-const GENITAL_VISIBILITY_CLOTHED = 'clothed';
-const GENITAL_VISIBILITY_ALWAYS = 'always';
+const BODYPLAN_VISIBILITY_NEVER = 'never';
+const BODYPLAN_VISIBILITY_CLOTHED = 'clothed';
+const BODYPLAN_VISIBILITY_ALWAYS = 'always';
 
-const AROUSAL_NONE = 1;
-const AROUSAL_PARTIAL = 2;
-const AROUSAL_FULL = 3;
+const EXCITATION_NONE = 1;
+const EXCITATION_PARTIAL = 2;
+const EXCITATION_FULL = 3;
 
 export const MobInteraction = (_props: any) => {
   const { act, data } = useBackend<MobInteractionData>();
   const {
     targetName,
     isTargetSelf,
-    arousal,
-    targetArousal,
-    maxArousal,
+    excitation,
+    targetExcitation,
+    maxExcitation,
     speed,
     force,
     drainStyle,
-    manualArousal,
+    manualExcitation,
     doUntilFinished,
     showUnavailableParts,
     isTargetAdjacent,
     currentAction,
-    canUseManualArousal,
+    canUseManualExcitation,
     actions = [],
-    genitals = [],
-    genitalControls = [],
-    cockStorageVisible,
+    bodyplan = [],
+    bodyplanControls = [],
+    protrusionStorageVisible,
   } = data;
   const [tabIndex, setTabIndex] = useState(0);
   const [searchText, setSearchText] = useState('');
@@ -112,12 +112,12 @@ export const MobInteraction = (_props: any) => {
           (right.actionEntry.sortOrder ?? 50) || left.index - right.index,
     )
     .map(({ actionEntry }) => actionEntry);
-  const filteredGenitals = genitals.filter(
+  const filteredBodyplan = bodyplan.filter(
     (field) =>
       field.label.toLowerCase().includes(searchText.toLowerCase()) &&
-      (cockStorageVisible || field.id !== 'cockStorage'),
+      (protrusionStorageVisible || field.id !== 'protrusionStorage'),
   );
-  const filteredGenitalControls = genitalControls.filter((field) =>
+  const filteredBodyplanControls = bodyplanControls.filter((field) =>
     field.name.toLowerCase().includes(searchText.toLowerCase()),
   );
 
@@ -129,18 +129,18 @@ export const MobInteraction = (_props: any) => {
             <Section title={isTargetSelf ? 'Self Interaction' : targetName}>
               <Stack vertical>
                 <Stack.Item>
-                  <ProgressBar value={arousal} maxValue={maxArousal} color="pink">
-                    <Icon name="heart" /> Your Arousal
+                  <ProgressBar value={excitation} maxValue={maxExcitation} color="pink">
+                    <Icon name="heart" /> Your Excitation
                   </ProgressBar>
                 </Stack.Item>
                 {!isTargetSelf && (
                   <Stack.Item>
                     <ProgressBar
-                      value={targetArousal}
-                      maxValue={maxArousal}
+                      value={targetExcitation}
+                      maxValue={maxExcitation}
                       color="purple"
                     >
-                      <Icon name="heart" /> Their Arousal
+                      <Icon name="heart" /> Their Excitation
                     </ProgressBar>
                   </Stack.Item>
                 )}
@@ -169,12 +169,12 @@ export const MobInteraction = (_props: any) => {
                         action="drain_style"
                       />
                     </Stack.Item>
-                    {canUseManualArousal && (
+                    {canUseManualExcitation && (
                       <Stack.Item grow>
                         <ControlPair
-                          label="Arousal"
-                          value={manualArousal}
-                          action="manual_arousal"
+                          label="Excitation"
+                          value={manualExcitation}
+                          action="manual_excitation"
                         />
                       </Stack.Item>
                     )}
@@ -229,7 +229,7 @@ export const MobInteraction = (_props: any) => {
                 Visibility
               </Tabs.Tab>
               <Tabs.Tab selected={tabIndex === 2} onClick={() => setTabIndex(2)}>
-                Genital Options
+                Bodyplan Options
               </Tabs.Tab>
             </Tabs>
           </Stack.Item>
@@ -246,7 +246,7 @@ export const MobInteraction = (_props: any) => {
                       ? 'Search for an interaction'
                       : tabIndex === 1
                         ? 'Search for visibility controls'
-                        : 'Search for a genital option'
+                        : 'Search for a bodyplan option'
                   }
                   value={searchText}
                   onChange={(value) => setSearchText(value)}
@@ -293,33 +293,33 @@ export const MobInteraction = (_props: any) => {
                 <Stack vertical>
                   <Stack.Item>
                     <LabeledList>
-                      {filteredGenitalControls.map((genital) => (
+                      {filteredBodyplanControls.map((bodyplan) => (
                         <LabeledList.Item
-                          key={genital.slot}
-                          label={genital.name}
-                          color={genital.active ? undefined : 'grey'}
+                          key={bodyplan.slot}
+                          label={bodyplan.name}
+                          color={bodyplan.active ? undefined : 'grey'}
                         >
                           <Stack justify="flex-end">
                             <Stack.Item>
                               <Button
                                 icon={
-                                  genital.alwaysAccessible
+                                  bodyplan.alwaysAccessible
                                     ? 'lock-open'
                                     : 'lock'
                                 }
                                 color={
-                                  genital.alwaysAccessible
+                                  bodyplan.alwaysAccessible
                                     ? 'good'
                                     : 'default'
                                 }
                                 tooltip={
-                                  genital.alwaysAccessible
+                                  bodyplan.alwaysAccessible
                                     ? 'Can be accessed through clothes'
                                     : 'Normal clothing rules'
                                 }
                                 onClick={() =>
-                                  act('toggle_genital_accessibility', {
-                                    genital: genital.slot,
+                                  act('toggle_bodyplan_accessibility', {
+                                    bodyplan: bodyplan.slot,
                                   })
                                 }
                               />
@@ -328,14 +328,14 @@ export const MobInteraction = (_props: any) => {
                               <Button
                                 icon="eye"
                                 selected={
-                                  genital.visibility ===
-                                  GENITAL_VISIBILITY_ALWAYS
+                                  bodyplan.visibility ===
+                                  BODYPLAN_VISIBILITY_ALWAYS
                                 }
                                 tooltip="Always display"
                                 onClick={() =>
-                                  act('toggle_genital_visibility', {
-                                    genital: genital.slot,
-                                    visibility: GENITAL_VISIBILITY_ALWAYS,
+                                  act('toggle_bodyplan_visibility', {
+                                    bodyplan: bodyplan.slot,
+                                    visibility: BODYPLAN_VISIBILITY_ALWAYS,
                                   })
                                 }
                               />
@@ -344,14 +344,14 @@ export const MobInteraction = (_props: any) => {
                               <Button
                                 icon="eye-low-vision"
                                 selected={
-                                  genital.visibility ===
-                                  GENITAL_VISIBILITY_CLOTHED
+                                  bodyplan.visibility ===
+                                  BODYPLAN_VISIBILITY_CLOTHED
                                 }
                                 tooltip="Display with clothes ruling"
                                 onClick={() =>
-                                  act('toggle_genital_visibility', {
-                                    genital: genital.slot,
-                                    visibility: GENITAL_VISIBILITY_CLOTHED,
+                                  act('toggle_bodyplan_visibility', {
+                                    bodyplan: bodyplan.slot,
+                                    visibility: BODYPLAN_VISIBILITY_CLOTHED,
                                   })
                                 }
                               />
@@ -360,14 +360,14 @@ export const MobInteraction = (_props: any) => {
                               <Button
                                 icon="eye-slash"
                                 selected={
-                                  genital.visibility ===
-                                  GENITAL_VISIBILITY_NEVER
+                                  bodyplan.visibility ===
+                                  BODYPLAN_VISIBILITY_NEVER
                                 }
                                 tooltip="Never display"
                                 onClick={() =>
-                                  act('toggle_genital_visibility', {
-                                    genital: genital.slot,
-                                    visibility: GENITAL_VISIBILITY_NEVER,
+                                  act('toggle_bodyplan_visibility', {
+                                    bodyplan: bodyplan.slot,
+                                    visibility: BODYPLAN_VISIBILITY_NEVER,
                                   })
                                 }
                               />
@@ -375,42 +375,42 @@ export const MobInteraction = (_props: any) => {
                             <Stack.Item>
                               <Button
                                 icon={
-                                  genital.canArouse
-                                    ? genital.aroused === AROUSAL_NONE
+                                  bodyplan.canArouse
+                                    ? bodyplan.excited === EXCITATION_NONE
                                       ? 'heart'
-                                      : genital.aroused === AROUSAL_PARTIAL
+                                      : bodyplan.excited === EXCITATION_PARTIAL
                                         ? 'heartbeat'
                                         : 'heart-circle-bolt'
                                     : 'times'
                                 }
                                 color={
-                                  !genital.canArouse
+                                  !bodyplan.canArouse
                                     ? 'grey'
-                                    : genital.aroused === AROUSAL_NONE
+                                    : bodyplan.excited === EXCITATION_NONE
                                       ? 'red'
-                                      : genital.aroused === AROUSAL_PARTIAL
+                                      : bodyplan.excited === EXCITATION_PARTIAL
                                         ? 'good'
                                         : 'pink'
                                 }
-                                disabled={!genital.canArouse}
+                                disabled={!bodyplan.canArouse}
                                 tooltip={
-                                  genital.canArouse
-                                    ? genital.aroused === AROUSAL_NONE
-                                      ? 'Set penis display to unaroused or stored.'
-                                      : genital.aroused === AROUSAL_PARTIAL
-                                        ? 'Set penis display to flaccid.'
-                                        : 'Set penis display to erect.'
-                                    : 'This part has no arousal state.'
+                                  bodyplan.canArouse
+                                    ? bodyplan.excited === EXCITATION_NONE
+                                      ? 'Set protrusion display to unaroused or stored.'
+                                      : bodyplan.excited === EXCITATION_PARTIAL
+                                        ? 'Set protrusion display to flaccid.'
+                                        : 'Set protrusion display to erect.'
+                                    : 'This part has no excitation state.'
                                 }
                                 onClick={() =>
-                                  act('toggle_genital_arousal', {
-                                    genital: genital.slot,
-                                    arousal:
-                                      genital.aroused === AROUSAL_NONE
-                                        ? AROUSAL_PARTIAL
-                                        : genital.aroused === AROUSAL_PARTIAL
-                                          ? AROUSAL_FULL
-                                          : AROUSAL_NONE,
+                                  act('toggle_bodyplan_excitation', {
+                                    bodyplan: bodyplan.slot,
+                                    excitation:
+                                      bodyplan.excited === EXCITATION_NONE
+                                        ? EXCITATION_PARTIAL
+                                        : bodyplan.excited === EXCITATION_PARTIAL
+                                          ? EXCITATION_FULL
+                                          : EXCITATION_NONE,
                                   })
                                 }
                               />
@@ -425,14 +425,14 @@ export const MobInteraction = (_props: any) => {
                 <Stack vertical>
                   <Stack.Item>
                     <LabeledList>
-                      {filteredGenitals.map((field) => (
+                      {filteredBodyplan.map((field) => (
                         <LabeledList.Item key={field.id} label={field.label}>
                           {field.options ? (
                             <Dropdown
                               options={field.options}
                               selected={field.value}
                               onSelected={(value: string) =>
-                                act('genital_dropdown', {
+                                act('bodyplan_dropdown', {
                                   field: field.id,
                                   value,
                                 })
@@ -443,7 +443,7 @@ export const MobInteraction = (_props: any) => {
                               options={field.sizeOptions}
                               selected={field.value}
                               onSelected={(value: string) =>
-                                act('genital_size', {
+                                act('bodyplan_size', {
                                   field: field.id,
                                   value,
                                 })
@@ -457,7 +457,7 @@ export const MobInteraction = (_props: any) => {
                               step={1}
                               width="64px"
                               onChange={(value) =>
-                                act('genital_size', {
+                                act('bodyplan_size', {
                                   field: field.id,
                                   value,
                                 })
@@ -471,7 +471,7 @@ export const MobInteraction = (_props: any) => {
                           fluid
                           icon="ban"
                           color="bad"
-                          onClick={() => act('genital_reset')}
+                          onClick={() => act('bodyplan_reset')}
                         >
                           Reset to default
                         </Button>

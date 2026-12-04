@@ -689,5 +689,5 @@
 	icon_state = "facial_neckfluff"
 
 /datum/sprite_accessory/facial_hair/skyrat/squid
-	name = "Tentacle Beard"
+	name = "Tendril Beard"
 	icon_state = "facial_squid"

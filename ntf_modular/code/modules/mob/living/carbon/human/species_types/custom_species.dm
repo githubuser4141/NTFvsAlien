@@ -5,7 +5,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	splurt_limb_prefix = "human"
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
@@ -39,7 +39,7 @@
 	<b>Physiology</b>:<br /><br /> \
 	Due to their allegedly designed physiology, they have a greater tolerance to pain and damage, mostly due to their denser muscles, slightly larger size and unique blood.<br /><br /> \
 	However they are also more vulnerable to burning damage due to their poor body insulation and temperature regulation due to larger size and also due to their blood. <br /><br /> \
-	They are also known for their purple skin and unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, (and glowing nipples, inner vagina) colors, their blood is oddly compatible with humans given the types match as usual (although resurgentis have more blood types than humans).<br /><br /><br /><br /> \
+	They are also known for their purple skin and unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, (and glowing chestnodes, inner canal) colors, their blood is oddly compatible with humans given the types match as usual (although resurgentis have more blood types than humans).<br /><br /><br /><br /> \
 	The luminosity of their blood is lost shortly after upon exiting their circulatory system, as if indicating life force, similiarly older resurgentis tend to have a dimmer glow. <br /><br />\
 	Resurgentis males' muscles are naturally built to be stronger while female are more wired for agility and dexterity while still being slightly stronger than the average human. <br /><br /> \
 	Mismatched color of glowing parts are a rare sight but not unheard of, though some people may call them murk blood or mutants, there is no evidence to support these claims. <br /><br /> \
@@ -60,7 +60,7 @@
 	-Temperature unregulation-<br /><br />\
 	Resurgentis have poor body insulation and temperature regulation, making them more vulnerable to burning damage due to their larger size and phsiology.<br /><br /> \
 	-Glowing Essence-<br /><br />\
-	Resurgentis have a unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, (and glowing nipples, inner vagina) colors. <b>This makes them impossible to hide in the dark without covering those up."
+	Resurgentis have a unique glowing neon colored 'essence' (or the mentioned blood) of many colors, which determine the color of their glowing hair, glowing iris-invisible eyes, (and glowing chestnodes, inner canal) colors. <b>This makes them impossible to hide in the dark without covering those up."
 
 	inherent_actions = list(/datum/action/ability/last_stand)
 

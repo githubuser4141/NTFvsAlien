@@ -82,7 +82,7 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 	var/turf/above_turf = GET_TURF_ABOVE(turf_source)
 	var/turf/below_turf = GET_TURF_BELOW(turf_source)
 
-	// todo replace me with CALCULATE_MAX_SOUND_AUDIBLE_DISTANCE from tg so we dont have massive ass ranges fnr
+	// todo replace me with CALCULATE_MAX_SOUND_AUDIBLE_DISTANCE from tg so we dont have massive posterior ranges fnr
 	var/audible_distance = sound_range
 
 	if(ignore_walls)
@@ -481,9 +481,9 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 		if(SFX_FEMALE_GROAN)
 			soundin = list('ntf_modular/sound/vo/female/gen/groan (1).ogg','ntf_modular/sound/vo/female/gen/groan (2).ogg','ntf_modular/sound/vo/female/gen/groan (3).ogg','ntf_modular/sound/vo/female/gen/groan (4).ogg','ntf_modular/sound/vo/female/gen/groan (5).ogg')
 		if(SFX_FEMALE_SEXYMOANLIGHT)
-			soundin = list('ntf_modular/sound/vo/female/gen/se/sexlight (1).ogg','ntf_modular/sound/vo/female/gen/se/sexlight (2).ogg','ntf_modular/sound/vo/female/gen/se/sexlight (3).ogg','ntf_modular/sound/vo/female/gen/se/sexlight (4).ogg','ntf_modular/sound/vo/female/gen/se/sexlight (5).ogg','ntf_modular/sound/vo/female/gen/se/sexlight (6).ogg','ntf_modular/sound/vo/female/gen/se/sexlight (7).ogg')
+			soundin = list('ntf_modular/sound/vo/female/gen/se/contactlight (1).ogg','ntf_modular/sound/vo/female/gen/se/contactlight (2).ogg','ntf_modular/sound/vo/female/gen/se/contactlight (3).ogg','ntf_modular/sound/vo/female/gen/se/contactlight (4).ogg','ntf_modular/sound/vo/female/gen/se/contactlight (5).ogg','ntf_modular/sound/vo/female/gen/se/contactlight (6).ogg','ntf_modular/sound/vo/female/gen/se/contactlight (7).ogg')
 		if(SFX_FEMALE_SEXYMOANHVY)
-			soundin = list('ntf_modular/sound/vo/female/gen/se/sex (1).ogg','ntf_modular/sound/vo/female/gen/se/sex (2).ogg','ntf_modular/sound/vo/female/gen/se/sex (3).ogg','ntf_modular/sound/vo/female/gen/se/sex (4).ogg','ntf_modular/sound/vo/female/gen/se/sex (5).ogg','ntf_modular/sound/vo/female/gen/se/sex (6).ogg','ntf_modular/sound/vo/female/gen/se/sex (7).ogg','ntf_modular/sound/vo/female/gen/se/sex (8).ogg')
+			soundin = list('ntf_modular/sound/vo/female/gen/se/contact (1).ogg','ntf_modular/sound/vo/female/gen/se/contact (2).ogg','ntf_modular/sound/vo/female/gen/se/contact (3).ogg','ntf_modular/sound/vo/female/gen/se/contact (4).ogg','ntf_modular/sound/vo/female/gen/se/contact (5).ogg','ntf_modular/sound/vo/female/gen/se/contact (6).ogg','ntf_modular/sound/vo/female/gen/se/contact (7).ogg','ntf_modular/sound/vo/female/gen/se/contact (8).ogg')
 		if(SFX_LARVA_TALK)
 			soundin = pick('ntf_modular/sound/voice/alien/larva_talk1.ogg','ntf_modular/sound/voice/alien/larva_talk2.ogg','ntf_modular/sound/voice/alien/larva_talk3.ogg','ntf_modular/sound/voice/alien/larva_talk4.ogg')
 

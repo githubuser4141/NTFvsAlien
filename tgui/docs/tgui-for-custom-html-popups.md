@@ -91,7 +91,7 @@ If you need to inline multiple JS or CSS files, you can concatenate them for now
 
 ## Communication
 
-It is very often necessary to exchange data between DM and JS, and in vanilla BYOND programming it is a huge pain in the butt, because the `browse()` API is very convoluted, out of box it can send only strings, and sending data back to DM requires using hrefs.
+It is very often necessary to exchange data between DM and JS, and in vanilla BYOND programming it is a huge pain in the posterior, because the `browse()` API is very convoluted, out of box it can send only strings, and sending data back to DM requires using hrefs.
 
 ```
 location.href = '?src=12345&param=1'

@@ -137,7 +137,7 @@
 	default_ammo_type = /datum/ammo/bullet/shotgun/buckshot
 	scatter = 3
 	damage_mult = 1
-	cock_delay = 1.2 SECONDS
+	protrusion_delay = 1.2 SECONDS
 	fire_delay = 1.5 SECONDS
 	pixel_shift_x = 14
 	pixel_shift_y = 18
@@ -251,7 +251,7 @@
 	fire_sound = 'sound/weapons/guns/fire/shotgun.ogg'
 	cocked_sound = 'sound/weapons/guns/interact/shotgun_pump.ogg'
 	max_chamber_items = 8
-	cock_delay = 1.4 SECONDS
+	protrusion_delay = 1.4 SECONDS
 
 	attachable_allowed = list(
 		/obj/item/attachable/bayonet/converted,
@@ -272,7 +272,7 @@
 	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	reciever_flags = AMMO_RECIEVER_HANDFULS|AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS
 	cocked_message = "You rack the pump."
-	cock_locked_message = "The pump is locked! Fire it first!"
+	protrusion_locked_message = "The pump is locked! Fire it first!"
 	attachable_offset = list("muzzle_x" = 33, "muzzle_y" = 18,"rail_x" = 10, "rail_y" = 21, "under_x" = 20, "under_y" = 14, "stock_x" = 20, "stock_y" = 14)
 
 	fire_delay = 2 SECONDS
@@ -330,7 +330,7 @@
 	scatter_unwielded = 10
 	recoil = 0 // It has a stock. It's on the sprite.
 	recoil_unwielded = 0
-	cock_delay = 1.2 SECONDS
+	protrusion_delay = 1.2 SECONDS
 	aim_slowdown = 0.4
 
 /obj/item/weapon/gun/shotgun/pump/cmb/mag_harness
@@ -347,7 +347,7 @@
 	icon = 'icons/obj/items/guns/shotguns64.dmi'
 	icon_state = "trenchgun"
 	worn_icon_state = "trenchgun"
-	cock_animation = "trenchgun_pump"
+	protrusion_animation = "trenchgun_pump"
 	fire_sound = 'sound/weapons/guns/fire/trenchgun.ogg'
 	reload_sound = 'sound/weapons/guns/interact/shotgun_cmb_insert.ogg'
 	cocked_sound = 'sound/weapons/guns/interact/trenchgun_pump.ogg'
@@ -390,7 +390,7 @@
 	scatter_unwielded = 10
 	recoil = 0 // It has a stock. It's on the sprite.
 	recoil_unwielded = 0
-	cock_delay = 1.2 SECONDS
+	protrusion_delay = 1.2 SECONDS
 	aim_slowdown = 0.55
 
 /obj/item/weapon/gun/shotgun/pump/trenchgun/icc_leader
@@ -437,7 +437,7 @@
 	recoil_unwielded = 0
 	aim_slowdown = 0.65
 	wield_delay = 0.95 SECONDS
-	cock_delay = 1.4 SECONDS
+	protrusion_delay = 1.4 SECONDS
 	damage_falloff_mult = 0.5 // Rifled barrel, also has more slug variety
 
 /obj/item/weapon/gun/shotgun/pump/icc_heavyshotgun/icc_leader
@@ -483,7 +483,7 @@
 	recoil = 0 // It has a stock. It's on the sprite.
 	aim_slowdown = 0.7
 	wield_delay = 1.2 SECONDS
-	cock_delay = 1.8 SECONDS
+	protrusion_delay = 1.8 SECONDS
 
 /obj/item/weapon/gun/shotgun/pump/sh23/do_fire(obj/object_to_fire)
 	. = ..()
@@ -560,7 +560,7 @@
 	scatter_unwielded = 12
 	recoil = -3
 	recoil_unwielded = 4
-	cock_delay = 1.2 SECONDS
+	protrusion_delay = 1.2 SECONDS
 	aim_slowdown = 1
 	wield_delay = 1.4 SECONDS
 	movement_acc_penalty_mult = 4.5
@@ -714,7 +714,7 @@
 	scatter_unwielded = 7
 	recoil = 0
 	recoil_unwielded = 3
-	cock_delay = 0.2 SECONDS
+	protrusion_delay = 0.2 SECONDS
 
 
 // ***********************************************
@@ -765,7 +765,7 @@
 	scatter_unwielded = 7
 	recoil = 0
 	recoil_unwielded = 2
-	cock_delay = 0.2 SECONDS
+	protrusion_delay = 0.2 SECONDS
 	aim_slowdown = 0.6
 	movement_acc_penalty_mult = 5
 
@@ -815,7 +815,7 @@
 	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	fire_delay = 0.6 SECONDS
 	accuracy_mult = 1.2
-	cock_delay = 0.2 SECONDS
+	protrusion_delay = 0.2 SECONDS
 
 //------------------------------------------------------
 //SH-35 Pump shotgun
@@ -826,7 +826,7 @@
 	icon = 'icons/obj/items/guns/shotguns64.dmi'
 	icon_state = "t35"
 	worn_icon_state = "t35"
-	cock_animation = "t35_pump"
+	protrusion_animation = "t35_pump"
 	default_ammo_type = /datum/ammo/bullet/shotgun/buckshot
 	fire_sound = 'sound/weapons/guns/fire/tgmc/kinetic/gun_sh35.ogg'
 	max_chamber_items = 8
@@ -859,7 +859,7 @@
 	recoil = 2
 	recoil_unwielded = 4
 	aim_slowdown = 0.45
-	cock_delay = 1.4 SECONDS
+	protrusion_delay = 1.4 SECONDS
 
 	placed_overlay_iconstate = "t35"
 
@@ -1047,7 +1047,7 @@
 		slot_l_hand_str = 'ntf_modular/icons/mob/inhands/guns/shotguns_left_1.dmi',
 		slot_r_hand_str = 'ntf_modular/icons/mob/inhands/guns/shotguns_right_1.dmi',
 	)
-	cock_animation = "l12_pump"
+	protrusion_animation = "l12_pump"
 	fire_sound = 'sound/weapons/guns/fire/shotgun_heavy.ogg'
 	reload_sound = 'sound/weapons/guns/interact/shotgun_cmb_insert.ogg'
 	cocked_sound = 'sound/weapons/guns/interact/trenchgun_pump.ogg'
@@ -1085,9 +1085,9 @@
 	scatter_decay = 3
 	scatter_decay_unwielded = 1
 
-	cock_delay = 1.0 SECONDS
+	protrusion_delay = 1.0 SECONDS
 	aim_slowdown = 0.55
-	damage_mult = 1 //fucking thing has 5 more rounds than the SOM shotgun but fires slower
+	damage_mult = 1 //pressing thing has 5 more rounds than the SOM shotgun but fires slower
 
 /obj/item/weapon/gun/shotgun/pump/ksg/standard
 	starting_attachment_types = list(/obj/item/attachable/reddot, /obj/item/attachable/verticalgrip, /obj/item/attachable/compensator,)

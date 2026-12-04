@@ -20,7 +20,7 @@
 	canSmoothWith = SMOOTH_GROUP_INDUSTRIAL_LIFT
 	obj_flags = BLOCK_Z_OUT_DOWN
 	appearance_flags = PIXEL_SCALE|KEEP_TOGETHER //no TILE_BOUND since we're potentially multitile
-	// If we don't do this, we'll build our overlays early, and fuck up how we're rendered
+	// If we don't do this, we'll build our overlays early, and press up how we're rendered
 	blocks_emissive = EMISSIVE_BLOCK_NONE
 
 	///ID used to determine what transport types we can merge with
@@ -257,7 +257,7 @@
 
 			overlays += other_transport
 
-	//now we vore all the other lifts connected to us on our z level
+	//now we engulf all the other lifts connected to us on our z level
 	for(var/obj/structure/transport/linear/other_transport in transport_controller_datum.transport_modules)
 		if(other_transport == src || other_transport.z != z)
 			continue
@@ -546,7 +546,7 @@
 		return FALSE
 
 	consider_anything_past = isnum(consider_anything_past) ? max(consider_anything_past, 0) : 0
-	//just in case someone fucks up the arguments
+	//just in case someone presses up the arguments
 
 	if(consider_anything_past && length(transport_contents) <= consider_anything_past)
 		return FALSE

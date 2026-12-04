@@ -30,7 +30,7 @@
 						var/oct_acc = copytext(note, i, i + 1)
 						var/num = text2num(oct_acc)
 						if(!num)		//it's an accidental
-							accents[key] = oct_acc		//if they misspelled it/fucked up that's on them lmao, no safety checks.
+							accents[key] = oct_acc		//if they misspelled it/pressed up that's on them lmao, no safety checks.
 						else	//octave
 							octaves[key] = clamp(num, octave_min, octave_max)
 					compiled_chord += clamp((note_offset_lookup[key] + octaves[key] * 12 + accent_lookup[accents[key]]), key_min, key_max)
@@ -47,7 +47,7 @@
 		key = clamp(key + note_shift, key_min, key_max)
 	if((world.time - MUSICIAN_HEARCHECK_MINDELAY) > last_hearcheck)
 		do_hearcheck()
-	var/datum/instrument_key/K = using_instrument.samples[num2text(key)]			//See how fucking easy it is to make a number text? You don't need a complicated 9 line proc!
+	var/datum/instrument_key/K = using_instrument.samples[num2text(key)]			//See how pressing easy it is to make a number text? You don't need a complicated 9 line proc!
 	//Should probably add channel limiters here at some point but I don't care right now.
 	var/channel = pop_channel()
 	if(isnull(channel))

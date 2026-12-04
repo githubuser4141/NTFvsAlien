@@ -5,7 +5,7 @@
 ///also is capable of linking platforms across linked z levels
 /datum/transport_controller/linear
 	///the lift platforms we consider as part of this transport. ordered in order of lowest z level to highest z level after init.
-	///(the sorting algorithm sucks btw)
+	///(the sorting algorithm draws btw)
 	var/list/obj/structure/transport/linear/transport_modules
 
 	/// Typepath list of what to ignore smashing through, controls all lifts

@@ -37,7 +37,7 @@ GLOBAL_LIST_INIT(poster_designs, subtypesof(/datum/poster))
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/wings, GLOB.wings_list)
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/synth_antenna, GLOB.synth_antennas_list)
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/fluff, GLOB.fluffs_list)
-	init_sprite_accessory_subtypes(/datum/sprite_accessory/taur, GLOB.taur_bodies_list)
+	init_sprite_accessory_subtypes(/datum/sprite_accessory/centaur, GLOB.centaur_bodies_list)
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/xenodorsal, GLOB.xenodorsals_list)
 	init_sprite_accessory_subtypes(/datum/sprite_accessory/xenohead, GLOB.xenoheads_list)
 

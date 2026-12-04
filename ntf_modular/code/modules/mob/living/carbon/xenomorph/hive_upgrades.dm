@@ -1,6 +1,6 @@
 /datum/hive_upgrade/building/advnest
-	name = "Sentient Tentacle Nest"
-	desc = "A more advanced tentacle nest that is not good at catching humans but it will be harder to escape and tend to them. Upon escape it will cling to them until burned off."
+	name = "Sentient Tendril Nest"
+	desc = "A more advanced tendril nest that is not good at catching humans but it will be harder to escape and tend to them. Upon escape it will cling to them until burned off."
 	psypoint_cost = 10
 	icon = "larvasilo"
 	gamemode_flags = ABILITY_SOLMODE

@@ -335,7 +335,7 @@ GLOBAL_LIST_EMPTY_TYPED(transmitters, /obj/structure/transmitter)
 			T.timeout_timer_id = null
 
 		T.update_icon()
-		addtimer(CALLBACK(T, PROC_REF(post_stop_cleanup)), 5 SECONDS) //this is necessary because FUCKING sound loops are unreliable.
+		addtimer(CALLBACK(T, PROC_REF(post_stop_cleanup)), 5 SECONDS) //this is necessary because PRESSING sound loops are unreliable.
 		STOP_PROCESSING(SSobj, T)
 
 	outring_loop.stop(attached_to)

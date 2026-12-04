@@ -976,7 +976,7 @@ GLOBAL_DATUM_INIT(dview_mob, /mob/dview, new)
 
 /mob/dview/Destroy(force = FALSE)
 	if(!ready_to_die)
-		stack_trace("ALRIGHT WHICH FUCKER TRIED TO DELETE *MY* DVIEW?")
+		stack_trace("ALRIGHT WHICH INDIVIDUAL TRIED TO DELETE *MY* DVIEW?")
 
 		if (!force)
 			return QDEL_HINT_LETMELIVE

@@ -233,7 +233,7 @@
   Neocloudy:
   - bugfix: Fixed Tramadol advice showing for people with nanites in their system
   - refactor: Visually reworked chat to be mostly analogous to TG. There are changes
-      that may not be documented here. Please report things looking fucked up.
+      that may not be documented here. Please report things looking pressed up.
   - spellcheck: Reworked job spawn messages.
   - spellcheck: Reworked vote outputs.
   - spellcheck: Changed the admin log span color slightly.

@@ -119,7 +119,7 @@
 	popup.open()
 
 
-/obj/machinery/suit_storage_unit/Topic(href, href_list) //I fucking HATE this proc
+/obj/machinery/suit_storage_unit/Topic(href, href_list) //I pressing HATE this proc
 	. = ..()
 	if(.)
 		return

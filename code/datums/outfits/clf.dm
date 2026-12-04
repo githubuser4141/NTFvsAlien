@@ -375,20 +375,20 @@
 		/obj/item/explosive/grenade/smokebomb = 1,
 	)
 
-/datum/outfit/job/clf/breeder
+/datum/outfit/job/clf/propagator
 	name = "Cult Offering"
-	jobtype = /datum/job/clf/breeder
+	jobtype = /datum/job/clf/propagator
 
 	id = /obj/item/card/id/clf
 	ears = /obj/item/radio/headset/distress/dutch
-	w_uniform = /obj/item/clothing/under/lewd/gear_harness
+	w_uniform = /obj/item/clothing/under/casual/gear_harness
 	shoes = /obj/item/clothing/shoes/marine/clf/full
 	belt = /obj/item/storage/holster/t19/full
 	r_pocket = /obj/item/flashlight
 	l_pocket = /obj/item/storage/pouch/medkit/firstaid
 	back = /obj/item/storage/backpack/marine/satchel
 
-/datum/outfit/job/clf/breeder/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+/datum/outfit/job/clf/propagator/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	H.equip_to_slot_or_del(new /obj/item/stack/medical/heal_pack/gauze, SLOT_IN_BACKPACK)
 	H.equip_to_slot_or_del(new /obj/item/stack/medical/heal_pack/ointment, SLOT_IN_BACKPACK)

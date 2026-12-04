@@ -6,8 +6,8 @@ GLOBAL_LIST_INIT(pod_styles, list(\
 	list("syndiepod", "blood-red supply pod", "A dark, intimidating supply pod, covered in the blood-red markings of the Syndicate. It's probably best to stand back from this.", STYLE_SYNDICATE),\
 	list("squadpod", "\improper MK. II supply pod", "A Ninetails supply pod. This one has been marked the markings of some sort of elite strike team.", STYLE_BLUE),\
 	list("cultpod", "bloody supply pod", "A Ninetails supply pod covered in scratch-marks, blood, and strange runes.", STYLE_CULT),\
-	list("missilepod", "cruise missile", "A big ass missile that didn't seem to fully detonate. It was likely launched from some far-off deep space missile silo. There appears to be an auxillery payload hatch on the side, though manually opening it is likely impossible.", STYLE_MISSILE),\
-	list("smissilepod", "\improper Syndicate cruise missile", "A big ass, blood-red missile that didn't seem to fully detonate. It was likely launched from some deep space Syndicate missile silo. There appears to be an auxillery payload hatch on the side, though manually opening it is likely impossible.", STYLE_RED_MISSILE),\
+	list("missilepod", "cruise missile", "A big posterior missile that didn't seem to fully detonate. It was likely launched from some far-off deep space missile silo. There appears to be an auxillery payload hatch on the side, though manually opening it is likely impossible.", STYLE_MISSILE),\
+	list("smissilepod", "\improper Syndicate cruise missile", "A big posterior, blood-red missile that didn't seem to fully detonate. It was likely launched from some deep space Syndicate missile silo. There appears to be an auxillery payload hatch on the side, though manually opening it is likely impossible.", STYLE_RED_MISSILE),\
 	list("boxpod", "\improper Aussec supply crate", "An incredibly sturdy supply crate, designed to withstand orbital re-entry. Has 'Aussec Armory - 2532' engraved on the side.", STYLE_BOX),\
 	list("honkpod", "\improper HONK pod", "A brightly-colored supply pod. It likely originated from the Clown Federation.", STYLE_HONK),\
 	list("fruitpod", "\improper Orange", "An angry orange.", STYLE_FRUIT),\

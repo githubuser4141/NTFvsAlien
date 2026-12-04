@@ -1,4 +1,4 @@
-//Fuck it we making underwear actual items
+//Press it we making underwear actual items
 /obj/item/clothing/underwear
 	name = "Underwear"
 	desc = "If you're reading this, something went wrong."

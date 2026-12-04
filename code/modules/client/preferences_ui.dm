@@ -127,7 +127,7 @@
 	// Keep the dummy sprite at native scale. Swap the background canvas instead
 	// of scaling the mob transform:
 	// 0 = 32x32 normal, 1 = 64x64 large, 2 = 96x96 oversized.
-	// Future body-size or taur-style prefs should choose tier 1 or 2 here.
+	// Future body-size or centaur-style prefs should choose tier 1 or 2 here.
 	return 0
 
 /datum/preferences/ui_interact(mob/user, datum/tgui/ui)
@@ -185,15 +185,15 @@
 			data["eye_emissive"] = eye_emissive
 			data["real_name"] = real_name
 			data["body_color"] = body_color
-			data["genitalia_ass_color"] = genitalia_ass_color
-			data["genitalia_boobs_color"] = genitalia_boobs_color
-			data["genitalia_boobs_color_secondary"] = genitalia_boobs_color_secondary
-			data["genitalia_cock_color"] = genitalia_cock_color
-			data["genitalia_cock_color_secondary"] = genitalia_cock_color_secondary
-			data["genitalia_vagina_color"] = genitalia_vagina_color
-			data["genitalia_belly_color"] = genitalia_belly_color
-			data["genitalia_testicles_color"] = genitalia_testicles_color
-			data["genitalia_testicles_color_secondary"] = genitalia_testicles_color_secondary
+			data["bodyplan_posterior_color"] = bodyplan_posterior_color
+			data["bodyplan_mammaries_color"] = bodyplan_mammaries_color
+			data["bodyplan_mammaries_color_secondary"] = bodyplan_mammaries_color_secondary
+			data["bodyplan_protrusion_color"] = bodyplan_protrusion_color
+			data["bodyplan_protrusion_color_secondary"] = bodyplan_protrusion_color_secondary
+			data["bodyplan_canal_color"] = bodyplan_canal_color
+			data["bodyplan_abdomen_color"] = bodyplan_abdomen_color
+			data["bodyplan_gonads_color"] = bodyplan_gonads_color
+			data["bodyplan_gonads_color_secondary"] = bodyplan_gonads_color_secondary
 			write_character_creator_accessory_data(data)
 			data["xeno_name"] = xeno_name
 			data["synthetic_name"] = synthetic_name
@@ -207,7 +207,7 @@
 			data["supersoldier_head_base"] = supersoldier_head_base
 			data["moth_wings"] = moth_wings
 			data["allow_mismatched_parts"] = allow_mismatched_parts
-			data["use_genital_size_controls"] = use_genital_size_controls
+			data["use_bodyplan_size_controls"] = use_bodyplan_size_controls
 			data["allow_emissives"] = allow_emissives
 			data["random_name"] = random_name
 			data["preference_preview_dir"] = preference_preview_dir
@@ -704,8 +704,8 @@
 			SStgui.update_uis(src)
 			SEND_SIGNAL(current_client, COMSIG_CLIENT_PREFERENCES_UIACTED)
 			return TRUE
-		if("toggle_genital_size_controls")
-			use_genital_size_controls = !use_genital_size_controls
+		if("toggle_bodyplan_size_controls")
+			use_bodyplan_size_controls = !use_bodyplan_size_controls
 			update_preview_icon()
 			save_preferences()
 			save_character()

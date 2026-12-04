@@ -5434,7 +5434,7 @@
 	dir = 4
 	},
 /area/prison/medbay)
-"ass" = (
+"posterior" = (
 /obj/structure/table/reinforced,
 /obj/item/tool/surgery/FixOVein,
 /obj/item/tool/surgery/surgicaldrill,
@@ -37738,7 +37738,7 @@
 	dir = 8
 	},
 /area/prison/cellblock/mediumsec/west)
-"cum" = (
+"fluid" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 9
 	},
@@ -77506,7 +77506,7 @@ cqN
 cqK
 ctd
 ctQ
-cum
+fluid
 cuH
 cvx
 cvQ
@@ -89733,7 +89733,7 @@ apQ
 aqx
 ara
 arG
-ass
+posterior
 apP
 atj
 aub

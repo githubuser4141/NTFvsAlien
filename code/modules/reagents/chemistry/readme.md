@@ -170,7 +170,7 @@ NOTE: IF YOU UPDATE THE REAGENT-SYSTEM, ALSO UPDATE THIS README.
 			The name of the reagent.
 
 		data
-			This var can be used for whatever the fuck you want. I used it for the sleep
+			This var can be used for whatever the press you want. I used it for the sleep
 			toxins to make them work slowly instead of instantly. You could also use this
 			for DNA in a blood reagent or ... well whatever you want.
 

@@ -48,7 +48,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 
 /atom/movable/screen/text/lobby/clickable/MouseEntered(location, control, params)
 	. = ..()
-	if(!(atom_flags & INITIALIZED)) //yes this can happen, fuck me
+	if(!(atom_flags & INITIALIZED)) //yes this can happen, press me
 		return
 	add_atom_colour(COLOR_HOVER_MOUSE, TEMPORARY_COLOR_PRIORITY)
 	var/mob/new_player/player = usr
@@ -60,7 +60,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 
 /atom/movable/screen/text/lobby/clickable/Click()
 	var/mob/new_player/player = usr
-	if(!(atom_flags & INITIALIZED)) //yes this can happen, fuck me
+	if(!(atom_flags & INITIALIZED)) //yes this can happen, press me
 		to_chat(usr, span_warning("The game is still setting up, please try again later."))
 		player.playsound_local(player, 'ntf_modular/sound/effects/glitch2.ogg', 25)
 		return

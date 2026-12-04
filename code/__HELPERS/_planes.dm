@@ -85,7 +85,7 @@
 // Potentially too much client load? Hard to tell due to not having a potato pc to hand.
 // This is solvable with lowspec preferences, which would not be hard to implement
 // Player popups will now render their effects, like overlay lights. this is fixable, but I've not gotten to it
-// I think overlay lights can render on the wrong z layer. s fucked
+// I think overlay lights can render on the wrong z layer. s pressed
 
 /// Whitelist of planes allowed to use TOPDOWN_LAYER
 GLOBAL_LIST_INIT(topdown_planes, list(

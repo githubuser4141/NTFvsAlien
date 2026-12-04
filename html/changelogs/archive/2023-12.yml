@@ -151,7 +151,7 @@
   - rscdel: Pizza doesn't net cas points anymore
 2023-12-18:
   ivanmixo:
-  - code_imp: Fix more 515 regex fuckup
+  - code_imp: Fix more 515 regex mistake
   - bugfix: Miners, gens and other stuff should actually show up on minimap now
 2023-12-19:
   Helg2:

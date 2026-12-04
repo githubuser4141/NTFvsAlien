@@ -6543,7 +6543,7 @@
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/hangar_lower)
-"ass" = (
+"posterior" = (
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/mainship/orange{
 	dir = 8
@@ -52062,7 +52062,7 @@ alb
 aKo
 xOw
 adN
-ass
+posterior
 axT
 aOg
 aRc

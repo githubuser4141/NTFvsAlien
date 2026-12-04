@@ -744,7 +744,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 			message_staff("Ticket [TicketHref("#[id]")] titled [name] by [ADMIN_TPMONTY(usr)].")
 		else if(tier == TICKET_ADMIN)
 			message_admins("Ticket [TicketHref("#[id]")] titled [name] by [ADMIN_TPMONTY(usr)].")
-		//not saying the original name cause it could be a long ass message
+		//not saying the original name cause it could be a long posterior message
 		log_admin_private("Ticket (#[id]) titled [name] by [key_name(usr)].")
 	TicketPanel()	//we have to be here to do this
 

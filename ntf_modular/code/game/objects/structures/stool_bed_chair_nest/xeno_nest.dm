@@ -28,20 +28,20 @@
 
 //----- advanced nests
 /obj/structure/bed/nest/advanced
-	name = "tentacle breeding nest"
+	name = "tendril propagation nest"
 	icon = 'icons/Xeno/Effects.dmi'
-	desc = "A trap nest, It's a gruesome pile of thick, sticky resin-covered tentacles shaped like a nest. It will quickly capture who stay on it and cum acid and larva inside if given opportunity. It is rather easy to escape from."
+	desc = "A trap nest, It's a gruesome pile of thick, sticky resin-covered tendrils shaped like a nest. It will quickly capture who stay on it and fluid acid and larva inside if given opportunity. It is rather easy to escape from."
 	var/hivenumber = XENO_HIVE_NORMAL
-	var/target_hole = HOLE_MOUTH
+	var/target_opening = OPENING_MOUTH
 	var/settings_locked = FALSE
 	var/list/mob/living/carbon/human/grabbing = null
-	COOLDOWN_DECLARE(tentacle_cooldown)
-	COOLDOWN_DECLARE(cum_cooldown)
+	COOLDOWN_DECLARE(tendril_cooldown)
+	COOLDOWN_DECLARE(fluid_cooldown)
 	max_integrity = 10
 	resist_time = 1 SECONDS //gotta be able to resist quick in case this is used in combat, with the quick capture power, you WILL die so fast.
 	var/capture_time = 1 SECONDS
 	var/cooldown_time = 10 SECONDS
-	var/cum_time = 29.9 SECONDS
+	var/fluid_time = 29.9 SECONDS
 
 /obj/structure/bed/nest/advanced/Initialize(mapload, _hivenumber)
 	. = ..()
@@ -62,7 +62,7 @@
 	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
 	Shake(duration = 2 SECONDS)
 	name = "mature [hive.prefix][name]"
-	visible_message(span_notice("[src] shudders as its tentacles thicken and harden, becoming more effective at capturing prey!"))
+	visible_message(span_notice("[src] shudders as its tendrils thicken and harden, becoming more effective at capturing prey!"))
 	resist_time *= 2
 	capture_time *= 0.5
 	cooldown_time *= 0.5
@@ -71,14 +71,14 @@
 
 /obj/structure/bed/nest/advanced/examine(mob/user)
 	. = ..()
-	. += span_notice("It is currently set to use its victim's [target_hole].")
+	. += span_notice("It is currently set to use its victim's [target_opening].")
 	if(settings_locked)
 		if(user.buckled == src)
-			. += span_notice("Set to: <a href=byond://?src=[REF(src)];sethole=1>\[mouth\]</a> <a href=byond://?src=[REF(src)];sethole=2>\[ass\]</a> <a href=byond://?src=[REF(src)];sethole=3>\[pussy\]</a> <a href=byond://?src=[REF(src)];sethole=4>\[nipples\]</a> <a href=byond://?src=[REF(src)];sethole=5>\[ears\]</a> <a href=byond://?src=[REF(src)];lock=2>\[unlock settings\]</a>")
+			. += span_notice("Set to: <a href=byond://?src=[REF(src)];sethole=1>\[mouth\]</a> <a href=byond://?src=[REF(src)];sethole=2>\[posterior\]</a> <a href=byond://?src=[REF(src)];sethole=3>\[canal\]</a> <a href=byond://?src=[REF(src)];sethole=4>\[chestnodes\]</a> <a href=byond://?src=[REF(src)];sethole=5>\[ears\]</a> <a href=byond://?src=[REF(src)];lock=2>\[unlock settings\]</a>")
 		else
 			. += span_notice("The settings are locked. Only the person buckled to it can unlock them.")
 	else
-		. += span_notice("Set to: <a href=byond://?src=[REF(src)];sethole=1>\[mouth\]</a> <a href=byond://?src=[REF(src)];sethole=2>\[ass\]</a> <a href=byond://?src=[REF(src)];sethole=3>\[pussy\]</a> <a href=byond://?src=[REF(src)];sethole=4>\[nipples\]</a> <a href=byond://?src=[REF(src)];sethole=5>\[ears\]</a> <a href=byond://?src=[REF(src)];lock=1>\[lock settings\]</a>")
+		. += span_notice("Set to: <a href=byond://?src=[REF(src)];sethole=1>\[mouth\]</a> <a href=byond://?src=[REF(src)];sethole=2>\[posterior\]</a> <a href=byond://?src=[REF(src)];sethole=3>\[canal\]</a> <a href=byond://?src=[REF(src)];sethole=4>\[chestnodes\]</a> <a href=byond://?src=[REF(src)];sethole=5>\[ears\]</a> <a href=byond://?src=[REF(src)];lock=1>\[lock settings\]</a>")
 
 /obj/structure/bed/nest/advanced/post_unbuckle_mob(mob/living/buckled_mob)
 	. = ..()
@@ -86,7 +86,7 @@
 	if(istype(src, /obj/structure/bed/nest/advanced/special))
 		try_suit_up(buckled_mob)
 	settings_locked = FALSE
-	COOLDOWN_START(src, tentacle_cooldown, 15 SECONDS)
+	COOLDOWN_START(src, tendril_cooldown, 15 SECONDS)
 
 /obj/structure/bed/nest/advanced/proc/on_cross(datum/source, atom/movable/A, oldloc, oldlocs)
 	SIGNAL_HANDLER
@@ -94,7 +94,7 @@
 		try_to_grab(A)
 
 /obj/structure/bed/nest/advanced/proc/try_to_grab(mob/living/carbon/human/target)
-	if(!COOLDOWN_FINISHED(src, tentacle_cooldown))
+	if(!COOLDOWN_FINISHED(src, tendril_cooldown))
 		return
 	if(LAZYLEN(buckled_mobs))
 		return
@@ -115,16 +115,16 @@
 	if(ismonkey(target))
 		if(!buckle_mob(target))
 			return
-		target.visible_message(span_danger("Tentacles suddenly grab [target]'s legs and secure [target.p_them()] into [src]!"),
-		span_userdanger("Tentacles suddenly grab your legs and secure you into [src]!"),
+		target.visible_message(span_danger("Tendrils suddenly grab [target]'s legs and secure [target.p_them()] into [src]!"),
+		span_userdanger("Tendrils suddenly grab your legs and secure you into [src]!"),
 		span_notice("You hear squelching."))
-		COOLDOWN_START(src, tentacle_cooldown, cooldown_time)
-		COOLDOWN_START(src, cum_cooldown, cum_time)
+		COOLDOWN_START(src, tendril_cooldown, cooldown_time)
+		COOLDOWN_START(src, fluid_cooldown, fluid_time)
 		return
-	COOLDOWN_START(src, tentacle_cooldown, cooldown_time)
-	COOLDOWN_START(src, cum_cooldown, cum_time)
-	target.visible_message(span_danger("Tentacles start grabbing at [target]'s legs to try to secure [target.p_them()] into [src]!"),
-		span_userdanger("Tentacles suddenly grab your legs to try to secure you into [src]!"),
+	COOLDOWN_START(src, tendril_cooldown, cooldown_time)
+	COOLDOWN_START(src, fluid_cooldown, fluid_time)
+	target.visible_message(span_danger("Tendrils start grabbing at [target]'s legs to try to secure [target.p_them()] into [src]!"),
+		span_userdanger("Tendrils suddenly grab your legs to try to secure you into [src]!"),
 		span_notice("You hear squelching."))
 	LAZYADD(grabbing, target)
 	ASYNC
@@ -133,8 +133,8 @@
 			return
 		if(!buckle_mob(target))
 			return
-		target.visible_message(span_danger("Tentacles secure [target] into [src]!"),
-			span_userdanger("Tentacles secure you into [src]!"),
+		target.visible_message(span_danger("Tendrils secure [target] into [src]!"),
+			span_userdanger("Tendrils secure you into [src]!"),
 			span_notice("You hear squelching."))
 
 /obj/structure/bed/nest/advanced/can_interact(mob/user)
@@ -156,19 +156,19 @@
 			return
 		switch(href_list["sethole"])
 			if("1")
-				target_hole = HOLE_MOUTH
+				target_opening = OPENING_MOUTH
 				to_chat(usr, span_notice("You set [src] to use its victim's mouth."))
 			if("2")
-				target_hole = HOLE_ASS
-				to_chat(usr, span_notice("You set [src] to use its victim's ass."))
+				target_opening = OPENING_POSTERIOR
+				to_chat(usr, span_notice("You set [src] to use its victim's posterior."))
 			if("3")
-				target_hole = HOLE_VAGINA
-				to_chat(usr, span_notice("You set [src] to use its victim's pussy."))
+				target_opening = OPENING_CANAL
+				to_chat(usr, span_notice("You set [src] to use its victim's canal."))
 			if("4")
-				target_hole = HOLE_NIPPLE
-				to_chat(usr, span_notice("You set [src] to use its victim's nipples."))
+				target_opening = OPENING_CHESTNODE
+				to_chat(usr, span_notice("You set [src] to use its victim's chestnodes."))
 			if("5")
-				target_hole = HOLE_EAR
+				target_opening = OPENING_EAR
 				to_chat(usr, span_notice("You set [src] to use its victim's ears."))
 			else
 				to_chat(usr, span_warning("Attempted to set [src]'s target hole to an invalid value."))
@@ -200,8 +200,8 @@
 			to_chat(user, span_warning("[H] was recently unbuckled. Wait a bit."))
 			return FALSE
 
-	user.visible_message(span_warning("[user] pins [buckling_mob] into [src], preparing the securing tentacles."),
-	span_warning("[user] pins [buckling_mob] into [src], preparing the securing tentacles."))
+	user.visible_message(span_warning("[user] pins [buckling_mob] into [src], preparing the securing tendrils."),
+	span_warning("[user] pins [buckling_mob] into [src], preparing the securing tendrils."))
 
 	if(!do_mob(user, buckling_mob, 1 SECONDS, BUSY_ICON_HOSTILE))
 		return FALSE
@@ -215,11 +215,11 @@
 		return FALSE
 
 	log_combat(user, buckling_mob, "nested", src)
-	buckling_mob.visible_message(span_xenonotice("[user] coaxes the tentacles into securing [buckling_mob] into [src]!"),
-		span_xenonotice("[user] coaxes [src]'s tentacles into trapping you in it and starting to breed you!"),
+	buckling_mob.visible_message(span_xenonotice("[user] coaxes the tendrils into securing [buckling_mob] into [src]!"),
+		span_xenonotice("[user] coaxes [src]'s tendrils into trapping you in it and starting to propagate you!"),
 		span_notice("You hear squelching."))
 	playsound(loc, SFX_ALIEN_RESIN_MOVE, 50)
-	COOLDOWN_START(src, tentacle_cooldown, 15 SECONDS)
+	COOLDOWN_START(src, tendril_cooldown, 15 SECONDS)
 
 	silent = TRUE
 	skip = TRUE
@@ -231,35 +231,35 @@
 
 /obj/structure/bed/nest/advanced/process()
 	. = ..()
-	INVOKE_ASYNC(src, PROC_REF(sex_process)) //so we can have random delays to make it less robotic between two huggers
+	INVOKE_ASYNC(src, PROC_REF(contact_process)) //so we can have random delays to make it less robotic between two huggers
 
 
-/obj/structure/bed/nest/advanced/proc/sex_process()
+/obj/structure/bed/nest/advanced/proc/contact_process()
 	sleep(rand(1,6)) //tiny sleep to make it off-sync with self and other huggers
 	if(obj_integrity < max_integrity)
 		obj_integrity += min(obj_integrity+4, max_integrity)
 	if(!LAZYLEN(buckled_mobs))
-		if(!COOLDOWN_FINISHED(src, tentacle_cooldown))
+		if(!COOLDOWN_FINISHED(src, tendril_cooldown))
 			return
 		for(var/mob/living/carbon/human/target in loc)
 			if(target.buckled)
 				continue
-			if(target.stat != DEAD && (COOLDOWN_FINISHED(src, tentacle_cooldown)))
+			if(target.stat != DEAD && (COOLDOWN_FINISHED(src, tendril_cooldown)))
 				try_to_grab(target)
 				continue
 			if(HAS_TRAIT(target, TRAIT_PSY_DRAINED))
 				continue
 				//could maybe make it silo the corpse here instead
 			else
-				COOLDOWN_START(src, tentacle_cooldown, 30 SECONDS)
-				visible_message(span_xenonotice("[src] starts using its tentacles to spin a cocoon around [target]!"))
+				COOLDOWN_START(src, tendril_cooldown, 30 SECONDS)
+				visible_message(span_xenonotice("[src] starts using its tendrils to spin a cocoon around [target]!"))
 				ASYNC
 
 					/*
 					//can't use do_after because we're not a mob and the corpse would fail due to being dead
 					var/ok = TRUE
 					var/datum/progressicon/busyicon = new(target, BUSY_ICON_DANGER)
-					while(!COOLDOWN_FINISHED(src, tentacle_cooldown))
+					while(!COOLDOWN_FINISHED(src, tendril_cooldown))
 						stoplag(1)
 						if(QDELETED(target))
 							ok = FALSE
@@ -277,7 +277,7 @@
 					if(!do_mob(target, src, 30 SECONDS, null, BUSY_ICON_DANGER, PROGRESS_GENERIC, IGNORE_HAND | IGNORE_HELD_ITEM | IGNORE_DO_AFTER_COEFFICIENT | IGNORE_INCAPACITATION)  || HAS_TRAIT(target, TRAIT_PSY_DRAINED) || (target.stat != DEAD))
 						visible_message(span_xenonotice("[src] stops making a cocoon."))
 						return
-					visible_message(span_xenonotice("[src] finishes using its tentacles to spin a cocoon around [target]!"))
+					visible_message(span_xenonotice("[src] finishes using its tendrils to spin a cocoon around [target]!"))
 					//qdel(busyicon)
 					target.med_hud_set_status()
 					ADD_TRAIT(target, TRAIT_PSY_DRAINED, TRAIT_PSY_DRAINED)
@@ -293,23 +293,23 @@
 	if(victim.stat == DEAD)
 		unbuckle_mob(victim)
 		return
-	var/flags = SEXPREF_ALL
+	var/flags = CONTACTPREF_ALL
 	if(victim?.client)
-		flags = victim.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_TENTACLE_NEST)
-		do_thrust_animate(victim, src)
-		do_thrust_animate(src, victim)
-		if(COOLDOWN_FINISHED(src, cum_cooldown))
-			COOLDOWN_START(src, cum_cooldown, cum_time)
+		flags = victim.client.prefs.contact_pref_flags
+	if(flags & CONTACTPREF_TENDRIL_NEST)
+		do_push_animate(victim, src)
+		do_push_animate(src, victim)
+		if(COOLDOWN_FINISHED(src, fluid_cooldown))
+			COOLDOWN_START(src, fluid_cooldown, fluid_time)
 			if(!(victim.status_flags & XENO_HOST))
-				victim.visible_message(span_xenonotice("[src] roughly thrusts a tentacle into [victim]'s [target_hole], a round bulge visibly sliding through it as it inserts an egg into [victim]!"),
-				span_xenonotice("[src] roughly thrusts a tentacle into your [target_hole], a round bulge visibly sliding through it as it inserts an egg into you!"),
+				victim.visible_message(span_xenonotice("[src] roughly pushes a tendril into [victim]'s [target_opening], a round swelling visibly sliding through it as it inserts an egg into [victim]!"),
+				span_xenonotice("[src] roughly pushes a tendril into your [target_opening], a round swelling visibly sliding through it as it inserts an egg into you!"),
 				span_notice("You hear squelching."), 1)
 				playsound(victim, 'ntf_modular/sound/misc/mat/endin.ogg', 50, TRUE, 5, ignore_walls = FALSE)
-				implant_embryo(victim, target_hole, force_xenohive = hivenumber)
+				implant_embryo(victim, target_opening, force_xenohive = hivenumber)
 			else
-				victim.visible_message(span_love("[src]'s tentacle pumps globs of sizzling acidic cum into [victim]'s [target_hole]!"),
-				span_love("[src] tentacle pumps globs of sizzling acidic cum into your [target_hole]!"),
+				victim.visible_message(span_love("[src]'s tendril pumps globs of sizzling acidic fluid into [victim]'s [target_opening]!"),
+				span_love("[src] tendril pumps globs of sizzling acidic fluid into your [target_opening]!"),
 				span_love("You hear spurting."), 1)
 				playsound(victim, 'ntf_modular/sound/misc/mat/endin.ogg', 50, TRUE, 5, ignore_walls = FALSE)
 			if(istype(src, /obj/structure/bed/nest/advanced/special))
@@ -322,33 +322,33 @@
 					victim.reagents.add_reagent(/datum/reagent/medicine/dexalin, 10)
 				if(victim.reagents.get_reagent_amount(/datum/reagent/medicine/spaceacillin) < 5)
 					victim.reagents.add_reagent(/datum/reagent/medicine/spaceacillin, 2)
-			victim.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno, 10) //to not generate genetic material reward on auto
-			victim.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum, 2) //need to make xenos not leave people in here unattended instead of using regular nests.
+			victim.reagents.add_reagent(/datum/reagent/consumable/nutriment/fluid/xeno, 10) //to not generate genetic material reward on auto
+			victim.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_fluid, 2) //need to make xenos not leave people in here unattended instead of using regular nests.
 		else
-			victim.visible_message(span_love("[src] roughly thrusts a tentacle into [victim]'s [target_hole]!"),
-			span_love("[src] roughly thrusts a tentacle into your [target_hole]!"),
+			victim.visible_message(span_love("[src] roughly pushes a tendril into [victim]'s [target_opening]!"),
+			span_love("[src] roughly pushes a tendril into your [target_opening]!"),
 			span_love("You hear squelching."), 1)
 			playsound(victim, 'ntf_modular/sound/misc/mat/segso.ogg', 50, TRUE, 5, ignore_walls = FALSE)
 			victim.adjustStaminaLoss(5)
-			victim.sexcon.adjust_arousal(5)
+			victim.contact.adjust_excitation(5)
 	else //snowflake normal way
-		if(COOLDOWN_FINISHED(src, cum_cooldown))
-			COOLDOWN_START(src, cum_cooldown, cum_time)
+		if(COOLDOWN_FINISHED(src, fluid_cooldown))
+			COOLDOWN_START(src, fluid_cooldown, fluid_time)
 			if(!(victim.status_flags & XENO_HOST))
-				victim.visible_message(span_xenonotice("[src] impales [victim] with a sharp tentacle, implanting something!"),
-				span_xenonotice("[src] impales you with a sharp tentacle, implanting something!"),
+				victim.visible_message(span_xenonotice("[src] impales [victim] with a sharp tendril, implanting something!"),
+				span_xenonotice("[src] impales you with a sharp tendril, implanting something!"),
 				span_notice("You hear stabbing."), 1)
 			else
-				victim.visible_message(span_love("[src]'s tentacle injects acid into [victim]!"),
+				victim.visible_message(span_love("[src]'s tendril injects acid into [victim]!"),
 				span_love("[src]'s injects a sizzling reagent into you!"),
 				span_love("You hear injecting."), 1)
-				victim.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno/sfw, 10) //to not generate genetic material reward on auto
-				victim.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum/sfw, 2) //need to make xenos not leave people in here unattended instead of using regular nests.
+				victim.reagents.add_reagent(/datum/reagent/consumable/nutriment/fluid/xeno/sfw, 10) //to not generate genetic material reward on auto
+				victim.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_fluid/sfw, 2) //need to make xenos not leave people in here unattended instead of using regular nests.
 		else
 			victim.visible_message(span_love("[src] constraints [victim]'s airway!"),
 			span_love("[src] constraints your airway!"),
 			span_love("You hear choking."), 1)
-			victim.adjustOxyLoss(1.5) //eh instead of arousal
+			victim.adjustOxyLoss(1.5) //eh instead of excitation
 			victim.adjustStaminaLoss(5)
 
 /obj/structure/bed/nest/advanced/proc/try_suit_up(mob/living/carbon/human/victim)
@@ -369,21 +369,21 @@
 	victim.visible_message(span_warning("[src] attaches to [victim] as a resin sack!"),
 			span_warning("[src] attaches to you as a resin sack!"),
 			span_notice("You hear rustling."), 3)
-	if(victim.reagents.get_reagent_amount(/datum/reagent/toxin/acid/xeno_cum) >= 1)
-		victim.reagents.remove_all_type(/datum/reagent/toxin/acid/xeno_cum, 100)
-		victim.reagents.remove_all_type(/datum/reagent/toxin/acid/xeno_cum/sfw, 100)
-		var/flags = SEXPREF_ALL
+	if(victim.reagents.get_reagent_amount(/datum/reagent/toxin/acid/xeno_fluid) >= 1)
+		victim.reagents.remove_all_type(/datum/reagent/toxin/acid/xeno_fluid, 100)
+		victim.reagents.remove_all_type(/datum/reagent/toxin/acid/xeno_fluid/sfw, 100)
+		var/flags = CONTACTPREF_ALL
 		if(victim?.client)
-			flags = victim.client.prefs.sex_pref_flags
-		if(flags & SEXPREF_TENTACLE_NEST)
-			victim.visible_message(span_green("Remaining acidic cum spills out from [victim]'s holes!"),
-					span_green("Remaining acidic cum spills out of your holes!"),
+			flags = victim.client.prefs.contact_pref_flags
+		if(flags & CONTACTPREF_TENDRIL_NEST)
+			victim.visible_message(span_green("Remaining acidic fluid spills out from [victim]'s holes!"),
+					span_green("Remaining acidic fluid spills out of your holes!"),
 					span_notice("You hear splashing."), 3)
 	qdel(src)
 
 /obj/structure/bed/nest/advanced/special
-	name = "sentient tentacle breeding nest"
-	desc = "An utility nest, It's a gruesome pile of thick, sticky resin-covered tentacles shaped like a nest. It will cum acid into talls who stay stuck too long. Best watch out. This one is less prominent in catching people but it will be harder to escape and will tend to them. Uupon escape it will cling to them until burned off.."
+	name = "sentient tendril propagation nest"
+	desc = "An utility nest, It's a gruesome pile of thick, sticky resin-covered tendrils shaped like a nest. It will fluid acid into talls who stay stuck too long. Best watch out. This one is less prominent in catching people but it will be harder to escape and will tend to them. Uupon escape it will cling to them until burned off.."
 	color = COLOR_VIOLET
 	resist_time = 15 SECONDS
 	capture_time = 10 SECONDS

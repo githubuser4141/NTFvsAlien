@@ -185,7 +185,7 @@
 	name = "Larval Growth Sting"
 	action_icon = 'ntf_modular/icons/Xeno/actions.dmi'
 	action_icon_state = "larval_growth"
-	desc = "Inject an impregnated host with growth serum, causing the larva inside to grow quicker. Has harmful effects for non-infected hosts while stabilizing larva-infected hosts."
+	desc = "Inject an inoculated host with growth serum, causing the larva inside to grow quicker. Has harmful effects for non-infected hosts while stabilizing larva-infected hosts."
 
 	ability_cost = 150
 	cooldown_duration = 30 SECONDS
@@ -539,7 +539,7 @@
 
 	var/channel = SSsounds.random_available_channel()
 	if(!haul_mode)
-		playsound(owner_xeno, 'sound/vore/escape.ogg', 40, channel = channel)
+		playsound(owner_xeno, 'sound/engulf/escape.ogg', 40, channel = channel)
 	else
 		release_haul()
 		return
@@ -576,7 +576,7 @@
 	owner_xeno.visible_message(span_danger("[owner_xeno] starts devouring [victim]!"), span_danger("We start to devour [victim]!"), null, 5)
 	log_combat(owner_xeno, victim, "started to devour")
 	var/channel = SSsounds.random_available_channel()
-	playsound(owner_xeno, 'sound/vore/struggle.ogg', 40, channel = channel)
+	playsound(owner_xeno, 'sound/engulf/struggle.ogg', 40, channel = channel)
 	owner_xeno.devouring_mob = victim
 	if(!do_after(owner_xeno, devour_delay, FALSE, victim, BUSY_ICON_DANGER, extra_checks = CALLBACK(owner, TYPE_PROC_REF(/mob, break_do_after_checks), list("health" = owner_xeno.health))))
 		owner_xeno.devouring_mob = null

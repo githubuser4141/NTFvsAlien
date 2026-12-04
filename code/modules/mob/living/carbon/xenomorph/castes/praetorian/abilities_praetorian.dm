@@ -263,7 +263,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	name = "Impale"
 	action_icon_state = "impale"
 	action_icon = 'icons/Xeno/actions/praetorian.dmi'
-	desc = "Skewer an object next to you with your tail. The more debuffs on a living target, the greater the damage done. Penetrates the armor of marked targets."
+	desc = "Skewer an object next to you with your tail. The more debuffs on a living target, the greater the damage done. Enters the armor of marked targets."
 	ability_cost = 150
 	cooldown_duration = 15 SECONDS
 	keybinding_signals = list(

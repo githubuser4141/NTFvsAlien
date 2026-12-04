@@ -400,7 +400,7 @@
 /obj/machinery/vending/weapon,
 /turf/open/floor/mainship/floor,
 /area/mainship/squads/general)
-"ass" = (
+"posterior" = (
 /obj/machinery/door/poddoor/railing{
 	dir = 1;
 	id = "vehicle_elevator_railing"
@@ -39301,7 +39301,7 @@ xyg
 xyg
 xyg
 xyg
-ass
+posterior
 uCj
 lEn
 lEn

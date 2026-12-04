@@ -119,8 +119,8 @@
 
 
 /obj/item/trash/cigbutt
-	name = "cigarette butt"
-	desc = "A manky old cigarette butt."
+	name = "cigarette posterior"
+	desc = "A manky old cigarette posterior."
 	icon = 'icons/obj/clothing/masks.dmi'
 	icon_state = "cigbutt"
 	w_class = WEIGHT_CLASS_TINY
@@ -133,8 +133,8 @@
 	transform = turn(transform,rand(0,360))
 
 /obj/item/trash/cigbutt/cigarbutt
-	name = "cigar butt"
-	desc = "A manky old cigar butt."
+	name = "cigar posterior"
+	desc = "A manky old cigar posterior."
 	icon_state = "cigarbutt"
 
 

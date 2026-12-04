@@ -37,7 +37,7 @@
 	if(!possible_dump_lzs)
 		possible_dump_lzs = list()
 		for(var/area/zone AS in GLOB.areas)
-			if((zone.area_flags &= ~MARINE_BASE) && (zone.area_flags &= ~NEAR_FOB) && (zone.area_flags &= NO_DROPPOD)) //open ass common area hopefully.
+			if((zone.area_flags &= ~MARINE_BASE) && (zone.area_flags &= ~NEAR_FOB) && (zone.area_flags &= NO_DROPPOD)) //open posterior common area hopefully.
 				possible_dump_lzs += zone
 	var/area/garbage_dump = pick(possible_dump_lzs)
 	var/turf/open/dumpturf = pick(garbage_dump.get_turfs_from_all_zlevels())

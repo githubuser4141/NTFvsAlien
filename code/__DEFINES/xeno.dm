@@ -32,8 +32,8 @@
 #define RESIN_MEMBRANE "resin membrane"
 //#define WALL_RESIN_NEST "wall resin nest"
 #define LIGHT_TOWER "light tower"
-#define ADVANCED_RESIN_NEST "tentacle breeding nest"
-#define SPECIAL_RESIN_NEST "sentient tentacle breeding nest"
+#define ADVANCED_RESIN_NEST "tendril propagation nest"
+#define SPECIAL_RESIN_NEST "sentient tendril propagation nest"
 
 //Special resin defines
 #define BULLETPROOF_WALL "bulletproof resin wall"

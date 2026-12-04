@@ -1,6 +1,6 @@
 /obj/structure/bed/stool
 	name = "stool"
-	desc = "Apply butt."
+	desc = "Apply posterior."
 	icon_state = "stool"
 	anchored = TRUE
 	buckle_flags = NONE

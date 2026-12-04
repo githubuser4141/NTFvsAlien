@@ -5,7 +5,7 @@
 	. = ..()
 	return .|IS_XENO
 
-/mob/living/carbon/xenomorph/can_inject(mob/user, error_msg, target_zone, penetrate_thick = FALSE)
+/mob/living/carbon/xenomorph/can_inject(mob/user, error_msg, target_zone, enter_thick = FALSE)
 	return FALSE
 
 //These don't do much currently. Or anything? Only around for legacy code.

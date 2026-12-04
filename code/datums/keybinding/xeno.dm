@@ -487,11 +487,11 @@
 	keybind_signal = COMSIG_XENOABILITY_DEFILE
 	hotkey_keys = list("F")
 
-/datum/keybinding/xeno/tentacle
-	name = "tentacle"
-	full_name = "Defiler: Tentacle"
+/datum/keybinding/xeno/tendril
+	name = "tendril"
+	full_name = "Defiler: Tendril"
 	description = "Allows the defiler to grab a tallhost or item from range and bring it towards the defiler."
-	keybind_signal = COMSIG_XENOABILITY_TENTACLE
+	keybind_signal = COMSIG_XENOABILITY_TENDRIL
 	hotkey_keys = list("Q")
 
 /datum/keybinding/xeno/inject_egg_neurogas
@@ -834,7 +834,7 @@
 /datum/keybinding/xeno/impale
 	name = "Impale"
 	full_name = "Dancer: Impale"
-	description = "Skewer an object next to you with your tail. The more debuffs on a living target, the greater the damage done. Penetrates the armor of marked targets."
+	description = "Skewer an object next to you with your tail. The more debuffs on a living target, the greater the damage done. Enters the armor of marked targets."
 	keybind_signal = COMSIG_XENOABILITY_IMPALE
 
 /datum/keybinding/xeno/tail_trip

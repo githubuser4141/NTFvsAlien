@@ -1392,7 +1392,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 			victim_feedback += "Your armor absorbs the impact!"
 		else
 			if(feedback_flags & BULLET_FEEDBACK_PEN)
-				victim_feedback += "Your armor was penetrated!"
+				victim_feedback += "Your armor was entered!"
 			if(feedback_flags & BULLET_FEEDBACK_SHRAPNEL)
 				victim_feedback += "The impact sends <b>shrapnel</b> into the wound!"
 
@@ -1430,7 +1430,7 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	else if(feedback_flags & BULLET_FEEDBACK_SOAK)
 		victim_feedback += "Our exoskeleton absorbs it!"
 	else if(feedback_flags & BULLET_FEEDBACK_PEN)
-		victim_feedback += "Our exoskeleton was penetrated!"
+		victim_feedback += "Our exoskeleton was entered!"
 
 	if(feedback_flags & BULLET_FEEDBACK_FIRE)
 		victim_feedback += "We burst into flames!! Auuugh! Resist to put out the flames!"

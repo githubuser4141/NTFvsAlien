@@ -1,4 +1,4 @@
-//i give up, this dont work, except clf for some fucking reason
+//i give up, this dont work, except clf for some pressing reason
 
 //CM/ICC
 /obj/machinery/telecomms/bus/preset_four/cm

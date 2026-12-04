@@ -114,62 +114,62 @@
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
 	amount = 2
 
-/obj/effect/decal/cleanable/blood/splatter/cum
-	name = "cum"
+/obj/effect/decal/cleanable/blood/splatter/fluid
+	name = "fluid"
 	basecolor = "#ffffff"
-	desc = "Some semen or something, yuck."
+	desc = "Some fluid or something, yuck."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
 	alpha = 150
 	amount = 2
 	layer = ABOVE_WEEDS_LAYER
 
-/obj/effect/decal/cleanable/blood/splatter/cum/dry()
+/obj/effect/decal/cleanable/blood/splatter/fluid/dry()
 	name = "dried [name]"
-	desc = "Some semen or something, yuck. It seems to have dried."
+	desc = "Some fluid or something, yuck. It seems to have dried."
 	color = adjust_brightness(color, -75)
 	layer = ABOVE_WEEDS_LAYER
 
-/obj/effect/decal/cleanable/blood/splatter/robotcum
-	name = "synthetic cum"
+/obj/effect/decal/cleanable/blood/splatter/robotfluid
+	name = "synthetic fluid"
 	basecolor = "#272727"
-	desc = "It's literally oil-y cum."
+	desc = "It's literally oil-y fluid."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
 	amount = 2
 	layer = ABOVE_WEEDS_LAYER
 
-/obj/effect/decal/cleanable/blood/splatter/robotcum/dry()
+/obj/effect/decal/cleanable/blood/splatter/robotfluid/dry()
 	name = "dried [name]"
-	desc = "It's literally oil-y cum. It seems to have dried."
+	desc = "It's literally oil-y fluid. It seems to have dried."
 	color = adjust_brightness(color, -75)
 	layer = ABOVE_WEEDS_LAYER
 
-/obj/effect/decal/cleanable/blood/splatter/xenocum
-	name = "xeno cum"
+/obj/effect/decal/cleanable/blood/splatter/xenofluid
+	name = "xeno fluid"
 	basecolor = "#62ff8a"
-	desc = "Some acidic xeno semen or something, yuck."
+	desc = "Some acidic xeno fluid or something, yuck."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
 	amount = 2
 	layer = ABOVE_WEEDS_LAYER
 
-/obj/effect/decal/cleanable/blood/splatter/xenocum/dry()
+/obj/effect/decal/cleanable/blood/splatter/xenofluid/dry()
 	name = "dried [name]"
-	desc = "Some semen or something, yuck. It seems to have dried."
+	desc = "Some fluid or something, yuck. It seems to have dried."
 	color = adjust_brightness(color, -75)
 	layer = ABOVE_WEEDS_LAYER
 
 
-/obj/effect/decal/cleanable/blood/splatter/girlcum
-	name = "pussyjuice"
+/obj/effect/decal/cleanable/blood/splatter/bodyfluid
+	name = "canalfluid"
 	basecolor = "#999999"
-	desc = "Some pussy juice or something, yuck."
+	desc = "Some canal juice or something, yuck."
 	random_icon_states = list("mgibbl1", "mgibbl2", "mgibbl3", "mgibbl4", "mgibbl5")
 	alpha = 80
 	amount = 2
 	layer = ABOVE_WEEDS_LAYER
 
-/obj/effect/decal/cleanable/blood/splatter/girlcum/dry()
+/obj/effect/decal/cleanable/blood/splatter/bodyfluid/dry()
 	name = "dried [name]"
-	desc = "Some pussy juice or something, yuck. It seems to have dried."
+	desc = "Some canal juice or something, yuck. It seems to have dried."
 	color = adjust_brightness(color, -75)
 
 /obj/effect/decal/cleanable/blood/drip

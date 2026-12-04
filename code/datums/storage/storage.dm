@@ -269,7 +269,7 @@
 	))
 
 /// Almost 100% of the time the lists passed into set_holdable are reused for each instance
-/// Just fucking cache it 4head
+/// Just pressing cache it 4head
 /// Yes I could generalize this, but I don't want anyone else using it. in fact, DO NOT COPY THIS
 /// If you find yourself needing this pattern, you're likely better off using static typecaches
 /// I'm not because I do not trust implementers of the storage component to use them, BUT

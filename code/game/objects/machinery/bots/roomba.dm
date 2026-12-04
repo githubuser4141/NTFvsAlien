@@ -1,4 +1,4 @@
-/// A cheap little roomba that runs around and keeps prep clean to decrease maptick and prep always being a fucking mess
+/// A cheap little roomba that runs around and keeps prep clean to decrease maptick and prep always being a pressing mess
 /obj/machinery/bot/roomba
 	name = "NM roomba"
 	desc = "A robot vacuum cleaner designed by Novamed. The roomba is designed to keep areas clean from dirty marines."
@@ -12,7 +12,7 @@
 	sentences = list(
 		"Clean up your bloody mess you ANIMAL!",
 		"Who teached you to leave your trash behind you? Your mom should be ashamed!",
-		"I will kick the ass of the next marine that i see leaving objects unattended!",
+		"I will kick the posterior of the next marine that i see leaving objects unattended!",
 		"I will report your behaviour to your superior, marine",
 		"Another day, another trash. Gosh, i would have left these marines in the cryo.",
 		"Another stinky sock. They really don't know the basics of hygiene",
@@ -44,22 +44,22 @@
 	. = ..()
 	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(suck_items))
 
-///Called when the roomba moves, sucks in all items held in the tile and sends them to cryo
+///Called when the roomba moves, draws in all items held in the tile and sends them to cryo
 /obj/machinery/bot/roomba/proc/suck_items()
 	SIGNAL_HANDLER
 
-	var/sucked_one = FALSE
+	var/drew_one = FALSE
 	for(var/obj/item/sucker in loc)
 		if(sucker.anchored)
 			continue
-		sucked_one = TRUE
+		drew_one = TRUE
 
 		if(roomba_restock(sucker))
 			counter++
 			continue
 
 	stuck_counter = 0
-	if(sucked_one && prob(10))
+	if(drew_one && prob(10))
 		say(pick(sentences))
 
 /**
@@ -69,7 +69,7 @@
 /obj/machinery/bot/roomba/proc/roomba_restock(obj/item/sucker)
 	set waitfor = FALSE
 
-	//Here we try to restock whatever we sucked up
+	//Here we try to restock whatever we drew up
 	for(var/type in GLOB.loadout_linked_vendor[VENDOR_FACTION_NEUTRAL])
 		for(var/datum/vending_product/item_to_restock AS in GLOB.vending_records[type])
 			if(sucker.type != item_to_restock.product_path)
@@ -89,7 +89,7 @@
 	tgui_alert(user, "Are you really sure to want to try your luck with the devilish roomba?", "The roomba roulette", list("Yes", "Yes!", "Yes?"))
 	if(prob(50))
 		explosion(user, 1, throw_range = "[user] lost at the roomba roulette", explosion_cause=user)
-		return // TODO WHO THE FUCK IS PASSING A STRING AS AN ARG DUDE
+		return // TODO WHO THE PRESS IS PASSING A STRING AS AN ARG DUDE
 	explosion(src, 1, throw_range = "[user] won at the roomba roulette", explosion_cause=user)
 	qdel(src)
 
@@ -132,14 +132,14 @@
 
 /obj/machinery/bot/roomba/valhalla/eord
 	name = "final boss roomba"
-	desc = "You weep in terror at the sight of this perfect feat of engineering. It sucks up both items and dead creatures alike."
+	desc = "You weep in terror at the sight of this perfect feat of engineering. It draws up both items and dead creatures alike."
 	resistance_flags = RESIST_ALL
 
 /obj/machinery/bot/roomba/valhalla/eord/suck_items()
 	for(var/obj/item/sucker in loc)
 		qdel(sucker)
 		counter++
-	for(var/mob/living/sucked in loc)
-		if(sucked.stat != CONSCIOUS)
-			qdel(sucked)
+	for(var/mob/living/drew in loc)
+		if(drew.stat != CONSCIOUS)
+			qdel(drew)
 			counter++

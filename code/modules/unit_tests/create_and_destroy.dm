@@ -1,4 +1,4 @@
-///Delete one of every type, sleep a while, then check to see if anything has gone fucky
+///Delete one of every type, sleep a while, then check to see if anything has gone odd
 /datum/unit_test/create_and_destroy
 	//You absolutely must run last
 	priority = TEST_DEL_WORLD
@@ -8,7 +8,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 	//We'll spawn everything here
 	var/turf/spawn_at = run_loc_floor_bottom_left
 	var/list/ignore = list(
-		//Never meant to be created, errors out the ass for mobcode reasons
+		//Never meant to be created, errors out the posterior for mobcode reasons
 		/mob/living/carbon,
 		//Singleton
 		/mob/dview,
@@ -83,7 +83,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			//Go all in
 			qdel(creation, force = TRUE)
 			//This will hold a ref to the last thing we process unless we set it to null
-			//Yes byond is fucking sinful
+			//Yes byond is pressing sinful
 			creation = null
 
 		//There's a lot of stuff that either spawns stuff in on create, or removes stuff on destroy. Let's cut it all out so things are easier to deal with
@@ -141,7 +141,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 
 		//Immediately fire the gc right after
 		SSgarbage.next_fire = 1
-		//Unless you've seriously fucked up, queue processing shouldn't take "that" long. Let her run for a bit, see if anything's changed
+		//Unless you've seriously pressed up, queue processing shouldn't take "that" long. Let her run for a bit, see if anything's changed
 		sleep(20 SECONDS)
 
 	//Alright, time to see if anything messed up

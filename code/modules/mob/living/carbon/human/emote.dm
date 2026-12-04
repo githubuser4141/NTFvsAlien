@@ -344,9 +344,9 @@
 /* ew
 /datum/emote/living/carbon/human/moan/get_sound(mob/living/user)
 	if(user.gender == FEMALE)
-		return pick('sound/voice/sexymoan_female1.ogg', 'sound/voice/sexymoan_female2.ogg', 'sound/voice/sexymoan_female3.ogg', 'sound/voice/sexymoan_female4.ogg', 'sound/voice/sexymoan_female5.ogg', 'sound/voice/sexymoan_female6.ogg', 'sound/voice/sexymoan_female7.ogg')
+		return pick('sound/voice/voiceclip_female1.ogg', 'sound/voice/voiceclip_female2.ogg', 'sound/voice/voiceclip_female3.ogg', 'sound/voice/voiceclip_female4.ogg', 'sound/voice/voiceclip_female5.ogg', 'sound/voice/voiceclip_female6.ogg', 'sound/voice/voiceclip_female7.ogg')
 	else
-		return pick('sound/voice/sexymoan_male1.ogg', 'sound/voice/sexymoan_male2.ogg', 'sound/voice/sexymoan_male3.ogg', 'sound/voice/sexymoan_male4.ogg', 'sound/voice/sexymoan_male5.ogg')
+		return pick('sound/voice/voiceclip_male1.ogg', 'sound/voice/voiceclip_male2.ogg', 'sound/voice/voiceclip_male3.ogg', 'sound/voice/voiceclip_male4.ogg', 'sound/voice/voiceclip_male5.ogg')
 */
 
 /datum/emote/living/carbon/human/laugh
@@ -546,7 +546,7 @@
 /datum/emote/living/carbon/human/burstscream/get_sound(mob/living/carbon/human/user)
 	if(!user.species)
 		return
-	if(user.client?.prefs?.sex_pref_flags & SEXPREF_BURSTSCREAMS)
+	if(user.client?.prefs?.contact_pref_flags & CONTACTPREF_BURSTSCREAMS)
 		return
 	if(user.species.burstscreams[user.gender])
 		return user.species.burstscreams[user.gender]

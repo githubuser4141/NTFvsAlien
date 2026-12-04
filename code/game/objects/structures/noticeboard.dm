@@ -55,7 +55,7 @@
 	if(href_list["remove"])
 		var/obj/item/P = locate(href_list["remove"])
 		if((P?.loc == src))
-			P.loc = get_turf(src)	//dump paper on the floor because you're a clumsy fuck
+			P.loc = get_turf(src)	//dump paper on the floor because you're a clumsy press
 			notices--
 			icon_state = "nboard0[notices]"
 

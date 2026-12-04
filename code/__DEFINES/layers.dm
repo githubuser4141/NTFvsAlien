@@ -374,7 +374,7 @@
 /// We assume this plane master has a render target starting with *, it'll be removed, forcing it to render in place
 #define PLANE_CRITICAL_CUT_RENDER (1<<2)
 
-#define PLANE_CRITICAL_FUCKO_PARALLAX (PLANE_CRITICAL_DISPLAY|PLANE_CRITICAL_NO_RELAY|PLANE_CRITICAL_CUT_RENDER)
+#define PLANE_CRITICAL_FOOL_PARALLAX (PLANE_CRITICAL_DISPLAY|PLANE_CRITICAL_NO_RELAY|PLANE_CRITICAL_CUT_RENDER)
 
 //---------- Plane Master offsetting_flags -------------
 // Describes how different plane masters behave regarding being offset

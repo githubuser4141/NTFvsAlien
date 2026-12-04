@@ -292,7 +292,7 @@
 			if(isrobot(src))
 				msg += "[span_deadsay("<b><i>[t_He] look[p_s()] barely functional, nearly collapsing with each step!</b></i>")]\n"
 			else
-				msg += "[span_deadsay("<b><i>[t_He] [t_is] absolutely fucked up, with streaks of sickening, deformed flesh on [t_his] skin!</b></i>")]\n"
+				msg += "[span_deadsay("<b><i>[t_He] [t_is] absolutely pressed up, with streaks of sickening, deformed flesh on [t_his] skin!</b></i>")]\n"
 
 	if(fire_stacks > 0)
 		msg += "[t_He] [t_is] covered in something flammable.\n"
@@ -349,7 +349,7 @@
 				if(20 to 50)
 					brute_desc = "major lacerations"
 				if(50 to INFINITY)
-					brute_desc = "gaping wounds"
+					brute_desc = "open wounds"
 			if(brute_desc)
 				healthy = FALSE
 				brute_desc = (temp_limb.limb_wound_status & LIMB_WOUND_BANDAGED ? "bandaged " : "") + brute_desc
@@ -564,7 +564,7 @@
 	else if(user == src)
 		msg += "You have not set your OOC Notes yet! <a href='?src=\ref[src];ooc_notes=1'>\[Edit\]</a>"
 	if(!skipface)
-		if(profile_pic && (w_uniform || !nsfwprofile_pic)) //should appear when wearing suit and when no nsfw pic but not wearing suit.
+		if(profile_pic && (w_uniform || !nsfwprofile_pic)) //should appear when wearing suit and when no private pic but not wearing suit.
 			msg += "<span class='info'><img src=[profile_pic] width=300 height=350/></span>"
 		if(nsfwprofile_pic && !w_uniform)
 			msg += "<span class='info'><img src=[nsfwprofile_pic] width=300 height=350/></span>"
@@ -594,7 +594,7 @@
 			if(getCloneLoss() >= 30)
 				msg += "<span style='color: red;'>You sense that even though [t_he] [t_is] suitable for carrying larva, they are unable to grow in this host due irrepairable damage!</span>\n"
 		if(status_flags & XENO_HOST)
-			msg += "[t_He] [t_is] impregnated with [embryocount] embryo(s) and [t_he] [t_is][reagents.get_reagent_amount(/datum/reagent/consumable/larvajelly) > 0 ? "" : " not"] inoculated with Larval Accelerant.\n"
+			msg += "[t_He] [t_is] inoculated with [embryocount] embryo(s) and [t_he] [t_is][reagents.get_reagent_amount(/datum/reagent/consumable/larvajelly) > 0 ? "" : " not"] inoculated with Larval Accelerant.\n"
 			if(grownlarvacount)
 				msg += "[t_He] [t_has] [grownlarvacount] grown larvas inside, waiting to come out."
 			if(reagents.get_reagent_amount(/datum/reagent/medicine/tricordrazine))
@@ -620,7 +620,7 @@
 		if(reagents.get_reagent_amount(/datum/reagent/toxin/xeno_sanguinal))
 			msg += "Sanguinal([reagents.get_reagent_amount(/datum/reagent/toxin/xeno_sanguinal)]u): Causes brute damage and bleeding from the brute damage. Does additional damage types in the presence of other xeno-based toxins. Toxin damage for Neuro, Stamina damage for Hemodile, and Burn damage for Transvitox.\n"
 		if(reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin))
-			msg += "Aphrotoxin([reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)]u): A strong aphrodisiac, will cause shuffling around, exhaustion, difficulty to focus and increase arousal. Metabolizes very slowly.\n"
+			msg += "Aphrotoxin([reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)]u): A strong aphrodisiac, will cause shuffling around, exhaustion, difficulty to focus and increase excitation. Metabolizes very slowly.\n"
 		if(embryocount < 1)
 			if(reagents.get_reagent_amount(/datum/reagent/consumable/larvajelly))
 				msg += "Growth toxin: Makes the little ones grow faster while affected, but the host has no little ones inside..\n"

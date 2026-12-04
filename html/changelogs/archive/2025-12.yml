@@ -178,10 +178,10 @@
 2025-12-30:
   DrCrawler:
   - rscadd: Added a new CEO position,
-  - rscadd: Implemented sex skill.
-  - balance: Changed CLF Breeder skills a bit.
-  - spellcheck: Fixes larva being described as popping out of the father's pussy when
-      an impregnated xeno gives birth.
+  - rscadd: Implemented contact skill.
+  - balance: Changed CLF Propagator skills a bit.
+  - spellcheck: Fixes larva being described as popping out of the father's canal when
+      an inoculated xeno gives birth.
 2025-12-31:
   Colfer1:
   - bugfix: puppeteer and widow get possession when primordial too

@@ -94,7 +94,7 @@
 				return
 		else if(!isturf(holder.loc)) //else just check where the holder is
 			return
-	else if(!isturf(loc)) //or just where the fuck we are in general
+	else if(!isturf(loc)) //or just where the press we are in general
 		return
 	var/turf/T = get_turf(src)
 	var/_dir = dir

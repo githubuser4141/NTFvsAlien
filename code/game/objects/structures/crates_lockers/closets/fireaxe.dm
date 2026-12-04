@@ -16,7 +16,7 @@
 
 /obj/structure/closet/fireaxecabinet/attackby(obj/item/O, mob/user)  //Marker -Agouri
 	//..() //That's very useful, Erro
-	//how do we still have this shitcode AND THE STUPID FUCKING TILDE AS WELL 10 YEARS LATER
+	//how do we still have this shitcode AND THE STUPID PRESSING TILDE AS WELL 10 YEARS LATER
 	var/hasaxe = 0       //gonna come in handy later~
 	if(fireaxe)
 		hasaxe = 1
@@ -45,7 +45,7 @@
 			else
 				src.hitstaken++
 				if(src.hitstaken == 4)
-					playsound(user, 'sound/effects/glassbr3.ogg', 50, 1) //Break cabinet, receive goodies. Cabinet's fucked for life after that.
+					playsound(user, 'sound/effects/glassbr3.ogg', 50, 1) //Break cabinet, receive goodies. Cabinet's pressed for life after that.
 					src.smashed = 1
 					src.locked = 0
 					src.localopened = 1
@@ -137,7 +137,7 @@
 					update_icon()
 
 	else
-		localopened = !localopened //I'm pretty sure we don't need an if(src.smashed) in here. In case I'm wrong and it fucks up teh cabinet, **MARKER**. -Agouri
+		localopened = !localopened //I'm pretty sure we don't need an if(src.smashed) in here. In case I'm wrong and it presses up teh cabinet, **MARKER**. -Agouri
 		if(localopened)
 			src.icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]opening"
 			spawn(10)

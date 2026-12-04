@@ -124,7 +124,7 @@
 
 		if(prob((SKILL_ENGINEER_METAL - user.skills.getRating(SKILL_ENGINEER)) * 20))
 			to_chat(user, span_userdanger("After several seconds of your clumsy meddling the [src] buzzes angrily as if offended. You have a <i>very</i> bad feeling about this."))
-			timer = 0 //Oops. Now you fucked up. Immediate detonation.
+			timer = 0 //Oops. Now you pressed up. Immediate detonation.
 
 	user.visible_message(span_notice("[user] begins disarming [src] with [I]."),
 	span_notice("You begin disarming [src] with [I]."))

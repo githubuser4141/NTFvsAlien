@@ -62,7 +62,7 @@
 /datum/poster/bay_56
 	icon_state="bsposter56"
 	name = "Space-Up!"
-	desc = "Sucked out into space by the FLAVOR!"
+	desc = "Drew out into space by the FLAVOR!"
 
 /datum/poster/bay_57
 	icon_state="bsposter57"

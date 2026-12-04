@@ -146,7 +146,7 @@
   - bugfix: You can now pick up dropship equipment while being next to it properly.
   - bugfix: Preferences are now more likely to save properly.
   - rscadd: Adds a new Queen ability, advance larval growth. It costs 300 plasma and
-      has a 60 second cooldown, can be used on an impregnated host to advance the
+      has a 60 second cooldown, can be used on an inoculated host to advance the
       stage of the larva up to stage 3.
   - admin: Adds a way for admins to get multiple log files at once.
   - bugfix: Fixes a few issues regarding Distress beacons.

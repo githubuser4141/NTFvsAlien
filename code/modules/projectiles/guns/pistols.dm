@@ -757,7 +757,7 @@
 
 /obj/item/weapon/gun/pistol/xmdivider
 	name = "\improper CC/104 'Divider' Revolver"
-	desc = "Intertech's one of a kind revolver. Fires specialized .357 rounds, has firemode switch of single action and burst fire. Kicks like a fucking mule. You remember High Command saying: 'Don't let this get into enemy hands'."
+	desc = "Intertech's one of a kind revolver. Fires specialized .357 rounds, has firemode switch of single action and burst fire. Kicks like a pressing mule. You remember High Command saying: 'Don't let this get into enemy hands'."
 	icon = 'ntf_modular/icons/obj/items/guns/pistols.dmi'
 	icon_state = "c104"
 	worn_icon_state = "c104"
@@ -800,7 +800,7 @@
 	recoil = 4
 	recoil_unwielded = 12
 	burst_scatter_mult = 1.2
-	akimbo_scatter_mod = 6 //fuck you
+	akimbo_scatter_mod = 6 //press you
 	holstered_underlay_icon = 'ntf_modular/icons/obj/items/storage/holster.dmi'
 
 /obj/item/weapon/gun/pistol/xmdivider/gunslinger

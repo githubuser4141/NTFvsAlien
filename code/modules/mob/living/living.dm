@@ -112,7 +112,7 @@
 	GLOB.mob_living_list += src
 	if(stat != DEAD)
 		GLOB.alive_living_list += src
-		sexcon = new /datum/sex_controller(src)
+		contact = new /datum/contact_controller(src)
 	SSmobs.start_processing(src)
 
 	set_armor_datum()
@@ -143,7 +143,7 @@
 	. = ..()
 	hard_armor = null
 	soft_armor = null
-	QDEL_NULL(sexcon)
+	QDEL_NULL(contact)
 
 
 //This proc is used for mobs which are affected by pressure to calculate the amount of pressure that actually
@@ -818,7 +818,7 @@ below 100 is not dizzy
 		return FALSE
 	if(!buckled || !(z_move_flags & ZMOVE_ALLOW_BUCKLED))
 		if(!(z_move_flags & ZMOVE_FALL_CHECKS) && (status_flags & INCORPOREAL) && (!rider || rider.status_flags & INCORPOREAL))
-			//An incorporeal mob will ignore obstacles unless it's a potential fall (it'd suck hard) or is carrying corporeal mobs.
+			//An incorporeal mob will ignore obstacles unless it's a potential fall (it'd draw hard) or is carrying corporeal mobs.
 			//Coupled with flying/floating, this allows the mob to move up and down freely.
 			//By itself, it only allows the mob to move down.
 			z_move_flags |= ZMOVE_IGNORE_OBSTACLES
@@ -1175,9 +1175,9 @@ below 100 is not dizzy
 		to_chat(src, span_warning("There's nothing interesting there."))
 		return
 	else if(!istransparentturf(check_turf)) //There is no turf we can look through above us
-		var/turf/front_hole = get_step(check_turf, dir)
-		if(istransparentturf(front_hole))
-			check_turf = front_hole
+		var/turf/front_opening = get_step(check_turf, dir)
+		if(istransparentturf(front_opening))
+			check_turf = front_opening
 		else
 			for(var/turf/checkhole in TURF_NEIGHBORS(check_turf))
 				if(istransparentturf(checkhole))

@@ -196,7 +196,7 @@
       shakes the screen when you're hit, 750ms more wield delay, mag harness instead
       of scope
   - balance: warrior grapple toss distance reduced to 3 from 5.
-  'The Fuckup: Hyper2Snyper':
+  'The Mistake: Hyper2Snyper':
   - bugfix: Fixes Double Barrels
   Wayland-Smithy:
   - bugfix: Fixed all clients being forced to Fit Viewport on connect regardless of

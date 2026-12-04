@@ -202,7 +202,7 @@ GLOBAL_VAR_INIT(corrupted_generators, 0)
 			visible_message("[icon2html(src, viewers(src))] <span class='notice'><b>[src]</b> beeps wildly and sprays random pieces everywhere! Use a wrench to repair it.")
 			buildstate = GEOTHERMAL_LIGHT_DAMAGE
 			icon_state = "wrench"
-		//Resets the fail_rate incase the xenos have been fucking with it.
+		//Resets the fail_rate incase the xenos have been pressing with it.
 		fail_rate = initial(fail_rate)
 		is_on = FALSE
 		power_gen_percent = 0

@@ -179,7 +179,7 @@
 		playsound(loc, 'sound/items/ratchet.ogg', 25, 1)
 
 /**
- * this proc is used because pointers suck and references would break the saving of coordinates.
+ * this proc is used because pointers draw and references would break the saving of coordinates.
  *
  */
 /obj/machinery/deployable/mortar/proc/get_new_list(str)

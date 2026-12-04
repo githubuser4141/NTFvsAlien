@@ -123,7 +123,7 @@ export const BackgroundInformation = (props) => {
   const [exploitsDesc, setExploitsDesc] = useState(exploit_record);
   const [xenoDesc, setXenoDesc] = useState(xeno_desc);
   const [profilePic, setProfilePic] = useState(profile_pic);
-  const [nsfwprofilePic, setNSFWProfilePic] = useState(nsfwprofile_pic);
+  const [nsfwprofilePic, setPRIVATEProfilePic] = useState(nsfwprofile_pic);
   const [xenoprofilePic, setXenoProfilePic] = useState(xenoprofile_pic);
   const [oocNotes, setOocNotes] = useState(metadata);
   const [oocFavs, setOocFavs] = useState(metadata_favs);
@@ -326,7 +326,7 @@ export const BackgroundInformation = (props) => {
               original={nsfwprofile_pic}
               action="nsfwprofile_pic"
               param="nsfwprofilePic"
-              onChange={setNSFWProfilePic}
+              onChange={setPRIVATEProfilePic}
               width={300}
               height={350}
             />

@@ -208,7 +208,7 @@
 
 /obj/item/clothing/head/modular/style/bandana
 	name = "NTC bandana"
-	desc = "A bandana that goes on your head. Has NTC markings on the back tie, and it seems that the knot will never come undone somehow."
+	desc = "A bandana that goes on your head. Has NTC markings on the back tie, and it seems that the lock will never come undone somehow."
 	icon_state = "headbandana_inhand"
 	worn_icon_state = "headbandana"
 	inv_hide_flags = HIDE_EXCESS_HAIR

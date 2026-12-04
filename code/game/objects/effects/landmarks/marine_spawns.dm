@@ -225,9 +225,9 @@
 	icon_state = "Shaft Miner"
 	job = /datum/job/clf/standard
 
-/obj/effect/landmark/start/job/clf/breeder
+/obj/effect/landmark/start/job/clf/propagator
 	icon_state = "Shaft Miner"
-	job = /datum/job/clf/breeder
+	job = /datum/job/clf/propagator
 
 /obj/effect/landmark/start/job/prisoner
 	icon_state = "Shaft Miner"

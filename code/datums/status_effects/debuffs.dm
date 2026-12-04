@@ -169,7 +169,7 @@
 		healing += (4 * BASE_HEAL_RATE)
 	if((locate(/obj/item/toy/plush) in owner.loc)) // plushie bonus in bed
 		healing += (4 * BASE_HEAL_RATE)
-	if((locate(/obj/alien/weeds/sticky) in owner.loc)) // Sticky weeds suck!
+	if((locate(/obj/alien/weeds/sticky) in owner.loc)) // Sticky weeds draw!
 		healing += (2 * BASE_HEAL_RATE)
 	if((locate(/obj/alien/weeds) in owner.loc)) // Alien weeds are comfy
 		healing += (4 * BASE_HEAL_RATE)
@@ -179,7 +179,7 @@
 		healing += (2 * BASE_HEAL_RATE)
 	if((locate(/obj/structure/bed/nest/advanced/special) in owner.loc)) // Much much nicer
 		healing += (4 * BASE_HEAL_RATE)
-	if((locate(/obj/structure/bed/nest) in owner.loc)) // Nest that doesn't fuck you while you sleep
+	if((locate(/obj/structure/bed/nest) in owner.loc)) // Nest that doesn't press you while you sleep
 		healing += (6 * BASE_HEAL_RATE)
 	if((locate(/obj/item/stack/req_jelly) in owner.loc)) // Helps you sleep a little better
 		healing += (2 * BASE_HEAL_RATE)

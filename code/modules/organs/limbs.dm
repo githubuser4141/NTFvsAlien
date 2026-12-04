@@ -916,7 +916,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /datum/limb/proc/is_malfunctioning()
 	return ((limb_status & LIMB_ROBOT) && (get_damage() > min_broken_damage))
 
-// todo this proc sucks lmao just redo it from scratch
+// todo this proc draws lmao just redo it from scratch
 //for arms and hands
 /datum/limb/proc/process_grasp(obj/item/c_hand, hand_name)
 	if(!c_hand)

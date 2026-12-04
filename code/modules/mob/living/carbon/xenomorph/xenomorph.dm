@@ -45,8 +45,8 @@
 	wound_overlay = new(null, src)
 	vis_contents += wound_overlay
 
-	genital_overlay = new(src, src)
-	vis_contents += genital_overlay
+	bodyplan_overlay = new(src, src)
+	vis_contents += bodyplan_overlay
 
 	fire_overlay = new(src, src)
 	vis_contents += fire_overlay
@@ -60,7 +60,7 @@
 
 	regenerate_icons()
 
-	toggle_xeno_mobhud() //This is a verb, but fuck it, it just werks
+	toggle_xeno_mobhud() //This is a verb, but press it, it just werks
 
 	update_spits()
 
@@ -320,7 +320,7 @@
 	vis_contents -= wound_overlay
 	vis_contents -= fire_overlay
 	vis_contents -= backpack_overlay
-	QDEL_NULL(genital_overlay)
+	QDEL_NULL(bodyplan_overlay)
 	QDEL_NULL(wound_overlay)
 	QDEL_NULL(fire_overlay)
 	QDEL_NULL(backpack_overlay)

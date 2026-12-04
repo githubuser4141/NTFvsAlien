@@ -121,14 +121,14 @@ export const CharacterCustomization = (props) => {
       valuesByLabel,
     );
   };
-  const penisSizeLabels = Array.from(
+  const protrusionSizeLabels = Array.from(
     { length: 7 },
     (_, index) => `${index * 10}-${(index + 1) * 10}`,
   );
-  const penisSizeValues = Object.fromEntries(
-    penisSizeLabels.map((label, index) => [label, index + 1]),
+  const protrusionSizeValues = Object.fromEntries(
+    protrusionSizeLabels.map((label, index) => [label, index + 1]),
   );
-  const breastSizeLabels = [
+  const mammarySizeLabels = [
     'Flat',
     'A',
     'B',
@@ -155,27 +155,27 @@ export const CharacterCustomization = (props) => {
   const previewModes = data.preference_preview_modes || {
     Job: 'job',
     Naked: 'naked',
-    'Naked - Aroused': 'naked_aroused',
+    'Naked - Excited': 'naked_excited',
   };
   const previewModeLabels = Array.isArray(previewModes)
     ? previewModes
     : Object.keys(previewModes);
-  const genitalColorActions = {
-    genitalia_boobs: [
-      'genitalia_boobs_color',
-      'genitalia_boobs_color_secondary',
+  const bodyplanColorActions = {
+    bodyplan_mammaries: [
+      'bodyplan_mammaries_color',
+      'bodyplan_mammaries_color_secondary',
     ],
-    genitalia_ass: ['genitalia_ass_color'],
-    genitalia_cock: ['genitalia_cock_color', 'genitalia_cock_color_secondary'],
-    genitalia_testicles: [
-      'genitalia_testicles_color',
-      'genitalia_testicles_color_secondary',
+    bodyplan_posterior: ['bodyplan_posterior_color'],
+    bodyplan_protrusion: ['bodyplan_protrusion_color', 'bodyplan_protrusion_color_secondary'],
+    bodyplan_gonads: [
+      'bodyplan_gonads_color',
+      'bodyplan_gonads_color_secondary',
     ],
-    genitalia_vagina: ['genitalia_vagina_color'],
-    genitalia_belly: ['genitalia_belly_color'],
+    bodyplan_canal: ['bodyplan_canal_color'],
+    bodyplan_abdomen: ['bodyplan_abdomen_color'],
   };
   const rowFromData = (id): CharacterCreatorOptionRow => {
-    const knownGenitalColors = genitalColorActions[id]?.length;
+    const knownBodyplanColors = bodyplanColorActions[id]?.length;
     return {
       id,
       label: data[`character_creator_${id}_label`],
@@ -190,12 +190,12 @@ export const CharacterCustomization = (props) => {
       size_min: data[`character_creator_${id}_size_min`],
       size_max: data[`character_creator_${id}_size_max`],
       color_count:
-        knownGenitalColors ?? data[`character_creator_${id}_color_count`] ?? 0,
+        knownBodyplanColors ?? data[`character_creator_${id}_color_count`] ?? 0,
     };
   };
-  const genitalRowIds = stringList(data.character_creator_genital_row_ids);
-  const genitalRows: CharacterCreatorOptionRow[] =
-    genitalRowIds.map(rowFromData);
+  const bodyplanRowIds = stringList(data.character_creator_bodyplan_row_ids);
+  const bodyplanRows: CharacterCreatorOptionRow[] =
+    bodyplanRowIds.map(rowFromData);
   const partRowIds = stringList(data.character_creator_part_row_ids);
   const partRows: CharacterCreatorOptionRow[] = partRowIds.map(rowFromData);
   const creatorFeatureGroups = [
@@ -231,23 +231,23 @@ export const CharacterCustomization = (props) => {
     if (!row.size_id) {
       return null;
     }
-    if (row.size_kind === 'breast') {
+    if (row.size_kind === 'mammary') {
       return compactDropdown(
         row.size_value ?? 'C',
-        breastSizeLabels,
+        mammarySizeLabels,
         row.size_id,
         undefined,
         '64px',
       );
     }
-    if (row.size_kind === 'penis_range') {
+    if (row.size_kind === 'protrusion_range') {
       const selectedLabel =
-        penisSizeLabels[((row.size_value as number) ?? 1) - 1] || '0-10';
+        protrusionSizeLabels[((row.size_value as number) ?? 1) - 1] || '0-10';
       return compactDropdown(
         selectedLabel,
-        penisSizeLabels,
+        protrusionSizeLabels,
         row.size_id,
-        penisSizeValues,
+        protrusionSizeValues,
         '86px',
       );
     }
@@ -279,7 +279,7 @@ export const CharacterCustomization = (props) => {
           const colorIndex = index + 1;
           const colorAction =
             data[`character_creator_${row.id}_color_action_${colorIndex}`] ??
-            genitalColorActions[row.id]?.[index];
+            bodyplanColorActions[row.id]?.[index];
           const label =
             colorIndex === 1
               ? 'Primary'
@@ -326,15 +326,15 @@ export const CharacterCustomization = (props) => {
     );
   };
   const creatorColorLabel = (row: CharacterCreatorOptionRow) => {
-    const genitalLabels = {
-      genitalia_boobs: 'Breast Color',
-      genitalia_ass: 'Butt Color',
-      genitalia_cock: 'Penis Color',
-      genitalia_testicles: 'Testicles Color',
-      genitalia_vagina: 'Vagina Color',
-      genitalia_belly: 'Belly Color',
+    const bodyplanLabels = {
+      bodyplan_mammaries: 'Mammary Color',
+      bodyplan_posterior: 'Posterior Color',
+      bodyplan_protrusion: 'Protrusion Color',
+      bodyplan_gonads: 'Gonads Color',
+      bodyplan_canal: 'Canal Color',
+      bodyplan_abdomen: 'Abdomen Color',
     };
-    return genitalLabels[row.id] ?? `${row.label} Color`;
+    return bodyplanLabels[row.id] ?? `${row.label} Color`;
   };
   const creatorRow = (
     row: CharacterCreatorOptionRow,
@@ -393,7 +393,7 @@ export const CharacterCustomization = (props) => {
       </LabeledList.Item>,
     ];
   };
-  const creatorGenitalRow = (row: CharacterCreatorOptionRow) =>
+  const creatorBodyplanRow = (row: CharacterCreatorOptionRow) =>
     creatorRow(
       row,
       'set_character_creator_value',
@@ -453,10 +453,10 @@ export const CharacterCustomization = (props) => {
     creatorFeatureGroups.map((group) => {
       const rows =
         group.id === 'soft_anatomy'
-          ? genitalRows
+          ? bodyplanRows
           : partRows.filter((row) => row.group === group.id);
       const renderer =
-        group.id === 'soft_anatomy' ? creatorGenitalRow : creatorPartRow;
+        group.id === 'soft_anatomy' ? creatorBodyplanRow : creatorPartRow;
       if (!rows.length && group.id !== 'head_parts') {
         return null;
       }

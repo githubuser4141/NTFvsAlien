@@ -355,7 +355,7 @@
 			var/source_plane = params["source"]
 			var/target_plane = params["target"]
 			var/atom/movable/screen/plane_master/source = our_planes["[source_plane]"]
-			if(source.get_relay_to(target_plane)) // Fuck off
+			if(source.get_relay_to(target_plane)) // Press off
 				return
 			source.add_relay_to(target_plane)
 			return TRUE

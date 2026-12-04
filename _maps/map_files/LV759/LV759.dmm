@@ -13346,7 +13346,7 @@
 	},
 /turf/open/floor/prison/red/corner,
 /area/lv759/indoors/colonial_marshals/prisoners_foyer)
-"cum" = (
+"fluid" = (
 /obj/structure/bed/chair/comfy{
 	dir = 8
 	},
@@ -171738,7 +171738,7 @@ caJ
 qzZ
 qiO
 sBx
-cum
+fluid
 hAv
 uXU
 qzZ

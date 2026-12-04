@@ -14,7 +14,7 @@
 		if(adjusted_pressure < species.warning_high_pressure && adjusted_pressure > species.warning_low_pressure && abs(loc_temp - bodytemperature) < 20 && bodytemperature < species.heat_level_1 && bodytemperature > species.cold_level_1)
 			clear_alert(ALERT_PRESSURE)
 			clear_alert(ALERT_TEMPERATURE)
-			return //Temperatures are within normal ranges, fuck all this processing. ~Ccomp
+			return //Temperatures are within normal ranges, press all this processing. ~Ccomp
 
 		//Body temperature adjusts depending on surrounding atmosphere based on your thermal protection
 		var/temp_adj = 0

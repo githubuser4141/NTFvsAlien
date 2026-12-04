@@ -163,9 +163,9 @@
 	///Uniform type that is allowed to be worn with this.
 	var/allowed_uniform_type = /obj/item/clothing/under
 
-	shows_butt = TRUE
-	shows_bottom_genital = TRUE
-	shows_top_genital = TRUE
+	shows_posterior = TRUE
+	shows_bottom_bodyplan = TRUE
+	shows_top_bodyplan = TRUE
 
 /obj/item/clothing/suit/modular/apply_custom(mutable_appearance/standing, inhands, icon_used, state_used)
 	if(inhands)

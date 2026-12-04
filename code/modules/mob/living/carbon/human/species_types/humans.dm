@@ -25,7 +25,7 @@
 	warcries = list(MALE = SFX_MALE_WARCRY, FEMALE = SFX_FEMALE_WARCRY)
 	special_death_message = "<big>You have perished.</big><br><small>But it is not the end of you yet... if you still have your body with your head still attached, wait until somebody can resurrect you...</small>"
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	stamina_mod = 0.9
 	species_description = "<br /><br /><b>Lore</b>:<br /><br /> \
 	Humans and all 'humanoids' are the most common species on Earth, and the most common sapient species in the known universe.<br /><br /> \

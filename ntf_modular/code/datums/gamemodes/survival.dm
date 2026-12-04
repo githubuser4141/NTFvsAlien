@@ -95,7 +95,7 @@
 			message = "Rise my children, it is time to assault this still unbuilt tall-host hive before they can call for help. You are alone, so take care and infect hosts to grow your hive. Do not let the talls find you out too soon, or you will have trouble.",
 			color_override = "purple"
 		))
-		to_chat(M, span_information("You are a xenomorph, your primary goal is to breed as many hosts as possible while keeping yourself and the larvas in the hosts alive. You must still stick to roleplay standards. There is no time limit in this mode, take your time with erp or whatever rather than spamming impregnate on people. Game ends when all Xenos or Humans die. If you allow the talls to call for help, you will have trouble."))
+		to_chat(M, span_information("You are a xenomorph, your primary goal is to propagate as many hosts as possible while keeping yourself and the larvas in the hosts alive. You must still stick to roleplay standards. There is no time limit in this mode, take your time with erp or whatever rather than spamming inoculate on people. Game ends when all Xenos or Humans die. If you allow the talls to call for help, you will have trouble."))
 		to_chat("all", span_boldwarning("Xenos can not see mobs through walls in this mode."))
 
 
@@ -184,5 +184,5 @@
 			message = "Rise my children, you came to this tall hive in one of their birds, stashed away... It is time to claim it for ourselves.",
 			color_override = "purple"
 		))
-		to_chat(M, span_information("You are a xenomorph, your primary goal is to breed as many hosts as possible while keeping yourself and the larvas in the hosts alive. You must still stick to roleplay standards. There is no time limit in this mode, take your time with erp or whatever rather than spamming impregnate on people. Game ends when all Xenos or Humans die. If you allow the talls to call for help, you will have trouble."))
+		to_chat(M, span_information("You are a xenomorph, your primary goal is to propagate as many hosts as possible while keeping yourself and the larvas in the hosts alive. You must still stick to roleplay standards. There is no time limit in this mode, take your time with erp or whatever rather than spamming inoculate on people. Game ends when all Xenos or Humans die. If you allow the talls to call for help, you will have trouble."))
 		to_chat("all", span_boldwarning("Xenos can not see mobs through walls in this mode."))

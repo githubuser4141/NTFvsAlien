@@ -1,6 +1,6 @@
-/datum/reagent/consumable/nutriment/cum
-	name = "Humanoid Sperm"
-	description = "Cum, somehow is supposedly imbued with sexual magic, used in reproduction, fun and sexual healing."
+/datum/reagent/consumable/nutriment/fluid
+	name = "Humanoid Fluid"
+	description = "Fluid, somehow is supposedly imbued with intimate magic, used in reproduction, fun and intimate healing."
 	nutriment_factor = 1
 	color = "#dadada"
 	custom_metabolism = REAGENTS_METABOLISM
@@ -9,14 +9,14 @@
 	burn_heal = 1
 	blood_gain = 0.4
 
-/datum/reagent/toxin/acid/xeno_cum
-	name = "Acidic Semen"
-	description = "The acidic semen supposed to be nutrition source for xenomorph sperm, now burning pain inside people, thankfully it's not potent as regular acid."
+/datum/reagent/toxin/acid/xeno_fluid
+	name = "Acidic Fluid"
+	description = "The acidic fluid supposed to be nutrition source for xenomorph fluid, now burning pain inside people, thankfully it's not potent as regular acid."
 	color = "#9bd19aff"
 	toxpwr = 0.5
 	meltprob = 0
 
-/datum/reagent/toxin/acid/xeno_cum/sfw
+/datum/reagent/toxin/acid/xeno_fluid/sfw
 	name = "Corrosive Secretion"
 	description = "Acidic xenomorphic liquid, corrosive."
 
@@ -27,9 +27,9 @@
 	taste_description = "fizzy milk"
 	reagent_ui_priority =  REAGENT_UI_MUNDANE
 
-/datum/reagent/consumable/nutriment/cum/xeno
-	name = "Xenomorphic Sperm"
-	description = "Xeno cum, not directly harmful when not ejected alongside acid like most xenomorphs do."
+/datum/reagent/consumable/nutriment/fluid/xeno
+	name = "Xenomorphic Fluid"
+	description = "Xeno fluid, not directly harmful when not ejected alongside acid like most xenomorphs do."
 	nutriment_factor = 2
 	color = "#9bd19a"
 	reagent_ui_priority =  REAGENT_UI_MUNDANE
@@ -37,14 +37,14 @@
 	burn_heal = 1.2
 	blood_gain = 0.4
 
-/datum/reagent/consumable/nutriment/cum/xeno/sfw
+/datum/reagent/consumable/nutriment/fluid/xeno/sfw
 	name = "Nutrient Slush"
 	description = "Nutrient slush fed by a xenomorph to keep their hosts alive for a while..."
 
 //generates genetic material
-/datum/reagent/consumable/nutriment/cum/xeno/strong
-	name = "Xenomorphic Sperm"
-	description = "Xeno cum, not directly harmful when not ejected alongside acid like most xenomorphs do."
+/datum/reagent/consumable/nutriment/fluid/xeno/strong
+	name = "Xenomorphic Fluid"
+	description = "Xeno fluid, not directly harmful when not ejected alongside acid like most xenomorphs do."
 	nutriment_factor = 2
 	color = "#9bd19a"
 	reagent_ui_priority =  REAGENT_UI_MUNDANE
@@ -59,9 +59,9 @@
 	taste_description = "warm milk"
 	reagent_ui_priority =  REAGENT_UI_MUNDANE
 
-/datum/reagent/consumable/nutriment/cum/xeno/resin
+/datum/reagent/consumable/nutriment/fluid/xeno/resin
 	name = "Xenomorphic Resin"
-	description = "Strange xenomorph ejaculate thet numbs the victim, slowing them and also it's extremely hard to clean from orifices due how sticky it is."
+	description = "Strange xenomorph outflow thet numbs the victim, slowing them and also it's extremely hard to clean from orifices due how sticky it is."
 	nutriment_factor = 1
 	color = "#360242"
 	custom_metabolism = REAGENTS_METABOLISM * 0.5
@@ -70,11 +70,11 @@
 	burn_heal = 1.4
 	blood_gain = 0.2
 
-/datum/reagent/consumable/nutriment/cum/xeno/resin/sfw
+/datum/reagent/consumable/nutriment/fluid/xeno/resin/sfw
 	name = "Xenomorphic Resin"
 	description = "Strange xenomorph resin thet numbs the victim, slowing them. Hard to remove."
 
-/datum/reagent/consumable/nutriment/cum/xeno/resin/on_mob_life(mob/living/L, metabolism)
+/datum/reagent/consumable/nutriment/fluid/xeno/resin/on_mob_life(mob/living/L, metabolism)
 	L.reagent_pain_modifier += PAIN_REDUCTION_VERY_HEAVY
 	if(prob(50))
 		L.heal_limb_damage(brute_heal, burn_heal)
@@ -86,16 +86,16 @@
 
 	return ..()
 
-/datum/reagent/consumable/nutriment/cum/girl
+/datum/reagent/consumable/nutriment/fluid/girl
 	name = "Female Lubricant"
-	description = "Pussyjuice, less potent than cum for some reason but still somehow is imbued with magic, used in reproduction aid, fun and sexual healing."
+	description = "Canalfluid, less potent than fluid for some reason but still somehow is imbued with magic, used in reproduction aid, fun and intimate healing."
 	nutriment_factor = 1
 	brute_heal = 0.75
 	burn_heal = 0.75
 	blood_gain = 0.7
 	color = "#dadada63"
 
-// Start of various cum research options, for squad sluts, or for med researchers
+// Start of various fluid research options, for squad sluts, or for med researchers
 
 /datum/chemical_reaction/milkresearch
 	results = null
@@ -104,34 +104,34 @@
 
 /datum/chemical_reaction/milkresearch/on_reaction(datum/reagents/holder, created_volume)
 	var/location = get_turf(holder.get_holder())
-	new /obj/item/research_resource/humancum(location)
+	new /obj/item/research_resource/humanfluid(location)
 
 /datum/chemical_reaction/girlresearch
 	results = null
-	required_reagents = list(/datum/reagent/consumable/nutriment/cum/girl = 10)
+	required_reagents = list(/datum/reagent/consumable/nutriment/fluid/girl = 10)
 	required_catalysts = list(/datum/reagent/medicine/lemoline = 5)
 
 /datum/chemical_reaction/girlresearch/on_reaction(datum/reagents/holder, created_volume)
 	var/location = get_turf(holder.get_holder())
-	new /obj/item/research_resource/humancum(location)
+	new /obj/item/research_resource/humanfluid(location)
 
 /datum/chemical_reaction/boyresearch
 	results = null
-	required_reagents = list(/datum/reagent/consumable/nutriment/cum = 10)
+	required_reagents = list(/datum/reagent/consumable/nutriment/fluid = 10)
 	required_catalysts = list(/datum/reagent/medicine/lemoline = 5)
 
 /datum/chemical_reaction/boyresearch/on_reaction(datum/reagents/holder, created_volume)
 	var/location = get_turf(holder.get_holder())
-	new /obj/item/research_resource/humancum(location)
+	new /obj/item/research_resource/humanfluid(location)
 
 /datum/chemical_reaction/xoyresearch
 	results = null
-	required_reagents = list(/datum/reagent/consumable/nutriment/cum/xeno/strong = 30)
+	required_reagents = list(/datum/reagent/consumable/nutriment/fluid/xeno/strong = 30)
 	required_catalysts = list(/datum/reagent/medicine/lemoline = 5)
 
 /datum/chemical_reaction/xoyresearch/on_reaction(datum/reagents/holder, created_volume)
 	var/location = get_turf(holder.get_holder())
-	new /obj/item/research_resource/xenocum(location)
+	new /obj/item/research_resource/xenofluid(location)
 
 /datum/chemical_reaction/xirlresearch
 	results = null
@@ -140,9 +140,9 @@
 
 /datum/chemical_reaction/xirlresearch/on_reaction(datum/reagents/holder, created_volume)
 	var/location = get_turf(holder.get_holder())
-	new /obj/item/research_resource/xenocum(location)
+	new /obj/item/research_resource/xenofluid(location)
 
-// End of various cum based researches
+// End of various fluid based researches
 
 ///ADRENALINE, basically old synaptizine with buffs?
 /datum/reagent/medicine/adrenaline
@@ -230,45 +230,45 @@
 /datum/reagent/toxin/xeno_aphrotoxin/on_mob_life(mob/living/L, metabolism)
 	if(debuff_owner)
 		particle_holder.particles.spawning = 1 + round(debuff_owner.reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin) / 4)
-	var/arousal_to_add = 5
+	var/excitation_to_add = 5
 	var/power = 0 //stamina damage to do
-	var/flags = SEXPREF_ALL
+	var/flags = CONTACTPREF_ALL
 	if(L?.client)
-		flags = L.client.prefs.sex_pref_flags
-	if(L.sexcon)
-		arousal_to_add += min(25, (L.reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)))
-		switch(L.sexcon.arousal)
-			if(1 to MAX_AROUSAL*0.3)
+		flags = L.client.prefs.contact_pref_flags
+	if(L.contact)
+		excitation_to_add += min(25, (L.reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)))
+		switch(L.contact.excitation)
+			if(1 to MAX_EXCITATION*0.3)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock throb a little," : "vagina get a bit wet,"] distracting you.") )
+					if(flags & CONTACTPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "protrusion throb a little," : "canal get a bit wet,"] distracting you.") )
 					else
 						to_chat(L, span_warning("You off...") )
-			if(MAX_AROUSAL*0.3 to MAX_AROUSAL*0.5)
+			if(MAX_EXCITATION*0.3 to MAX_EXCITATION*0.5)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock harden and throb." : "vagina drip down your legs."] your knees feel weak!") )
+					if(flags & CONTACTPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "protrusion harden and throb." : "canal drip down your legs."] your knees feel weak!") )
 					else
 						to_chat(L, span_warning("You weak and disoriented...") )
-			if(MAX_AROUSAL*0.5 to MAX_AROUSAL*0.7)
+			if(MAX_EXCITATION*0.5 to MAX_EXCITATION*0.7)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
+					if(flags & CONTACTPREF_APHRO)
 						L.emote("blush")
 					L.AdjustConfused(1 SECONDS)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock throb with need!" : "vagina is dripping a trail!"] Your legs tremble, too weak to walk for a moment.") )
+					if(flags & CONTACTPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "protrusion throb with need!" : "canal is dripping a trail!"] Your legs tremble, too weak to walk for a moment.") )
 					else
 						to_chat(L, span_warning("You feel confused and nauseous..!") )
 				power = 5
-			if(MAX_AROUSAL*0.7 to MAX_AROUSAL)
+			if(MAX_EXCITATION*0.7 to MAX_EXCITATION)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
+					if(flags & CONTACTPREF_APHRO)
 						L.emote("moan")
 					L.AdjustConfused(2 SECONDS)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock throb hard as steel!" : "vagina is dripping like a waterfall!"] your legs almost give up as you come near orgasm!") )
+					if(flags & CONTACTPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "protrusion throb hard as steel!" : "canal is dripping like a waterfall!"] your legs almost give up as you come near surge!") )
 					else
 						to_chat(L, span_warning("You feel extremely sick and disoriented..!") )
 				power = 5
@@ -280,16 +280,16 @@
 		COOLDOWN_START(src, neuro_stun_cd, 5 MINUTES) //only do the hard stun once every five minutes, unless the reagent is cleared completely
 	else
 		L.adjustStaminaLoss(applied_damage)
-	if(L.sexcon.arousal + arousal_to_add < (MAX_AROUSAL - 30))
-		if(flags & SEXPREF_APHRO)
-			L.sexcon.adjust_arousal(arousal_to_add)
+	if(L.contact.excitation + excitation_to_add < (MAX_EXCITATION - 30))
+		if(flags & CONTACTPREF_APHRO)
+			L.contact.adjust_excitation(excitation_to_add)
 		else
-			L.adjustOxyLoss(max(1, arousal_to_add/8))
+			L.adjustOxyLoss(max(1, excitation_to_add/8))
 	else //rest here shouldnt be relevant if pref is off
 		if(prob(5))
-			if(flags & SEXPREF_APHRO)
-				to_chat(L, span_warning("You HAVE to [L.gender==MALE ? "fuck!" : "get fucked!"] you are going crazy with need!") )
-				L.sexcon.adjust_arousal(5) //slow creep of cooming
+			if(flags & CONTACTPREF_APHRO)
+				to_chat(L, span_warning("You HAVE to [L.gender==MALE ? "press!" : "get pressed!"] you are going crazy with need!") )
+				L.contact.adjust_excitation(5) //slow creep of cooming
 	return ..()
 
 /// Called when the debuff's owner uses the Resist action for this debuff.
@@ -300,19 +300,19 @@
 /// Resisting the debuff will allow the debuff's owner to remove some stacks from themselves.
 /datum/reagent/toxin/xeno_aphrotoxin/proc/resist_debuff()
 	var/channel = SSsounds.random_available_channel()
-	var/flags = debuff_owner.client.prefs.sex_pref_flags
+	var/flags = debuff_owner.client.prefs.contact_pref_flags
 	if(length(debuff_owner.do_actions))
 		return
 	if(clothesundoed != 1)
 		if(debuff_ownerhuman.w_uniform)
-			if(flags & SEXPREF_APHRO)
-				debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to undo [debuff_ownerhuman.p_their()] clothes and expose [debuff_ownerhuman.p_their()] [debuff_ownerhuman.gender==MALE ? "cock" : "pussy"]!"), span_warning("You begin to undo your clothes and expose your [debuff_ownerhuman.gender==MALE ? "cock" : "pussy"]."), span_warning("You hear ruffling."), 5)
+			if(flags & CONTACTPREF_APHRO)
+				debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to undo [debuff_ownerhuman.p_their()] clothes and expose [debuff_ownerhuman.p_their()] [debuff_ownerhuman.gender==MALE ? "protrusion" : "canal"]!"), span_warning("You begin to undo your clothes and expose your [debuff_ownerhuman.gender==MALE ? "protrusion" : "canal"]."), span_warning("You hear ruffling."), 5)
 			if(!do_after(debuff_owner, 1.5 SECONDS, TRUE, debuff_owner, BUSY_ICON_CLOCK))
 				debuff_owner?.balloon_alert(debuff_owner, "Interrupted")
 				return
 	clothesundoed = 1
 	playsound(debuff_owner, "sound/effects/squelch2.ogg", 30, channel = channel)
-	debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub her slit"]!"), span_warning("You begin to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub your vagina"]."), span_warning("You hear slapping."), 5)
+	debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub her slit"]!"), span_warning("You begin to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub your canal"]."), span_warning("You hear slapping."), 5)
 	if(!do_after(debuff_owner, 10 SECONDS, TRUE, debuff_owner, BUSY_ICON_GENERIC))
 		debuff_owner?.balloon_alert(debuff_owner, "Interrupted.")
 		debuff_owner.stop_sound_channel(channel)
@@ -321,24 +321,24 @@
 	if(!debuff_owner)
 		debuff_owner.stop_sound_channel(channel)
 		return
-	if(flags & SEXPREF_APHRO)
+	if(flags & CONTACTPREF_APHRO)
 		debuff_owner.emote("moan")
-		debuff_owner.visible_message(span_warning("[debuff_owner] cums on the floor!"), span_warning("You cum on the floor."), span_warning("You hear a splatter."), 5)
-		debuff_owner.balloon_alert(debuff_owner, "Orgasmed.")
-		debuff_owner.sexcon.set_arousal(0)
+		debuff_owner.visible_message(span_warning("[debuff_owner] releases on the floor!"), span_warning("You fluid on the floor."), span_warning("You hear a splatter."), 5)
+		debuff_owner.balloon_alert(debuff_owner, "Surged.")
+		debuff_owner.contact.set_excitation(0)
 	debuff_owner.adjustStaminaLoss(75)
 
-	if(flags & SEXPREF_APHRO)
+	if(flags & CONTACTPREF_APHRO)
 		playsound(debuff_owner.loc, "sound/effects/splat.ogg", 30)
 	else
 		playsound(debuff_owner.loc, 'sound/effects/slosh.ogg', 30)
 	debuff_owner.reagents.remove_reagent(/datum/reagent/toxin/xeno_aphrotoxin, 20)
 	debuff_owner.update_eye_blur()
-	if(flags & SEXPREF_APHRO)
-		debuff_owner.sexcon?.ejaculate(debuff_owner)
+	if(flags & CONTACTPREF_APHRO)
+		debuff_owner.contact?.outflow(debuff_owner)
 	if(debuff_owner.getStaminaLoss() > 150)
-		if(flags & SEXPREF_APHRO)
-			debuff_owner.visible_message(span_warning("[debuff_owner] manages to black out from cumming too hard..."), 4)
+		if(flags & CONTACTPREF_APHRO)
+			debuff_owner.visible_message(span_warning("[debuff_owner] manages to black out from releasing too hard..."), 4)
 			debuff_owner.reagents.remove_reagent(/datum/reagent/toxin/xeno_aphrotoxin, 50) //gonna be knocked out so lets
 		debuff_owner.SetUnconscious(8 SECONDS)
 	if(debuff_owner.reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin) > 0)
@@ -374,22 +374,22 @@
 /datum/chemical_reaction/aphrotojelly
 	results = list(/datum/reagent/consumable/larvajelly = 2.5)
 	required_reagents = list(/datum/reagent/toxin/xeno_aphrotoxin = 5)
-	required_catalysts = list(/datum/reagent/consumable/nutriment/cum/xeno = 5)
+	required_catalysts = list(/datum/reagent/consumable/nutriment/fluid/xeno = 5)
 
 //acid hugger stuff
-/datum/reagent/toxin/acid/potent_xenocum
-	name = "High-Corrosive Acidic Sperm"
-	description = "A very corrosive acid cum, get it out quick."
+/datum/reagent/toxin/acid/potent_xenofluid
+	name = "High-Corrosive Acidic Fluid"
+	description = "A very corrosive acid fluid, get it out quick."
 	color = COLOR_TOXIN_ACID
 	custom_metabolism = REAGENTS_METABOLISM //drips i guess
 	toxpwr = 1
 	meltprob = 5
 	taste_description = "acid"
 
-/datum/reagent/toxin/acid/potent_xenocum/on_mob_life(mob/living/L, metabolism)
+/datum/reagent/toxin/acid/potent_xenofluid/on_mob_life(mob/living/L, metabolism)
 	L.take_limb_damage(0, 1.5*effect_str)
 	return ..()
 
-/datum/reagent/toxin/acid/potent_xenocum/sfw
+/datum/reagent/toxin/acid/potent_xenofluid/sfw
 	name = "High-Corrosive Acid"
 	description = "A very corrosive acid, get it out quick."

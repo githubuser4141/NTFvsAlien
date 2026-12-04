@@ -308,57 +308,57 @@
 	point_to_atom(pointed_atom)
 	return TRUE
 
-/mob/living/verb/sex_prefs()
-	set name = "Sex Prefs"
-	set desc = "Open a panel that allows toggling preferences for sex mechanics."
+/mob/living/verb/contact_prefs()
+	set name = "Contact Prefs"
+	set desc = "Open a panel that allows toggling preferences for contact mechanics."
 	set category = "IC"
 	var/list/dat = list()
-	var/flags = client.prefs.sex_pref_flags
-	dat += "<center>Some of those are purely visual/message changes that do not alter the function, while some will cause have other negative effects instead of arousal etc.</center>"
-	if(flags & SEXPREF_BURSTSCREAMS)
-		dat += "<center>Larva burst screams : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_BURSTSCREAMS]'>Disable</a></center>"
+	var/flags = client.prefs.contact_pref_flags
+	dat += "<center>Some of those are purely visual/message changes that do not alter the function, while some will cause have other negative effects instead of excitation etc.</center>"
+	if(flags & CONTACTPREF_BURSTSCREAMS)
+		dat += "<center>Larva burst screams : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_BURSTSCREAMS]'>Disable</a></center>"
 	else
-		dat += "<center>Larva burst screams : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_BURSTSCREAMS]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_APHRO)
-		dat += "<center>Aphrodisiacs : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_APHRO]'>Disable</a></center>"
+		dat += "<center>Larva burst screams : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_BURSTSCREAMS]'>Enable</a>|Disabled</center>"
+	if(flags & CONTACTPREF_APHRO)
+		dat += "<center>Aphrodisiacs : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_APHRO]'>Disable</a></center>"
 	else
-		dat += "<center>Aphrodisiacs : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_APHRO]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		dat += "<center>Lewd Facehuggers (Will go into rough sex territory, disabling will re-enable chestbursters.) : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_FACEHUGGER_LEWD]'>Disable</a></center>"
+		dat += "<center>Aphrodisiacs : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_APHRO]'>Enable</a>|Disabled</center>"
+	if(flags & CONTACTPREF_FACEHUGGER_CASUAL)
+		dat += "<center>Casual Facehuggers (Will go into rough contact territory, disabling will re-enable chestbursters.) : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_FACEHUGGER_CASUAL]'>Disable</a></center>"
 	else
-		dat += "<center>Lewd Facehuggers (Will go into rough sex territory, disabling will re-enable chestbursters.) : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_FACEHUGGER_LEWD]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_TENTACLE_NEST)
-		dat += "<center>Lewd Tentacle Nests : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_FACEHUGGER_LEWD]'>Disable</a></center>"
+		dat += "<center>Casual Facehuggers (Will go into rough contact territory, disabling will re-enable chestbursters.) : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_FACEHUGGER_CASUAL]'>Enable</a>|Disabled</center>"
+	if(flags & CONTACTPREF_TENDRIL_NEST)
+		dat += "<center>Casual Tendril Nests : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_FACEHUGGER_CASUAL]'>Disable</a></center>"
 	else
-		dat += "<center>Lewd Tentacle Nests : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_FACEHUGGER_LEWD]'>Enable</a>|Disabled</center>"
+		dat += "<center>Casual Tendril Nests : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_FACEHUGGER_CASUAL]'>Enable</a>|Disabled</center>"
 	dat += "<center>--------------------------</center>"
-	if(flags & SEXPREF_ROUGH_SEX)
-		dat += "<center>Harm from rough/forceful sex : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_ROUGH_SEX]'>Disable</a></center>"
+	if(flags & CONTACTPREF_ROUGH_CONTACT)
+		dat += "<center>Harm from rough/forceful contact : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_ROUGH_CONTACT]'>Disable</a></center>"
 	else
-		dat += "<center>Harm from rough/forceful sex : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_ROUGH_SEX]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_CHOKING)
-		dat += "<center>Oxygen loss from rough oral : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_CHOKING]'>Disable</a></center>"
+		dat += "<center>Harm from rough/forceful contact : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_ROUGH_CONTACT]'>Enable</a>|Disabled</center>"
+	if(flags & CONTACTPREF_CHOKING)
+		dat += "<center>Oxygen loss from rough oral : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_CHOKING]'>Disable</a></center>"
 	else
-		dat += "<center>Oxygen loss from rough oral : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_CHOKING]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_STAMINA_DRAIN)
-		dat += "<center>Having stamina drained via sex : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_STAMINA_DRAIN]'>Disable</a></center>"
+		dat += "<center>Oxygen loss from rough oral : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_CHOKING]'>Enable</a>|Disabled</center>"
+	if(flags & CONTACTPREF_STAMINA_DRAIN)
+		dat += "<center>Having stamina drained via contact : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_STAMINA_DRAIN]'>Disable</a></center>"
 	else
-		dat += "<center>Having stamina drained via sex : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_STAMINA_DRAIN]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_BLOOD_DRAIN)
-		dat += "<center>Having blood/life drained via sex : Enabled|<a href='?_src_=usr;sex_prefs_toggle_off=[SEXPREF_BLOOD_DRAIN]'>Disable</a></center>"
+		dat += "<center>Having stamina drained via contact : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_STAMINA_DRAIN]'>Enable</a>|Disabled</center>"
+	if(flags & CONTACTPREF_BLOOD_DRAIN)
+		dat += "<center>Having blood/life drained via contact : Enabled|<a href='?_src_=usr;contact_prefs_toggle_off=[CONTACTPREF_BLOOD_DRAIN]'>Disable</a></center>"
 	else
-		dat += "<center>Having blood/life drained via sex : <a href='?_src_=usr;sex_prefs_toggle_on=[SEXPREF_BLOOD_DRAIN]'>Enable</a>|Disabled</center>"
+		dat += "<center>Having blood/life drained via contact : <a href='?_src_=usr;contact_prefs_toggle_on=[CONTACTPREF_BLOOD_DRAIN]'>Enable</a>|Disabled</center>"
 	dat += "<center>--------------------------</center>"
-	if(flags & SEXPREF_QUICK_SEX)
-		dat += "<center>Initiating quick-sex yourself : Enabled|<a href='?_src_=usr;quick_sex_toggle_off=[SEXPREF_QUICK_SEX]'>Disable</a></center>"
+	if(flags & CONTACTPREF_QUICK_CONTACT)
+		dat += "<center>Initiating quick-contact yourself : Enabled|<a href='?_src_=usr;quick_contact_toggle_off=[CONTACTPREF_QUICK_CONTACT]'>Disable</a></center>"
 	else
-		dat += "<center>Initiating quick-sex yourself  : <a href='?_src_=usr;quick_sex_toggle_on=[SEXPREF_QUICK_SEX]'>Enable</a>|Disabled</center>"
-	if(flags & SEXPREF_QUICK_SEX_HEAL)
-		dat += "<center>Being healed via quick-sex : Enabled|<a href='?_src_=usr;quick_sex_toggle_off=[SEXPREF_QUICK_SEX_HEAL]'>Disable</a></center>"
+		dat += "<center>Initiating quick-contact yourself  : <a href='?_src_=usr;quick_contact_toggle_on=[CONTACTPREF_QUICK_CONTACT]'>Enable</a>|Disabled</center>"
+	if(flags & CONTACTPREF_QUICK_CONTACT_HEAL)
+		dat += "<center>Being healed via quick-contact : Enabled|<a href='?_src_=usr;quick_contact_toggle_off=[CONTACTPREF_QUICK_CONTACT_HEAL]'>Disable</a></center>"
 	else
-		dat += "<center>Being healed via quick-sex : <a href='?_src_=usr;quick_sex_toggle_on=[SEXPREF_QUICK_SEX_HEAL]'>Enable</a>|Disabled</center>"
+		dat += "<center>Being healed via quick-contact : <a href='?_src_=usr;quick_contact_toggle_on=[CONTACTPREF_QUICK_CONTACT_HEAL]'>Enable</a>|Disabled</center>"
 
-	var/datum/browser/popup = new(usr, "sexharmprefs", "<center>Sex Preferences</center>", 400, 150)
+	var/datum/browser/popup = new(usr, "sexharmprefs", "<center>Contact Preferences</center>", 400, 150)
 	popup.set_content(dat.Join())
 	popup.open()
 
@@ -368,13 +368,13 @@
 		return
 	if(!client)
 		return
-	if(href_list["sex_prefs_toggle_on"])
-		ENABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_on"]))
+	if(href_list["contact_prefs_toggle_on"])
+		ENABLE_BITFIELD(client.prefs.contact_pref_flags, text2num(href_list["contact_prefs_toggle_on"]))
 		client.prefs.save_preferences() 
 		. = TRUE
-	if(href_list["sex_prefs_toggle_off"])
-		DISABLE_BITFIELD(client.prefs.sex_pref_flags, text2num(href_list["sex_prefs_toggle_off"]))
+	if(href_list["contact_prefs_toggle_off"])
+		DISABLE_BITFIELD(client.prefs.contact_pref_flags, text2num(href_list["contact_prefs_toggle_off"]))
 		client.prefs.save_preferences()  
 		. = TRUE
 	if(. && usr?.client)
-		sex_prefs()
+		contact_prefs()

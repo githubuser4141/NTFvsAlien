@@ -2142,7 +2142,7 @@
 /obj/item/bedsheet/brown,
 /obj/effect/landmark/start/job/survivor,
 /obj/effect/landmark/start/latejoinsurvivor,
-/obj/item/clothing/under/lewd/panties,
+/obj/item/clothing/under/casual/panties,
 /obj/structure/bed/bedroll,
 /turf/open/floor/plating/ground/dirt,
 /area/antag_ship/icc/hangar/east)
@@ -12595,7 +12595,7 @@
 /area/antag_ship/som/security)
 "qDX" = (
 /obj/item/paper{
-	info = "(ooc)I can't make the fucking tadpoles work"
+	info = "(ooc)I can't make the pressing tadpoles work"
 	},
 /turf/open/floor/plating,
 /area/antag_ship/icc/hangar/west)
@@ -14855,11 +14855,11 @@
 /obj/structure/closet,
 /obj/item/book{
 	name = "Sun Tzu - The Art of War";
-	desc = "..The pages are empty. What the fuck?"
+	desc = "..The pages are empty. What the press?"
 	},
 /obj/item/book{
 	name = "John C. Maxwell - The 21 Irrefutable Laws of Leadership";
-	desc = "..The pages are empty. What the fuck?"
+	desc = "..The pages are empty. What the press?"
 	},
 /obj/item/megaphone,
 /obj/item/whistle,
@@ -16261,7 +16261,7 @@
 /area/antag_ship/clf_base/facade/parklot)
 "vxL" = (
 /obj/structure/cable,
-/obj/effect/landmark/start/job/clf/breeder,
+/obj/effect/landmark/start/job/clf/propagator,
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/entryway)
 "vxR" = (

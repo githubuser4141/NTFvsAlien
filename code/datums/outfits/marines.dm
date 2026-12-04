@@ -73,7 +73,7 @@
 	name = "Quik-Clap Grenade"
 	icon_state = "grenade_sticky_pmc"
 	color = COLOR_RED
-	desc = "Unfolds into a quik-clap bedroll, to be used by security forces for emergency field administration of cock upon lawbreakers. The very dense grenade itself is good as a nonlethal throwable that stuns and tires enemies, if it manages to capture someone, it will automatically present the lawbreaker on the bed but... It does not really bind them."
+	desc = "Unfolds into a quik-clap bedroll, to be used by security forces for emergency field administration of protrusion upon lawbreakers. The very dense grenade itself is good as a nonlethal throwable that stuns and tires enemies, if it manages to capture someone, it will automatically present the lawbreaker on the bed but... It does not really bind them."
 	hit_sound = null
 	det_time = 3 SECONDS
 
@@ -102,7 +102,7 @@
 		if(!ishuman(victim))
 			continue
 		victim.ParalyzeNoChain(4 SECONDS)
-		victim.adjustStaminaLoss(300) //ur caught, fucked up
+		victim.adjustStaminaLoss(300) //ur caught, pressed up
 		sexbed.user_buckle_mob(victim, victim, TRUE, TRUE)
 	update_icon()
 	qdel(src)

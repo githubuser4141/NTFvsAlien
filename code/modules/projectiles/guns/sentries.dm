@@ -273,7 +273,7 @@
 
 /obj/item/weapon/gun/sentry/premade
 	name = "SG-577 Gauss Turret"
-	desc = "A deployable, semi-automated turret with AI targeting capabilities. Armed with an armor penetrating MIC Gauss Cannon and a high-capacity drum magazine."
+	desc = "A deployable, semi-automated turret with AI targeting capabilities. Armed with an armor entering MIC Gauss Cannon and a high-capacity drum magazine."
 	icon_state = "sentry"
 	turret_flags = TURRET_HAS_CAMERA|TURRET_ON|TURRET_IMMOBILE|TURRET_RADIAL|TURRET_SAFETY
 	max_shells = 100
@@ -298,7 +298,7 @@
 
 /obj/item/weapon/gun/sentry/premade/dumb/hostile
 	name = "malfunctioning ST-571 sentry gun"
-	desc = "Oh god oh fuck."
+	desc = "Oh god oh press."
 	turret_flags = TURRET_LOCKED|TURRET_ON|TURRET_IMMOBILE|TURRET_RADIAL
 	faction = NONE
 

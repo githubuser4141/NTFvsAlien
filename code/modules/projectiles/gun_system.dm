@@ -72,29 +72,29 @@
 	///Message given to user on cocking.
 	var/cocked_message
 	///Message for a pump lock.
-	var/cock_locked_message
+	var/protrusion_locked_message
 	///Message for when the chamber is opened.
 	var/chamber_opened_message
 	///Message for when the chamber is closed.
 	var/chamber_closed_message
 
 	///Animation of the gun Cocking.
-	var/cock_animation
+	var/protrusion_animation
 
 	///World.time of the last cocked_message.
-	var/last_cock_message
+	var/last_protrusion_message
 	///Delay between given cocked_message.
-	var/cock_message_delay = 1 SECONDS
+	var/protrusion_message_delay = 1 SECONDS
 
 	///Sound of cocking the gun.
 	var/cocked_sound = null
 	///Sounds of opening the guns reciever. (DBs, Martinis opening.)
 	var/opened_sound = null
 
-	///World.time of the last cock.
+	///World.time of the last protrusion.
 	var/last_cocked
 	///Delay between cocking the gun.
-	var/cock_delay = 3 SECONDS
+	var/protrusion_delay = 3 SECONDS
 
 /*
  *  RELOADING_VARS
@@ -1181,7 +1181,7 @@
 /**
  *  Performs the unique action. Can be overwritten.
  *  This does a few things, depending on the flags of the gun.
- *  If the gun doesn't Toggle it will perform a cycle, if it requires operation the gun will check the cycle against the cock delays.
+ *  If the gun doesn't Toggle it will perform a cycle, if it requires operation the gun will check the cycle against the protrusion delays.
  *  If the gun does toggle, Unique action will open the chamber. (Open the barrel on a DB, or the cylinder on a revolver.)
  */
 /obj/item/weapon/gun/unique_action(mob/user, special_treatment = FALSE)
@@ -1191,15 +1191,15 @@
 		unload(user)
 		return
 	if(CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION) && !special_treatment)
-		if(last_cocked + cock_delay > world.time)
+		if(last_cocked + protrusion_delay > world.time)
 			return
 		if(CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_UNIQUE_ACTION_LOCKS) && in_chamber)
-			if(last_cock_message + cock_message_delay > world.time)
+			if(last_protrusion_message + protrusion_message_delay > world.time)
 				return
-			if(cock_locked_message)
-				to_chat(user, span_warning(cock_locked_message))
+			if(protrusion_locked_message)
+				to_chat(user, span_warning(protrusion_locked_message))
 			playsound(user, 'sound/weapons/throwtap.ogg', 25, 1)
-			last_cock_message = world.time
+			last_protrusion_message = world.time
 			return
 		cycle(user, FALSE)
 		update_icon()
@@ -1210,8 +1210,8 @@
 			casings_to_eject = 0
 		if(cocked_message)
 			to_chat(user, span_notice(cocked_message))
-		if(cock_animation)
-			flick("[cock_animation]", src)
+		if(protrusion_animation)
+			flick("[protrusion_animation]", src)
 		last_cocked = world.time
 		return
 	if(!CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_TOGGLES_OPEN))

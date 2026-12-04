@@ -30,7 +30,7 @@
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
 	. += {"As a Xeno cultist, you are an ex worker of the colonies or a defector from one of the main factions. Whatever your reasons, you are now a servant of Xenomorphs and the cult of evolution, xenomorphs, the overevolved beings that you must serve.
 You can understand but not speak xeno language but they can understand your language already, Obey your Xenomorph masters.
-Your primary goal is to serve the hive, and ultimate goal is to liberate the colonies from all forces so the Xenos may reclaim the lands, and breed your kind forever until they are ascended into xenohood aswell by dying in birth."}
+Your primary goal is to serve the hive, and ultimate goal is to liberate the colonies from all forces so the Xenos may reclaim the lands, and propagate your kind forever until they are ascended into xenohood aswell by dying in birth."}
 
 //Cultist
 /datum/job/clf/standard
@@ -130,12 +130,12 @@ Your primary goal is to serve the hive, and ultimate goal is to liberate the col
 		/datum/job/terragov/command/mech_pilot = MECH_POINTS_REGULAR,
 	)
 
-/datum/job/clf/breeder
+/datum/job/clf/propagator
 	title = "Cult Offering"
 	paygrade = "CLTO"
 	comm_title = "CLTO"
 	minimap_icon = "CLTO"
-	outfit = /datum/outfit/job/clf/breeder
+	outfit = /datum/outfit/job/clf/propagator
 	skills_type = /datum/skills/slut/clf
 	job_flags = JOB_FLAG_ROUNDSTARTJOINABLE|JOB_FLAG_LATEJOINABLE|JOB_FLAG_ALLOWS_PREFS_GEAR|JOB_FLAG_PROVIDES_BANK_ACCOUNT|JOB_FLAG_OVERRIDELATEJOINSPAWN|JOB_FLAG_PROVIDES_SQUAD_HUD|JOB_FLAG_ADDTOMANIFEST
 	multiple_outfits = FALSE
@@ -296,7 +296,7 @@ In addition, being a Synthetic gives you knowledge in every field and specializa
 /datum/job/clf/messiah/get_spawn_message_information(mob/M)
 	. = ..()
 	. += separator_hr("[span_role_header("<b>[title] Information</b>")]")
-	. += {"You are the current great leader of the cult of evolution, lead your cult from safety and comfort, get them to kidnap people for breeding and probably sacrifice after,
+	. += {"You are the current great leader of the cult of evolution, lead your cult from safety and comfort, get them to kidnap people for propagation and probably sacrifice after,
 	or at the same time, whatever you want, you can do it. Well you are still below the queen and the queen mother of the hive."}
 
 //used for modes like colony fall

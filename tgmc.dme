@@ -1985,7 +1985,7 @@
 #include "code\modules\mob\living\carbon\human\species_types\vatborns.dm"
 #include "code\modules\mob\living\carbon\human\species_types\zombies.dm"
 #include "code\modules\mob\living\carbon\human\sprite_accessories\lizard_tails.dm"
-#include "code\modules\mob\living\carbon\human\sprite_accessories\taur.dm"
+#include "code\modules\mob\living\carbon\human\sprite_accessories\centaur.dm"
 #include "code\modules\mob\living\carbon\human\sprite_accessories\xeno.dm"
 #include "code\modules\mob\living\carbon\xenomorph\abilities.dm"
 #include "code\modules\mob\living\carbon\xenomorph\attack_alien.dm"

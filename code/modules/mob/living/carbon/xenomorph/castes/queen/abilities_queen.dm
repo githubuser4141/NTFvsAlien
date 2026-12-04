@@ -65,14 +65,14 @@
 	ability_cost = 0
 
 /////////////////////////////////
-// Impregnate - Queen Variation - Harm intent = Lethal, Help = Gentle
+// Inoculate - Queen Variation - Harm intent = Lethal, Help = Gentle
 /////////////////////////////////
 
-/datum/action/ability/activable/xeno/impregnatequeen
+/datum/action/ability/activable/xeno/inoculatequeen
 	name = "Royal Treatment"
 	action_icon = 'ntf_modular/icons/Xeno/actions.dmi'
-	action_icon_state = "impregnate"
-	desc = "Directly use your ovipositor to lay one or more larva directly within a host. This is especially harmful, and only grows moreso with each larva inserted, and leaves permanent internal damage on the host with each excess larva.; This method can easily kill a host, so be careful!"
+	action_icon_state = "inoculate"
+	desc = "Directly use your broodduct to lay one or more larva directly within a host. This is especially harmful, and only grows moreso with each larva inserted, and leaves permanent internal damage on the host with each excess larva.; This method can easily kill a host, so be careful!"
 	cooldown_duration = 2.5 SECONDS
 	use_state_flags = ABILITY_USE_STAGGERED
 	ability_cost = 200
@@ -81,17 +81,17 @@
 	var/lethaldamage
 	var/damagescaledivisor = 2.5 //The divisor that the damage form uses
 	var/damageperlarva = 20 //The base damage per larva. Is divided by damagescaledivider, then timesd by the amount of larvae present in the host past 6 larva
-	var/list/helpintenttext = list("caringly fuck", "carefully impregnate", "regally rail", "tantrically mate")
+	var/list/helpintenttext = list("caringly press", "carefully inoculate", "regally rail", "tantrically mate")
 	var/list/harmintenttext = list("roughly rut", "roughly rail", "harshly slam", "dangerously seed", "overly stuff")
 	var/list/damagetypes = list(BRUTE,BURN,TOX)
 	var/sexverb
 	var/larvalbunch = 3 //How many can the Queen lay at once?
 	var/chancebunch = 25 //How often on a prob() will this occur...
 	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_IMPREGNATE,
+		KEYBINDING_NORMAL = COMSIG_XENOABILITY_INOCULATE,
 	)
 
-/datum/action/ability/activable/xeno/impregnatequeen/can_use_ability(mob/living/A, silent, override_flags)
+/datum/action/ability/activable/xeno/inoculatequeen/can_use_ability(mob/living/A, silent, override_flags)
 	. = ..()
 	if(!.)
 		return FALSE
@@ -126,7 +126,7 @@
 		to_chat(owner, span_warning("This one wouldn't be able to bear a young one."))
 		return FALSE
 	if(A.stat == DEAD)
-		to_chat(owner, span_warning("Why would we sully our loins mating with the dead? Get a lesser being to do it for us..."))
+		to_chat(owner, span_warning("Why would we sully our loins pairing with the dead? Get a lesser being to do it for us..."))
 		return FALSE
 	if(implanted_embryos >= (MAX_LARVA_PREGNANCIES*2))
 		if(A.status_flags & GODMODE)
@@ -134,16 +134,16 @@
 			return FALSE
 	if(X.on_fire)
 		if(!silent)
-			to_chat(X, span_warning("We feel as if exposing our genitals while on fire is a bad idea..."))
+			to_chat(X, span_warning("We feel as if exposing our bodyplan while on fire is a bad idea..."))
 		return FALSE
 	X.visible_message(span_danger("[X] starts to [sexverb] [victim]!"), \
 	span_danger("We start to [sexverb] [victim]!"), null, 5)
 
 //RECODE HERE
-/datum/action/ability/activable/xeno/impregnatequeen/use_ability(mob/living/A)
+/datum/action/ability/activable/xeno/inoculatequeen/use_ability(mob/living/A)
 	var/channel = SSsounds.random_available_channel()
 	var/mob/living/carbon/xenomorph/X = owner
-	var/victimhole = "[A.gender == MALE ? HOLE_ASS : HOLE_VAGINA]"
+	var/victimhole = "[A.gender == MALE ? OPENING_POSTERIOR : OPENING_CANAL]"
 	if(ishuman(A))
 		switch(X.a_intent)
 			if(INTENT_HARM)
@@ -154,14 +154,14 @@
 				lethaldamage = FALSE
 	X.face_atom(A)
 	X.do_jitter_animation() //No need for the human to jostle too.
-	to_chat(owner, span_warning("We will impregnate this host shortly. Remain in proximity."))
+	to_chat(owner, span_warning("We will inoculate this host shortly. Remain in proximity."))
 	var/implanted_embryos = 0
 	for(var/obj/item/alien_embryo/implanted in A.contents)
 		implanted_embryos++
 	for(var/mob/living/carbon/xenomorph/larva/implanted in A.contents)
 		implanted_embryos++
 	if(implanted_embryos >= MAX_LARVA_PREGNANCIES)
-		to_chat(owner, span_danger("This Host's belly looks like they are about to burst!.."))
+		to_chat(owner, span_danger("This Host's abdomen looks like they are about to burst!.."))
 	playsound(X, 'sound/effects/alien_plapping.ogg', 40, channel = channel)
 	if(!do_after(X, 1.5 SECONDS, FALSE, A, BUSY_ICON_DANGER, extra_checks = CALLBACK(owner, TYPE_PROC_REF(/mob, break_do_after_checks), list("health" = X.health))))
 		to_chat(owner, span_warning("We stop [sexverb] \the [A]. They probably were loose anyways."))
@@ -169,8 +169,8 @@
 		return fail_activate()
 	owner.visible_message(span_warning("[X] [sexverb]s [A]"), span_warning("We destroy [A]'s poor [victimhole]!"), span_warning("You hear harsh slapping."), 5, A)
 	A.apply_damage(5, BRUTE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //Too many larvae!
-	A.reagents.remove_reagent(/datum/reagent/toxin/xeno_aphrotoxin, 20) // Remove aphrotoxin cause orgasm or otherwise genital action.
-	new /obj/effect/decal/cleanable/blood/splatter/xenocum(owner.loc)
+	A.reagents.remove_reagent(/datum/reagent/toxin/xeno_aphrotoxin, 20) // Remove aphrotoxin cause surge or otherwise bodyplan action.
+	new /obj/effect/decal/cleanable/blood/splatter/xenofluid(owner.loc)
 	if(A.stat == CONSCIOUS)
 		to_chat(A, span_warning("[X] thoroughly [sexverb]s you!"))
 		implanted_embryos++
@@ -178,7 +178,7 @@
 		to_chat(owner, span_danger("This Host is way too full! We overstuff them..."))
 		A.emote("scream")
 		A.apply_damage((damageperlarva/damagescaledivisor)*implanted_embryos, BRUTE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //Too many larvae!
-		A.apply_damage(isxenohybrid(A) ? max(1, round(0.25*implanted_embryos)) : 1*implanted_embryos, CLONE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //ripping that womb
+		A.apply_damage(isxenohybrid(A) ? max(1, round(0.25*implanted_embryos)) : 1*implanted_embryos, CLONE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //ripping that broodsac
 		if(ismonkey(A) || HAS_TRAIT(A, TRAIT_FRAIL_LARVABURSTS))
 			A.apply_damage(50, BRUTE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //They CERTAINLY aren't fitting in a monkey.
 			A.apply_damage(isxenohybrid(A) ? max(1, round(2.5*implanted_embryos)) : 10*implanted_embryos, CLONE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE)
@@ -195,7 +195,7 @@
 			if(implanted_embryos >= (MAX_LARVA_PREGNANCIES*2))
 				for(var/D in damagetypes)
 					A.apply_damage((damageperlarva/damagescaledivisor)*implanted_embryos, D, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //It'll get worse!
-				A.apply_damage(isxenohybrid(A) ? 1 : 3, CLONE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //REALLY ripping that womb
+				A.apply_damage(isxenohybrid(A) ? 1 : 3, CLONE, BODY_ZONE_PRECISE_GROIN, updating_health = TRUE) //REALLY ripping that broodsac
 	if(prob(chancebunch)) //Queen has a higher chance to lay in batches.
 		implant_embryo(A, victimhole, 2, source = X, override_limit = MAX_LARVA_PREGNANCIES*2)
 		to_chat(owner, span_danger("You lay multiple larva at once!"))
@@ -205,7 +205,7 @@
 	else
 		implant_embryo(A, victimhole, source = X, override_limit = MAX_LARVA_PREGNANCIES*2)
 	if(A.stat == DEAD)
-		owner.visible_message(span_danger("[X] causes [A]'s belly to blow up in a gorey mess!"), span_danger("We make [A]'s belly explode into a gorey mess!"), span_warning("You hear a gorey explosion."), 5, A)
+		owner.visible_message(span_danger("[X] causes [A]'s abdomen to blow up in a gorey mess!"), span_danger("We make [A]'s abdomen explode into a gorey mess!"), span_warning("You hear a gorey explosion."), 5, A)
 		for(var/obj/item/alien_embryo/implanted in A.contents)
 			new /obj/item/alien_embryo(A.loc)
 		for(var/mob/living/carbon/xenomorph/larva/implanted in A.contents)

@@ -421,9 +421,9 @@
 	icon_state = "tailmawwag"
 	uses_color_suffixes = FALSE
 
-/datum/sprite_accessory/lizard_tail/skyrat/tentacle
-	name = "Tentacle"
-	icon_state = "tentacle"
+/datum/sprite_accessory/lizard_tail/skyrat/tendril
+	name = "Tendril"
+	icon_state = "tendril"
 	uses_color_suffixes = FALSE
 
 /datum/sprite_accessory/lizard_tail/skyrat/teshari_default

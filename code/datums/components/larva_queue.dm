@@ -12,7 +12,7 @@
 
 /datum/component/larva_queue/Initialize()
 	. = ..()
-	if (QDELETED(parent)) // Client disconnect fuckery
+	if (QDELETED(parent)) // Client disconnect nonsense
 		return COMPONENT_INCOMPATIBLE
 
 	var/client/client = parent

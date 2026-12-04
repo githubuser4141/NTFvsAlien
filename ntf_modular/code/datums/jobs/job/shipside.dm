@@ -200,7 +200,7 @@
 		<b>You answer to the</b> Archercorp Corporate Office, the CEO.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have sex during meetings...? Reply if you’re called.
+		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have contact during meetings...? Reply if you’re called.
 	"}
 	skills_type = /datum/skills/operations_officer
 	display_order = JOB_DISPLAY_ORDER_CORPORATE_LIAISON
@@ -271,7 +271,7 @@ Archercorp generally takes a more isolationist approach to diplomacy and are gen
 		<b>You answer to the</b> Novamed Corporate Office, the CEO.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have sex during meetings...? Reply if you’re called.
+		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have contact during meetings...? Reply if you’re called.
 	"}
 	skills_type = /datum/skills/operations_officer
 	display_order = JOB_DISPLAY_ORDER_CORPORATE_LIAISON
@@ -341,7 +341,7 @@ Novamed tends to be cooperative with other corporations, especially mutually wit
 		<b>You answer to the</b> TRANSCo Corporate Office, the CEO.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have sex during meetings...? Reply if you’re called.
+		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have contact during meetings...? Reply if you’re called.
 	"}
 	skills_type = /datum/skills/operations_officer
 	display_order = JOB_DISPLAY_ORDER_CORPORATE_LIAISON
@@ -413,7 +413,7 @@ TRANSCo generally tend to be rather hands off with general matters unless they a
 		<b>You answer to the</b> Kurogane Corporate Office, the CEO.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have sex during meetings...? Reply if you’re called.
+		<b>Duty</b>: Create good relations and maintain corporation's image, do paperwork, have contact during meetings...? Reply if you’re called.
 	"}
 	skills_type = /datum/skills/operations_officer
 	display_order = JOB_DISPLAY_ORDER_CORPORATE_LIAISON
@@ -488,7 +488,7 @@ Your ranking allows you to know your corporation has vital backing from the crim
 		<b>You answer to the</b> Sons of Mars.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Try not to start not-world war 1, do paperwork, have sex during meetings...? Reply if you’re called.
+		<b>Duty</b>: Try not to start not-world war 1, do paperwork, have contact during meetings...? Reply if you’re called.
 	"}
 	skills_type = /datum/skills/operations_officer
 	display_order = JOB_DISPLAY_ORDER_CORPORATE_LIAISON
@@ -561,7 +561,7 @@ You honestly don't know what you are even here to negoitate, AS called terrorist
 		<b>You answer to the</b> Colonial Militia High Command.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Create good relations, ensure safety of survivors and your faction. do paperwork, have sex during meetings...? Reply if you’re called.
+		<b>Duty</b>: Create good relations, ensure safety of survivors and your faction. do paperwork, have contact during meetings...? Reply if you’re called.
 	"}
 	skills_type = /datum/skills/operations_officer
 	display_order = JOB_DISPLAY_ORDER_CORPORATE_LIAISON
@@ -633,7 +633,7 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 		<b>You answer to the</b> Cult of Evolution High Command.<br /><br />
 		<b>Unlock Requirement</b>: Starting Role<br /><br />
 		<b>Gamemode Availability</b>: Nuclear War<br /><br /><br />
-		<b>Duty</b>: Create good relations, ensure safety of xenomorphs and your cult. try to convert people and fail, have sex during meetings...? Reply if you’re called.
+		<b>Duty</b>: Create good relations, ensure safety of xenomorphs and your cult. try to convert people and fail, have contact during meetings...? Reply if you’re called.
 	"}
 	skills_type = /datum/skills/operations_officer
 	display_order = JOB_DISPLAY_ORDER_CORPORATE_LIAISON
@@ -676,7 +676,7 @@ Almost all of CM members were colonisers hired by the NTC before all of this hap
 You are expected to make sure the operations are functioning as intended with the interests of Cult and resolve external and internal issues.
 Your primary job is to build good relations, protect the interests of the cult and report critical events to Cult Leadership. Follow regular game rules unless told otherwise by your superiors.
 Use a fax machine to communicate with grand temple or to acquire new directives when in doubt. You may not receive anything back (especially if the game staff is absent or otherwise busy), and this is normal.
-Cult is formed out of people realizing the evolutionary superiority of xenomorphs or people brainwashed into thinking so or... not thinking at all, becoming breed stock. Various reasons but one cause...
+Cult is formed out of people realizing the evolutionary superiority of xenomorphs or people brainwashed into thinking so or... not thinking at all, becoming propagate stock. Various reasons but one cause...
 To serve the xenomorphs and join the ascended ones. (willingly or not, depends on the person.)"}
 
 /datum/outfit/job/civilian/liaison_clf

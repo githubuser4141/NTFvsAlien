@@ -171,7 +171,7 @@
 	return TRUE
 
 ///Flames recursively a straight path.
-/obj/item/weapon/gun/flamer/proc/recursive_flame_straight(iteration, list/turf/old_turfs, list/turf/path_to_target, range, current_target, walls_penetrated)
+/obj/item/weapon/gun/flamer/proc/recursive_flame_straight(iteration, list/turf/old_turfs, list/turf/path_to_target, range, current_target, walls_entered)
 	if(!rounds)
 		light_pilot(FALSE)
 		return
@@ -190,18 +190,18 @@
 	if(turf_to_check.density)
 		if(!(turf_to_check.allow_pass_flags & PASS_FIRE))
 			return
-		walls_penetrated -= 1
-	//how many resin walls we've penetrated check
-	if(walls_penetrated <= 0)
+		walls_entered -= 1
+	//how many resin walls we've entered check
+	if(walls_entered <= 0)
 		return
 	turfs_to_ignite[path_to_target[iteration]] = get_dir(turf_to_check, path_to_target[iteration])
 	if(!burn_list(turfs_to_ignite))
 		return
 	iteration++
-	addtimer(CALLBACK(src, PROC_REF(recursive_flame_straight), iteration, turfs_to_ignite, path_to_target, range, current_target, walls_penetrated), flame_spread_time)
+	addtimer(CALLBACK(src, PROC_REF(recursive_flame_straight), iteration, turfs_to_ignite, path_to_target, range, current_target, walls_entered), flame_spread_time)
 
 ///Flames recursively a cone.
-/obj/item/weapon/gun/flamer/proc/recursive_flame_cone(iteration, list/turf/turfs_to_ignite, dir_to_target, range, current_target, turf/flame_source, walls_penetrated_wide)
+/obj/item/weapon/gun/flamer/proc/recursive_flame_cone(iteration, list/turf/turfs_to_ignite, dir_to_target, range, current_target, turf/flame_source, walls_entered_wide)
 	if(!rounds)
 		light_pilot(FALSE)
 		return
@@ -216,19 +216,19 @@
 			if(turf.density)
 				if(!(turf.allow_pass_flags & PASS_FIRE))
 					break
-				walls_penetrated_wide -= 1
+				walls_entered_wide -= 1
 			//Checks if there is a resin door on the turf
 			var/obj/structure/mineral_door/resin/door_to_check = locate() in turf
 			if(!isnull(door_to_check))
-				walls_penetrated_wide -= 1
+				walls_entered_wide -= 1
 			//Check to ensure that we dont burn more walls than specified
-			if(walls_penetrated_wide <= 0)
+			if(walls_entered_wide <= 0)
 				break
 			turfs_by_iteration[turf] = get_dir(src, turf)
 
 	burn_list(turfs_by_iteration)
 	iteration++
-	addtimer(CALLBACK(src, PROC_REF(recursive_flame_cone), iteration, turfs_to_ignite, dir_to_target, range, current_target, flame_source, walls_penetrated_wide), flame_spread_time)
+	addtimer(CALLBACK(src, PROC_REF(recursive_flame_cone), iteration, turfs_to_ignite, dir_to_target, range, current_target, flame_source, walls_entered_wide), flame_spread_time)
 
 ///Checks and lights the turfs in turfs_to_burn
 /obj/item/weapon/gun/flamer/proc/burn_list(list/turf/turfs_to_burn)

@@ -87,7 +87,7 @@
 /datum/component/fov_handler/proc/remove_mask()
 	var/mob/parent_mob = parent
 	var/client/parent_client = parent_mob.client
-	// Prevents stupid ass hard deletes
+	// Prevents stupid posterior hard deletes
 	parent_mob.hud_used.always_visible_inventory -= blocker_mask
 	if(!parent_client) //Love client volatility!!
 		return

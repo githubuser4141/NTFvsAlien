@@ -67,7 +67,7 @@
 
 /obj/item/spy_bug/proc/update_view()//this doesn't do anything too crazy, just updates the vis_contents of its screen obj
 	cam_screen.vis_contents.Cut()
-	for(var/turf/visible_turf in view(1,get_turf(src)))//fuck you usr
+	for(var/turf/visible_turf in view(1,get_turf(src)))//press you usr
 		cam_screen.vis_contents += visible_turf
 
 //it needs to be linked, hence a kit.

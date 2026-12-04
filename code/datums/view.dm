@@ -14,7 +14,7 @@
 	/// Stored here so other parts of the code have a non blocking way of getting a user's functional zoom
 	var/zoom = 0
 	/// If the view is currently being suppressed by some other "monitor"
-	/// For when you want to own the client's eye without fucking with their viewport
+	/// For when you want to own the client's eye without pressing with their viewport
 	/// Doesn't make sense for a binocoler to effect your view in a camera console
 	var/supress_changes = FALSE
 	/// The client that owns this view packet

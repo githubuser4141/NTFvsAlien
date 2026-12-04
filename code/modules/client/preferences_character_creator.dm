@@ -30,8 +30,8 @@
 			return GLOB.synth_antennas_list
 		if("fluff")
 			return GLOB.fluffs_list
-		if("taur_body")
-			return GLOB.taur_bodies_list
+		if("centaur_body")
+			return GLOB.centaur_bodies_list
 		if("xenodorsal")
 			return GLOB.xenodorsals_list
 		if("xenohead")
@@ -58,8 +58,8 @@
 			return list("label" = "Synth antenna", "group" = "head_parts", "pref" = "synth_antenna", "values" = character_creator_name_options(GLOB.synth_antennas_list), "fallback" = "None", "colors" = 3)
 		if("fluff")
 			return list("label" = "Fluff", "group" = "head_parts", "pref" = "fluff", "values" = character_creator_name_options(GLOB.fluffs_list), "fallback" = "None", "colors" = 3)
-		if("taur_body")
-			return list("label" = "Taur body", "group" = "body_frame", "pref" = "taur_body", "values" = character_creator_name_options(GLOB.taur_bodies_list), "fallback" = "None", "colors" = 3)
+		if("centaur_body")
+			return list("label" = "Centaur body", "group" = "body_frame", "pref" = "centaur_body", "values" = character_creator_name_options(GLOB.centaur_bodies_list), "fallback" = "None", "colors" = 3)
 		if("xenodorsal")
 			return list("label" = "Xeno dorsal", "group" = "back_tail", "pref" = "xenodorsal", "values" = character_creator_name_options(GLOB.xenodorsals_list), "fallback" = "None", "colors" = 1)
 		if("xenohead")
@@ -67,15 +67,15 @@
 	return null
 
 /datum/preferences/proc/character_creator_part_ids()
-	return list("digitigrade_legs", "moth_wings", "taur_body", "xenodorsal", "xenohead", "tail", "snout", "ears", "horns", "synth_antenna", "wings", "fluff")
+	return list("digitigrade_legs", "moth_wings", "centaur_body", "xenodorsal", "xenohead", "tail", "snout", "ears", "horns", "synth_antenna", "wings", "fluff")
 
 /datum/preferences/proc/normalize_character_creator_parts(changed_field)
 	if(changed_field == "digitigrade_legs" && digitigrade_legs && digitigrade_legs != "Normal")
-		taur_body = initial(taur_body)
-	else if(changed_field == "taur_body" && taur_body && taur_body != "None")
+		centaur_body = initial(centaur_body)
+	else if(changed_field == "centaur_body" && centaur_body && centaur_body != "None")
 		tail = initial(tail)
 		digitigrade_legs = initial(digitigrade_legs)
-	else if(taur_body && taur_body != "None")
+	else if(centaur_body && centaur_body != "None")
 		tail = initial(tail)
 		digitigrade_legs = initial(digitigrade_legs)
 
@@ -119,127 +119,127 @@
 		sanitized[index] = !!emissive_list[index]
 	return sanitized
 
-/datum/preferences/proc/character_creator_genital_color_count(id)
+/datum/preferences/proc/character_creator_bodyplan_color_count(id)
 	switch(id)
-		if("genitalia_boobs")
+		if("bodyplan_mammaries")
 			return 2
-		if("genitalia_ass")
+		if("bodyplan_posterior")
 			return 1
-		if("genitalia_cock")
+		if("bodyplan_protrusion")
 			return 2
-		if("genitalia_vagina")
+		if("bodyplan_canal")
 			return 1
-		if("genitalia_belly")
+		if("bodyplan_abdomen")
 			return 1
-		if("genitalia_testicles")
+		if("bodyplan_gonads")
 			return 2
 	return 0
 
-/datum/preferences/proc/character_creator_genital_color_var(id, color_index)
+/datum/preferences/proc/character_creator_bodyplan_color_var(id, color_index)
 	switch(id)
-		if("genitalia_boobs")
-			return color_index == 2 ? "genitalia_boobs_color_secondary" : "genitalia_boobs_color"
-		if("genitalia_ass")
-			return "genitalia_ass_color"
-		if("genitalia_cock")
-			return color_index == 2 ? "genitalia_cock_color_secondary" : "genitalia_cock_color"
-		if("genitalia_vagina")
-			return "genitalia_vagina_color"
-		if("genitalia_belly")
-			return "genitalia_belly_color"
-		if("genitalia_testicles")
-			return color_index == 2 ? "genitalia_testicles_color_secondary" : "genitalia_testicles_color"
+		if("bodyplan_mammaries")
+			return color_index == 2 ? "bodyplan_mammaries_color_secondary" : "bodyplan_mammaries_color"
+		if("bodyplan_posterior")
+			return "bodyplan_posterior_color"
+		if("bodyplan_protrusion")
+			return color_index == 2 ? "bodyplan_protrusion_color_secondary" : "bodyplan_protrusion_color"
+		if("bodyplan_canal")
+			return "bodyplan_canal_color"
+		if("bodyplan_abdomen")
+			return "bodyplan_abdomen_color"
+		if("bodyplan_gonads")
+			return color_index == 2 ? "bodyplan_gonads_color_secondary" : "bodyplan_gonads_color"
 	return null
 
-/datum/preferences/proc/character_creator_genital_emissive_var(id)
+/datum/preferences/proc/character_creator_bodyplan_emissive_var(id)
 	return "[id]_emissive"
 
-/datum/preferences/proc/character_creator_genital_color_action(id, color_index)
-	return character_creator_genital_color_var(id, color_index)
+/datum/preferences/proc/character_creator_bodyplan_color_action(id, color_index)
+	return character_creator_bodyplan_color_var(id, color_index)
 
-/datum/preferences/proc/character_creator_genital_color_label(id, color_index)
-	var/list/genital_names = list(
-		"genitalia_ass" = "Butt",
-		"genitalia_boobs" = "Breast",
-		"genitalia_cock" = "Penis",
-		"genitalia_vagina" = "Vagina",
-		"genitalia_belly" = "Belly",
-		"genitalia_testicles" = "Testicle",
+/datum/preferences/proc/character_creator_bodyplan_color_label(id, color_index)
+	var/list/bodyplan_names = list(
+		"bodyplan_posterior" = "Posterior",
+		"bodyplan_mammaries" = "Mammary",
+		"bodyplan_protrusion" = "Protrusion",
+		"bodyplan_canal" = "Canal",
+		"bodyplan_abdomen" = "Abdomen",
+		"bodyplan_gonads" = "Gonad",
 	)
-	var/genital_name = genital_names[id] || "Feature"
-	return color_index == 2 ? "[genital_name] Color 2" : "[genital_name] Color"
+	var/bodyplan_name = bodyplan_names[id] || "Feature"
+	return color_index == 2 ? "[bodyplan_name] Color 2" : "[bodyplan_name] Color"
 
-/datum/preferences/proc/character_creator_breast_sizes()
+/datum/preferences/proc/character_creator_mammary_sizes()
 	return list("Flat", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T")
 
-/datum/preferences/proc/character_creator_breast_size_label(size_number)
-	var/list/sizes = character_creator_breast_sizes()
-	var/size_index = sanitize_integer(size_number, 0, length(sizes) - 1, initial(genitalia_boobs_size)) + 1
+/datum/preferences/proc/character_creator_mammary_size_label(size_number)
+	var/list/sizes = character_creator_mammary_sizes()
+	var/size_index = sanitize_integer(size_number, 0, length(sizes) - 1, initial(bodyplan_mammaries_size)) + 1
 	return sizes[size_index] || "C"
 
-/datum/preferences/proc/character_creator_breast_size_number(size_label)
-	var/list/sizes = character_creator_breast_sizes()
+/datum/preferences/proc/character_creator_mammary_size_number(size_label)
+	var/list/sizes = character_creator_mammary_sizes()
 	var/size_index = sizes.Find(size_label)
 	if(!size_index)
-		return initial(genitalia_boobs_size)
+		return initial(bodyplan_mammaries_size)
 	return size_index - 1
 
-/datum/preferences/proc/character_creator_genital_options(id)
+/datum/preferences/proc/character_creator_bodyplan_options(id)
 	switch(id)
-		if("genitalia_boobs")
+		if("bodyplan_mammaries")
 			return list(
 				"None" = null,
 				"Pair" = "pair",
 				"Quad" = "quad",
-				"Sextuple" = "sextuple",
+				"Sixfold" = "sixfold",
 			)
-		if("genitalia_ass")
+		if("bodyplan_posterior")
 			return list(
 				"None" = null,
 				"Pair" = "pair",
 			)
-		if("genitalia_cock")
+		if("bodyplan_protrusion")
 			return list(
 				"Default" = null,
 				"Human" = "human",
-				"Knotted" = "knotted",
+				"Ridged" = "locked",
 				"Flared" = "flared",
-				"Barbed Knot" = "barbknot",
+				"Barbed Ridge" = "barbedlock",
 				"Tapered" = "tapered",
-				"Tentacle" = "tentacle",
-				"Hemi" = "hemi",
-				"Knotted Hemi" = "hemiknot",
-				"Nondescript" = "nondescript",
+				"Tendril" = "tendril",
+				"Short Taper" = "hemi",
+				"Ridged Taper" = "hemilock",
+				"Plain" = "plain",
 			)
-		if("genitalia_cock_storage")
-			if(!cock_style_supports_storage(genitalia_cock))
+		if("bodyplan_protrusion_storage")
+			if(!protrusion_style_supports_storage(bodyplan_protrusion))
 				return list()
-			return GLOB.possible_cock_storage
-		if("genitalia_testicles")
+			return GLOB.possible_protrusion_storage
+		if("bodyplan_gonads")
 			return list(
 				"None" = null,
 				"Pair" = "pair",
 				"Internal" = "internal",
-				"Sheathed Pair" = "sheath",
+				"Covered Pair" = "sheath",
 			)
-		if("genitalia_vagina")
+		if("bodyplan_canal")
 			return list(
 				"Default" = null,
 				"Human" = "human",
-				"Gaping" = "gaping",
-				"Tentacle" = "tentacle",
-				"Dentata" = "dentata",
+				"Open" = "open",
+				"Tendril" = "tendril",
+				"Toothed" = "toothed",
 				"Hairy" = "hairy",
-				"Extra Hairy" = "extrahairy",
-				"Furred" = "furred",
+				"Extra Fluffy" = "extrafluffy",
+				"Fluffy" = "fluffy",
 				"Spade" = "spade",
-				"Cloaca" = "cloaca",
-				"Taur" = "taur",
+				"Vent" = "cloacalvent",
+				"Centaur" = "centaur",
 			)
-		if("genitalia_belly")
+		if("bodyplan_abdomen")
 			return list(
 				"None" = null,
-				"Belly" = "pair",
+				"Abdomen" = "pair",
 			)
 	return list()
 
@@ -247,7 +247,7 @@
 ///
 /// BYOND serializes nested lists differently across older TGUI paths, so the
 /// modern creator island intentionally avoids nested row objects for discovery.
-/// `character_creator_genital_row_ids` lists the row ids, and each row stores
+/// `character_creator_bodyplan_row_ids` lists the row ids, and each row stores
 /// its data under `character_creator_<id>_*`.
 /datum/preferences/proc/add_character_creator_flat_row(list/data, list/row_ids, id, label, values, names, selected_value, fallback = "None", size_id = null, size_value = null, size_kind = null, size_min = null, size_max = null, group = null)
 	if(!islist(values))
@@ -279,31 +279,31 @@
 		data["character_creator_[id]_size_min"] = size_min
 		data["character_creator_[id]_size_max"] = size_max
 
-/datum/preferences/proc/write_character_creator_genital_data(list/data)
+/datum/preferences/proc/write_character_creator_bodyplan_data(list/data)
 	var/list/row_ids = list()
-	data["character_creator_genital_row_ids"] = row_ids
-	data["character_creator_genital_row_count"] = 0
+	data["character_creator_bodyplan_row_ids"] = row_ids
+	data["character_creator_bodyplan_row_count"] = 0
 
-	add_character_creator_flat_row(data, row_ids, "genitalia_boobs", "Breasts", character_creator_genital_options("genitalia_boobs"), null, genitalia_boobs, "None", "genitalia_boobs_size", character_creator_breast_size_label(genitalia_boobs_size), "breast", null, null, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_ass", "Butt", character_creator_genital_options("genitalia_ass"), null, genitalia_ass, "None", "genitalia_ass_size", genitalia_ass_size || initial(genitalia_ass_size), "number", 1, 8, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_cock", "Penis", character_creator_genital_options("genitalia_cock"), null, genitalia_cock, "Default", "genitalia_cock_size", genitalia_cock_size || initial(genitalia_cock_size), "penis_range", null, null, "soft_anatomy")
-	if(cock_style_supports_storage(genitalia_cock))
-		add_character_creator_flat_row(data, row_ids, "genitalia_cock_storage", "Penis Sheath", character_creator_genital_options("genitalia_cock_storage"), null, genitalia_cock_storage, "None", group = "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_testicles", "Testicles", character_creator_genital_options("genitalia_testicles"), null, genitalia_testicles, "None", "genitalia_testicles_size", genitalia_testicles_size || initial(genitalia_testicles_size), "number", 0, 8, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_vagina", "Vagina", character_creator_genital_options("genitalia_vagina"), null, genitalia_vagina, "Default", null, null, null, null, null, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_belly", "Belly", character_creator_genital_options("genitalia_belly"), null, genitalia_belly, "None", "genitalia_belly_size", genitalia_belly_size || initial(genitalia_belly_size), "number", 0, 10, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "bodyplan_mammaries", "Mammaries", character_creator_bodyplan_options("bodyplan_mammaries"), null, bodyplan_mammaries, "None", "bodyplan_mammaries_size", character_creator_mammary_size_label(bodyplan_mammaries_size), "mammary", null, null, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "bodyplan_posterior", "Posterior", character_creator_bodyplan_options("bodyplan_posterior"), null, bodyplan_posterior, "None", "bodyplan_posterior_size", bodyplan_posterior_size || initial(bodyplan_posterior_size), "number", 1, 8, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "bodyplan_protrusion", "Protrusion", character_creator_bodyplan_options("bodyplan_protrusion"), null, bodyplan_protrusion, "Default", "bodyplan_protrusion_size", bodyplan_protrusion_size || initial(bodyplan_protrusion_size), "protrusion_range", null, null, "soft_anatomy")
+	if(protrusion_style_supports_storage(bodyplan_protrusion))
+		add_character_creator_flat_row(data, row_ids, "bodyplan_protrusion_storage", "Protrusion Cover", character_creator_bodyplan_options("bodyplan_protrusion_storage"), null, bodyplan_protrusion_storage, "None", group = "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "bodyplan_gonads", "Gonads", character_creator_bodyplan_options("bodyplan_gonads"), null, bodyplan_gonads, "None", "bodyplan_gonads_size", bodyplan_gonads_size || initial(bodyplan_gonads_size), "number", 0, 8, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "bodyplan_canal", "Canal", character_creator_bodyplan_options("bodyplan_canal"), null, bodyplan_canal, "Default", null, null, null, null, null, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "bodyplan_abdomen", "Abdomen", character_creator_bodyplan_options("bodyplan_abdomen"), null, bodyplan_abdomen, "None", "bodyplan_abdomen_size", bodyplan_abdomen_size || initial(bodyplan_abdomen_size), "number", 0, 10, "soft_anatomy")
 	for(var/id in row_ids)
-		var/color_count = character_creator_genital_color_count(id)
+		var/color_count = character_creator_bodyplan_color_count(id)
 		data["character_creator_[id]_color_count"] = color_count
 		for(var/color_index in 1 to color_count)
-			var/color_var = character_creator_genital_color_var(id, color_index)
+			var/color_var = character_creator_bodyplan_color_var(id, color_index)
 			data["character_creator_[id]_color_[color_index]"] = vars[color_var]
-			data["character_creator_[id]_color_action_[color_index]"] = character_creator_genital_color_action(id, color_index)
-			var/list/emissive_list = vars[character_creator_genital_emissive_var(id)]
+			data["character_creator_[id]_color_action_[color_index]"] = character_creator_bodyplan_color_action(id, color_index)
+			var/list/emissive_list = vars[character_creator_bodyplan_emissive_var(id)]
 			data["character_creator_[id]_emissive_[color_index]"] = allow_emissives && islist(emissive_list) && emissive_list[color_index]
 			data["character_creator_[id]_emissive_action_[color_index]"] = "toggle_character_creator_emissive"
-	data["character_creator_genital_row_ids"] = row_ids
-	data["character_creator_genital_row_count"] = length(row_ids)
+	data["character_creator_bodyplan_row_ids"] = row_ids
+	data["character_creator_bodyplan_row_count"] = length(row_ids)
 
 /datum/preferences/proc/write_character_creator_part_data(list/data)
 	var/list/row_ids = list()
@@ -388,7 +388,7 @@
 	data["character_creator_marking_zone_ids"] = zone_ids
 
 /datum/preferences/proc/write_character_creator_accessory_data(list/data)
-	write_character_creator_genital_data(data)
+	write_character_creator_bodyplan_data(data)
 	write_character_creator_part_data(data)
 	write_character_creator_marking_data(data)
 
@@ -413,7 +413,7 @@
 	return list(
 		"Job" = "job",
 		"Naked" = "naked",
-		"Naked - Aroused" = "naked_aroused",
+		"Naked - Excited" = "naked_excited",
 	)
 
 /datum/preferences/proc/character_creator_preview_mode_label()
@@ -437,12 +437,12 @@
 
 /datum/preferences/proc/apply_character_creator_preview_mode(mob/living/carbon/human/dummy/mannequin)
 	switch(preference_preview_mode)
-		if("naked_aroused")
-			mannequin.cock_state = COCK_STATE_ERECT
+		if("naked_excited")
+			mannequin.protrusion_state = PROTRUSION_STATE_ERECT
 		if("naked")
-			mannequin.cock_state = mannequin.cock_storage ? COCK_STATE_STORED : COCK_STATE_FLACCID
+			mannequin.protrusion_state = mannequin.protrusion_storage ? PROTRUSION_STATE_STORED : PROTRUSION_STATE_FLACCID
 		else
-			mannequin.cock_state = mannequin.cock_storage ? COCK_STATE_STORED : COCK_STATE_FLACCID
+			mannequin.protrusion_state = mannequin.protrusion_storage ? PROTRUSION_STATE_STORED : PROTRUSION_STATE_FLACCID
 
 /datum/preferences/proc/render_character_creator_preview_body(mob/living/carbon/human/dummy/mannequin)
 	var/datum/job/previewJob
@@ -461,7 +461,7 @@
 		mannequin.job = previewJob
 		previewJob.equip_dummy(mannequin, preference_source = parent)
 
-	mannequin.update_genitals()
+	mannequin.update_bodyplan()
 	return mannequin
 
 /datum/preferences/proc/is_synthetic_species()
@@ -522,22 +522,22 @@
 	return old_species?.flesh_color && body_color == old_species.flesh_color
 
 /datum/preferences/proc/handle_character_creator_accessory_action(action, mob/user, list/params = list())
-	var/list/genital_actions = list(
-		"genitalia_ass" = list("label" = "Butt", "pref" = "genitalia_ass"),
-		"genitalia_boobs" = list("label" = "Breasts", "pref" = "genitalia_boobs"),
-		"genitalia_cock" = list("label" = "Penis", "pref" = "genitalia_cock"),
-		"genitalia_cock_storage" = list("label" = "Penis Sheath", "pref" = "genitalia_cock_storage"),
-		"genitalia_vagina" = list("label" = "Vagina", "pref" = "genitalia_vagina"),
-		"genitalia_belly" = list("label" = "Belly", "pref" = "genitalia_belly"),
-		"genitalia_testicles" = list("label" = "Testicles", "pref" = "genitalia_testicles"),
+	var/list/bodyplan_actions = list(
+		"bodyplan_posterior" = list("label" = "Posterior", "pref" = "bodyplan_posterior"),
+		"bodyplan_mammaries" = list("label" = "Mammaries", "pref" = "bodyplan_mammaries"),
+		"bodyplan_protrusion" = list("label" = "Protrusion", "pref" = "bodyplan_protrusion"),
+		"bodyplan_protrusion_storage" = list("label" = "Protrusion Cover", "pref" = "bodyplan_protrusion_storage"),
+		"bodyplan_canal" = list("label" = "Canal", "pref" = "bodyplan_canal"),
+		"bodyplan_abdomen" = list("label" = "Abdomen", "pref" = "bodyplan_abdomen"),
+		"bodyplan_gonads" = list("label" = "Gonads", "pref" = "bodyplan_gonads"),
 	)
 	if(action == "set_character_creator_value")
 		var/field = params["field"]
 		var/chosen_value = params["value"]
-		if(!(field in genital_actions))
+		if(!(field in bodyplan_actions))
 			return FALSE
-		var/list/genital_data = genital_actions[field]
-		var/list/values = character_creator_genital_options(field)
+		var/list/bodyplan_data = bodyplan_actions[field]
+		var/list/values = character_creator_bodyplan_options(field)
 		if(chosen_value == "")
 			chosen_value = null
 		var/found_value = FALSE
@@ -547,11 +547,11 @@
 				break
 		if(!found_value)
 			return TRUE
-		vars[genital_data["pref"]] = chosen_value
-		if(field == "genitalia_cock" && !cock_style_supports_storage(genitalia_cock))
-			genitalia_cock_storage = initial(genitalia_cock_storage)
-		if(field in list("genitalia_cock_storage", "genitalia_vagina"))
-			normalize_cock_storage_state()
+		vars[bodyplan_data["pref"]] = chosen_value
+		if(field == "bodyplan_protrusion" && !protrusion_style_supports_storage(bodyplan_protrusion))
+			bodyplan_protrusion_storage = initial(bodyplan_protrusion_storage)
+		if(field in list("bodyplan_protrusion_storage", "bodyplan_canal"))
+			normalize_protrusion_storage_state()
 		queue_preview_icon_update()
 		return TRUE
 
@@ -578,8 +578,8 @@
 		var/field = params["field"]
 		var/color_index = sanitize_integer(params["color_index"], 1, 3, 1)
 		var/emissive_var
-		if(field in genital_actions)
-			emissive_var = character_creator_genital_emissive_var(field)
+		if(field in bodyplan_actions)
+			emissive_var = character_creator_bodyplan_emissive_var(field)
 		else if(character_creator_part_definition(field))
 			emissive_var = character_creator_emissive_var(field)
 		if(!emissive_var)
@@ -696,21 +696,21 @@
 			queue_preview_icon_update()
 			return TRUE
 
-	if(action in genital_actions)
-		var/list/genital_data = genital_actions[action]
-		var/list/values = character_creator_genital_options(action)
+	if(action in bodyplan_actions)
+		var/list/bodyplan_data = bodyplan_actions[action]
+		var/list/values = character_creator_bodyplan_options(action)
 		var/choice = params["newValue"]
 		if(choice && !(choice in values))
 			return TRUE
 		if(!choice)
-			choice = tgui_input_list(user, "Choose your [lowertext(genital_data["label"])].", genital_data["label"], values)
+			choice = tgui_input_list(user, "Choose your [lowertext(bodyplan_data["label"])].", bodyplan_data["label"], values)
 		if(!choice)
 			return TRUE
-		vars[genital_data["pref"]] = values[choice]
-		if(action == "genitalia_cock" && !cock_style_supports_storage(genitalia_cock))
-			genitalia_cock_storage = initial(genitalia_cock_storage)
-		if(action in list("genitalia_cock_storage", "genitalia_vagina"))
-			normalize_cock_storage_state()
+		vars[bodyplan_data["pref"]] = values[choice]
+		if(action == "bodyplan_protrusion" && !protrusion_style_supports_storage(bodyplan_protrusion))
+			bodyplan_protrusion_storage = initial(bodyplan_protrusion_storage)
+		if(action in list("bodyplan_protrusion_storage", "bodyplan_canal"))
+			normalize_protrusion_storage_state()
 		queue_preview_icon_update()
 		return TRUE
 
@@ -718,9 +718,9 @@
 		if("sync_character_creator_colors_to_body")
 			var/field = params["field"]
 			var/body_color_to_copy = sanitize_hexcolor(body_color, 6, TRUE, initial(body_color))
-			if(field in genital_actions)
-				for(var/color_index in 1 to character_creator_genital_color_count(field))
-					var/color_var = character_creator_genital_color_var(field, color_index)
+			if(field in bodyplan_actions)
+				for(var/color_index in 1 to character_creator_bodyplan_color_count(field))
+					var/color_var = character_creator_bodyplan_color_var(field, color_index)
 					if(color_var)
 						vars[color_var] = body_color_to_copy
 				queue_preview_icon_update()
@@ -734,43 +734,43 @@
 						vars[color_var] = body_color_to_copy
 				queue_preview_icon_update()
 				return TRUE
-		if("genitalia_ass_size")
-			genitalia_ass_size = sanitize_integer(params["newValue"], 1, 8, initial(genitalia_ass_size))
+		if("bodyplan_posterior_size")
+			bodyplan_posterior_size = sanitize_integer(params["newValue"], 1, 8, initial(bodyplan_posterior_size))
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_boobs_size")
+		if("bodyplan_mammaries_size")
 			var/choice = params["newValue"]
 			if(!choice)
-				choice = tgui_input_list(user, "Choose your breast size.", "Breast Size", character_creator_breast_sizes())
+				choice = tgui_input_list(user, "Choose your mammary size.", "Mammary Size", character_creator_mammary_sizes())
 			if(!choice)
 				return TRUE
-			if(!(choice in character_creator_breast_sizes()))
+			if(!(choice in character_creator_mammary_sizes()))
 				return TRUE
-			genitalia_boobs_size = character_creator_breast_size_number(choice)
+			bodyplan_mammaries_size = character_creator_mammary_size_number(choice)
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_cock_size")
-			genitalia_cock_size = sanitize_integer(params["newValue"], 1, 7, initial(genitalia_cock_size))
+		if("bodyplan_protrusion_size")
+			bodyplan_protrusion_size = sanitize_integer(params["newValue"], 1, 7, initial(bodyplan_protrusion_size))
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_belly_size")
-			genitalia_belly_size = sanitize_integer(params["newValue"], 0, 10, initial(genitalia_belly_size))
+		if("bodyplan_abdomen_size")
+			bodyplan_abdomen_size = sanitize_integer(params["newValue"], 0, 10, initial(bodyplan_abdomen_size))
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_testicles_size")
-			genitalia_testicles_size = sanitize_integer(params["newValue"], 0, 8, initial(genitalia_testicles_size))
+		if("bodyplan_gonads_size")
+			bodyplan_gonads_size = sanitize_integer(params["newValue"], 0, 8, initial(bodyplan_gonads_size))
 			queue_preview_icon_update()
 			return TRUE
 
-	for(var/genital_id in genital_actions)
-		var/color_count = character_creator_genital_color_count(genital_id)
+	for(var/bodyplan_id in bodyplan_actions)
+		var/color_count = character_creator_bodyplan_color_count(bodyplan_id)
 		for(var/color_index in 1 to color_count)
-			var/color_action = character_creator_genital_color_action(genital_id, color_index)
+			var/color_action = character_creator_bodyplan_color_action(bodyplan_id, color_index)
 			if(action != color_action)
 				continue
 
-			var/color_var = character_creator_genital_color_var(genital_id, color_index)
-			var/new_color = input_preference_color(user, "Choose your [lowertext(character_creator_genital_color_label(genital_id, color_index))]:", character_creator_genital_color_label(genital_id, color_index), vars[color_var])
+			var/color_var = character_creator_bodyplan_color_var(bodyplan_id, color_index)
+			var/new_color = input_preference_color(user, "Choose your [lowertext(character_creator_bodyplan_color_label(bodyplan_id, color_index))]:", character_creator_bodyplan_color_label(bodyplan_id, color_index), vars[color_var])
 			if(!new_color)
 				return TRUE
 			vars[color_var] = new_color

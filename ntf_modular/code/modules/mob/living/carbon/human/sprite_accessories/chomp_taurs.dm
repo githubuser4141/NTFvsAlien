@@ -1,14 +1,14 @@
-/datum/sprite_accessory/taur/chomp_teshari
+/datum/sprite_accessory/centaur/chomp_teshari
 	name = "Teshari (CHOMP)"
-	icon = 'ntf_modular/icons/mob/sprite_accessories/chomp_teshari_taur.dmi'
+	icon = 'ntf_modular/icons/mob/sprite_accessories/chomp_teshari_centaur.dmi'
 	icon_state = "chomp_teshari"
 	color_src = ACCESSORY_COLOR_TAIL
 	color_count = 2
 	render_layers = list(BODY_OVERLAY_LAYER_ADJ)
 
-/datum/sprite_accessory/taur/chomp_teshari/alt
+/datum/sprite_accessory/centaur/chomp_teshari/alt
 	name = "Teshari Alt (CHOMP)"
-	icon = 'ntf_modular/icons/mob/sprite_accessories/chomp_teshari_taur_alt.dmi'
+	icon = 'ntf_modular/icons/mob/sprite_accessories/chomp_teshari_centaur_alt.dmi'
 	icon_state = "chomp_teshari_alt"
 	color_src = ACCESSORY_COLOR_TAIL
 	color_count = 2

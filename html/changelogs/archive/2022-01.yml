@@ -67,8 +67,8 @@
   RipGrayson:
   - imageadd: Added some new sprites for newscasters.
   Vondiech:
-  - expansion: 19 more lines for the roomba to pick from when sucking up items.
-  - balance: The roomba saying a sentence after sucking something up has went from
+  - expansion: 19 more lines for the roomba to pick from when drawing up items.
+  - balance: The roomba saying a sentence after drawing something up has went from
       2 percent to 10 percent.
   - bugfix: Hive Message now checks and filters ascii.
 2022-01-07:
@@ -241,7 +241,7 @@
   - bugfix: Nanotrasen now send you the updated leaflet with your factory pack - now
       with 73% less spelling errors!
   Waselon:
-  - balance: railgun projectiles now penetrate stuff
+  - balance: railgun projectiles now enter stuff
   - code_imp: added support for piercing projectiles
   novaepee:
   - bugfix: Cowboy's reinforced leather jacket has suit slot now

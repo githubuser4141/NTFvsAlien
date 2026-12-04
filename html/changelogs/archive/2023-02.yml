@@ -240,7 +240,7 @@
   - bugfix: fixed mosin scope not appearing on gun
   - bugfix: fixed mosin scope not appearing on hand
   Xander3359:
-  - imageadd: Packet sprites suck less.
+  - imageadd: Packet sprites draw less.
 2023-02-18:
   Lumipharon:
   - bugfix: fixed various minor gun and status bugs

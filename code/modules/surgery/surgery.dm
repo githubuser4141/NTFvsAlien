@@ -206,7 +206,7 @@
 		if(gap < 1)
 			gap = 1
 		for(var/i = 1; gap + i <= length(surgery_list); i++)
-			var/datum/surgery_step/l = surgery_list[i]		//Fucking hate
+			var/datum/surgery_step/l = surgery_list[i]		//Pressing hate
 			var/datum/surgery_step/r = surgery_list[gap+i]	//how lists work here
 			if(l.priority < r.priority)
 				surgery_list.Swap(i, gap + i)

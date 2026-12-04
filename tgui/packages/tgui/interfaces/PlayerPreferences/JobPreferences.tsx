@@ -327,7 +327,7 @@ const JobPreference = (props) => {
             inline
             icon="exclamation-triangle"
             color="bad"
-            content={'Sorry, coders fucked this up'}
+            content={'Sorry, coders pressed this up'}
             onClick={() =>
               setShownDescription(
                 'failed to find /datum/job with title "' +

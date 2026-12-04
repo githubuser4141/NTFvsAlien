@@ -43,7 +43,7 @@
 /obj/item/ammo_magazine/pistol/ntunity
 	name = "\improper NT105 'Unity' Foxfire cylinder (.357)"
 	desc = "CC/104 cylinder loaded with custom .357 armor-piercing incendiary rounds."
-	icon = 'ntf_modular/icons/obj/items/ammo/pistol.dmi' //same icon as parent so using that mag wont fuck the color illusion
+	icon = 'ntf_modular/icons/obj/items/ammo/pistol.dmi' //same icon as parent so using that mag wont press the color illusion
 	default_ammo = /datum/ammo/bullet/revolver/heavy/foxfire
 	max_rounds = 6
 	caliber = CALIBER_357
@@ -113,8 +113,8 @@
 	icon_state = "g22"
 	worn_icon_state = "g22"
 	fire_animation = null //it doesnt cycle itself.
-	cock_animation = "g22_fire"
-	cock_delay = 0.7 SECONDS
+	protrusion_animation = "g22_fire"
+	protrusion_delay = 0.7 SECONDS
 	caliber = CALIBER_9X19_TRANQUILIZER //codex
 	max_shells = 13
 	default_ammo_type = /obj/item/ammo_magazine/pistol/g22tranq
@@ -140,9 +140,9 @@
 	)
 	reciever_flags = AMMO_RECIEVER_MAGAZINES|AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS
 	cocked_message = "You rack the pistol"
-	cock_locked_message = "The pistol is loaded! Fire it first!"
+	protrusion_locked_message = "The pistol is loaded! Fire it first!"
 	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_IS_ATTACHMENT
-	fire_delay = 0.7 SECONDS //manual cock anyway, meant to be able to not get obliterated up close too badly, unlike moonbeam.
+	fire_delay = 0.7 SECONDS //manual protrusion anyway, meant to be able to not get obliterated up close too badly, unlike moonbeam.
 	accuracy_mult = 1.8
 	accuracy_mult_unwielded = 1.5
 	burst_amount = 1

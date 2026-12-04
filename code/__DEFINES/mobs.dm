@@ -5,17 +5,17 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 ///Comment out if you don't want VOX to be enabled and have players download the voice sounds.
 #define AI_VOX
 
-#define COCK_STORAGE_SHEATH "sheath"
-#define COCK_STORAGE_SLIT "slit"
-#define COCK_STATE_STORED "stored"
-#define COCK_STATE_FLACCID "flaccid"
-#define COCK_STATE_PARTIAL "partial"
-#define COCK_STATE_ERECT "erect"
+#define PROTRUSION_STORAGE_COVER "sheath"
+#define PROTRUSION_STORAGE_SLIT "slit"
+#define PROTRUSION_STATE_STORED "stored"
+#define PROTRUSION_STATE_FLACCID "flaccid"
+#define PROTRUSION_STATE_PARTIAL "partial"
+#define PROTRUSION_STATE_ERECT "erect"
 
-#define TAUR_CLOTHING_SNAKE "snake"
-#define TAUR_CLOTHING_PAW "paw"
-#define TAUR_CLOTHING_HOOF "hoof"
-#define TAUR_CLOTHING_BIG "big"
+#define CENTAUR_CLOTHING_SNAKE "snake"
+#define CENTAUR_CLOTHING_PAW "paw"
+#define CENTAUR_CLOTHING_HOOF "hoof"
+#define CENTAUR_CLOTHING_BIG "big"
 
 #define HUMAN_BODY_STYLE_SPLURT "SPLURT"
 #define HUMAN_BODY_STYLE_TGMC "TGMC"
@@ -23,7 +23,7 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 // Overlay Indexes
 #define ACCESSORY_XENOHEAD_LAYER 46
 #define ACCESSORY_XENODORSAL_LAYER 45
-#define ACCESSORY_TAUR_LAYER 44
+#define ACCESSORY_CENTAUR_LAYER 44
 #define HAIR_EMISSIVE_LAYER 43
 #define EYE_EMISSIVE_LAYER 42
 #define BODY_MARKINGS_EMISSIVE_LAYER 41
@@ -33,7 +33,7 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 #define ACCESSORY_WINGS_LAYER 37
 #define ACCESSORY_EARS_LAYER 36
 #define SNOUT_LAYER 35
-#define GENITAL_LAYER 34 //totally nothing bad is going to happen.
+#define BODYPLAN_LAYER 34 //totally nothing bad is going to happen.
 #define LIZARD_TAIL_LAYER 33
 #define BODYPARTS_LAYER 32
 #define WOUND_LAYER 31
@@ -76,7 +76,7 @@ GLOBAL_VAR_INIT(max_larva_count_per_mob, 3) //Added for adminbus reasons
 #define LIZARD_TAIL_BEHIND_LAYER 2
 #define ACCESSORY_EARS_BEHIND_LAYER 3
 #define ACCESSORY_WINGS_BEHIND_LAYER 4
-#define ACCESSORY_TAUR_BEHIND_LAYER 5
+#define ACCESSORY_CENTAUR_BEHIND_LAYER 5
 #define ACCESSORY_XENODORSAL_BEHIND_LAYER 6
 
 // SPLURT-style visual bodypart render layer names. These are text keys used in
@@ -786,7 +786,7 @@ GLOBAL_LIST_INIT(layers_to_offset, list(
 #define DEFILER_DEFILE_STRENGTH_MULTIPLIER 0.5 //Base multiplier for determining the power of Defile
 #define DEFILER_SANGUINAL_DAMAGE 1 //Damage dealt per tick per xeno toxin by the sanguinal toxin
 #define DEFILER_SANGUINAL_SMOKE_MULTIPLIER 0.03 //Amount the defile power is multiplied by which determines sanguinal smoke strength/size
-#define TENTACLE_ABILITY_RANGE 5
+#define TENDRIL_ABILITY_RANGE 5
 
 // Pyrogen defines
 /// Damage per melting fire stack

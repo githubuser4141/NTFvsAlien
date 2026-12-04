@@ -49,7 +49,7 @@
 				if (O2_pp == 0)
 					O2_pp = 0.01
 				var/ratio = O2_pp/safe_pressure_min
-				adjustOxyLoss(max(CARBON_MAX_OXYLOSS * (1 - ratio), 0)) //Don't fuck them up too fast (space only does CARBON_MAX_OXYLOSS after all!)
+				adjustOxyLoss(max(CARBON_MAX_OXYLOSS * (1 - ratio), 0)) //Don't press them up too fast (space only does CARBON_MAX_OXYLOSS after all!)
 				oxygen_alert = TRUE
 				failed_last_breath = TRUE
 
@@ -66,7 +66,7 @@
 				if (O2_pp == 0)
 					O2_pp = 0.01
 				var/ratio = O2_pp/safe_pressure_min
-				adjustOxyLoss(max(CARBON_MAX_OXYLOSS * (1 - ratio), 0)) //Don't fuck them up too fast (space only does CARBON_MAX_OXYLOSS after all!)
+				adjustOxyLoss(max(CARBON_MAX_OXYLOSS * (1 - ratio), 0)) //Don't press them up too fast (space only does CARBON_MAX_OXYLOSS after all!)
 				oxygen_alert = TRUE
 				failed_last_breath = TRUE
 

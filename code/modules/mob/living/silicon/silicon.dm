@@ -117,7 +117,7 @@
 
 
 //can't inject synths
-/mob/living/silicon/can_inject(mob/user, error_msg, target_zone, penetrate_thick = FALSE)
+/mob/living/silicon/can_inject(mob/user, error_msg, target_zone, enter_thick = FALSE)
 	if(user && error_msg)
 		to_chat(user, span_alert("The armoured plating is too tough."))
 	return FALSE

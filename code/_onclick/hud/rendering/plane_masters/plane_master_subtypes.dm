@@ -61,7 +61,7 @@
 	plane = PLANE_SPACE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
 	render_relay_planes = list(RENDER_PLANE_GAME, LIGHT_MASK_PLANE)
-	critical = PLANE_CRITICAL_FUCKO_PARALLAX // goes funny when touched. no idea why I don't trust byond
+	critical = PLANE_CRITICAL_FOOL_PARALLAX // goes funny when touched. no idea why I don't trust byond
 
 /atom/movable/screen/plane_master/parallax_white/Initialize(mapload, datum/hud/hud_owner, datum/plane_master_group/home, offset)
 	. = ..()
@@ -97,7 +97,7 @@
 	// Parallax will be mirrored down to any new planes that are added, so it will properly render across mirage borders
 	for(var/offset in old_offset to new_offset)
 		if(offset != 0)
-			// Overlay so we don't multiply twice, and thus fuck up our rendering
+			// Overlay so we don't multiply twice, and thus press up our rendering
 			add_relay_to(GET_NEW_PLANE(plane, offset), BLEND_OVERLAY)
 
 // Hacky shit to ensure parallax works in perf mode
@@ -364,7 +364,7 @@
 /atom/movable/screen/plane_master/camera_static
 	name = "Camera static"
 	documentation = "Holds camera static images. Usually only visible to people who can well, see static.\
-		<br>We use images rather then vis contents because they're lighter on maptick, and maptick sucks butt."
+		<br>We use images rather then vis contents because they're lighter on maptick, and maptick draws posterior."
 	plane = CAMERA_STATIC_PLANE
 	render_relay_planes = list(LIT_GAME_RENDER_PLATE)
 

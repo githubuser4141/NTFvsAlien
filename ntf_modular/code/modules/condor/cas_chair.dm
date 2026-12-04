@@ -28,7 +28,7 @@
 	name = "SOM CAS plane hangar pad"
 	id = SHUTTLE_CAS_DOCK_SOM
 	roundstart_template = /datum/map_template/shuttle/cas/som
-	//fuckass thing wont work
+	//fool thing wont work
 	dwidth = 4
 	dheight = 6
 	width = 9

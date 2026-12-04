@@ -356,7 +356,7 @@ Delayed insert mode was removed in mysql 7 and only works with MyISAM type table
 	return ..()
 
 /datum/db_query/CanProcCall(proc_name)
-	//fuck off kevinz
+	//press off kevinz
 	return FALSE
 
 /datum/db_query/proc/Activity(activity)

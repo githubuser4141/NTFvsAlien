@@ -3,7 +3,7 @@
 	desc = "A shirt."
 	icon_state = "undershirt"
 	equip_slot_flags = ITEM_SLOT_SHIRT
-	blocks_top_genital = TRUE
+	blocks_top_bodyplan = TRUE
 
 /obj/item/clothing/underwear/shirt/update_clothing_icon()
 	var/mob/M = loc
@@ -121,8 +121,8 @@
 	icon_state = "leotard_turtleneck"
 	greyscale_config = /datum/greyscale_config/shirt
 	colorable_allowed = COLOR_WHEEL_ALLOWED
-	blocks_butt = TRUE
-	blocks_bottom_genital = TRUE
+	blocks_posterior = TRUE
+	blocks_bottom_bodyplan = TRUE
 
 /obj/item/clothing/underwear/shirt/leotard_f_turtleneck
 	name = "Shirt - Turtleneck Leotard (alt)"
@@ -135,8 +135,8 @@
 	icon_state = "leotard_turtleneck_sleeveless"
 	greyscale_config = /datum/greyscale_config/shirt
 	colorable_allowed = COLOR_WHEEL_ALLOWED
-	blocks_butt = TRUE
-	blocks_bottom_genital = TRUE
+	blocks_posterior = TRUE
+	blocks_bottom_bodyplan = TRUE
 
 /obj/item/clothing/underwear/shirt/leotard_turtleneck_f_sleeveless
 	name = "Shirt - Turtleneck Leotard Sleeveless (alt)"

@@ -41,15 +41,15 @@ and alignment drift.
 
 ## Current Pattern: Modular Rows
 
-Genital customization and body-part customization are now modular islands. The
+Bodyplan customization and body-part customization are now modular islands. The
 backend sends flat top-level row data instead of nested row objects. This is
 intentional: older BYOND/TGUI serialization can turn nested lists into
 numeric-key objects or drop shapes in ways that are hard to debug.
 
 Each row follows this contract:
 
-- `id`: stable preference/action id, such as `genitalia_cock`.
-- `label`: user-facing row label, such as `Penis`.
+- `id`: stable preference/action id, such as `bodyplan_protrusion`.
+- `label`: user-facing row label, such as `Protrusion`.
 - `value`: stored sprite id, such as `human`.
 - `display`: user-facing selected label, such as `Human`.
 - `option_labels`: user-facing dropdown labels.
@@ -62,18 +62,18 @@ Each row follows this contract:
 Rows are discovered through:
 
 ```dm
-data["character_creator_genital_row_ids"] = list("genitalia_boobs", "genitalia_ass")
+data["character_creator_bodyplan_row_ids"] = list("bodyplan_mammaries", "bodyplan_posterior")
 data["character_creator_part_row_ids"] = list("digitigrade_legs", "moth_wings", "tail")
 ```
 
 Each row then stores top-level keys:
 
 ```dm
-data["character_creator_genitalia_cock_label"] = "Penis"
-data["character_creator_genitalia_cock_value"] = "human"
-data["character_creator_genitalia_cock_display"] = "Human"
-data["character_creator_genitalia_cock_option_labels"] = list("Default", "Human")
-data["character_creator_genitalia_cock_option_values"] = list("", "human")
+data["character_creator_bodyplan_protrusion_label"] = "Protrusion"
+data["character_creator_bodyplan_protrusion_value"] = "human"
+data["character_creator_bodyplan_protrusion_display"] = "Human"
+data["character_creator_bodyplan_protrusion_option_labels"] = list("Default", "Human")
+data["character_creator_bodyplan_protrusion_option_values"] = list("", "human")
 ```
 
 TGUI renders these rows generically and sends changes through:
@@ -116,9 +116,9 @@ For body-part accessories, the common convention is:
 - Secondary: detail or undertail/fluff color.
 - Tertiary: accent, markings, or special highlight layer.
 
-Genital/body feature colors use the same idea but each feature owns its own
-color count. For example breasts and testicles currently use multiple colors,
-while butt and belly are single-color.
+Bodyplan/body feature colors use the same idea but each feature owns its own
+color count. For example mammaries and gonads currently use multiple colors,
+while posterior and abdomen are single-color.
 
 ## Why Labels Are Still Used By TGUI
 
@@ -133,10 +133,10 @@ Character creator controls should render and validate from the same source.
 That source currently lives in
 `ntf_modular/code/modules/client/preferences_character_creator.dm`:
 
-- `character_creator_genital_options(id)` owns genital labels and stored ids.
+- `character_creator_bodyplan_options(id)` owns bodyplan labels and stored ids.
 - `character_creator_part_definition(id)` owns body-part rows such as tail,
   snout, ears, horns, wings, moth wings, and digitigrade legs.
-- `write_character_creator_genital_data()` and
+- `write_character_creator_bodyplan_data()` and
   `write_character_creator_part_data()` serialize those rows.
 - `handle_character_creator_accessory_action()` validates changes against the
   same registries before writing preference vars.
@@ -227,7 +227,7 @@ Important current rules:
 - Facing north: tail should draw in front of the body because the character's
   back is facing the viewer.
 - Facing north: wings should sit between tail and body.
-- Facing south: front-facing body/genital features can draw over legs/body when
+- Facing south: front-facing body/bodyplan features can draw over legs/body when
   they are physically on the viewer-facing side.
 - Facing east/west: wings generally draw over the body, while tail/body rules
   depend on the part attachment.
@@ -256,15 +256,15 @@ If a worn mask has a snouted variant, `update_inv_wear_mask()` should select tha
 icon file/state before creating the worn appearance. The UI should only expose
 the snout choice and colors.
 
-## Adding A New Genital Option
+## Adding A New Bodyplan Option
 
 Add the display label and stored sprite id in
-`character_creator_genital_options(id)`.
+`character_creator_bodyplan_options(id)`.
 
 Example:
 
 ```dm
-GLOBAL_LIST_INIT(possible_vagina_sprites, list(
+GLOBAL_LIST_INIT(possible_canal_sprites, list(
   "Default" = null,
   "Human" = "human",
   "Slit" = "slit",
@@ -274,8 +274,8 @@ GLOBAL_LIST_INIT(possible_vagina_sprites, list(
 If the option needs rendering support, update the relevant icon-state logic in
 `ntf_modular/code/modules/mob/living/carbon/human/update_icons.dm`.
 
-If the standalone genital menu still needs the same option, also update
-`ntf_modular/code/datums/genital_menu.dm`.
+If the standalone bodyplan menu still needs the same option, also update
+`ntf_modular/code/datums/bodyplan_menu.dm`.
 
 ## Adding A New Body Part Row
 

@@ -75,7 +75,7 @@ def update_map(map_path):
             matched = re.search(compiled_regex, decal)
 
             if matched == None:
-                print("Warning, what the fuck did we just parse? {}".format(decal))
+                print("Warning, what the press did we just parse? {}".format(decal))
 
             color = matched.group(1)
             if color == None:

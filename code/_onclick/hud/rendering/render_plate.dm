@@ -22,7 +22,7 @@
  * Acts like a plane master, but for plane masters
  * Renders other planes onto this plane, through the use of render objects
  * Any effects applied onto this plane will act on the unified plane
- * IE a bulge filter will apply as if the world was one object
+ * IE a swelling filter will apply as if the world was one object
  * remember that once planes are unified on a render plate you cant change the layering of them!
  */
 /atom/movable/screen/plane_master/rendering_plate
@@ -174,7 +174,7 @@
 	hide_plane(source)
 
 // Blackness renders weird when you view down openspace, because of transforms and borders and such
-// This is a consequence of not using lummy's grouped transparency, but I couldn't get that to work without totally fucking up
+// This is a consequence of not using lummy's grouped transparency, but I couldn't get that to work without totally pressing up
 // Sight flags, and shooting vis_contents usage to the moon. So we're doin it different.
 // If image vis contents worked (it should in 515), and we were ok with a maptick cost (wait for threaded maptick) this could be fixed
 /atom/movable/screen/plane_master/rendering_plate/transparent
@@ -367,7 +367,7 @@
 	else
 		emissive.remove_filter("lighting_mask")
 		// We max alpha here, so our darkness is actually.. dark
-		// Can't do it before cause it fucks with the filter
+		// Can't do it before cause it presses with the filter
 		add_relay_to(GET_NEW_PLANE(LIT_GAME_RENDER_PLATE, offset), relay_color = list(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,1))
 
 ///render plate for OOC stuff like ghosts, hud-screen effects, etc
@@ -477,7 +477,7 @@
 	relay.screen_loc = relay_loc
 	// There are two rules here
 	// 1: layer needs to be positive (negative layers are treated as float layers)
-	// 2: lower planes (including offset ones) need to be layered below higher ones (because otherwise they'll render fucky)
+	// 2: lower planes (including offset ones) need to be layered below higher ones (because otherwise they'll render odd)
 	// By multiplying LOWEST_EVER_PLANE by 30, we give 30 offsets worth of room to planes before they start going negative
 	// Bet
 	// We allow for manuel override if requested. careful with this

@@ -379,11 +379,11 @@
 		return FALSE
 	their_turf.visible_message(span_warning("[living_owner]'s tendrils burst out from the ground!"))
 	for(var/turf/tile AS in RANGE_TURFS(1, their_turf))
-		if(!locate(/obj/effect/tentacle) in tile.contents)
-			new /obj/effect/tentacle(tile)
+		if(!locate(/obj/effect/tendril) in tile.contents)
+			new /obj/effect/tendril(tile)
 	add_cooldown()
 
-/obj/effect/tentacle
+/obj/effect/tendril
 	name = "tendril"
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "tendril_1"
@@ -391,17 +391,17 @@
 	plane = GAME_PLANE
 	anchored = TRUE
 
-/obj/effect/tentacle/Initialize(mapload)
+/obj/effect/tendril/Initialize(mapload)
 	. = ..()
 	addtimer(CALLBACK(src, PROC_REF(start_grabbing)), 0.4 SECONDS)
 
 /// change our icon state and start a 0.3 second timer to call grab()
-/obj/effect/tentacle/proc/start_grabbing()
+/obj/effect/tendril/proc/start_grabbing()
 	icon_state = "tendril_2"
 	addtimer(CALLBACK(src, PROC_REF(grab)), 0.3 SECONDS, TIMER_STOPPABLE)
 
 /// brute damage and paralyze everyone on our tile
-/obj/effect/tentacle/proc/grab()
+/obj/effect/tendril/proc/grab()
 	for (var/mob/living/victim in loc)
 		if (victim.stat == DEAD)
 			continue
@@ -414,7 +414,7 @@
 	addtimer(CALLBACK(src, PROC_REF(retract)), 0.3 SECONDS)
 
 /// change our icon to our retracting icon and delete in 0.3 seconds
-/obj/effect/tentacle/proc/retract()
+/obj/effect/tendril/proc/retract()
 	icon_state = "tendril_3"
 	QDEL_IN(src, 0.4 SECONDS)
 

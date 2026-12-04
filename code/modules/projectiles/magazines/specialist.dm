@@ -193,13 +193,13 @@
 
 /obj/item/ammo_magazine/rocket/recoilless/heat
 	name = "\improper 67mm HEAT shell"
-	desc = "A high explosive-anti tank shell for the RL-160 recoilless rifle. Fires a penetrating shot with no explosion. It will do moderate damage to all types of enemies, but does not sunder their armor. Requires specialized storage to carry."
+	desc = "A high explosive-anti tank shell for the RL-160 recoilless rifle. Fires a entering shot with no explosion. It will do moderate damage to all types of enemies, but does not sunder their armor. Requires specialized storage to carry."
 	icon_state = "shell_heat"
 	default_ammo = /datum/ammo/rocket/recoilless/heat
 
 /obj/item/ammo_magazine/rocket/recoilless/heam
 	name = "\improper 67mm HEAM shell"
-	desc = "A high explosive-anti mechg shell for the RL-160 recoilless rifle. Fires a penetrating shot designed specifically to penetrate mech armor, but suffers from poor accuracy against other targets. Requires specialized storage to carry."
+	desc = "A high explosive-anti mechg shell for the RL-160 recoilless rifle. Fires a entering shot designed specifically to enter mech armor, but suffers from poor accuracy against other targets. Requires specialized storage to carry."
 	icon_state = "shell_heat"
 	default_ammo = /datum/ammo/rocket/recoilless/heat/mech
 
@@ -250,7 +250,7 @@
 	reload_delay = 30
 
 //-------------------------------------------------------
-//M5 RPG'S MEAN FUCKING COUSIN
+//M5 RPG'S MEAN PRESSING COUSIN
 
 /obj/item/ammo_magazine/rocket/m57a4
 	name = "\improper 84mm thermobaric rocket array"
@@ -384,7 +384,7 @@
 
 /obj/item/ammo_magazine/rocket/vsd/heat
 	name = "\improper 84mm HEAT 'Anti-Tank' rocket"
-	desc = "A 84mm High Explosive Anti-Tank case. Designed to penetrate, and or spall enemy tanks."
+	desc = "A 84mm High Explosive Anti-Tank case. Designed to enter, and or spall enemy tanks."
 	icon_state = "c153_at"
 	default_ammo = /datum/ammo/rocket/som/heat
 	bonus_overlay = "c153_at"
@@ -393,7 +393,7 @@
 
 /obj/item/ammo_magazine/railgun
 	name = "railgun canister (Armor Piercing Discarding Sabot)"
-	desc = "A canister holding a tungsten projectile to be used inside a railgun. APDS is written across the canister. This round will penetrate through most armor, but will not leave much of a hole."
+	desc = "A canister holding a tungsten projectile to be used inside a railgun. APDS is written across the canister. This round will enter through most armor, but will not leave much of a hole."
 	caliber = CALIBER_RAILGUN
 	magazine_flags = MAGAZINE_REFUND_IN_CHAMBER
 	icon_state = "railgun"
@@ -422,7 +422,7 @@
 
 /obj/item/ammo_magazine/railgun/pmc
 	name = "SRX-42 magazine (Armor Piercing Discarding Sabot)"
-	desc = "A magazine holding a tungsten projectiles to be used inside a SRX-42 railgun. APDS is written across the magazine. This round will penetrate through most armor, but will not leave much of a hole."
+	desc = "A magazine holding a tungsten projectiles to be used inside a SRX-42 railgun. APDS is written across the magazine. This round will enter through most armor, but will not leave much of a hole."
 	icon = 'icons/obj/items/ammo/sniper.dmi'
 	icon_state = "m42r"
 	icon_state_mini = "mag_rifle_big"
@@ -540,7 +540,7 @@
 
 /obj/item/ammo_magazine/rifle/icc_coilgun
 	name = "coilgun canister"
-	desc = "A canister holding tungsten projectiles for a coilgun. Will probably penetrate through just about everything."
+	desc = "A canister holding tungsten projectiles for a coilgun. Will probably enter through just about everything."
 	caliber = CALIBER_RAILGUN
 	icon_state = "coilgun"
 	default_ammo = /datum/ammo/bullet/coilgun

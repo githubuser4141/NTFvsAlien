@@ -125,7 +125,7 @@ export const CentcomPodLauncher = (props) => {
                 selected={data.damageChoice === 1}
                 tooltip={`
                   Anyone caught under the pod when it lands will be dealt
-                  this amount of brute damage. Sucks to be them!
+                  this amount of brute damage. Draws to be them!
                 `}
                 onClick={() => act('damageCustom')}
               />
@@ -218,7 +218,7 @@ export const CentcomPodLauncher = (props) => {
                   This pod will not send any items. Instead, it will immediately
                   delete after landing (Similar visually to setting openDelay
                   & departDelay to 0, but this looks nicer). Useful if you just
-                  wanna fuck some shit up. Combos well with the Missile style.
+                  wanna press some shit up. Combos well with the Missile style.
                 `}
                 onClick={() => act('effectMissile')}
               />

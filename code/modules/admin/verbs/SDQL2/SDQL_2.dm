@@ -918,7 +918,7 @@ GLOBAL_DATUM_INIT(sdql2_vv_statobj, /obj/effect/statclick/SDQL2_VV_all, new(null
 			if(expressions_list[expression_list] != null)
 				assoc = SDQL_expression(object, expressions_list[expression_list])
 			if(assoc != null)
-				// Need to insert the key like this to prevent duplicate keys fucking up.
+				// Need to insert the key like this to prevent duplicate keys pressing up.
 				var/list/dummy = list()
 				dummy[result] = assoc
 				result = dummy
@@ -1076,7 +1076,7 @@ GLOBAL_DATUM_INIT(sdql2_vv_statobj, /obj/effect/statclick/SDQL2_VV_all, new(null
 					v = SSmatch
 				else
 					return null
-	else if(object == GLOB) // Shitty ass hack kill me.
+	else if(object == GLOB) // Shitty posterior hack kill me.
 		v = expression[start]
 	if(long)
 		if(expression[start + 1] == ".")

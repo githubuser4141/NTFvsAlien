@@ -100,7 +100,7 @@ GLOBAL_LIST_EMPTY(personal_statistics_list)
 	var/cocooned = 0
 	var/recycle_points_denied = 0
 	var/huggers_created = 0
-	var/impregnations = 0
+	var/inoculations = 0
 	var/items_snatched = 0
 	var/acid_maw_uses = 0
 	var/acid_jaw_uses = 0
@@ -272,8 +272,8 @@ GLOBAL_LIST_EMPTY(personal_statistics_list)
 		support_stats += "Recycled [recycle_points_denied] sister\s to continue serving the hive even in death."
 	if(huggers_created)
 		support_stats += "Gave birth to [huggers_created] hugger\s."
-	if(impregnations)
-		support_stats += "Impregnated [impregnations] host\s."
+	if(inoculations)
+		support_stats += "Inoculated [inoculations] host\s."
 	if(acid_applied)
 		support_stats += "Applied acid to [acid_applied] object\s."
 

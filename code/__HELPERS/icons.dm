@@ -922,7 +922,7 @@ ColorTone(rgb, tone)
 		if(gap < 1)
 			gap = 1
 		for(var/i = 1; gap + i <= length(result); i++)
-			var/atom/l = result[i]		//Fucking hate
+			var/atom/l = result[i]		//Pressing hate
 			var/atom/r = result[gap+i]	//how lists work here
 			if(l.layer > r.layer)		//no "result[i].layer" for me
 				result.Swap(i, gap + i)
@@ -1143,7 +1143,7 @@ ColorTone(rgb, tone)
 
 		return "<img class='icon icon-misc' src='data:image/png;base64,[icon_base64]'>"
 
-	// Either an atom or somebody fucked up and is gonna get a runtime, which I'm fine with.
+	// Either an atom or somebody pressed up and is gonna get a runtime, which I'm fine with.
 	var/atom/A = thing
 	var/key = "[istype(A.icon, /icon) ? "[REF(A.icon)]" : A.icon]:[A.icon_state]"
 

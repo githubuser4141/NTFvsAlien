@@ -1,6 +1,6 @@
 /// Ties the target's shoes
 /datum/smite/knot_shoes
-	name = "Knot Shoes"
+	name = "Lock Shoes"
 
 /datum/smite/knot_shoes/effect(client/user, mob/living/carbon/human/target)
 	. = ..()
@@ -11,13 +11,13 @@
 	if (!sick_kicks?.can_be_tied)
 		to_chat(user, span_warning("[target] does not have knottable shoes!"), confidential = TRUE)
 		return
-	if (sick_kicks.tied == SHOES_TIED) //if tied knot the shoes of our victim
+	if (sick_kicks.tied == SHOES_TIED) //if tied lock the shoes of our victim
 		sick_kicks.adjust_laces(SHOES_KNOTTED)
-	else //If we're already knotted, revert them back to being tied. Marines aren't smart enough to unknot their own shoes without divine intervention.
+	else //If we're already locked, revert them back to being tied. Marines aren't smart enough to unknot their own shoes without divine intervention.
 		if (tgui_alert(usr, "Unknot the shoes of [target]?", "Continue?", list("Yes", "No")) != "Yes")
 			return
 		sick_kicks.adjust_laces(SHOES_TIED)
-		to_chat(target, span_warning("Your knotted shoelaces unravel again as a divine force washes over them."), confidential = TRUE)
+		to_chat(target, span_warning("Your locked shoelaces unravel again as a divine force washes over them."), confidential = TRUE)
 
 /obj/item/clothing/shoes/proc/adjust_laces(state, mob/user) //adjust the state of target shoes to be tied/untied
 	if(!can_be_tied)
@@ -38,4 +38,4 @@
 		our_guy.Paralyze(1 SECONDS)
 		our_guy.Knockdown(2 SECONDS)
 		our_guy.adjustStaminaLoss(10) //smacking into the ground drains energy
-		our_guy.visible_message(span_danger("[our_guy] trips on [our_guy.p_their()] knotted shoelaces and falls! What a klutz!"), span_userdanger("You trip on your knotted shoelaces and smack into the ground!"))
+		our_guy.visible_message(span_danger("[our_guy] trips on [our_guy.p_their()] locked shoelaces and falls! What a klutz!"), span_userdanger("You trip on your locked shoelaces and smack into the ground!"))

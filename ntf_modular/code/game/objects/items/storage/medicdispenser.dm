@@ -6,7 +6,7 @@
 	allow_pass_flags = PASS_AIR
 	buckle_flags = CAN_BUCKLE
 	var/mob/living/climbed_mob
-	var/sex_boost_cd
+	var/contact_boost_cd
 
 /obj/machinery/deployable/dispenser/medic/MouseDrop_T(mob/target, mob/user)
 	. = ..()
@@ -38,7 +38,7 @@
 	if(user.do_actions || !can_climb(user))
 		return
 
-	user.visible_message(span_warning("[user] starts to adjust \the [src] for sex-boosted mode and climb on it..."))
+	user.visible_message(span_warning("[user] starts to adjust \the [src] for contact-boosted mode and climb on it..."))
 
 	ADD_TRAIT(user, TRAIT_IS_CLIMBING, REF(src))
 	if(!do_after(user, 2 SECONDS, IGNORE_HELD_ITEM, src, BUSY_ICON_GENERIC))
@@ -53,14 +53,14 @@
 	user.forceMove(destination_turf)
 	climbed_mob = user
 	buckle_mob(climbed_mob)
-	RegisterSignal(climbed_mob, COMSIG_RECEIVED_SEX, PROC_REF(sexboost))
+	RegisterSignal(climbed_mob, COMSIG_RECEIVED_CONTACT, PROC_REF(sexboost))
 	RegisterSignal(climbed_mob, COMSIG_MOVABLE_MOVED, PROC_REF(disconnect_from_climbed))
 	user.visible_message(span_warning("[user] [atom_flags & ON_BORDER ? "leaps over" : "climbs onto"] \the [src]!"))
-	var/usedverb = "into [user]'s ass!" //i guess everyone have an ass
-	if(user.sexcon.can_use_penis())
-		usedverb = "around [user]'s cock!"
-	else if(user.sexcon.can_use_vagina())
-		usedverb = "into [user]'s cunt!"
+	var/usedverb = "into [user]'s posterior!" //i guess everyone have an posterior
+	if(user.contact.can_use_protrusion())
+		usedverb = "around [user]'s protrusion!"
+	else if(user.contact.can_use_canal())
+		usedverb = "into [user]'s canal!"
 
 	user.visible_message(span_warning("[src]'s 'mana-uplink' pops out and slides itself [usedverb]"))
 	playsound(user, pick(list('ntf_modular/sound/misc/mat/insert (1).ogg','ntf_modular/sound/misc/mat/insert (2).ogg')), 20, TRUE, 7, ignore_walls = FALSE)
@@ -95,11 +95,11 @@
 
 /obj/machinery/deployable/dispenser/medic/proc/sexboost()
 	SIGNAL_HANDLER
-	if(COOLDOWN_FINISHED(src, sex_boost_cd))
+	if(COOLDOWN_FINISHED(src, contact_boost_cd))
 		for(var/mob/living/person in affecting_list)
 			affecting_list[person] = beam(person, "plasmabeam", maxdistance = 3, time = 1.9 SECONDS)
 		do_healing(1) //additive with being carried usually since it runs independently from process
-		COOLDOWN_START(src, sex_boost_cd, 1.9 SECONDS)
+		COOLDOWN_START(src, contact_boost_cd, 1.9 SECONDS)
 
 /obj/machinery/deployable/dispenser/medic/post_unbuckle_mob(mob/living/buckled_mob)
 	. = ..()
@@ -115,27 +115,27 @@
 /obj/machinery/deployable/dispenser/medic/process()
 	do_healing()
 
-//it should go from 2 base to 4 mounted, and 6 (total) when fucked while mounted.
+//it should go from 2 base to 4 mounted, and 6 (total) when pressed while mounted.
 /obj/machinery/deployable/dispenser/medic/proc/do_healing(healing_rate = 2, misc_healing = 0.10, internal_healing = 0.10)
 	if(climbed_mob)
 		if(climbed_mob in loc)
 			healing_rate *= 2
 			misc_healing *= 2
 			internal_healing *= 2
-			do_thrust_animate(src, climbed_mob)
-			do_thrust_animate(climbed_mob,src) //carries them up with the machine
+			do_push_animate(src, climbed_mob)
+			do_push_animate(climbed_mob,src) //carries them up with the machine
 			for(var/mob/living/person in affecting_list)
 				affecting_list[person] = beam(person, "bsa_beam", maxdistance = 3, time = 1.9 SECONDS)
-			var/usedverb = "into [climbed_mob]'s ass!" //i guess everyone have an ass
-			if(climbed_mob.sexcon.can_use_penis())
-				usedverb = "around [climbed_mob]'s cock!"
-			else if(climbed_mob.sexcon.can_use_vagina())
-				usedverb = "into [climbed_mob]'s cunt!"
-			climbed_mob.visible_message(span_loveextreme("[src] roughly thrusts it's 'mana-uplink' [usedverb]!"))
+			var/usedverb = "into [climbed_mob]'s posterior!" //i guess everyone have an posterior
+			if(climbed_mob.contact.can_use_protrusion())
+				usedverb = "around [climbed_mob]'s protrusion!"
+			else if(climbed_mob.contact.can_use_canal())
+				usedverb = "into [climbed_mob]'s canal!"
+			climbed_mob.visible_message(span_loveextreme("[src] roughly pushes it's 'mana-uplink' [usedverb]!"))
 			playsound(climbed_mob, 'ntf_modular/sound/misc/mat/segso.ogg', 50, TRUE, 5, ignore_walls = FALSE)
-			climbed_mob.sexcon.adjust_arousal(5)
+			climbed_mob.contact.adjust_excitation(5)
 		else
-			UnregisterSignal(climbed_mob, COMSIG_RECEIVED_SEX)
+			UnregisterSignal(climbed_mob, COMSIG_RECEIVED_CONTACT)
 			climbed_mob = null
 
 	for(var/mob/living/carbon/human/affecting AS in affecting_list)
@@ -149,7 +149,7 @@
 		affecting.adjustToxLoss(-misc_healing)
 		affecting.adjust_radiation(-misc_healing)
 		if(internal_healing)
-			//Sex so good it sustains the dead around it
+			//Contact so good it sustains the dead around it
 			if(affecting.stat == DEAD && affecting.dead_ticks < GLOB.time_before_dnr)
 				affecting.dead_ticks = max(0, round(affecting.dead_ticks-(internal_healing*5)))
 			affecting.adjust_blood_volume(internal_healing*2)

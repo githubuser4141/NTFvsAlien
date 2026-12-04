@@ -14,12 +14,12 @@
 		slot_back_str = 'ntf_modular/icons/mob/clothing/back.dmi',
 	)
 	icon_state = "moonbeam"
-	cock_animation = "moonbeam_cock"
+	protrusion_animation = "moonbeam_protrusion"
 	caliber = CALIBER_86X70 //codex
 	gun_features_flags = GUN_WIELDED_FIRING_ONLY|GUN_AMMO_COUNTER|GUN_SMOKE_PARTICLES|GUN_IFF
 	default_ammo_type = /obj/item/ammo_magazine/rifle/chamberedrifle/tranq
 	wield_delay = 0.6 SECONDS //0.8 with stock
-	cock_delay = 0.5 SECONDS
+	protrusion_delay = 0.5 SECONDS
 	fire_delay = 1.15 SECONDS
 	aim_slowdown = 0.5
 	recoil = 2 //0 with stock
@@ -243,7 +243,7 @@
 	)
 
 	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_SMOKE_PARTICLES
-	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC) //no twink ass firemodes, like god intended
+	gun_firemode_list = list(GUN_FIREMODE_AUTOMATIC) //no twink posterior firemodes, like god intended
 	attachable_offset = list("muzzle_x" = 51, "muzzle_y" = 19,"rail_x" = 25, "rail_y" = 23, "under_x" = 35, "under_y" = 13, "stock_x" = 0, "stock_y" = 13)
 	fire_delay = 0.2 SECONDS
 	burst_amount = 1
@@ -376,7 +376,7 @@
 	bonus_overlay = "halter_smart"
 	default_ammo = /datum/ammo/bullet/rifle/heavy/halter/smart
 
-//this just suck so imma let it be same as regular bullets, cause its also paid and you got aim mode which is good on this.
+//this just draw so imma let it be same as regular bullets, cause its also paid and you got aim mode which is good on this.
 /datum/ammo/bullet/rifle/heavy/halter/smart
 	name = "smart heavy rifle bullet"
 	hud_state = "rifle_ap"

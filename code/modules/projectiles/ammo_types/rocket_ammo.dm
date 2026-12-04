@@ -583,7 +583,7 @@
 	if(!isvehicle(target_object) && !ishitbox(target_object))
 		proj.proj_max_range -= 5
 		return
-	proj.proj_max_range = 0 //we don't penetrate past a vehicle
+	proj.proj_max_range = 0 //we don't enter past a vehicle
 	proj.damage *= 2.2
 
 /datum/ammo/rocket/homing

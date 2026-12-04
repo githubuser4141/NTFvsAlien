@@ -546,23 +546,23 @@
 	particle_holder.pixel_y = 12
 
 // ***************************************
-// *********** Tentacle
+// *********** Tendril
 // ***************************************
-/datum/action/ability/activable/xeno/tentacle
-	name = "Tentacle"
+/datum/action/ability/activable/xeno/tendril
+	name = "Tendril"
 	action_icon_state = "tail_attack"
 	action_icon = 'icons/Xeno/actions/defiler.dmi'
-	desc = "Throw one of your tentacles forward to grab a tallhost or item."
+	desc = "Throw one of your tendrils forward to grab a tallhost or item."
 
 	cooldown_duration = 20 SECONDS
 	ability_cost = 175
 	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_TENTACLE,
+		KEYBINDING_NORMAL = COMSIG_XENOABILITY_TENDRIL,
 	)
-	///reference to beam tentacle
-	var/datum/beam/tentacle
+	///reference to beam tendril
+	var/datum/beam/tendril
 
-/datum/action/ability/activable/xeno/tentacle/can_use_ability(atom/A, silent = FALSE, override_flags)
+/datum/action/ability/activable/xeno/tendril/can_use_ability(atom/A, silent = FALSE, override_flags)
 	. = ..()
 	if(!.)
 		return
@@ -586,7 +586,7 @@
 	var/turf/target_turf = get_turf(target)
 	if(current == target_turf)
 		return TRUE
-	if(get_dist(current, target_turf) > TENTACLE_ABILITY_RANGE)
+	if(get_dist(current, target_turf) > TENDRIL_ABILITY_RANGE)
 		return FALSE
 	current = get_step_towards(current, target_turf)
 	while((current != target_turf))
@@ -597,41 +597,41 @@
 		current = get_step_towards(current, target_turf)
 
 
-/datum/action/ability/activable/xeno/tentacle/use_ability(atom/movable/target)
-	var/atom/movable/tentacle_end/tentacle_end = new (get_turf(owner))
-	tentacle = owner.beam(tentacle_end,"curse0",'icons/effects/beam.dmi')
-	RegisterSignals(tentacle_end, list(COMSIG_MOVABLE_POST_THROW, COMSIG_MOVABLE_IMPACT), PROC_REF(finish_grab))
-	tentacle_end.throw_at(target, TENTACLE_ABILITY_RANGE * 1.5, 3, owner, FALSE) //Too hard to hit if just TENTACLE_ABILITY_RANGE
+/datum/action/ability/activable/xeno/tendril/use_ability(atom/movable/target)
+	var/atom/movable/tendril_end/tendril_end = new (get_turf(owner))
+	tendril = owner.beam(tendril_end,"curse0",'icons/effects/beam.dmi')
+	RegisterSignals(tendril_end, list(COMSIG_MOVABLE_POST_THROW, COMSIG_MOVABLE_IMPACT), PROC_REF(finish_grab))
+	tendril_end.throw_at(target, TENDRIL_ABILITY_RANGE * 1.5, 3, owner, FALSE) //Too hard to hit if just TENDRIL_ABILITY_RANGE
 	succeed_activate()
 	add_cooldown()
 
 ///Signal handler to grab the target when we thentacle head hit something
-/datum/action/ability/activable/xeno/tentacle/proc/finish_grab(datum/source, atom/movable/target)
+/datum/action/ability/activable/xeno/tendril/proc/finish_grab(datum/source, atom/movable/target)
 	SIGNAL_HANDLER
-	QDEL_NULL(tentacle)
+	QDEL_NULL(tendril)
 	qdel(source)
 	if(!can_use_ability(target, TRUE, ABILITY_IGNORE_COOLDOWN|ABILITY_IGNORE_PLASMA))
 		owner.balloon_alert(owner, "grab failed!")
 		clear_cooldown()
 		return
-	tentacle = owner.beam(target, "curse0",'icons/effects/beam.dmi')
+	tendril = owner.beam(target, "curse0",'icons/effects/beam.dmi')
 	playsound(target, 'sound/effects/blobattack.ogg', 40, 1)
-	to_chat(owner, span_warning("We grab [target] with a tentacle!"))
+	to_chat(owner, span_warning("We grab [target] with a tendril!"))
 	target.balloon_alert_to_viewers("grabbed!")
 	RegisterSignal(target, COMSIG_MOVABLE_POST_THROW, PROC_REF(delete_beam))
-	target.throw_at(owner, TENTACLE_ABILITY_RANGE, 1, owner, FALSE)
+	target.throw_at(owner, TENDRIL_ABILITY_RANGE, 1, owner, FALSE)
 	if(isliving(target))
 		var/mob/living/loser = target
 		loser.apply_effect(0.2 SECONDS, EFFECT_PARALYZE)
 		loser.adjust_stagger(5 SECONDS)
 
 ///signal handler to delete tetacle after we are done draggging owner along
-/datum/action/ability/activable/xeno/tentacle/proc/delete_beam(datum/source, atom/impacted)
+/datum/action/ability/activable/xeno/tendril/proc/delete_beam(datum/source, atom/impacted)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, COMSIG_MOVABLE_POST_THROW)
-	QDEL_NULL(tentacle)
+	QDEL_NULL(tendril)
 
-/atom/movable/tentacle_end
+/atom/movable/tendril_end
 	name = "You can't see this"
 	invisibility = INVISIBILITY_ABSTRACT
 

@@ -77,7 +77,7 @@
 		/datum/job/som/squad/veteran = 4,
 		/datum/job/other/prisonersom = 2,
 		//clf is less than som as a third major faction due being merged with xenos, they still got inf standards
-		/datum/job/clf/breeder = -1,
+		/datum/job/clf/propagator = -1,
 		/datum/job/clf/standard = -1,
 		/datum/job/clf/leader = 2,
 		/datum/job/clf/specialist = 2,

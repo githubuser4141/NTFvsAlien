@@ -149,7 +149,7 @@
 				if(prob((SKILL_ENGINEER_PLASTEEL - skill) * 20))
 					to_chat(user, "<font color='danger'>After several seconds of your clumsy meddling [src] buzzes angrily as if offended. You have a <b>very</b> bad feeling about this.</font>")
 					rigged = TRUE
-					explode() //Oops. Now you fucked up (or succeeded only too well). Immediate detonation.
+					explode() //Oops. Now you pressed up (or succeeded only too well). Immediate detonation.
 			user.visible_message(span_notice("[user] begins manipulating [src] with [I]."),
 			span_notice("You begin stabilizing [src] with [I] so it won't detonate on use."))
 			if(skill > SKILL_ENGINEER_ENGI)
@@ -187,7 +187,7 @@
 				corrupt()
 
 /obj/item/cell/suicide_act(mob/user)
-	user.visible_message(span_danger("[user] is licking the electrodes of the [src.name]! It looks like [user.p_theyre()] trying to commit suicide."))
+	user.visible_message(span_danger("[user] is grazing the electrodes of the [src.name]! It looks like [user.p_theyre()] trying to commit suicide."))
 	return (FIRELOSS)
 
 /obj/item/cell/use(amount) // use power from a cell
@@ -370,7 +370,7 @@
 
 /obj/item/cell/mecha
 	name = "small radiotope cell"
-	desc = "A large twisting piece of metal that acts as the power core of a mecha. You probably shouldn't lick it, despite the blue glow."
+	desc = "A large twisting piece of metal that acts as the power core of a mecha. You probably shouldn't graze it, despite the blue glow."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "trashmelt"
 	w_class = WEIGHT_CLASS_HUGE

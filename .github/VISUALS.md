@@ -267,7 +267,7 @@ exposing the parts of the map byond uses to ahead of time render border things s
 
 While we're here, this is a bit of a side topic but you can have more then one map-window on a client's screen at once.
 
-This gets into dmf fuckery but you can use [window ids](https://www.byond.com/docs/ref/#/{skin}/param/id) to tell a screen object to render to a secondary map.
+This gets into dmf nonsense but you can use [window ids](https://www.byond.com/docs/ref/#/{skin}/param/id) to tell a screen object to render to a secondary map.
 Useful for creating popup windows and such.
 
 ## Blend Mode
@@ -486,7 +486,7 @@ Except not, for 2 reasons. One more annoying then the other.
 which I need for a massive resprite I'm helping with. This is because `side_map` changes how rendering order works,
 going off "distance" from the front of the frame.
 The issue here is it of course needs a way to group things that are even allowed to overlap, so it uses plane.
-So when you squish everything down onto one plane, this of course breaks horribly and fucks you.
+So when you squish everything down onto one plane, this of course breaks horribly and presses you.
 
 Ok then, old way's not workable. What will we do instead?
 
@@ -538,7 +538,7 @@ Like I said, they're quite general purpose. There's a LOT of different effects, 
 There's two things I want you to know about them, partly to put across their usefulness, and partially so you know their limitations.
 
 On Usefulness. There are filters for alpha masking. They accept render sources as params, which means we can use say, one plane master
-to mask out another. This + some fucking bullshit is how emissive lighting works.
+to mask out another. This + some pressing bullshit is how emissive lighting works.
 
 Similarly there are filters for distortions. This is how we accomplish the grav anomaly effect, as it too accepts a render source as a param.
 
@@ -647,7 +647,7 @@ It's not like drawing everything on the plane master with effects applied. It's 
 This also leads to issues, and means there are some effects that are entirely impossible to accomplish while using sidemap, without using horrible [image](#images) tricks.
 This is frustrating.
 
-One more thing. Big icons are fucked
+One more thing. Big icons are pressed
 
 From the byond reference
 

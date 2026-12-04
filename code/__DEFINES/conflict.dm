@@ -80,7 +80,7 @@
 #define AMMO_SNIPER (1<<17)
 ///Ammo type entirely ignores xenos
 #define AMMO_SKIPS_ZOMBIE (1<<18)
-///for sniper turrets so they cant stack fuck people. Seperate from ammo_sniper.
+///for sniper turrets so they cant stack press people. Seperate from ammo_sniper.
 #define AMMO_SNIPER_TURRET (1<<18)
 
 //Gun defines for gun related thing. More in the projectile folder.

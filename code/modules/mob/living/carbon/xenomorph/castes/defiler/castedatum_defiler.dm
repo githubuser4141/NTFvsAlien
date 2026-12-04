@@ -46,7 +46,7 @@
 	actions = list(
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
-		/datum/action/ability/activable/xeno/impregnate,
+		/datum/action/ability/activable/xeno/inoculate,
 		/datum/action/ability/activable/xeno/larval_growth_sting,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
@@ -97,7 +97,7 @@
 	actions = list(
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
-		/datum/action/ability/activable/xeno/impregnate,
+		/datum/action/ability/activable/xeno/inoculate,
 		/datum/action/ability/activable/xeno/larval_growth_sting,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
@@ -115,7 +115,7 @@
 		/datum/action/ability/xeno_action/pheromones/emit_recovery,
 		/datum/action/ability/xeno_action/pheromones/emit_warding,
 		/datum/action/ability/xeno_action/pheromones/emit_frenzy,
-		/datum/action/ability/activable/xeno/tentacle,
+		/datum/action/ability/activable/xeno/tendril,
 		/datum/action/ability/xeno_action/create_edible_jelly,
 		/datum/action/ability/xeno_action/place_stew_pod,
 	)

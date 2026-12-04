@@ -226,10 +226,10 @@
 	acid_speed_multiplier = 2
 
 /datum/action/ability/activable/xeno/tail_stab/hivemind
-	name = "Tentacle Stab"
-	desc = "Strike a target within two tiles with a sharp tentacle for armor-piercing damage, stagger and slowdown. Deals more AP, damage, stagger and slowdown to grappled targets, structures and machinery."
-	stab_description = "swift tentacle-jab!"
-	limb_name = "tentacle"
+	name = "Tendril Stab"
+	desc = "Strike a target within two tiles with a sharp tendril for armor-piercing damage, stagger and slowdown. Deals more AP, damage, stagger and slowdown to grappled targets, structures and machinery."
+	stab_description = "swift tendril-jab!"
+	limb_name = "tendril"
 
 /datum/action/ability/xeno_action/psychic_scan
 	name = "Psychic Scan"

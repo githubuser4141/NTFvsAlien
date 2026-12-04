@@ -80,7 +80,7 @@
 	for(var/sig in sig_type_or_types)
 		if(!_signal_procs[target][sig])
 			if(!istext(sig))
-				stack_trace("We're unregistering with something that isn't a valid signal \[[sig]\], you fucked up")
+				stack_trace("We're unregistering with something that isn't a valid signal \[[sig]\], you pressed up")
 			continue
 		switch(length(lookup[sig]))
 			if(2)

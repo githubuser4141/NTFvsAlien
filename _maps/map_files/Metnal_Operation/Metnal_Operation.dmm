@@ -27251,7 +27251,7 @@
 /obj/effect/ai_node,
 /turf/open/floor/urban/carpet/carpetpatternblue,
 /area/metnal/inside/executivedorms)
-"sex" = (
+"contact" = (
 /turf/open/lavaland/basalt,
 /area/metnal/caves/southwest)
 "seK" = (
@@ -47419,7 +47419,7 @@ qjW
 qjW
 qjW
 qjW
-sex
+contact
 jVs
 jVs
 ovI
@@ -47621,7 +47621,7 @@ qjW
 qjW
 qjW
 qjW
-sex
+contact
 jVs
 bYE
 ovI
@@ -47820,9 +47820,9 @@ edg
 jVs
 jVs
 olu
-sex
-sex
-sex
+contact
+contact
+contact
 olu
 bdc
 ovI
@@ -48021,11 +48021,11 @@ jVs
 jVs
 jVs
 jVs
-sex
-sex
+contact
+contact
 dkO
-sex
-sex
+contact
+contact
 sKW
 kEc
 bgL
@@ -48223,11 +48223,11 @@ jVs
 jVs
 jVs
 jVs
-sex
-sex
-sex
-sex
-sex
+contact
+contact
+contact
+contact
+contact
 sKW
 kEc
 kEc
@@ -48423,11 +48423,11 @@ jVs
 jVs
 jVs
 jVs
-sex
+contact
 olu
-sex
-sex
-sex
+contact
+contact
+contact
 bdc
 fVe
 fJz
@@ -48624,10 +48624,10 @@ jVs
 jVs
 jVs
 jVs
-sex
-sex
-sex
-sex
+contact
+contact
+contact
+contact
 dkO
 bdc
 xDN

@@ -1,7 +1,7 @@
 /datum/keybinding/xeno/larval_growth_sting
 	name = "larval_growth_sting"
 	full_name = "Larval Growth Sting"
-	description = "Inject an impregnated host with growth serum, causing the larva inside to grow quicker. Has harmful effects for non-infected hosts while stabilizing larva-infected hosts."
+	description = "Inject an inoculated host with growth serum, causing the larva inside to grow quicker. Has harmful effects for non-infected hosts while stabilizing larva-infected hosts."
 	keybind_signal = COMSIG_XENOABILITY_LARVAL_GROWTH_STING
 
 /datum/keybinding/xeno/tail_stab
@@ -17,11 +17,11 @@
 	description = ""
 	keybind_signal = COMSIG_XENOABILITY_PSYCHIC_RADIANCE
 
-/datum/keybinding/xeno/impregnate
-	name = "Impregnate"
-	full_name = "Impregnate"
+/datum/keybinding/xeno/inoculate
+	name = "Inoculate"
+	full_name = "Inoculate"
 	description = "Infect an adjacent host with a larva without needing a hugger. This will burn them a bit due to acidic release."
-	keybind_signal = COMSIG_XENOABILITY_IMPREGNATE
+	keybind_signal = COMSIG_XENOABILITY_INOCULATE
 
 /datum/keybinding/xeno/dash_explosion
 	name = "Dash Explosion"

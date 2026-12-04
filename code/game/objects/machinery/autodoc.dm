@@ -2,7 +2,7 @@
 #define AUTODOC_NOTICE_DEATH 2
 #define AUTODOC_NOTICE_NO_RECORD 3
 #define AUTODOC_NOTICE_NO_POWER 4
-#define AUTODOC_NOTICE_XENO_FUCKERY 5
+#define AUTODOC_NOTICE_XENO_NONSENSE 5
 #define AUTODOC_NOTICE_IDIOT_EJECT 6
 #define AUTODOC_NOTICE_FORCE_EJECT 7
 
@@ -288,7 +288,7 @@
 		do_eject(AUTODOC_NOTICE_FORCE_EJECT)
 		return
 	if(isxeno(ejector)) // Let xenos eject people hiding inside.
-		do_eject(AUTODOC_NOTICE_XENO_FUCKERY)
+		do_eject(AUTODOC_NOTICE_XENO_NONSENSE)
 		return
 	if(!ishuman(ejector))
 		return
@@ -336,7 +336,7 @@
 			if(AUTODOC_NOTICE_NO_POWER)
 				playsound(src.loc, 'sound/machines/warning-buzzer.ogg', 50, FALSE)
 				reason = "Reason for discharge: Power failure."
-			if(AUTODOC_NOTICE_XENO_FUCKERY)
+			if(AUTODOC_NOTICE_XENO_NONSENSE)
 				playsound(src.loc, 'sound/machines/warning-buzzer.ogg', 50, FALSE)
 				reason = "Reason for discharge: Unauthorized manual release. Alerting security advised."
 			if(AUTODOC_NOTICE_IDIOT_EJECT)
@@ -843,7 +843,7 @@
 						if(embyro)
 							for(embyro in occupant)
 								loop_in_time(HEMOSTAT_REMOVE_MAX_DURATION)
-								occupant.visible_message(span_warning("[src] defty extracts a wriggling parasite from [occupant]'s [embyro?.target_hole]!"))
+								occupant.visible_message(span_warning("[src] defty extracts a wriggling parasite from [occupant]'s [embyro?.target_opening]!"))
 								var/mob/living/carbon/xenomorph/larva/live_larva = locate() in occupant // The larva was fully grown, ready to burst.
 								if(live_larva)
 									live_larva.forceMove(get_turf(src))

@@ -342,8 +342,8 @@
 	His boss quickly entered, having been watching the cameras to ensure he was working.
 	"HEY, GET BACK TO WORK, YOU DONT GET BREAKS!"
 	"Hey, Boss, what do you get when you cross a pissed of scientist with xenomorph specimines?
-	"DO I NEED TO CALL SECURITY TO GET YOUR ASS BACK TO WORK!?"
-	"YOU GET WHAT YOU FUCKING DESERVE!"
+	"DO I NEED TO CALL SECURITY TO GET YOUR POSTERIOR BACK TO WORK!?"
+	"YOU GET WHAT YOU PRESSING DESERVE!"
 	*SMASH*
 	*WARNING, CONTAINMENT BREACH DETECTED IN XENOBIOLOGY LAB*
 	*/

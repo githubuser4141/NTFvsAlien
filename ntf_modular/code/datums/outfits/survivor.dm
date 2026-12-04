@@ -52,7 +52,7 @@
 	name = "Stripper Colonist"
 	jobtype = /datum/job/survivor/stripper
 
-	w_uniform = /obj/item/clothing/under/lewd/stripper
+	w_uniform = /obj/item/clothing/under/casual/stripper
 	shoes = /obj/item/clothing/shoes/high_heels/red
 	back =  /obj/item/storage/backpack/satchel
 	head = /obj/item/clothing/head/bunny_ears

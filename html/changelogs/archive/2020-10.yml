@@ -270,7 +270,7 @@
   - spellcheck: Re-worded the error when attempting to plant a weed node without weeds
       nearby as the hivemind.
   Wayland-Smithy:
-  - bugfix: Fixed facehuggers impregnating victims after removal.
+  - bugfix: Fixed facehuggers inoculating victims after removal.
   - bugfix: Fixed a runtime related to ghost movement.
 2020-10-30:
   Hughgent, Tiviplus:

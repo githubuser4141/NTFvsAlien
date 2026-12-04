@@ -79,7 +79,7 @@
 				return
 
 			if(ismob(target))//Blood!
-				if(iscarbon(target))//maybe just add a blood reagent to all mobs. Then you can suck them dry...With hundreds of syringes. Jolly good idea.
+				if(iscarbon(target))//maybe just add a blood reagent to all mobs. Then you can draw them dry...With hundreds of syringes. Jolly good idea.
 					var/amount = src.reagents.maximum_volume - src.reagents.total_volume
 					var/mob/living/carbon/T = target
 					if(T.get_blood_id() && reagents.has_reagent(T.get_blood_id()))
@@ -283,7 +283,7 @@
 				return
 
 			if(ismob(target))
-				if(iscarbon(target))//I Do not want it to suck 50 units out of people
+				if(iscarbon(target))//I Do not want it to draw 50 units out of people
 					to_chat(usr, span_warning("This needle isn't designed for drawing blood."))
 					return
 			else //if not mob

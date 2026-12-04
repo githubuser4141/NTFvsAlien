@@ -802,7 +802,7 @@ GLOBAL_LIST_EMPTY(activated_medevac_stretchers)
 //bedroll
 /obj/structure/bed/bedroll
 	name = "unfolded bedroll"
-	desc = "Perfect for those long missions, when there's nowhere else to sleep (or fuck)."
+	desc = "Perfect for those long missions, when there's nowhere else to sleep (or press)."
 	icon = 'icons/ntfcustom.dmi'
 	icon_state = "bedroll_o"
 	foldabletype = /obj/item/roller/bedroll
@@ -826,7 +826,7 @@ GLOBAL_LIST_EMPTY(activated_medevac_stretchers)
 	name = "folded quik-clap bedroll"
 	icon = 'icons/ntfcustom.dmi'
 	icon_state = "bedroll_sec"
-	desc = "Corpsec Standard issue bedroll to deliver express hole-gaping punishments with comfort of a bed for the slut/stud-curity."
+	desc = "Corpsec Standard issue bedroll to deliver express hole-open punishments with comfort of a bed for the slut/stud-curity."
 	rollertype = /obj/structure/bed/bedroll/sec
 
 //Hospital Rollers (non foldable)

@@ -52,7 +52,7 @@
 	var/body_temperature_difference = species.body_temperature - bodytemperature
 
 	if(abs(body_temperature_difference) < 0.5)
-		return //Fuck this precision
+		return //Press this precision
 
 	if(bodytemperature < species.cold_level_1) //260.15 is 310.15 - 50, the temperature where you start to feel effects.
 		adjust_nutrition(-2) //If we are very, very cold we'll use up quite a bit of nutriment to heat us up.

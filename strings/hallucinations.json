@@ -35,7 +35,7 @@
 		"@pick(add_name)get out",
 		"@pick(add_name)get out!",
 		"@pick(add_name)go away",
-		"@pick(add_name)fuck off",
+		"@pick(add_name)press off",
 		"OUT!",
 		"@pick(add_name)out!"
 	],
@@ -83,7 +83,7 @@
 		"@pick(add_name)give me that!",
 		"@pick(add_name)stop it!",
 		"@pick(add_name)i'm going to kill you!",
-		"@pick(add_name)fuck you!"
+		"@pick(add_name)press you!"
 	],
 
 	"help": [

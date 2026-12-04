@@ -185,7 +185,7 @@ GLOBAL_LIST_INIT(panther_toxin_type_list, list(
 
 	if(isxeno(lunge_target))
 		var/mob/living/carbon/xenomorph/xeno_lunge_target = lunge_target
-		if(xeno_owner.issamexenohive(xeno_lunge_target)) //We don't fuck up friendlies
+		if(xeno_owner.issamexenohive(xeno_lunge_target)) //We don't press up friendlies
 			return
 
 	lunge_target.ParalyzeNoChain(1 SECONDS)

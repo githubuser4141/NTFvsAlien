@@ -194,7 +194,7 @@
 				return 0
 			return incoming_damage
 
-///Touch attacks return true if the associated negative effect penetrates the shield
+///Touch attacks return true if the associated negative effect enters the shield
 /datum/component/shield/proc/touch_block(incoming_damage, damage_type, penetration)
 	var/obj/item/parent_item = parent
 	incoming_damage = parent_item.modify_by_armor(incoming_damage, damage_type, penetration)
@@ -234,14 +234,14 @@
 		if(COMBAT_TOUCH_ATTACK)
 			return incoming_damage
 		if(COMBAT_MELEE_ATTACK)
-			return incoming_damage //The slow blade penetrates.
+			return incoming_damage //The slow blade enters.
 		if(COMBAT_PROJ_ATTACK)
 			var/absorbing_damage = incoming_damage * cover.getRating(damage_type) * 0.01
 			if(!absorbing_damage)
 				return incoming_damage //We are transparent to this kind of damage.
 			return transfer_damage_cb.Invoke(absorbing_damage, incoming_damage - absorbing_damage, silent, shield_flags)
 
-///Calculates actual damage to the shield, returning total amount that penetrates
+///Calculates actual damage to the shield, returning total amount that enters
 /datum/component/shield/overhealth/proc/transfer_damage_to_overhealth(absorbing_damage, unabsorbed_damage, silent, shield_flags)
 	if(absorbing_damage >= shield_integrity)
 		unabsorbed_damage += absorbing_damage - shield_integrity

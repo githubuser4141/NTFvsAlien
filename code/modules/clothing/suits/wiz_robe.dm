@@ -34,7 +34,7 @@
 
 /obj/item/clothing/head/wizard/amp
 	name = "psychic amplifier"
-	desc = "A crown-of-thorns psychic amplifier. Kind of looks like a tiara having sex with an industrial robot."
+	desc = "A crown-of-thorns psychic amplifier. Kind of looks like a tiara having contact with an industrial robot."
 	icon_state = "amp"
 	siemens_coefficient = 0.8
 

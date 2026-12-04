@@ -233,7 +233,7 @@ GLOBAL_LIST_INIT(silver_recipes, list ( \
 
 /obj/item/stack/sheet/mineral/osmium
 	name = "osmium"
-	desc = "Osmium is a transition metal. The densest naturally-occuring element known to man, it is obviously known for its extreme hardness and durability and used as such."
+	desc = "Osmium is a transition metal. The densest naturally-occuring element known to man, it is obviously known for its extreme firmness and durability and used as such."
 	singular_name = "osmium ingot"
 	icon_state = "sheet-silver"
 	sheettype = "osmium"

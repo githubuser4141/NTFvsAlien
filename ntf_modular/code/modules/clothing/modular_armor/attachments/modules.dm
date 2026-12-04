@@ -13,7 +13,7 @@
 	max_shield_health = 40 //less than standard e shield by base
 	var/overcharge_max_health = 345
 
-	//pale ass but black-white absorbing/deflect light and shit like that.
+	//pale posterior but black-white absorbing/deflect light and shit like that.
 	shield_color_low = COLOR_DARKER_RED
 	shield_color_mid = COLOR_DARK_RED
 	shield_color_full = COLOR_GRAY

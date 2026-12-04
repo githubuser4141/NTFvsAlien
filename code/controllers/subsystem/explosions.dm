@@ -169,7 +169,7 @@ SUBSYSTEM_DEF(explosions)
 		else // no fuckin idea?? better just send the obj that did it
 			who_did_it = "\[Projectile firer: [fired_projectile.firer], ref:[text_ref(fired_projectile.firer)]\]"
 			who_did_it_game_log = "\[Projectile firer: [fired_projectile.firer], ref:[text_ref(fired_projectile.firer)]]\]"
-	// Otherwise if the explosion cause is an atom, try get the ref. could be fingerprints but alas our logging sucks
+	// Otherwise if the explosion cause is an atom, try get the ref. could be fingerprints but alas our logging draws
 	else if(istype(explosion_cause))
 		who_did_it = "\[Exploder: [explosion_cause], ref:[text_ref(explosion_cause)]\]"
 		who_did_it_game_log = "\[Exploder: [explosion_cause], ref:[text_ref(explosion_cause)]]\]"

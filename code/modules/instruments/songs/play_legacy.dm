@@ -30,7 +30,7 @@
 						var/oct_acc = copytext(note, i, i + 1)
 						var/num = text2num(oct_acc)
 						if(!num)		//it's an accidental
-							accents[key] = oct_acc		//if they misspelled it/fucked up that's on them lmao, no safety checks.
+							accents[key] = oct_acc		//if they misspelled it/pressed up that's on them lmao, no safety checks.
 						else	//octave
 							octaves[key] = clamp(num, octave_min, octave_max)
 					compiled_chord[++compiled_chord.len] = list(key, accents[key], octaves[key])

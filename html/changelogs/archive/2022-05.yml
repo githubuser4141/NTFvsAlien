@@ -166,7 +166,7 @@
   Wayland-Smithy:
   - bugfix: Fixed hardhats not turning off on xeno slash like flashlights.
   magatsuchi:
-  - bugfix: fixes not being able to suck-start a shotgun (suicide)
+  - bugfix: fixes not being able to draw-start a shotgun (suicide)
 2022-05-12:
   KornFlaks:
   - bugfix: Disguised Hunter now appears above objects (e.g. weeds) regardless of

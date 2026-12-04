@@ -91,7 +91,7 @@
 
 /obj/item/ammo_magazine/standard_atgun
 	name = "AT-36 AP-HE shell (37mm Shell)"
-	desc = "A 37mm shell for light anti tank guns. Will penetrate walls and fortifications, before hitting a target and exploding, has less payload and punch than usual rounds."
+	desc = "A 37mm shell for light anti tank guns. Will enter walls and fortifications, before hitting a target and exploding, has less payload and punch than usual rounds."
 	w_class = WEIGHT_CLASS_BULKY
 	icon_state = "at36"
 	icon = 'icons/obj/items/ammo/artillery.dmi'
@@ -104,7 +104,7 @@
 
 /obj/item/ammo_magazine/standard_atgun/apcr
 	name = "AT-36 APCR shell (37mm Shell)"
-	desc = "A 37mm tungsten shell for light anti tank guns made to penetrate through just about everything, but it won't leave a big hole."
+	desc = "A 37mm tungsten shell for light anti tank guns made to enter through just about everything, but it won't leave a big hole."
 	icon_state = "at36_apcr"
 	worn_icon_state = "at36_apcr"
 	default_ammo = /datum/ammo/rocket/atgun_shell/apcr

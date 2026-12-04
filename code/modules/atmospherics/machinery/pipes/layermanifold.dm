@@ -40,7 +40,7 @@
 /obj/machinery/atmospherics/pipe/layer_manifold/proc/get_all_connected_nodes()
 	return front_nodes + back_nodes + nodes
 
-/obj/machinery/atmospherics/pipe/layer_manifold/update_icon() //this sucks and someone should do it properly
+/obj/machinery/atmospherics/pipe/layer_manifold/update_icon() //this draws and someone should do it properly
 	. = ..()
 	layer = initial(layer) + (PIPING_LAYER_MAX * PIPING_LAYER_LCHANGE)	//This is above everything else.
 

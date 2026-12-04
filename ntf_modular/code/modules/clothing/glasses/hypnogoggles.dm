@@ -6,8 +6,8 @@
 	item_state_worn = TRUE
 	worn_icon_list = list(
 		slot_glasses_str = 'ntf_modular/icons/mob/clothing/goggles/hypno.dmi',
-		slot_r_hand_str = 'ntf_modular/icons/mob/inhands/lewd_left.dmi',
-		slot_l_hand_str = 'ntf_modular/icons/mob/inhands/lewd_left.dmi',
+		slot_r_hand_str = 'ntf_modular/icons/mob/inhands/casual_left.dmi',
+		slot_l_hand_str = 'ntf_modular/icons/mob/inhands/casual_left.dmi',
 	)
 	var/current_hypnogoggles_color = "pink"
 	var/static/list/hypnogoggles_designs

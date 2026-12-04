@@ -234,23 +234,23 @@
 	affected_bodyparts = HEAD | CHEST | ARM_LEFT | ARM_RIGHT | LEG_RIGHT | LEG_LEFT
 
 /datum/body_marking/secondary/bellyslim
-	name = "Belly Slim"
+	name = "Abdomen Slim"
 	icon_state = "bellyslim"
 	affected_bodyparts = HEAD | CHEST | LEG_RIGHT | LEG_LEFT
 
 /datum/body_marking/secondary/bellyslimalt
-	name = "Belly Slim Alternative"
+	name = "Abdomen Slim Alternative"
 	icon_state = "bellyslim_alt"
 	affected_bodyparts = CHEST
 
 /datum/body_marking/secondary/bellyandbutt
-	name = "Belly and Butt"
+	name = "Abdomen and Posterior"
 	icon_state = "bellyandbutt"
 	affected_bodyparts = CHEST
 
-/datum/body_marking/secondary/butt
-	name = "Butt"
-	icon_state = "butt"
+/datum/body_marking/secondary/posterior
+	name = "Posterior"
+	icon_state = "posterior"
 	affected_bodyparts = CHEST
 
 /datum/body_marking/secondary/frog

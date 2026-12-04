@@ -37,7 +37,7 @@
 		return get_modern_human_limb_icon_name(gender, limb_name, digitigrade_legs)
 	if(human_body_style == HUMAN_BODY_STYLE_TGMC && istype(S, /datum/species/human/vatborn))
 		return get_clone_limb_icon_name(gender, limb_name)
-	if(S.limb_type == SPECIES_LIMB_HUMAN || uses_classic_human_body(S, human_body_style)) // todo this section is fucking stupid and can be way more generic easily
+	if(S.limb_type == SPECIES_LIMB_HUMAN || uses_classic_human_body(S, human_body_style)) // todo this section is pressing stupid and can be way more generic easily
 		switch(limb_name)
 			if ("torso", "chest")
 				return "[ethnicity]_torso_[get_gender_name(gender)]"
@@ -494,7 +494,7 @@
 	. = ..()
 	return .|IS_HUMAN
 
-/mob/living/carbon/human/can_inject(mob/user, error_msg, target_zone, penetrate_thick = FALSE)
+/mob/living/carbon/human/can_inject(mob/user, error_msg, target_zone, enter_thick = FALSE)
 	. = reagents
 
 	if(!.) //yikes
@@ -505,7 +505,7 @@
 	else if(!target_zone)
 		target_zone = user.zone_selected
 
-	if(!penetrate_thick)
+	if(!enter_thick)
 		switch(target_zone)
 			if("head")
 				if(head?.inventory_flags & BLOCKSHARPOBJ)
@@ -734,21 +734,21 @@
 	blood_type = pick(7;"O-", 38;"O+", 6;"A-", 34;"A+", 2;"B-", 9;"B+", 1;"AB-", 3;"AB+")
 	body_color = pick(38;"#F1D0B5",34;"#E6B98F",9;"#C8895A",6;"#A66A43",2;"#7A4A2E",1;"#4A2C1F") //ghetto npc skin randomiser
 	if(gender == MALE)
-		cock = "human"
-		cock_size = rand(1,7)
-		cock_color = body_color
-		testicles = "pair"
-		testicles_color = body_color
-		testicles_size = cock_size //proportional ig
+		protrusion = "human"
+		protrusion_size = rand(1,7)
+		protrusion_color = body_color
+		gonads = "pair"
+		gonads_color = body_color
+		gonads_size = protrusion_size //proportional ig
 	else
-		boobs = "pair"
-		boobs_size = rand(1,8) //goes up to 19 but lets not go nuts
-		boobs_color = body_color
-		vagina = pick("human","gaping","hairy","extrahairy")
-		vagina_color = COLOR_PINK
-		if(vagina == "hairy" || vagina == "extrahairy")
-			vagina_color = get_render_hair_color()
-		ass = "pair"
-		ass_color = body_color
-		ass_size = boobs_size //proportions
+		mammaries = "pair"
+		mammaries_size = rand(1,8) //goes up to 19 but lets not go nuts
+		mammaries_color = body_color
+		canal = pick("human","open","hairy","extrafluffy")
+		canal_color = COLOR_PINK
+		if(canal == "hairy" || canal == "extrafluffy")
+			canal_color = get_render_hair_color()
+		posterior = "pair"
+		posterior_color = body_color
+		posterior_size = mammaries_size //proportions
 	update_icon()

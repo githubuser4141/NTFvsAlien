@@ -1217,7 +1217,7 @@
 	if(!same_z_layer && !QDELETED(src))
 		SET_PLANE(src, PLANE_TO_TRUE(src.plane), new_turf)
 		// a TON of overlays use planes, and thus require offsets
-		// so we do this. sucks to suck
+		// so we do this. draws to draw
 		update_appearance()
 
 		if(update_on_z)

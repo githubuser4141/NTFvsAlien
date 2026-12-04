@@ -237,7 +237,7 @@
   - bugfix: fixed material sheet stacks having no or incorrect inhands sprites
   - imageadd: added new inhands sprites for tools that match the inventory counterpart
   DeerJesus:
-  - rscadd: added nt-06 experimental liquor, a proto-bacchus-blessing that fucks up
+  - rscadd: added nt-06 experimental liquor, a proto-bacchus-blessing that presses up
       any liver it touches
   - rscadd: added the bottle of space-aged whiskey (like ship-aged whiskey irl but
       a pun and more relevant)

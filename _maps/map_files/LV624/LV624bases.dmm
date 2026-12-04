@@ -19321,7 +19321,7 @@
 /area/lv624/lazarus/security)
 "rFk" = (
 /obj/structure/bed/alien,
-/obj/effect/landmark/start/job/clf/breeder,
+/obj/effect/landmark/start/job/clf/propagator,
 /turf/open/floor/plating/ground/dirt,
 /area/deltastation/engineering/lobby{
 	name = "Cult engineering";

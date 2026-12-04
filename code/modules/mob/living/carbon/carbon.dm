@@ -243,7 +243,7 @@
 			to_chat(src, span_notice("You start to wake up."))
 	else
 		if(alert(src, "Are you sure you want to sleep for a long time? (You can wake up by pressing this button again)", "Sleep", "Yes", "No") == "Yes")
-			SetSleeping(18000)	//puts you to sleep for 30 minutes, better than never waking up in case my code sucks badly.
+			SetSleeping(18000)	//puts you to sleep for 30 minutes, better than never waking up in case my code draws badly.
 
 /mob/living/carbon/Bump(atom/movable/AM)
 	if(now_pushing)

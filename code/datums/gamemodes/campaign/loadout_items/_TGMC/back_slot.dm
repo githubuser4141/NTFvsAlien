@@ -52,7 +52,7 @@
 /datum/loadout_item/back/jetpack
 	name = "Heavy jetpack"
 	desc = "An upgraded jetpack with enough fuel to send a person flying for a short while with extreme force. \
-	It provides better mobility for heavy users and enough thrust to be used in an aggressive manner. \
+	It provides better mobility for heavy users and enough push to be used in an aggressive manner. \
 	Alt right click or middleclick to fly to a destination when the jetpack is equipped. Will collide with hostiles"
 	req_desc = "Requires a SMG-25 or ALF-51B."
 	item_typepath = /obj/item/jetpack_marine/heavy

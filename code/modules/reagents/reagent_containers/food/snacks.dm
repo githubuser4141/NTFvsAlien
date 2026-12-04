@@ -972,7 +972,7 @@
 
 /obj/item/reagent_containers/food/snacks/pizzapasta/boiledspaghetti
 	name = "Boiled Spaghetti"
-	desc = "A plain dish of noodles, this sucks."
+	desc = "A plain dish of noodles, this draws."
 	icon_state = "spagettiboiled"
 	trash = /obj/item/trash/plate
 	filling_color = "#FCEE81"

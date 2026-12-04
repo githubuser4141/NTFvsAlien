@@ -11,7 +11,7 @@ Fire does NOT hurt pyrogen, the xenomorph on FIRE!
 When FC or SL are using binoculars, moving them interrupt them. Move around them!
 Don't get left behind, corpsmen! Use your minimap to check where marines are, whether alive or dead!
 Catch larval facehuggers by having an empty hand and throw mode on.
-Fire removes facehugger on marine's face so that the facehugger can't impregnate!
+Fire removes facehugger on marine's face so that the facehugger can't inoculate!
 Standing in a corner on harm intent stops you from behing shuffled, unless you're a marine and a xenomorph on help intent walks into you.
 Jumping will allow you to throw grenades farther, and over allies. Yeet those grenades to xenomorphs!
 Hunger will slow you down. A single protein bar will fill everyone's stomach. Take an extra protein bar too much and you become slower (ironic) and fat.

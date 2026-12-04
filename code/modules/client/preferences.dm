@@ -126,40 +126,40 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/quad_eyes_offset = 0
 	var/quad_eyes_offset_width = 1
 
-	/// Genitalia overlay system
-	var/genitalia_ass = null
-	var/genitalia_ass_size = 2
-	var/genitalia_ass_color = "#FFFFFF"
-	var/list/genitalia_ass_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_boobs = null
-	var/genitalia_boobs_size = 3
-	var/genitalia_boobs_color = "#FFFFFF"
-	var/genitalia_boobs_color_secondary = "#d98fa3"
-	var/list/genitalia_boobs_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_cock = null
-	var/genitalia_cock_size = 3
-	var/genitalia_cock_storage = null
-	var/genitalia_cock_state = COCK_STATE_FLACCID
-	var/genitalia_cock_color = "#FFFFFF"
-	var/genitalia_cock_color_secondary = "#d98fa3"
-	var/list/genitalia_cock_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_vagina = null
-	var/genitalia_vagina_color = "#FFFFFF"
-	var/list/genitalia_vagina_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_belly = null
-	var/genitalia_belly_size = 0
-	var/genitalia_belly_color = "#FFFFFF"
-	var/list/genitalia_belly_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_testicles = null
-	var/genitalia_testicles_size = 2
-	var/genitalia_testicles_color = "#FFFFFF"
-	var/genitalia_testicles_color_secondary = "#d98fa3"
-	var/list/genitalia_testicles_emissive = list(FALSE, FALSE, FALSE)
+	/// Bodyplan overlay system
+	var/bodyplan_posterior = null
+	var/bodyplan_posterior_size = 2
+	var/bodyplan_posterior_color = "#FFFFFF"
+	var/list/bodyplan_posterior_emissive = list(FALSE, FALSE, FALSE)
+	var/bodyplan_mammaries = null
+	var/bodyplan_mammaries_size = 3
+	var/bodyplan_mammaries_color = "#FFFFFF"
+	var/bodyplan_mammaries_color_secondary = "#d98fa3"
+	var/list/bodyplan_mammaries_emissive = list(FALSE, FALSE, FALSE)
+	var/bodyplan_protrusion = null
+	var/bodyplan_protrusion_size = 3
+	var/bodyplan_protrusion_storage = null
+	var/bodyplan_protrusion_state = PROTRUSION_STATE_FLACCID
+	var/bodyplan_protrusion_color = "#FFFFFF"
+	var/bodyplan_protrusion_color_secondary = "#d98fa3"
+	var/list/bodyplan_protrusion_emissive = list(FALSE, FALSE, FALSE)
+	var/bodyplan_canal = null
+	var/bodyplan_canal_color = "#FFFFFF"
+	var/list/bodyplan_canal_emissive = list(FALSE, FALSE, FALSE)
+	var/bodyplan_abdomen = null
+	var/bodyplan_abdomen_size = 0
+	var/bodyplan_abdomen_color = "#FFFFFF"
+	var/list/bodyplan_abdomen_emissive = list(FALSE, FALSE, FALSE)
+	var/bodyplan_gonads = null
+	var/bodyplan_gonads_size = 2
+	var/bodyplan_gonads_color = "#FFFFFF"
+	var/bodyplan_gonads_color_secondary = "#d98fa3"
+	var/list/bodyplan_gonads_emissive = list(FALSE, FALSE, FALSE)
 
 	//Species specific
 	var/moth_wings = "Plain"
 	var/allow_mismatched_parts = FALSE
-	var/use_genital_size_controls = FALSE
+	var/use_bodyplan_size_controls = FALSE
 	var/allow_emissives = FALSE
 
 	// Universal body part system
@@ -198,11 +198,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/fluff_color_secondary = "#FFFFFF"
 	var/fluff_color_tertiary = "#FFFFFF"
 	var/list/fluff_emissive = list(FALSE, FALSE, FALSE)
-	var/taur_body = "None"
-	var/taur_body_color = "#FFFFFF"
-	var/taur_body_color_secondary = "#FFFFFF"
-	var/taur_body_color_tertiary = "#FFFFFF"
-	var/list/taur_body_emissive = list(FALSE, FALSE, FALSE)
+	var/centaur_body = "None"
+	var/centaur_body_color = "#FFFFFF"
+	var/centaur_body_color_secondary = "#FFFFFF"
+	var/centaur_body_color_tertiary = "#FFFFFF"
+	var/list/centaur_body_emissive = list(FALSE, FALSE, FALSE)
 	var/xenodorsal = "None"
 	var/xenodorsal_color = "#FFFFFF"
 	var/list/xenodorsal_emissive = list(FALSE, FALSE, FALSE)
@@ -230,7 +230,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/nsfwprofile_pic = ""
 	var/xenoprofile_pic = ""
 	var/xenogender = 1
-	var/sex_pref_flags = SEXPREF_ALL
+	var/contact_pref_flags = CONTACTPREF_ALL
 
 	var/list/exp = list()
 	var/list/menuoptions = list()

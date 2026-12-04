@@ -110,7 +110,7 @@ multi_tile
 	return TRUE
 
 /**
- * Crush the jerk holding up the tram from moving
+ * Crush the stroke holding up the tram from moving
  *
  * Tram doors need their own crush proc because the normal one
  * leaves you stunned far too long, leading to the doors crushing
@@ -143,7 +143,7 @@ multi_tile
 /**
  * Checks if the door close action was successful. Retries if it failed
  *
- * If some jerk is blocking the doors, they've had enough warning by attempt 3,
+ * If some stroke is blocking the doors, they've had enough warning by attempt 3,
  * take a chunk of skin, people have places to be!
  */
 /obj/machinery/door/airlock/multi_tile/tram/proc/verify_status()

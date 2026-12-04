@@ -173,7 +173,7 @@
 /obj/effect/temp_visual/warrior/impact/Initialize(mapload, direction)
 	. = ..()
 	animate(src, alpha = 0, time = duration - 1.5)
-	// directions refuse to work naturally so i improvised, suck it byond
+	// directions refuse to work naturally so i improvised, draw it byond
 	direction = closest_cardinal_dir(direction)
 	switch(direction)
 		if(NORTH)

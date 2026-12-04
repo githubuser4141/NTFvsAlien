@@ -63,7 +63,7 @@
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
 		/datum/action/ability/xeno_action/psychic_radiance,
-		/datum/action/ability/activable/xeno/impregnate,
+		/datum/action/ability/activable/xeno/inoculate,
 		/datum/action/ability/activable/xeno/psydrain,
 		/datum/action/ability/activable/xeno/devour,
 		/datum/action/ability/activable/xeno/cocoon,
@@ -93,7 +93,7 @@
 		/datum/action/ability/xeno_action/rally_hive,
 		/datum/action/ability/activable/xeno/command_minions,
 		/datum/action/ability/activable/psionic_interact, //Psychics for all the psykers!
-		/datum/action/ability/activable/xeno/impregnatequeen, //So the Queen doesn't want to end themselves.
+		/datum/action/ability/activable/xeno/inoculatequeen, //So the Queen doesn't want to end themselves.
 		/datum/action/ability/activable/xeno/place_pattern,
 		/datum/action/ability/xeno_action/place_jelly_pod, // So queens can make jelly exports too
 		/datum/action/ability/xeno_action/create_edible_jelly,
@@ -120,7 +120,7 @@
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/psychic_influence,
 		/datum/action/ability/xeno_action/psychic_radiance,
-		/datum/action/ability/activable/xeno/impregnate,
+		/datum/action/ability/activable/xeno/inoculate,
 		/datum/action/ability/activable/xeno/psydrain,
 		/datum/action/ability/activable/xeno/devour,
 		/datum/action/ability/activable/xeno/cocoon,
@@ -150,7 +150,7 @@
 		/datum/action/ability/xeno_action/rally_hive,
 		/datum/action/ability/activable/xeno/command_minions,
 		/datum/action/ability/activable/psionic_interact, //Psychics for all the psykers!
-		/datum/action/ability/activable/xeno/impregnatequeen, //So the Queen doesn't want to end themselves.
+		/datum/action/ability/activable/xeno/inoculatequeen, //So the Queen doesn't want to end themselves.
 		/datum/action/ability/xeno_action/ready_charge/queen_charge,
 		/datum/action/ability/activable/xeno/place_pattern,
 		/datum/action/ability/xeno_action/create_edible_jelly,

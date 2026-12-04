@@ -63,7 +63,7 @@
   - bugfix: Fixed the evolution status of xenos showing they cannot evolve without
       an ovi'd queen, even though they can.
   - rscdel: Removes the "evolution progress started"/"evolution progress halted" parts
-      of the queen's message when they grow/discard an ovipositor.
+      of the queen's message when they grow/discard an broodduct.
   - tweak: Evac timer (in the stat panel) is now actually says what it's for.
   by Surrealistik:
   - balance: B18 automedic no longer injects Dermaline so it's actually possible to
@@ -71,7 +71,7 @@
   - balance: LTB fire delayed for 2 seconds while zoomed in. TOW fire delay now 0.3
       seconds unzoomed and 1.5 seconds zoomed. During this time both emit a targeting
       laser at the target turf while zoomed.
-  - bugfix: Pre-made/gauss turrets are no longer complete ass.
+  - bugfix: Pre-made/gauss turrets are no longer complete posterior.
   spookydonut:
   - bugfix: multispittype xenos now show a proper spit overlay on spawn
 2019-03-06:

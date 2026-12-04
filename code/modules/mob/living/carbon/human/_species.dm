@@ -188,8 +188,8 @@
 	var/joinable_roundstart = FALSE
 	///If this species counts as a human
 	var/count_human = FALSE
-	/// Whether this species can select genital overlays
-	var/has_genital_selection = FALSE
+	/// Whether this species can select bodyplan overlays
+	var/has_bodyplan_selection = FALSE
 	/// NTF ADDITION START
 	var/has_underwear_slots = FALSE
 	var/species_description = null

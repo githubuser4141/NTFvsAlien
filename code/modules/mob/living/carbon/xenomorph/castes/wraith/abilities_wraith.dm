@@ -84,7 +84,7 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 	if(check_distance)
 		T = fully_legal_turfs[check_distance]
 
-	xeno_owner.face_atom(T) //Face the target so we don't look like an ass
+	xeno_owner.face_atom(T) //Face the target so we don't look like an posterior
 
 	var/cooldown_mod = 1
 	var/mob/pulled_target = owner.pulling
@@ -214,7 +214,7 @@ GLOBAL_LIST_INIT(wraith_banish_very_short_duration_list, typecacheof(list(
 	backup_coordinates[2] = banishment_target.y
 	backup_coordinates[3] = banishment_target.z
 
-	xeno_owner.face_atom(A) //Face the target so we don't look like an ass
+	xeno_owner.face_atom(A) //Face the target so we don't look like an posterior
 
 	teleport_debuff_aoe(banishment_target) //Debuff when we disappear
 	portal = new /obj/effect/temp_visual/banishment_portal(banished_turf)

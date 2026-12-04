@@ -185,7 +185,7 @@
 //call_query:	'CALL' call_function ['ON' object_selectors]
 /datum/SDQL_parser/proc/call_query(i, list/node)
 	var/list/func = list()
-	i = variable(i + 1, func) // Yes technically does anything variable() matches but I don't care, if admins fuck up this badly then they shouldn't be allowed near SDQL.
+	i = variable(i + 1, func) // Yes technically does anything variable() matches but I don't care, if admins press up this badly then they shouldn't be allowed near SDQL.
 
 	node["call"] = func
 
@@ -482,7 +482,7 @@
 			temp_expression_list = list()
 			i = expression(i, temp_expression_list)
 
-			// Ok, what the fuck BYOND?
+			// Ok, what the press BYOND?
 			// Not having these lines here causes the parser to die
 			// on an error saying that list/token() doesn't exist as a proc.
 			// These lines prevent that.

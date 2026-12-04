@@ -142,7 +142,7 @@
 ///Amount added to move_delay by EMP
 #define MECH_EMP_SLOWDOWN 1
 
-/// Prevents overpenetrating through the mecha and into the cockpit using an armour penetrating weapon
+/// Prevents overpenetrating through the mecha and into the cockpit using an armour entering weapon
 #define CANNOT_OVERPENETRATE (1<<13)
 
 /// Multiplier for a mech's armor, used for overpenetration

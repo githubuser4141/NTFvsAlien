@@ -11,7 +11,7 @@
 
 	max_integrity = 100                              // Process() ticks before death.
 
-	var/fresh = 3                             // Squirts of blood left in it.
+	var/fresh = 3                             // Sprays of blood left in it.
 	var/dead_icon                             // Icon used when the organ dies.
 	var/robotic                               // Is the limb prosthetic?
 	var/organ_tag                             // What slot does it go in?

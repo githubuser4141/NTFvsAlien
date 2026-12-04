@@ -123,9 +123,9 @@
   - bugfix: Fixed a runtime whenever exiting a ripley
 2026-05-27:
   SpooksAnno:
-  - rscadd: Added body color matching controls for genital/accessory color customization.
-  - rscadd: Added genital size controls to character customization and the in-game
-      genital selection menu.
+  - rscadd: Added body color matching controls for bodyplan/accessory color customization.
+  - rscadd: Added bodyplan size controls to character customization and the in-game
+      bodyplan selection menu.
   - bugfix: Fixed synthetics losing their intended synthetic species traits after
       spawning.
   - bugfix: Fixed underwear/body overlays rendering above clothing.

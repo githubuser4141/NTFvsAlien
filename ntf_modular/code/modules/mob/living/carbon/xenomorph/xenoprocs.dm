@@ -34,7 +34,7 @@
 	update_xeno_gender(src, TRUE)
 
 /mob/living/carbon/xenomorph/proc/update_xeno_gender(mob/living/carbon/xenomorph/user = src, swapping = FALSE)
-	remove_overlay(GENITAL_LAYER)
+	remove_overlay(BODYPLAN_LAYER)
 	if(QDELETED(user)||QDELETED(src))
 		return
 	var/xgen = client?.prefs?.xenogender
@@ -46,7 +46,7 @@
 			NEUTER,
 			FEMALE,
 			MALE,
-			"Futa",
+			"Mixed",
 			"cancel",
 		), "cancel")
 		if(xgen == gchoice)
@@ -64,42 +64,42 @@
 			xgen = 2
 		if(MALE)
 			xgen = 3
-		if("Futa")
+		if("Mixed")
 			xgen = 4
-	genital_overlay.layer = layer + 0.3
-	genital_overlay.vis_flags |= VIS_HIDE
-	genital_overlay.icon = src.icon
-	genital_overlay.icon_state = "none"
+	bodyplan_overlay.layer = layer + 0.3
+	bodyplan_overlay.vis_flags |= VIS_HIDE
+	bodyplan_overlay.icon = src.icon
+	bodyplan_overlay.icon_state = "none"
 	//updates the overlays
 	switch(xgen)
 		if(1) //blank
-			genital_overlay.icon_state = null
+			bodyplan_overlay.icon_state = null
 			gender=NEUTER
 			if(swapping)
 				user.balloon_alert(user, "None")
 		if(2)
-			genital_overlay.icon_state = "[icon_state]_female"
+			bodyplan_overlay.icon_state = "[icon_state]_female"
 			gender=FEMALE
 			if(swapping)
 				user.balloon_alert(user, "Female")
 		if(3)
-			genital_overlay.icon_state = "[icon_state]_male"
+			bodyplan_overlay.icon_state = "[icon_state]_male"
 			gender=MALE
 			if(swapping)
 				user.balloon_alert(user, "Male")
 		if(4)
-			genital_overlay.icon_state = "[icon_state]_futa"
+			bodyplan_overlay.icon_state = "[icon_state]_mixed"
 			gender=FEMALE
 			if(swapping)
-				user.balloon_alert(user, "Futa")
+				user.balloon_alert(user, "Mixed")
 	user.client?.prefs?.xenogender = xgen
 	if(swapping)
 		user.client.prefs.save_character()
 		user.client.prefs.save_preferences()
 
 	if(xeno_caste.caste_flags & CASTE_HAS_WOUND_MASK && !HAS_TRAIT(src, TRAIT_XENOMORPH_INVISIBLE_BLOOD)) //ig if u cant see wounds u shouldnt see tiddies too maybe for things like being ethereal
-		apply_overlay(GENITAL_LAYER)
-	genital_overlay.vis_flags &= ~VIS_HIDE // Show the overlay
+		apply_overlay(BODYPLAN_LAYER)
+	bodyplan_overlay.vis_flags &= ~VIS_HIDE // Show the overlay
 
 /mob/living/carbon/xenomorph/update_cloak()
 	return
@@ -162,7 +162,7 @@
 		return
 	var/rewardness = 4
 	if(HAS_TRAIT_FROM(target, TRAIT_HIVE_TARGET, SUPERSOLDIER_TRAIT))
-		rewardness = 0.5 //ass self given target, weaponized sex?
+		rewardness = 0.5 //posterior self given target, weaponized contact?
 	var/psy_points_reward = PSY_DRAIN_REWARD_MIN + ((HIGH_PLAYER_POP - SSmonitor.maximum_connected_players_count) / HIGH_PLAYER_POP * (PSY_DRAIN_REWARD_MAX - PSY_DRAIN_REWARD_MIN))
 	psy_points_reward = clamp(psy_points_reward, PSY_DRAIN_REWARD_MIN, PSY_DRAIN_REWARD_MAX)
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_HIVE_TARGET_DRAINED, src, target)

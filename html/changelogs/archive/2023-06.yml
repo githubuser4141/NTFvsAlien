@@ -241,8 +241,8 @@
   novaepee:
   - rscdel: remove easy plat miner in Gelida IV
   - balance: remove easy plat miner in Gelida IV
-  - balance: Buff defiler's tentacle by decreasing plasma cost; a primo defiler with
-      full plasma can use emit gas, reagent slash, tentacle, and defile in one full
+  - balance: Buff defiler's tendril by decreasing plasma cost; a primo defiler with
+      full plasma can use emit gas, reagent slash, tendril, and defile in one full
       plasma
   tyeagg:
   - rscadd: light to hitscan lasers

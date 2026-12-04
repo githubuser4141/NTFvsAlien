@@ -3,7 +3,7 @@
 *		Glass sheets
 *		Reinforced glass sheets
 *		Phoron Glass Sheets
-*		Reinforced Phoron Glass Sheets (AKA Holy fuck strong windows)
+*		Reinforced Phoron Glass Sheets (AKA Holy press strong windows)
 */
 
 /*

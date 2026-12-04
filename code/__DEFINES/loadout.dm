@@ -218,7 +218,7 @@ GLOBAL_LIST_INIT(smartgunner_gear_listed_products, list(
 	/obj/item/weapon/gun/rifle/sg_autoshotgun = list(CAT_SGSUP, "SG-12 Smart Assault Shotgun", 21, "orange"), //If a smartgunner buys a SG-12, then they should be able to buy 12 ammo drums
 	/obj/item/ammo_magazine/rifle/sg_autoshotgun = list(CAT_SGSUP, "SG-12 Smart Slug Drum", 2, "black"),
 	/obj/item/ammo_magazine/rifle/sg_autoshotgun/explosive = list(CAT_SGSUP, "SG-12 Smart Flak Drum", 2, "black"),
-	/obj/item/storage/box/crate/loot/targetrifle_pack_spec = list(CAT_SGSUP, "SG-62 Target Rifle (and fuckton of ammo)", 15, "orange"), //If a SG buys a SG-62, they'll have 15 points left, should be enough to buy some mags and or extra SR ammo.
+	/obj/item/storage/box/crate/loot/targetrifle_pack_spec = list(CAT_SGSUP, "SG-62 Target Rifle (and pressload of ammo)", 15, "orange"), //If a SG buys a SG-62, they'll have 15 points left, should be enough to buy some mags and or extra SR ammo.
 	/obj/item/ammo_magazine/rifle/standard_smarttargetrifle = list(CAT_SGSUP, "SG-62 Target Rifle Magazine", 1, "orange"),
 	/obj/item/ammo_magazine/packet/smart_targetrifle = list(CAT_SGSUP, "SG-62 Target Rifle Ammo Bin", 2, "black"),
 	/obj/item/ammo_magazine/rifle/standard_spottingrifle = list(CAT_SGSUP, "SG-153 Spotting Rifle Magazine", 1, "black"),
@@ -283,7 +283,7 @@ GLOBAL_LIST_INIT(vanguard_gear_listed_products, list(
 	/obj/item/reagent_containers/hypospray/autoinjector/combat_advanced = list(CAT_CDSUP, "Injector (Advanced)", 3, "orange"),
 	/obj/item/storage/box/crate/loot/scoutrifle_pack_spec = list(CAT_CDSUP, "BR-8 Scout Rifle, (Mines, Light Footed skillsoft, NVG)", 21, "black"),
 	/obj/item/storage/box/crate/loot/gheist_pack_spec = list(CAT_CDSUP, "NTF Multi-Purpose Adaptive Rifle (NVG, Light Footed skillsoft, Rifle Pamphlet)", 21, "orange"),
-	/obj/item/storage/box/crate/loot/targetrifle_pack_spec = list(CAT_SGSUP, "SG-62 Target Rifle (and fuckton of ammo)", 21, "orange"),
+	/obj/item/storage/box/crate/loot/targetrifle_pack_spec = list(CAT_SGSUP, "SG-62 Target Rifle (and pressload of ammo)", 21, "orange"),
 ))
 
 GLOBAL_LIST_INIT(pmc_standard_gear_listed_products, list(
@@ -330,7 +330,7 @@ GLOBAL_LIST_INIT(pmc_gunner_gear_listed_products, list(
 		/obj/item/weapon/gun/minigun/smart_minigun = list(CAT_SGSUP, "SG-85 Smart Handheld Gatling Gun", 27, "orange"), //If a smartgunner buys a SG-85, then they should be able to buy only 1 powerpack and 2 ammo bins
 		/obj/item/ammo_magazine/minigun_powerpack/smartgun = list(CAT_SGSUP, "SG-85 Powerpack", 10, "black"),
 		/obj/item/ammo_magazine/packet/smart_minigun = list(CAT_SGSUP, "SG-85 Ammo Bin", 4, "black"),
-		/obj/item/storage/box/crate/loot/targetrifle_pack_spec = list(CAT_SGSUP, "SG-62 Target Rifle (and fuckton of ammo)", 15, "orange"), //If a SG buys a SG-62, they'll have 15 points left, should be enough to buy some mags and or extra SR ammo.
+		/obj/item/storage/box/crate/loot/targetrifle_pack_spec = list(CAT_SGSUP, "SG-62 Target Rifle (and pressload of ammo)", 15, "orange"), //If a SG buys a SG-62, they'll have 15 points left, should be enough to buy some mags and or extra SR ammo.
 		/obj/item/ammo_magazine/rifle/standard_smarttargetrifle = list(CAT_SGSUP, "SG-62 Target Rifle Magazine", 1, "orange"),
 		/obj/item/ammo_magazine/packet/smart_targetrifle = list(CAT_SGSUP, "SG-62 Target Rifle Ammo Bin", 2, "black"),
 		/obj/item/ammo_magazine/rifle/standard_spottingrifle = list(CAT_SGSUP, "SG-153 Spotting Rifle Magazine", 1, "black"),
@@ -1249,7 +1249,7 @@ GLOBAL_LIST_INIT(leader_clothes_listed_products, list(
 GLOBAL_LIST_INIT(synthetic_clothes_listed_products, list(
 		/obj/effect/vendor_bundle/synth = list(CAT_ESS, "Essential synthetic set", 0, "white"),
 		/obj/item/clothing/glasses/meson = list(CAT_GLA, "Optical Meson Scanner", 0, "white"),
-		/obj/item/clothing/under/lewd/gear_harness = list(CAT_STD, "Gear harness", 0, "black"),
+		/obj/item/clothing/under/casual/gear_harness = list(CAT_STD, "Gear harness", 0, "black"),
 		/obj/item/clothing/under/marine = list(CAT_STD, "NTC marine uniform", 0, "black"),
 		/obj/item/clothing/under/rank/medical/blue = list(CAT_STD, "Medical scrubs (blue)", 0, "black"),
 		/obj/item/clothing/under/rank/medical/green = list(CAT_STD, "Medical scrubs (green)", 0, "black"),

@@ -1879,7 +1879,7 @@
 	gun_features_flags = GUN_WIELDED_FIRING_ONLY|GUN_AMMO_COUNTER|GUN_SMOKE_PARTICLES
 	reciever_flags = AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_MAGAZINES|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS|AMMO_RECIEVER_AUTO_EJECT
 
-	cock_animation = "tl127_cock"
+	protrusion_animation = "tl127_protrusion"
 	cocked_message = "You rack the bolt!"
 
 	gun_firemode_list = list(GUN_FIREMODE_SEMIAUTO)
@@ -1902,7 +1902,7 @@
 	recoil_unwielded = 4
 	aim_slowdown = 1
 	wield_delay = 1.5 SECONDS
-	cock_delay = 0.7 SECONDS
+	protrusion_delay = 0.7 SECONDS
 	movement_acc_penalty_mult = 6
 
 /obj/item/weapon/gun/rifle/chambered/unscoped

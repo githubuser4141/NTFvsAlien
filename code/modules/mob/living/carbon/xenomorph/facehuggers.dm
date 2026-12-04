@@ -1,7 +1,7 @@
 ///when facehuggers die
 #define FACEHUGGER_DEATH 30 SECONDS
-///Time it takes to impregnate someone
-#define IMPREGNATION_TIME 10 SECONDS
+///Time it takes to inoculate someone
+#define INOCULATION_TIME 10 SECONDS
 ///List of all living face huggers
 GLOBAL_LIST_EMPTY(alive_hugger_list)
 
@@ -11,11 +11,11 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
  *They work by being activated using timers to trigger leap_at_nearest_target()
  *Going inactive and active is handeled by go_active() and go_idle()
  *Lifetime is handled by a timer on check_lifecycle()
- *For the love of god do not use process() and rng for this kind of shit it makes it unreliable and buggy as fuck
+ *For the love of god do not use process() and rng for this kind of shit it makes it unreliable and buggy as press
  */
 /obj/item/clothing/mask/facehugger
 	name = "facehugger"
-	desc = "It has some sort of weird alien dick and a strong boney tail."
+	desc = "It has some sort of weird alien protrusion and a strong boney tail."
 	icon = 'icons/Xeno/Effects.dmi'
 	icon_state = "facehugger"
 	worn_icon_state = "facehugger"
@@ -74,7 +74,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	/// How long in decisecond should it take to manually attach a facehugger to someone?
 	var/hand_attach_time = 1 SECONDS
 	///NTF addition - chosen hole to use by hugger, just flavor for now
-	var/target_hole = HOLE_MOUTH
+	var/target_opening = OPENING_MOUTH
 	var/face_tint = TINT_BLIND
 	var/can_self_remove = TRUE
 	var/filtercolor
@@ -129,10 +129,10 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		//we use slow animation for player hugger
 		worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_slow", slot_underwear_str = "facehugger_crotch_slow", slot_shirt_str = "facehugger_back_slow")
 		//
-		var/flags = SEXPREF_ALL
+		var/flags = CONTACTPREF_ALL
 		if(S?.client)
-			flags = S.client.prefs.sex_pref_flags
-		if(!(flags & SEXPREF_FACEHUGGER_LEWD)) //non thrusting versions, for hugger itself with prefs disabled
+			flags = S.client.prefs.contact_pref_flags
+		if(!(flags & CONTACTPREF_FACEHUGGER_CASUAL)) //non pushing versions, for hugger itself with prefs disabled
 			worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_stop", slot_underwear_str = "facehugger_crotch_stop", slot_shirt_str = "facehugger_back_stop")
 		RegisterSignal(S, COMSIG_QDELETING, PROC_REF(clear_hugger_source))
 
@@ -161,7 +161,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 /obj/item/clothing/mask/facehugger/update_icon_state()
 	. = ..()
 	if(stat == DEAD)
-		icon_state = "[initial(icon_state)]_[sterile ? "impregnated" : "dead"]"
+		icon_state = "[initial(icon_state)]_[sterile ? "inoculated" : "dead"]"
 		remove_danger_overlay() //Remove the danger overlay
 	else if(throwing)
 		icon_state = "[initial(icon_state)]_thrown"
@@ -559,7 +559,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	return TRUE
 
 /////////////////////////////
-// ATTACHING AND IMPREGNATION
+// ATTACHING AND INOCULATION
 //////////////////////////////
 
 /// Try to attach to the mask slot
@@ -612,7 +612,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	var/blocked = null //To determine if the hugger just rips off the protection or can infect.
 	if(ishuman(hugged))
 		var/mob/living/carbon/human/H = hugged
-		if(attempt_lewd_attach(H))
+		if(attempt_casual_attach(H))
 			return TRUE
 
 		if(!H.has_limb(HEAD))
@@ -661,17 +661,17 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	hugged.equip_to_slot(src, SLOT_WEAR_MASK)
 	return TRUE
 
-/obj/item/clothing/mask/facehugger/proc/attempt_lewd_attach(mob/living/carbon/human/target)
-	target_hole = pick(HOLE_MOUTH, HOLE_VAGINA, HOLE_ASS)
+/obj/item/clothing/mask/facehugger/proc/attempt_casual_attach(mob/living/carbon/human/target)
+	target_opening = pick(OPENING_MOUTH, OPENING_CANAL, OPENING_POSTERIOR)
 	if(target.wear_mask)
 		var/obj/item/clothing/mask/W = target.wear_mask
 		if(istype(W))
 			if(istype(W, /obj/item/clothing/mask/facehugger))
 				var/obj/item/clothing/mask/facehugger/hugger = W
 				if(hugger.stat != DEAD)
-					target_hole = pick(HOLE_VAGINA, HOLE_ASS) //we try the others
+					target_opening = pick(OPENING_CANAL, OPENING_POSTERIOR) //we try the others
 
-		if(target_hole == HOLE_VAGINA || target_hole == HOLE_ASS) //check other holes if face full
+		if(target_opening == OPENING_CANAL || target_opening == OPENING_POSTERIOR) //check other holes if face full
 			if(target.wear_suit)
 				var/obj/item/clothing/suit/S = target.wear_suit
 				if(istype(S))
@@ -684,7 +684,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 						return FALSE //couldnt grab bottoms either
 
 	//there is atleast bottoms to hug.
-	if(target_hole != HOLE_MOUTH)
+	if(target_opening != OPENING_MOUTH)
 		//try attach to undies first
 		var/obj/item/clothing/undie = target.w_underwear
 		var/obj/item/clothing/mask/facehugger/uhugger = target.w_underwear
@@ -709,8 +709,8 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 				visible_message("<span class='warning'>[src] latches onto [target]'s back!</span>")
 			target.equip_to_slot(src, SLOT_SHIRT)
 			return TRUE
-	target_hole = HOLE_MOUTH //default to mouth
-	return FALSE //will mean its a non lewd hug if there is nothing blocking face and it picked mouth.
+	target_opening = OPENING_MOUTH //default to mouth
+	return FALSE //will mean its a non casual hug if there is nothing blocking face and it picked mouth.
 
 /obj/item/clothing/mask/facehugger/unequipped(mob/living/user, slot)
 	. = ..()
@@ -721,16 +721,16 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(slot != SLOT_WEAR_MASK && slot != SLOT_UNDERWEAR && slot != SLOT_SHIRT || stat == DEAD)
 		reset_attach_status(FALSE)
 		return
-	if(slot == SLOT_WEAR_MASK && target_hole != HOLE_MOUTH) //ensure in case of something fucking up or manual wearing
-		target_hole = HOLE_MOUTH
-	if(target_hole == HOLE_MOUTH)
+	if(slot == SLOT_WEAR_MASK && target_opening != OPENING_MOUTH) //ensure in case of something pressing up or manual wearing
+		target_opening = OPENING_MOUTH
+	if(target_opening == OPENING_MOUTH)
 		if(ishuman(user))
 			var/hugsound = user.gender == FEMALE ? SFX_FEMALE_HUGGED : SFX_MALE_HUGGED
 			playsound(loc, hugsound, 25, 0)
-	var/flags = SEXPREF_ALL
+	var/flags = CONTACTPREF_ALL
 	if(user.client)
-		flags = user.client.prefs.sex_pref_flags
-	if(!(flags & SEXPREF_FACEHUGGER_LEWD)) //non thrusting versions
+		flags = user.client.prefs.contact_pref_flags
+	if(!(flags & CONTACTPREF_FACEHUGGER_CASUAL)) //non pushing versions
 		worn_item_state_slots = list(slot_wear_mask_str = "facehugger_face_stop", slot_underwear_str = "facehugger_crotch_stop", slot_shirt_str = "facehugger_back_stop")
 	if(!issamexenohive(user))
 		if(!user.has_status_effect(/datum/status_effect/facehugger_resistance))
@@ -739,28 +739,28 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 			user.apply_status_effect(/datum/status_effect/facehugger_resistance)
 		else
 			user.apply_damage(25, STAMINA)
-		if(!issamexenohive(user) && target_hole == HOLE_MOUTH)
+		if(!issamexenohive(user) && target_opening == OPENING_MOUTH)
 			user.AdjustMute(10 SECONDS)
 
 	attached = TRUE
 	go_idle(FALSE, TRUE)
 	if(!sterile)
-		if(!user.client || flags & SEXPREF_FACEHUGGER_LEWD)
+		if(!user.client || flags & CONTACTPREF_FACEHUGGER_CASUAL)
 			playsound(src, 'sound/effects/alien_plapping.ogg', 5)
-		addtimer(CALLBACK(src, PROC_REF(try_impregnate), user), IMPREGNATION_TIME)
+		addtimer(CALLBACK(src, PROC_REF(try_inoculate), user), INOCULATION_TIME)
 
 /// Try to put an embryo into the target mob
-/obj/item/clothing/mask/facehugger/proc/try_impregnate(mob/living/carbon/human/target)
+/obj/item/clothing/mask/facehugger/proc/try_inoculate(mob/living/carbon/human/target)
 	//ADD_TRAIT(src, TRAIT_NODROP, HUGGER_TRAIT)
 	var/as_planned = target?.wear_mask == src  || target?.w_underwear == src || target?.w_undershirt == src
-	var/flags = SEXPREF_ALL
+	var/flags = CONTACTPREF_ALL
 	if(target?.client)
-		flags = target.client.prefs.sex_pref_flags
-	if((target.can_be_facehugged(src, FALSE, FALSE, TRUE)) && !sterile && as_planned && can_implant_embryo(target)) //is hugger still on face and can they still be impregnated
+		flags = target.client.prefs.contact_pref_flags
+	if((target.can_be_facehugged(src, FALSE, FALSE, TRUE)) && !sterile && as_planned && can_implant_embryo(target)) //is hugger still on face and can they still be inoculated
 		if(source && (hivenumber == source.get_xeno_hivenumber()))
-			implant_embryo(target, target_hole, source = source)
+			implant_embryo(target, target_opening, source = source)
 		else
-			implant_embryo(target, target_hole, force_xenohive = hivenumber)
+			implant_embryo(target, target_opening, force_xenohive = hivenumber)
 		sterile = TRUE
 		kill_hugger()
 	else
@@ -771,21 +771,21 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	if(as_planned)
 		var/damage = 15
 		if(sterile || target.status_flags & XENO_HOST)
-			if(!target.client || (flags & SEXPREF_FACEHUGGER_LEWD))
-				switch(target_hole)
-					if(HOLE_MOUTH)
-						target.visible_message("<span class='danger'>[src] falls limp after fucking [target]'s face with it's proboscis!</span>")
-					if(HOLE_ASS)
-						target.visible_message("<span class='danger'>[src] falls limp after fucking [target]'s ass!</span>")
-					if(HOLE_VAGINA)
-						target.visible_message("<span class='danger'>[src] falls limp after fucking [target.gender==MALE ? "itself on [target]'s cock" : "[target]'s vagina"]!</span>")
+			if(!target.client || (flags & CONTACTPREF_FACEHUGGER_CASUAL))
+				switch(target_opening)
+					if(OPENING_MOUTH)
+						target.visible_message("<span class='danger'>[src] falls limp after pressing [target]'s face with it's proboscis!</span>")
+					if(OPENING_POSTERIOR)
+						target.visible_message("<span class='danger'>[src] falls limp after pressing [target]'s posterior!</span>")
+					if(OPENING_CANAL)
+						target.visible_message("<span class='danger'>[src] falls limp after pressing [target.gender==MALE ? "itself on [target]'s protrusion" : "[target]'s canal"]!</span>")
 			if(ismonkey(target))
 				damage = target.check_shields(COMBAT_MELEE_ATTACK, damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
 				if(damage)
 					target.apply_damage(damage, BRUTE, BODY_ZONE_PRECISE_GROIN, MELEE, updating_health = TRUE)
-		else //Huggered but not impregnated, deal damage.
-			if((flags & SEXPREF_FACEHUGGER_LEWD))
-				target.visible_message(span_danger("[src] frantically claws and fucks [target] before falling down!"),span_danger("[src] frantically claws and fucks you before falling down! Auugh!"))
+		else //Huggered but not inoculated, deal damage.
+			if((flags & CONTACTPREF_FACEHUGGER_CASUAL))
+				target.visible_message(span_danger("[src] frantically claws and presses [target] before falling down!"),span_danger("[src] frantically claws and presses you before falling down! Auugh!"))
 			else
 				target.visible_message(span_danger("[src] frantically claws [target] before falling down!"),span_danger("[src] frantically claws you before falling down! Auugh!"))
 			damage = target.check_shields(COMBAT_MELEE_ATTACK, damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
@@ -918,7 +918,7 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 		hugged.apply_damage(damage, BRUTE, blocked = MELEE, sharp = TRUE, updating_health = TRUE) //Token brute for the injection
 	hugged.reagents.add_reagent(injected_chemical_type, amount_injected, no_overdose = TRUE)
 	playsound(hugged, 'sound/effects/spray3.ogg', 25, 1)
-	hugged.visible_message(span_danger("[src] penetrates [hugged] with its sharp probscius!"), span_danger("[src] penetrates you with a sharp probscius before falling down!"))
+	hugged.visible_message(span_danger("[src] enters [hugged] with its sharp probscius!"), span_danger("[src] enters you with a sharp probscius before falling down!"))
 	leaping = FALSE
 	go_idle() //We're a bit slow on the recovery
 	return TRUE
@@ -1075,4 +1075,4 @@ GLOBAL_LIST_EMPTY(alive_hugger_list)
 	return
 
 #undef FACEHUGGER_DEATH
-#undef IMPREGNATION_TIME
+#undef INOCULATION_TIME

@@ -554,7 +554,7 @@
 	L.adjustToxLoss(2.5*effect_str, TRUE)
 
 /datum/reagent/medicine/neuraline/overdose_crit_process(mob/living/L, metabolism)
-	L.adjustBrainLoss(10*effect_str, TRUE) //if you double inject, you're fucked till surgery. This is the downside of a very strong chem.
+	L.adjustBrainLoss(10*effect_str, TRUE) //if you double inject, you're pressed till surgery. This is the downside of a very strong chem.
 
 /datum/reagent/medicine/neuraline/ai_should_use(mob/living/target, inject_vol)
 	if(target.reagents.get_reagent_amount(type))
@@ -1175,7 +1175,7 @@
 	L.apply_damage(2*effect_str, TOX)
 
 
-/datum/reagent/medicine/ethylredoxrazine	// FUCK YOU, ALCOHOL
+/datum/reagent/medicine/ethylredoxrazine	// PRESS YOU, ALCOHOL
 	name = "Ethylredoxrazine"
 	description = "A powerful oxidizer that reacts with ethanol."
 	reagent_state = SOLID

@@ -134,9 +134,9 @@
 /area/mainship/groundhq/som/powered)
 "Cx" = (
 /obj/item/bedsheet/brown,
-/obj/effect/decal/cleanable/blood/splatter/cum,
+/obj/effect/decal/cleanable/blood/splatter/fluid,
 /obj/effect/landmark/start/latejoinsurvivor,
-/obj/item/clothing/under/lewd/panties,
+/obj/item/clothing/under/casual/panties,
 /obj/effect/landmark/start/job/survivor,
 /turf/open/floor/plating/ground/dirt,
 /area/mainship/groundhq/som/powered)

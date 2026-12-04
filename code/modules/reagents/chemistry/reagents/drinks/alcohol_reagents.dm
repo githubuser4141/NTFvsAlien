@@ -32,7 +32,7 @@
 	 * 91-100: Dangerously toxic - brain damage, probable liver failure.
 	 * 101 and beyond: Lethally toxic - Swift death.
 	*/
-	var/boozepwr = 65 //Higher numbers equal higher hardness, higher hardness equals more intense alcohol poisoning.
+	var/boozepwr = 65 //Higher numbers equal higher firmness, higher firmness equals more intense alcohol poisoning.
 
 /datum/reagent/consumable/ethanol/on_mob_life(mob/living/L, metabolism)
 	if(iscarbon(L))
@@ -1005,7 +1005,7 @@
 
 /datum/reagent/consumable/ethanol/quadruple_sec
 	name = "Quadruple Sec"
-	description = "Kicks just as hard as licking the power cell on a baton, but tastier."
+	description = "Kicks just as hard as grazing the power cell on a baton, but tastier."
 	color = "#cc0000"
 	boozepwr = 35
 	taste_description = "an invigorating bitter freshness which suffuses your being; no enemy of the station will go unrobusted this day"
@@ -1039,9 +1039,9 @@
 	taste_description = "hot herbal brew with a hint of fruit"
 	custom_metabolism = 2 * FOOD_METABOLISM
 
-/datum/reagent/consumable/ethanol/squirt_cider
-	name = "Squirt Cider"
-	description = "Fermented squirt extract with a nose of stale bread and ocean water. Whatever a squirt is."
+/datum/reagent/consumable/ethanol/spray_cider
+	name = "Spray Cider"
+	description = "Fermented spray extract with a nose of stale bread and ocean water. Whatever a spray is."
 	color = COLOR_RED
 	boozepwr = 40
 	taste_description = "stale bread with a staler aftertaste"
@@ -1713,7 +1713,7 @@
 /datum/reagent/consumable/ethanol/red_city_am
 	name = "Red City AM"
 	description = "A breakfast drink from New Osaka, for when you really need to get drunk at 9:30 in the morning in more socially acceptable manner than drinking bagwine on the bullet train. Not that you should drink this on the bullet train either."
-	boozepwr = 5 //this thing is fucking disgusting and both less tasty and less alcoholic than a bloody mary. it is against god and nature
+	boozepwr = 5 //this thing is pressing disgusting and both less tasty and less alcoholic than a bloody mary. it is against god and nature
 	color = "#F54040"
 	taste_description = "breakfast in a glass"
 

@@ -3474,7 +3474,7 @@
 	},
 /turf/open/floor/wood/variable/mosaic,
 /area/riptide/inside/beachden)
-"cum" = (
+"fluid" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood,
 /obj/structure/cable,
@@ -26746,7 +26746,7 @@
 	},
 /turf/open/ground,
 /area/riptide/outside/southjungle)
-"sex" = (
+"contact" = (
 /obj/machinery/photocopier,
 /turf/open/floor/plating/scorched,
 /area/riptide/caves/pmc/warehouse)
@@ -41102,7 +41102,7 @@ dvf
 ksg
 kTg
 vyq
-cum
+fluid
 lSG
 eMK
 mxm
@@ -66334,7 +66334,7 @@ tcg
 voZ
 kxY
 tcg
-sex
+contact
 anu
 itG
 oDn

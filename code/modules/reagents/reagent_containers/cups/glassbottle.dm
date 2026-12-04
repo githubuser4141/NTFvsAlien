@@ -555,7 +555,7 @@
 
 /obj/item/reagent_containers/cup/glass/bottle/juice/dreadnog
 	name = "eggnog"
-	desc = "For when you want some nondescript soda inside of your eggnog!"
+	desc = "For when you want some plain soda inside of your eggnog!"
 	icon = 'icons/obj/drinks/boxes.dmi'
 	icon_state = "dreadnog"
 	list_reagents = list(/datum/reagent/consumable/ethanol/dreadnog = 100)

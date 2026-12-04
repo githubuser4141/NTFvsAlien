@@ -9,8 +9,8 @@
 	icon = null
 	worn_icon_list = list(slot_wear_suit_str = 'icons/mob/modular/modular_armor.dmi')
 	slowdown = SLOWDOWN_ARMOR_MEDIUM
-	shows_butt = TRUE
-	shows_bottom_genital = TRUE
+	shows_posterior = TRUE
+	shows_bottom_bodyplan = TRUE
 
 	attachments_allowed = list(
 		/obj/item/armor_module/module/better_shoulder_lamp,

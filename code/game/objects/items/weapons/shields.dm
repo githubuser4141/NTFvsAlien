@@ -60,7 +60,7 @@
 	. = ..()
 	var/health_status = (obj_integrity-integrity_failure) * 100 / (max_integrity-integrity_failure)
 	if(integrity_failure && obj_integrity <= integrity_failure)
-		. += span_notice("It's completely broken, with gaping holes everywhere!")
+		. += span_notice("It's completely broken, with open holes everywhere!")
 		return
 	switch(health_status)
 		if(0 to 20)

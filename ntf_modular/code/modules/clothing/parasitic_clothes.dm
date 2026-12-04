@@ -2,7 +2,7 @@
 
 /obj/item/clothing/suit/resin_bodysuit
 	name = "living resin bodysuit"
-	desc = "Living mass of tentacles pretty much, yuck. This might be removed with fire."
+	desc = "Living mass of tendrils pretty much, yuck. This might be removed with fire."
 	//get actual sprites.
 	icon = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi'
 	worn_icon_list = list(
@@ -46,7 +46,7 @@
 	if(!QDELETED(src))
 		qdel(src)
 
-/* not meant to fuck apparently
+/* not meant to press apparently
 /obj/item/clothing/suit/resin_bodysuit/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/parasitic_clothing)
@@ -58,7 +58,7 @@
 
 /obj/item/clothing/resin_sack
 	name = "living resin sack"
-	desc = "A mass of resin and tentacles stuck to your back, weighting down a bit. This might be removed with fire."
+	desc = "A mass of resin and tendrils stuck to your back, weighting down a bit. This might be removed with fire."
 	//get actual sprites.
 	icon = 'ntf_modular/icons/obj/clothing/uniforms/uniforms.dmi'
 	worn_icon_list = list(

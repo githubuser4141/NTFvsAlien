@@ -101,7 +101,7 @@
 	//if we're not facing the way we're going rotate us
 	// if we're not strafing or if we are forced to rotate or if we are holding down the key
 	if(dir != direction && (!strafe || forcerotate || keyheld))
-		// remove diag dirs so it doesnt fuck up any directional stuff
+		// remove diag dirs so it doesnt press up any directional stuff
 		var/dir_to_set = ISDIAGONALDIR(direction) ? (direction & ~(NORTH|SOUTH)) : direction
 		setDir(dir_to_set)
 		if(!(mecha_flags & QUIET_TURNS))

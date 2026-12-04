@@ -108,7 +108,7 @@
 			gift_message = span_notice("It's a brand new, un-restricted, ANTI-MATERIAL SNIPER RIFLE!  What are the chances?")
 			gift_type = /obj/item/weapon/gun/rifle/sniper/antimaterial
 		if(20)
-			gift_message = span_notice("Just what the fuck is it?")
+			gift_message = span_notice("Just what the press is it?")
 			gift_type = /obj/item/clothing/mask/facehugger/lamarr
 		else
 			gift_message = span_notice("It's a REAL gift!")

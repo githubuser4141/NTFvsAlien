@@ -176,7 +176,7 @@
   - balance: 'Marines have a new objective: if they kill all the pools, xenos have
       ten minutes to build another one or they lose.'
   - rscdel: Headbiting is gone
-  - rscdel: Voring is gone
+  - rscdel: Engulfing is gone
   - rscdel: Silos are gone, you can't silo bodies to gain larva
   - tweak: Passive larva generation when marines are joining the game only works when
       shutters are closed, after that spawning pools are starting
@@ -378,7 +378,7 @@
   - balance: 'Marines have a new objective: if they kill all the pools, xenos have
       ten minutes to build another one or they lose.'
   - rscdel: Headbiting is gone
-  - rscdel: Voring is gone
+  - rscdel: Engulfing is gone
   - rscdel: 'Silos are gone, you can''t silo bodies to gain larva tweak: Passive larva
       generation when marines are joining the game only works when shutters are closed,
       after that spawning pools are starting tweak: Xenos can''t grab dead humans

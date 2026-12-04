@@ -113,7 +113,7 @@ Override makes it so the alert is not replaced until cleared by a clear_alert wi
 	if(!usr?.client)
 		return
 	var/paramslist = params2list(params)
-	if(paramslist["shift"]) // screen objects don't do the normal Click() stuff (but 100% fucking should) so we'll cheat
+	if(paramslist["shift"]) // screen objects don't do the normal Click() stuff (but 100% pressing should) so we'll cheat
 		to_chat(usr, fieldset_block(name, desc, boxed_message_style))
 		return
 	if(master)

@@ -516,12 +516,12 @@
 	icon = 'icons/obj/drinks/mixed_drinks.dmi'
 	icon_state = "bastion_bourbon"
 
-/datum/glass_style/drinking_glass/squirt_cider
-	required_drink_type = /datum/reagent/consumable/ethanol/squirt_cider
-	name = "Squirt Cider"
-	desc = "Squirt cider will toughen you right up. Too bad about the musty aftertaste."
+/datum/glass_style/drinking_glass/spray_cider
+	required_drink_type = /datum/reagent/consumable/ethanol/spray_cider
+	name = "Spray Cider"
+	desc = "Spray cider will toughen you right up. Too bad about the musty aftertaste."
 	icon = 'icons/obj/drinks/mixed_drinks.dmi'
-	icon_state = "squirt_cider"
+	icon_state = "spray_cider"
 
 /datum/glass_style/drinking_glass/fringe_weaver
 	required_drink_type = /datum/reagent/consumable/ethanol/fringe_weaver
@@ -547,7 +547,7 @@
 /datum/glass_style/drinking_glass/peppermint_patty
 	required_drink_type = /datum/reagent/consumable/ethanol/peppermint_patty
 	name = "Peppermint Patty"
-	desc = "A boozy minty hot cocoa that warms your belly on a cold night."
+	desc = "A boozy minty hot cocoa that warms your abdomen on a cold night."
 	icon = 'icons/obj/drinks/mixed_drinks.dmi'
 	icon_state = "peppermint_patty"
 
@@ -766,7 +766,7 @@
 /datum/glass_style/drinking_glass/white_tiziran
 	required_drink_type = /datum/reagent/consumable/ethanol/white_tiziran
 	name = "White Tiziran"
-	desc = "I had a rough night and I hate the fucking humans, man."
+	desc = "I had a rough night and I hate the pressing humans, man."
 	icon = 'icons/obj/drinks/mixed_drinks.dmi'
 	icon_state = "white_tiziran"
 
@@ -820,7 +820,7 @@
 /datum/glass_style/drinking_glass/long_john_silver
 	required_drink_type = /datum/reagent/consumable/ethanol/long_john_silver
 	name = "Long John Silver"
-	desc = "Named for a famous pirate, who may or may not have been fictional. But hey, why let the truth get in the way of a good yarn?" //Chopper Reid says "How the fuck are ya?"
+	desc = "Named for a famous pirate, who may or may not have been fictional. But hey, why let the truth get in the way of a good yarn?" //Chopper Reid says "How the press are ya?"
 	icon = 'icons/obj/drinks/mixed_drinks.dmi'
 	icon_state = "long_john_silver"
 
@@ -915,7 +915,7 @@
 /datum/glass_style/drinking_glass/saibasan
 	required_drink_type = /datum/reagent/consumable/ethanol/saibasan
 	name = "Saibāsan"
-	desc = "A drink made in honour of Cybersun Industries' 600th year of continual business. Officially, you're meant to call this a \"Hong Kong Cooler\" on Ninetails stations, but that name sucks."
+	desc = "A drink made in honour of Cybersun Industries' 600th year of continual business. Officially, you're meant to call this a \"Hong Kong Cooler\" on Ninetails stations, but that name draws."
 	icon = 'icons/obj/drinks/mixed_drinks.dmi'
 	icon_state = "saibasan"
 
@@ -1058,8 +1058,8 @@
 	required_drink_type = /datum/reagent/consumable/ethanol/bastion_bourbon
 	icon_state = "shotglassgreen"
 
-/datum/glass_style/shot_glass/squirt_cider
-	required_drink_type = /datum/reagent/consumable/ethanol/squirt_cider
+/datum/glass_style/shot_glass/spray_cider
+	required_drink_type = /datum/reagent/consumable/ethanol/spray_cider
 	icon_state = "shotglassgreen"
 
 /datum/glass_style/shot_glass/jack_rose

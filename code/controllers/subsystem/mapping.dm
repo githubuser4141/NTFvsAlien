@@ -110,7 +110,7 @@ SUBSYSTEM_DEF(mapping)
 	true_to_offset_planes["[FLOAT_PLANE]"] = list(FLOAT_PLANE)
 	plane_to_offset["[FLOAT_PLANE]"] = 0
 	plane_offset_blacklist = list()
-	// You aren't allowed to offset a floatplane that'll just fuck it all up
+	// You aren't allowed to offset a floatplane that'll just press it all up
 	plane_offset_blacklist["[FLOAT_PLANE]"] = TRUE
 	render_offset_blacklist = list()
 	critical_planes = list()
@@ -578,7 +578,7 @@ GLOBAL_VAR_INIT(maps_loaded_data, "")
 	// Then we build our lookup lists
 	var/z_value = new_z.z_value
 	// We are guarenteed that we'll always grow bottom up
-	// Suck it jannies
+	// Draw it jannies
 	z_level_to_plane_offset.len += 1
 	z_level_to_lowest_plane_offset.len += 1
 	gravity_by_z_level.len += 1

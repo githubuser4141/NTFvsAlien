@@ -207,7 +207,7 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='tweak'>Stock Crate in cargo now includes a single M39 Paratrooper's stock.</li>
 		<li class='tweak'>HPR crate now has 2 HPRs for the same price.</li>
 		<li class='tweak'>ALERT:: Reduced grenade detonation time and detonation time variance by around 1 second.</li>
-		<li class='tweak'>HEFA shrapnel now deal less damage but actually penetrate (a lot) of armor. This should reduce its marine killing potential while making it semi-useful against bunch of hostiles. It still can totally wreck groups of marines if misused, so beware.</li>
+		<li class='tweak'>HEFA shrapnel now deal less damage but actually enter (a lot) of armor. This should reduce its marine killing potential while making it semi-useful against bunch of hostiles. It still can totally wreck groups of marines if misused, so beware.</li>
 		<li class='tweak'>Small buff to crusher armor, and a buff to crusher armor while charging.</li>
 		<li class='tweak'>TEMPORARY UNTIL NEXT PATCH:: buffed smartgun's falloff and armor penetration to make it on par with other weapons until Awan finishes smartgun rework.</li>
 		<li class='tweak'>TEMPORARY UNTIL NEXT PATCH:: Increased power of xeno upgrade speed, but it starts to taper off almost instantly.</li>
@@ -837,7 +837,7 @@ should be listed in the changelog upon commit though. Thanks. -->
 	<ul class='changes bgimages16'>
 		<li class='bugfix'>Yautja will no longer stuff every item into their hunting pouch when they press E.</li>
 		<li class='rscadd'>Added squad tags to marine comms. Now any time you talk in a channel other than your squad channel, everyone will know what squad you are.</li>
-		<li class='rscadd'>The 'Join as Xeno' button will now attempt to join as a buried larva if some exist and the queen is on her ovipositor. This joining ignores the one-minute timer for ghosts to occupy them, and is only an option from the lobby.</li>
+		<li class='rscadd'>The 'Join as Xeno' button will now attempt to join as a buried larva if some exist and the queen is on her broodduct. This joining ignores the one-minute timer for ghosts to occupy them, and is only an option from the lobby.</li>
 	</ul>
 </div>
 
@@ -1091,7 +1091,7 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='experiment'>The game will automatically set the gamemode to "Whiskey Outpost" mode if the map is "Whiskey Outpost."</li>
 		<li class='experiment'>Whiskey Outpost map updated. The map is now much longer, with more features.</li>
 		<li class='experiment'>Every role on the Almayer has been transfered over to Whiskey Outpost.</li>
-Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you banned from Whiskey Outpost. The Commander (And the Commander alone) may still BE.</li>
+Whiskey Outpost will NOT have Marine Law; HOWEVER, being a protrusion will get you banned from Whiskey Outpost. The Commander (And the Commander alone) may still BE.</li>
 		<li class='experiment'>Commander, XO, CMO, doctors, synthetic, and all squad roles remain almost untouched, except for some titles and equipment.</li>
 		<li class='experiment'>The CMP, tank crew, staff officers, and MPs have been turned into the Commander's elite honor guard squad; consisting of the squad leader, specialists, veterans, and standard honor guard, respectively. Veterans may use overwatch consoles, but the overal goal of the Honor guard is to protect the commander, as well as the bunker; idealy, they are placed on bunker security to guard the squishy insides of the bunker from threats that sneak past the main lines.</li>
 		<li class='experiment'>Researchers are now chemists. They can act as doctors, or play with chems that are normally illegal. Just don't try to forcefeed marines space drugs and such.</li>
@@ -1172,7 +1172,7 @@ Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you ban
 	</ul>
 	<h3 class='author'>Spookydonut updated:</h3>
 	<ul class='changes bgimages16'>
-		<li class='experiment'>Added ability for queen in ovipositor showing the positions of her xenos and any humans they can see.  The minimap updates every 5 second automatically, darker red is higher tier xenos, blue/green is hosts.  Marine versions will come soon after performance profiling of queen version.</li>
+		<li class='experiment'>Added ability for queen in broodduct showing the positions of her xenos and any humans they can see.  The minimap updates every 5 second automatically, darker red is higher tier xenos, blue/green is hosts.  Marine versions will come soon after performance profiling of queen version.</li>
 		<li class='tweak'>Queen map now 2x scaled and updates twice as often.</li>
 		<li class='rscadd'>Morgue trays now show the name of their occupant.</li>
 		<li class='rscadd'>Bodybags now scoop up detached limbs again.</li>
@@ -2074,7 +2074,7 @@ Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you ban
 	<h3 class='author'>RavingManiac updated:</h3>
 	<ul class='changes bgimages16'>
 		<li class='rscadd'>Areas now each have a ceiling, which can be absent, glass, metal, underground, underground with metal, deep underground, or deep underground with metal. Ceiling type is indicated when examining a floor tile.</li>
-		<li class='rscadd'>OB can penetrate up to underground (but not deep underground) ceilings. CAS can penetrate up to glass ceilings (due to laser spot visibility). Supply drops can penetrate up to glass ceilings. Medevacs can penetrate up to glass ceilings. Mortars can penetrate up to metal ceilings.</li>
+		<li class='rscadd'>OB can enter up to underground (but not deep underground) ceilings. CAS can enter up to glass ceilings (due to laser spot visibility). Supply drops can enter up to glass ceilings. Medevacs can enter up to glass ceilings. Mortars can enter up to metal ceilings.</li>
 		<li class='rscadd'>CAS, OB, supply drops, medevacs and mortars will generate ceiling debris based on ceiling type.</li>
 		<li class='rscadd'>Hull windows no longer indestructible - instead, pressure shutters will automatically close when the window is destroyed.</li>
 		<li class='tweak'>Dropship airlocks now have a separate hijack and door override. The queen can override the doors from the LZ console, but not hijack the shuttle. The shuttle can be hijacked and the doors overidden from either the shuttle cockpit console or the passenger area lockdown button. There is no cooldown for the queen overriding the doors, but there is a cooldown for marines reversing the override.</li>
@@ -2168,8 +2168,8 @@ Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you ban
 	<ul class='changes bgimages16'>
 		<li class='experiment'>Changed how larva get spawned both normally and via latejoins.</li>
 		<li class='experiment'>Larva that burst from a nested host without a player controlling them burrow underground for later.  Latejoin larva add to this tally of 'stored' larva.</li>
-		<li class='experiment'>These 'stored' larva will spawn at the Queen when she is ovipositor and there is a player with xeno preference turned on.</li>
-		<li class='experiment'>This is should encourage the Queen to either stay in ovipositor or regularly grow one to replenish losses and allow existing xenomorphs to evolve.</li>
+		<li class='experiment'>These 'stored' larva will spawn at the Queen when she is broodduct and there is a player with xeno preference turned on.</li>
+		<li class='experiment'>This is should encourage the Queen to either stay in broodduct or regularly grow one to replenish losses and allow existing xenomorphs to evolve.</li>
 		<li class='experiment'>If you attempt to join as xeno when none are available then your xeno preference is turned on for you, but not from the lobby latejoin screen.</li>
 	</ul>
 </div>
@@ -2193,7 +2193,7 @@ Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you ban
 	<h2 class='date'>March 15 2018</h2>
 	<h3 class='author'>dylanstrategie updated:</h3>
 	<ul class='changes bgimages16'>
-		<li class='rscadd'>Significantly increased the role of Xenomorph Leaders. They are now limited in number based on Queen upgrade, but they will broadcast the Queen's pheromones around them as long as the Queen is on her ovipositor, even if not within current overwatch range. This allows them to act as true decentralized leaders instead of overwatch bookmarks and pseudo-medals.</li>
+		<li class='rscadd'>Significantly increased the role of Xenomorph Leaders. They are now limited in number based on Queen upgrade, but they will broadcast the Queen's pheromones around them as long as the Queen is on her broodduct, even if not within current overwatch range. This allows them to act as true decentralized leaders instead of overwatch bookmarks and pseudo-medals.</li>
 	</ul>
 	<h3 class='author'>Spookydonut updated:</h3>
 	<ul class='changes bgimages16'>
@@ -2654,7 +2654,7 @@ Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you ban
 	<ul class='changes bgimages16'>
 		<li class='tweak'>Skill locked autodoc ejection and entry.</li>
 		<li class='rscadd'>Autodoc now does eye surgery and facial reconstruction.</li>
-		<li class='rscadd'>Autodoc will now clean up all surgical fuck ups that I can possibly imagine.</li>
+		<li class='rscadd'>Autodoc will now clean up all surgical press ups that I can possibly imagine.</li>
 	</ul>
 </div>
 
@@ -2983,7 +2983,7 @@ Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you ban
 	<h3 class='author'>Spookydonut updated:</h3>
 	<ul class='changes bgimages16'>
 		<li class='rscadd'>Body scanner now pings and displays a message when it stores a scan report.</li>
-		<li class='rscadd'>Xeno players now get a global message when the queen grow/sheds her ovipositor and the status panel displays whether progress is paused do to it.</li>
+		<li class='rscadd'>Xeno players now get a global message when the queen grow/sheds her broodduct and the status panel displays whether progress is paused do to it.</li>
 		<li class='rscadd'>Humans can now plant eggs in the containment cells in research.</li>
 	</ul>
 
@@ -3064,7 +3064,7 @@ Whiskey Outpost will NOT have Marine Law; HOWEVER, being a dick will get you ban
 	<h2 class='date'>January 7 2018</h2>
 	<h3 class='author'>phil235 updated:</h3>
 	<ul class='changes bgimages16'>
-		<li class='rscadd'>The Xenomorph Queen gameplay is overhauled. You no longer click an ability to lay eggs, you now use an actual ovipositor. The "lay egg" ability is replaced by a "grow ovipositor" ability. Once your ovipositor is grown you cannot move and your abilities changes. The Queen now passively lay eggs and those eggs must be picked up and planted on weeds by the hive castes (Drone, Hivelord, Carrier, Queen). The planted eggs start already grown. The Queen gains new ability when in egg laying mode. She can toggle a wider vision mode and she can overwatch a xenomorph. The Queen pheromones are stronger and affect all xenomorphs when in egg-laying mode. The Queen can detach herself from the ovipositort. After that, the Queen must wait 5 minutes before being able to grow a new ovipositor. The Xenomorphs evolution progress stop when the Queen is not in egg-laying mode.</li>
+		<li class='rscadd'>The Xenomorph Queen gameplay is overhauled. You no longer click an ability to lay eggs, you now use an actual broodduct. The "lay egg" ability is replaced by a "grow broodduct" ability. Once your broodduct is grown you cannot move and your abilities changes. The Queen now passively lay eggs and those eggs must be picked up and planted on weeds by the hive castes (Drone, Hivelord, Carrier, Queen). The planted eggs start already grown. The Queen gains new ability when in egg laying mode. She can toggle a wider vision mode and she can overwatch a xenomorph. The Queen pheromones are stronger and affect all xenomorphs when in egg-laying mode. The Queen can detach herself from the ovipositort. After that, the Queen must wait 5 minutes before being able to grow a new broodduct. The Xenomorphs evolution progress stop when the Queen is not in egg-laying mode.</li>
 		<li class='tweak'>All zoom modes no longer change your HUD to the 'reduced' mode.</li>
 	</ul>
 </div>

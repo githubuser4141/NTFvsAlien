@@ -13,7 +13,7 @@
 	//wouldnt it be niceeeee aa a a aaa
 	large_vehicle = SKILL_LARGE_VEHICLE_VETERAN
 	mech = SKILL_MECH_TRAINED
-	sex = SKILL_SEX_EXPERT
+	contact = SKILL_CONTACT_EXPERT
 
 /datum/skills/nm_ceo
 	name = NM_CHIEF_EXECUTIVE_OFFICER
@@ -29,17 +29,17 @@
 	smartgun = SKILL_SMART_DEFAULT
 	large_vehicle = SKILL_LARGE_VEHICLE_DEFAULT
 	mech = SKILL_MECH_DEFAULT
-	sex = SKILL_SEX_EXPERT
+	contact = SKILL_CONTACT_EXPERT
 
 /datum/skills/slut
 	name = SQUAD_SLUT
-	sex = SKILL_SEX_EXPERT
+	contact = SKILL_CONTACT_EXPERT
 
 /datum/skills/slut/clf
 	name = "Cult Offering"
 
 /datum/skills/civilian/mo
-	sex = SKILL_SEX_EXPERT //Master at work
+	contact = SKILL_CONTACT_EXPERT //Master at work
 
 /datum/skills/operations_officer
 	name = CORPORATE_LIAISON

@@ -45,7 +45,7 @@
 /datum/codex_entry/grille
 	associated_strings = "grille"
 	display_name = "grille"
-	mechanics_text = "A powered and knotted wire underneath this will cause the grille (provided it is made of a conductive material) to shock anyone not wearing insulated gloves.<br>\
+	mechanics_text = "A powered and locked wire underneath this will cause the grille (provided it is made of a conductive material) to shock anyone not wearing insulated gloves.<br>\
 	Wirecutters will turn the grille into rods instantly.  Grilles are typically made with steel rods."
 
 /datum/codex_entry/lattice

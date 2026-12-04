@@ -52,7 +52,7 @@
 	max_rounds = 25
 	icon_state_mini = "tank_orange_mini"
 
-/obj/item/ammo_magazine/flamer_tank/large	// Extra thicc tank
+/obj/item/ammo_magazine/flamer_tank/large	// Extra curvy tank
 	name = "large flamerthrower tank"
 	desc = "A large fuel tank of ultra thick napthal, a sticky combustable liquid chemical, for use in the FL-84 flamethrower."
 	icon_state = "flametank_large"

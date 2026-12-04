@@ -87,7 +87,7 @@
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
-		/datum/job/clf/breeder = 2,
+		/datum/job/clf/propagator = 2,
 		/datum/job/clf/standard = 4,
 		/datum/job/clf/medic = 2,
 		/datum/job/clf/specialist = 2,
@@ -184,7 +184,7 @@
 			if(min_xenos && (xenohive.total_xenos_for_evolving() < min_xenos))
 				xeno.balloon_alert(xeno, "The hive can not support the [min_xenos] xenos needed to keep this caste!")
 				var/datum/xeno_caste/new_caste = GLOB.xeno_caste_datums[xeno.xeno_caste.deevolves_to][XENO_UPGRADE_BASETYPE]
-				xeno.do_evolve(new_caste, TRUE) //sorry beno you are fucked.
+				xeno.do_evolve(new_caste, TRUE) //sorry beno you are pressed.
 				xeno.evolution_stored = xeno.xeno_caste.evolution_threshold //free evolution
 		*/
 		for(var/obj/item/teleporter_kit/indestructible/teles in GLOB.indestructible_teleporters)
@@ -477,7 +477,7 @@ alt gamemodes
 		/datum/job/clf/medic = 4,
 		/datum/job/clf/mo = 1,
 		/datum/job/clf/standard = 4,
-		/datum/job/clf/breeder = 2,
+		/datum/job/clf/propagator = 2,
 		/datum/job/clf/messiah = 1,
 		/datum/job/other/prisonerclf = 2,
 		/datum/job/som/silicon/synthetic/som = 1,
@@ -558,7 +558,7 @@ alt gamemodes
 		/datum/job/clf/medic = 4,
 		/datum/job/clf/standard = 4,
 		/datum/job/clf/mo = 1,
-		/datum/job/clf/breeder = 2,
+		/datum/job/clf/propagator = 2,
 		/datum/job/som/silicon/synthetic/som = 1,
 		/datum/job/som/command/commander = 1,
 		/datum/job/som/command/fieldcommander = 1,
@@ -693,7 +693,7 @@ alt gamemodes
 		/datum/job/xenomorph = 5,
 		/datum/job/xenomorph/green = FREE_XENO_AT_START_CORRUPT,
 		/datum/job/xenomorph/queen = 1,
-		/datum/job/clf/breeder = -1,
+		/datum/job/clf/propagator = -1,
 		/datum/job/clf/standard = -1,
 		/datum/job/clf/medic = 6,
 		/datum/job/clf/tech = 6,
@@ -792,7 +792,7 @@ alt gamemodes
 		/datum/job/som/squad/leader = 2,
 		/datum/job/som/squad/veteran = 3,
 		/datum/job/other/prisonersom = 4,
-		/datum/job/clf/breeder = 2,
+		/datum/job/clf/propagator = 2,
 		/datum/job/clf/standard = 4,
 		/datum/job/clf/medic = 2,
 		/datum/job/clf/specialist = 2,

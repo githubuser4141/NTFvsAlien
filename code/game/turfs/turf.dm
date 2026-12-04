@@ -155,7 +155,7 @@
 
 /// WARNING WARNING
 /// Turfs DO NOT lose their signals when they get replaced, REMEMBER THIS
-/// It's possible because turfs are fucked, and if you have one in a list and it's replaced with another one, the list ref points to the new turf
+/// It's possible because turfs are pressed, and if you have one in a list and it's replaced with another one, the list ref points to the new turf
 /// We do it because moving signals over was needlessly expensive, and bloated a very commonly used bit of code
 /turf/clear_signal_refs()
 	return
@@ -286,7 +286,7 @@
 
 	// WARNING WARNING
 	// Turfs DO NOT lose their signals when they get replaced, REMEMBER THIS
-	// It's possible because turfs are fucked, and if you have one in a list and it's replaced with another one, the list ref points to the new turf
+	// It's possible because turfs are pressed, and if you have one in a list and it's replaced with another one, the list ref points to the new turf
 	if(old__listen_lookup)
 		LAZYOR(W._listen_lookup, old__listen_lookup)
 	if(old_signal_procs)
@@ -665,7 +665,7 @@
 			if(istype(O, /obj/structure/bed/chair/dropship/doublewide))
 				has_obstacle = TRUE
 				break
-			else if(istype(O, /obj/structure/bed/nest)) //We don't care about other beds/chairs/whatever the fuck.
+			else if(istype(O, /obj/structure/bed/nest)) //We don't care about other beds/chairs/whatever the press.
 				has_obstacle = TRUE
 				break
 		if(istype(O, /obj/structure/xeno/hivemindcore))

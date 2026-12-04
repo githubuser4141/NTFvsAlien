@@ -23,7 +23,7 @@
 //used in design to specify which machine can build it
 #define IMPRINTER (1<<0)	//For circuits. Uses glass/chemicals.
 #define PROTOLATHE (1<<1)	//New stuff. Uses glass/metal/chemicals
-#define CRAFTLATHE (1<<2)	//Uses fuck if I know. For use eventually.
+#define CRAFTLATHE (1<<2)	//Uses press if I know. For use eventually.
 #define MECHFAB (1<<3) 	//Remember, objects utilising this flag should have construction_time and construction_cost vars.
 #define BIOGENERATOR (1<<4) 	//Uses biomass
 #define LIMBGROWER (1<<5) 	//Uses synthetic flesh

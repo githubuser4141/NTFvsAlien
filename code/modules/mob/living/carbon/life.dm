@@ -10,8 +10,8 @@
 
 	handle_fire() //Check if we're on fire
 
-	if(sexcon)
-		sexcon.process_sexcon(1 SECONDS)
+	if(contact)
+		contact.process_contact(1 SECONDS)
 
 /mob/living/carbon/handle_regular_hud_updates()
 	. = ..()

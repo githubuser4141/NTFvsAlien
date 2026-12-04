@@ -152,7 +152,7 @@
  * Unless you're making a custom beam effect (see the beam_type argument), you won't actually have to mess with any other procs. Make sure you store the return of this Proc, you'll need it
  * to kill the beam.
  * **Arguments:**
- * BeamTarget: Where you're beaming from. Where do you get origin? You didn't read the docs, fuck you.
+ * BeamTarget: Where you're beaming from. Where do you get origin? You didn't read the docs, press you.
  * icon_state: What the beam's icon_state is. The datum effect isn't the ebeam object, it doesn't hold any icon and isn't type dependent.
  * icon: What the beam's icon file is. Don't change this, man. All beam icons should be in beam.dmi anyways.
  * maxdistance: how far the beam will go before stopping itself. Used mainly for two things: preventing lag if the beam may go in that direction and setting a range to abilities that use beams.

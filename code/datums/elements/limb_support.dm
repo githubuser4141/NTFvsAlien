@@ -20,17 +20,17 @@
 	SIGNAL_HANDLER
 	if(!ishuman(equipper))
 		return
-	RegisterSignal(equipper, COMSIG_HUMAN_LIMB_FRACTURED, PROC_REF(fuckibrokemyleg))
-	fuckibrokemyleg(equipper, null, FALSE) // manually called when equipped to stabilize limbs
+	RegisterSignal(equipper, COMSIG_HUMAN_LIMB_FRACTURED, PROC_REF(legbreak))
+	legbreak(equipper, null, FALSE) // manually called when equipped to stabilize limbs
 
 ///stops stabilizing limbs when dropped
 /datum/element/limb_support/proc/dropped(datum/source, mob/equipper)
 	SIGNAL_HANDLER
-	fuckibrokemyleg(equipper, null, TRUE) // manually called when dropped to remove stabilization of limbs
+	legbreak(equipper, null, TRUE) // manually called when dropped to remove stabilization of limbs
 	UnregisterSignal(equipper, COMSIG_HUMAN_LIMB_FRACTURED)
 
 ///stabilizes a limb when broken
-/datum/element/limb_support/proc/fuckibrokemyleg(datum/owner, datum/limb/fractured_limb, dropped = FALSE)
+/datum/element/limb_support/proc/legbreak(datum/owner, datum/limb/fractured_limb, dropped = FALSE)
 	SIGNAL_HANDLER
 	if(!ishuman(owner))
 		return

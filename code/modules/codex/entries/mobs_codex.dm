@@ -56,5 +56,5 @@
 	display_name = "xenomorph"
 	associated_paths = list(/mob/living/carbon/xenomorph)
 	mechanics_text = "Xenomorphs are a hostile lifeform. They are very powerful individually and also in groups. \
-	They reproduce by capturing hosts and impregnating them with facehuggers. Some time later the larva growing in the hosts \
+	They reproduce by capturing hosts and inoculating them with facehuggers. Some time later the larva growing in the hosts \
 	chest will violently burst out killing the host in the process. <br><br>Not suitable for pet ownership."

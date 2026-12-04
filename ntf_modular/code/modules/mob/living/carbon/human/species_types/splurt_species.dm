@@ -14,7 +14,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -60,7 +60,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -144,7 +144,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -186,7 +186,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -308,7 +308,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -349,7 +349,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -377,7 +377,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -402,7 +402,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -427,7 +427,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = TRUE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -497,7 +497,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -526,7 +526,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -560,7 +560,7 @@
 	count_human = TRUE
 	// Disabled from player selection for now: too much work, god, the armors and sprites.
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)
@@ -589,7 +589,7 @@
 	species_flags = HAS_LIPS|HAS_UNDERWEAR|HAS_SKIN_COLOR
 	count_human = TRUE
 	joinable_roundstart = FALSE
-	has_genital_selection = TRUE
+	has_bodyplan_selection = TRUE
 	limb_type = SPECIES_LIMB_SPLURT
 	screams = list(MALE = SFX_MALE_SCREAM, FEMALE = SFX_FEMALE_SCREAM)
 	paincries = list(MALE = SFX_MALE_PAIN, FEMALE = SFX_FEMALE_PAIN)

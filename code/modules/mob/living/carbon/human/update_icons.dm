@@ -701,7 +701,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	if(wear_suit?.inv_hide_flags & HIDEJUMPSUIT)
 		return
 
-	overlays_standing[UNIFORM_LAYER] = ntf_set_worn_appearance_layer(w_uniform.make_worn_icon(species_type = species.name, slot_name = slot_w_uniform_str, default_icon = 'icons/mob/clothing/uniforms/uniform_0.dmi', default_layer = UNIFORM_LAYER, icon_file_override = get_taur_worn_icon_file(w_uniform)), ntf_north_body_clothing_layer(dir))
+	overlays_standing[UNIFORM_LAYER] = ntf_set_worn_appearance_layer(w_uniform.make_worn_icon(species_type = species.name, slot_name = slot_w_uniform_str, default_icon = 'icons/mob/clothing/uniforms/uniform_0.dmi', default_layer = UNIFORM_LAYER, icon_file_override = get_centaur_worn_icon_file(w_uniform)), ntf_north_body_clothing_layer(dir))
 
 	apply_overlay(UNIFORM_LAYER)
 	species?.update_inv_w_uniform(src)
@@ -790,7 +790,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	if(wear_suit?.inv_hide_flags & HIDESHOES)
 		return
 
-	if(has_taur_body())
+	if(has_centaur_body())
 		return
 
 	if(shoes)
@@ -854,7 +854,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 		wear_suit.screen_loc = ui_oclothing
 		client.screen += wear_suit
 
-	overlays_standing[SUIT_LAYER] = ntf_set_worn_appearance_layer(wear_suit.make_worn_icon(species_type = species.name, slot_name = slot_wear_suit_str, default_icon = 'icons/mob/clothing/suits/suit_0.dmi', default_layer = SUIT_LAYER, icon_file_override = get_taur_worn_icon_file(wear_suit)), ntf_north_body_clothing_layer(dir))
+	overlays_standing[SUIT_LAYER] = ntf_set_worn_appearance_layer(wear_suit.make_worn_icon(species_type = species.name, slot_name = slot_wear_suit_str, default_icon = 'icons/mob/clothing/suits/suit_0.dmi', default_layer = SUIT_LAYER, icon_file_override = get_centaur_worn_icon_file(wear_suit)), ntf_north_body_clothing_layer(dir))
 
 	apply_overlay(SUIT_LAYER)
 
@@ -962,7 +962,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 		w_socks.screen_loc = "WEST:6,SOUTH+5:15"
 		client.screen += w_socks
 
-	if(has_taur_body())
+	if(has_centaur_body())
 		return
 
 	overlays_standing[SOCKS_LAYER] = ntf_set_worn_appearance_layer(w_socks.make_worn_icon(species_type = species.name, slot_name = slot_socks_str, default_icon = 'ntf_modular/modules/underwear/underwear/underwear.dmi', default_layer = SOCKS_LAYER), ntf_north_body_clothing_layer(dir, SOCKS_LAYER))

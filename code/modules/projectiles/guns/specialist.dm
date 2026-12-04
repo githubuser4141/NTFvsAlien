@@ -783,7 +783,7 @@ Note that this means that snipers will have a slowdown of 3, due to the scope
 	autobalance_monitor_value = null
 
 //-------------------------------------------------------
-//M5 RPG'S MEAN FUCKING COUSIN
+//M5 RPG'S MEAN PRESSING COUSIN
 
 /obj/item/weapon/gun/launcher/rocket/m57a4
 	name = "\improper RL-57A quad thermobaric launcher"
@@ -1129,7 +1129,7 @@ Note that this means that snipers will have a slowdown of 3, due to the scope
 
 /obj/item/weapon/gun/rifle/icc_coilgun
 	name = "\improper ML-120 coilgun"
-	desc = "The ML-120 coilgun is the most commonly seen coilgun in ICCAF use, firing magnetic projecitles at a incredibly high velocity. It requires some windup but will penetrate walls, your foes, and your friendlies too. So watch out... Uses specialized canisters to reload."
+	desc = "The ML-120 coilgun is the most commonly seen coilgun in ICCAF use, firing magnetic projecitles at a incredibly high velocity. It requires some windup but will enter walls, your foes, and your friendlies too. So watch out... Uses specialized canisters to reload."
 	icon = 'icons/obj/items/guns/special64.dmi'
 	icon_state = "ml120"
 	worn_icon_state = "ml120"

@@ -3665,7 +3665,7 @@
 	},
 /turf/open/floor/plating,
 /area/magmoor/civilian/cryostasis)
-"cum" = (
+"fluid" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/lowcharge,
 /turf/open/floor/mainship/red{
@@ -42548,7 +42548,7 @@ bhF
 gEe
 lUZ
 aap
-cum
+fluid
 xzQ
 jGX
 dyH

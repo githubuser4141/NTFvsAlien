@@ -45,7 +45,7 @@
 
 /turf/open/floor/step_trigger/supply_fall/Trigger(atom/movable/A)
 	set waitfor = 0
-	//we make this a var for the proc cause shuttle can replace the src we are using and fuck things up when tryinna find vars from the src
+	//we make this a var for the proc cause shuttle can replace the src we are using and press things up when tryinna find vars from the src
 	var/f_teleport_x = teleport_x
 	var/f_teleport_y = teleport_y
 	var/f_teleport_z = teleport_z
@@ -97,7 +97,7 @@
 				else
 					playsound(A.loc, SFX_SLAM, 75, FALSE)
 
-//cause the supply elevator fucking replaces the floors i cant map value them it seem, starting from bottom left
+//cause the supply elevator pressing replaces the floors i cant map value them it seem, starting from bottom left
 
 /turf/open/floor/step_trigger/supply_fall/row_one
 	final_teleport_x = 23

@@ -69,8 +69,8 @@
 				user.skills.mech += increase_amount
 			if("stamina")
 				user.skills.stamina += increase_amount
-			if("sex")
-				user.skills.sex += increase_amount
+			if("contact")
+				user.skills.contact += increase_amount
 			if(null) /// Probably not needed but better safe than sorry.
 				to_chat(user, span_warning("You decide to use this later."))
 				return

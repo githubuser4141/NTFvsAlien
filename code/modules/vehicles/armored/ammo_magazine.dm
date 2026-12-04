@@ -28,7 +28,7 @@
 
 /obj/item/ammo_magazine/tank/ltb_cannon/apfds
 	name = "LTB APFDS round (105mm)"
-	desc = "A 105mm armor piercing shell with exceptional velocity and penetrating characteristics. Will pierce through walls and targets."
+	desc = "A 105mm armor piercing shell with exceptional velocity and entering characteristics. Will pierce through walls and targets."
 	icon_state = "ltb_apfds"
 	default_ammo = /datum/ammo/bullet/tank_apfds
 	callout_name = "Sabot"

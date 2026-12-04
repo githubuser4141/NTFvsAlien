@@ -87,12 +87,12 @@
 		return
 	user.toggle_tail_wag()
 
-/datum/emote/living/carbon/human/sexmoanlight
-	key = "sexmoanlight"
+/datum/emote/living/carbon/human/voicelight
+	key = "voicelight"
 	emote_type = EMOTE_TYPE_AUDIBLE
 
-/datum/emote/living/carbon/human/sexmoanhvy
-	key = "sexmoanhvy"
+/datum/emote/living/carbon/human/voicehvy
+	key = "voicehvy"
 	emote_type = EMOTE_TYPE_AUDIBLE
 
 /datum/emote/living/groan

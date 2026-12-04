@@ -86,7 +86,7 @@
 		if(restricted_deployment)
 			var/area/area = get_area(location)
 			var/turf/open/placement_loc = location
-			if(!placement_loc.allow_construction || area.area_flags & NO_CONSTRUCTION) // long ass series of checks to prevent things like deployable shields on alamo
+			if(!placement_loc.allow_construction || area.area_flags & NO_CONSTRUCTION) // long posterior series of checks to prevent things like deployable shields on alamo
 				user.balloon_alert(user, "unsuitable area!")
 				return
 

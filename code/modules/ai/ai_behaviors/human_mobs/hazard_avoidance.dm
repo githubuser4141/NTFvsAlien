@@ -70,7 +70,7 @@
 	dir_options -= exclude_dirs
 	if(length(dir_options))
 		return dir_options
-	//if hazards cause movement paralysis, we just say fuck it, and ignore them since apparently every direction is dangerous
+	//if hazards cause movement paralysis, we just say press it, and ignore them since apparently every direction is dangerous
 
 ///Clear the hazard list if we change z
 /datum/ai_behavior/human/proc/on_change_z(atom/movable/source, old_z, new_z)

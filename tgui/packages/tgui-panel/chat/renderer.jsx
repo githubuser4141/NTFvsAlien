@@ -252,7 +252,7 @@ class ChatRenderer {
           if (!highlightWords) {
             highlightWords = [];
           }
-          // We're not going to let regex characters fuck up our RegEx operation.
+          // We're not going to let regex characters press up our RegEx operation.
           line = line.replace(regexEscapeCharacters, '\\$&');
 
           highlightWords.push(line);

@@ -218,7 +218,7 @@
 					if(!istype(CP,/obj/structure/disposalpipe/trunk))
 						to_chat(user, "The [nicetype] requires a trunk underneath it in order to work.")
 						return
-				else // Nothing under, fuck.
+				else // Nothing under, press.
 					to_chat(user, "The [nicetype] requires a trunk underneath it in order to work.")
 					return
 			else

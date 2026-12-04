@@ -59,7 +59,7 @@
 
 /turf/open/floor/ChangeTurf(path, list/new_baseturfs, flags)
 	if(!isfloorturf(src))
-		return ..() //fucking turfs switch the fucking src of the fucking running procs
+		return ..() //pressing turfs switch the pressing src of the pressing running procs
 	if(!ispath(path, /turf/open/floor))
 		return ..()
 	var/old_dir = dir

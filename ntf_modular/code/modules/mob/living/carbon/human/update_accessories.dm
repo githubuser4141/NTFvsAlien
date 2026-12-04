@@ -24,7 +24,7 @@
 #define ACCESSORY_KIND_EARS "ears"
 
 /mob/living/carbon/human/proc/update_accessories()
-	update_taur_body()
+	update_centaur_body()
 	update_xenodorsal()
 	update_xenohead()
 	update_moth_wings()
@@ -101,7 +101,7 @@
 		return ACCESSORY_BODY_ADJ_DRAW_LAYER
 	return ACCESSORY_WING_FRONT_LAYER
 
-/proc/accessory_taur_draw_layer(render_layer)
+/proc/accessory_centaur_draw_layer(render_layer)
 	return visual_overlay_draw_layer(render_layer)
 
 /proc/accessory_xenodorsal_draw_layer(render_layer)
@@ -186,19 +186,19 @@
 	if(accessory_data:color_count >= 3)
 		add_accessory_layer(accessory_layers, accessory_data, render_layer, "tertiary", tertiary_color, icon_prefix_override, icon_state_override, draw_layer, accessory_emissive_enabled(emissives, 3))
 
-/mob/living/carbon/human/proc/has_taur_body()
-	return taur_body && taur_body != "None" && GLOB.taur_bodies_list[taur_body]
+/mob/living/carbon/human/proc/has_centaur_body()
+	return centaur_body && centaur_body != "None" && GLOB.centaur_bodies_list[centaur_body]
 
-/mob/living/carbon/human/proc/get_taur_body_data()
-	if(!has_taur_body())
+/mob/living/carbon/human/proc/get_centaur_body_data()
+	if(!has_centaur_body())
 		return
-	return GLOB.taur_bodies_list[taur_body]
+	return GLOB.centaur_bodies_list[centaur_body]
 
-/mob/living/carbon/human/proc/get_taur_worn_icon_file(obj/item/worn_item)
-	var/datum/sprite_accessory/taur/taur_data = get_taur_body_data()
-	if(!taur_data || !worn_item)
+/mob/living/carbon/human/proc/get_centaur_worn_icon_file(obj/item/worn_item)
+	var/datum/sprite_accessory/centaur/centaur_data = get_centaur_body_data()
+	if(!centaur_data || !worn_item)
 		return
-	return worn_item.get_taur_worn_icon_file(taur_data.clothing_type)
+	return worn_item.get_centaur_worn_icon_file(centaur_data.clothing_type)
 
 /mob/living/carbon/human/proc/uses_combined_digitigrade_legs()
 	return digitigrade_legs && digitigrade_legs != "Normal"
@@ -211,33 +211,33 @@
 	else
 		bodypart_name = "[bodypart]"
 
-	if(has_taur_body() && (bodypart_name in list("l_leg", "r_leg", "l_foot", "r_foot")))
+	if(has_centaur_body() && (bodypart_name in list("l_leg", "r_leg", "l_foot", "r_foot")))
 		return TRUE
 	if(uses_combined_digitigrade_legs() && (bodypart_name in list("l_foot", "r_foot")))
 		return TRUE
 	return FALSE
 
-/mob/living/carbon/human/proc/update_taur_body()
-	remove_overlay(ACCESSORY_TAUR_LAYER)
-	remove_underlay(ACCESSORY_TAUR_BEHIND_LAYER)
+/mob/living/carbon/human/proc/update_centaur_body()
+	remove_overlay(ACCESSORY_CENTAUR_LAYER)
+	remove_underlay(ACCESSORY_CENTAUR_BEHIND_LAYER)
 
-	if(!has_taur_body())
+	if(!has_centaur_body())
 		return
 
-	var/datum/sprite_accessory/taur/taur_data = get_taur_body_data()
-	if(!taur_data || !taur_data.icon_state)
+	var/datum/sprite_accessory/centaur/centaur_data = get_centaur_body_data()
+	if(!centaur_data || !centaur_data.icon_state)
 		return
 
-	var/taur_render_color = accessory_render_color(taur_data, taur_body_color)
+	var/centaur_render_color = accessory_render_color(centaur_data, centaur_body_color)
 
 	var/list/front_layers = list()
-	for(var/render_layer in taur_data.render_layers)
-		var/draw_layer = accessory_taur_draw_layer(render_layer)
-		add_accessory_color_layers(front_layers, taur_data, render_layer, taur_render_color, taur_body_color_secondary, taur_body_color_tertiary, taur_body_emissive, draw_layer)
+	for(var/render_layer in centaur_data.render_layers)
+		var/draw_layer = accessory_centaur_draw_layer(render_layer)
+		add_accessory_color_layers(front_layers, centaur_data, render_layer, centaur_render_color, centaur_body_color_secondary, centaur_body_color_tertiary, centaur_body_emissive, draw_layer)
 
 	if(length(front_layers))
-		overlays_standing[ACCESSORY_TAUR_LAYER] = front_layers
-		apply_overlay(ACCESSORY_TAUR_LAYER)
+		overlays_standing[ACCESSORY_CENTAUR_LAYER] = front_layers
+		apply_overlay(ACCESSORY_CENTAUR_LAYER)
 
 /mob/living/carbon/human/proc/update_xenodorsal()
 	remove_overlay(ACCESSORY_XENODORSAL_LAYER)
@@ -541,7 +541,7 @@
 	remove_overlay(LIZARD_TAIL_LAYER)
 	remove_underlay(LIZARD_TAIL_BEHIND_LAYER)
 
-	if(has_taur_body())
+	if(has_centaur_body())
 		return
 	if(!tail || tail == "None")
 		return
@@ -690,7 +690,7 @@
 		return
 	last_directional_overlay_dir = dir
 	update_accessories()
-	update_genitals(FALSE)
+	update_bodyplan(FALSE)
 	update_inv_w_uniform(FALSE)
 	update_inv_gloves(FALSE)
 	update_inv_belt()

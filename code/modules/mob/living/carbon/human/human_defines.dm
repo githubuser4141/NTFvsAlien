@@ -147,11 +147,11 @@
 	var/fluff_color_secondary = "#FFFFFF"
 	var/fluff_color_tertiary = "#FFFFFF"
 	var/list/fluff_emissive = list(FALSE, FALSE, FALSE)
-	var/taur_body = "None"
-	var/taur_body_color = "#FFFFFF"
-	var/taur_body_color_secondary = "#FFFFFF"
-	var/taur_body_color_tertiary = "#FFFFFF"
-	var/list/taur_body_emissive = list(FALSE, FALSE, FALSE)
+	var/centaur_body = "None"
+	var/centaur_body_color = "#FFFFFF"
+	var/centaur_body_color_secondary = "#FFFFFF"
+	var/centaur_body_color_tertiary = "#FFFFFF"
+	var/list/centaur_body_emissive = list(FALSE, FALSE, FALSE)
 	var/xenodorsal = "None"
 	var/xenodorsal_color = "#FFFFFF"
 	var/list/xenodorsal_emissive = list(FALSE, FALSE, FALSE)

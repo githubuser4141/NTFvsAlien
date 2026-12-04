@@ -15,11 +15,11 @@
 
 	///Icon state for mob worn overlays, if null the normal icon_state will be used.
 	var/worn_icon_state = null
-	/// Optional taur-friendly worn icon files, selected by the wearer's taur body category.
-	var/icon/worn_icon_taur_snake
-	var/icon/worn_icon_taur_paw
-	var/icon/worn_icon_taur_hoof
-	var/icon/worn_icon_taur_big
+	/// Optional centaur-friendly worn icon files, selected by the wearer's centaur body category.
+	var/icon/worn_icon_centaur_snake
+	var/icon/worn_icon_centaur_paw
+	var/icon/worn_icon_centaur_hoof
+	var/icon/worn_icon_centaur_big
 	/// Optional Teshari-specific worn icon file for items that need a custom sprite.
 	var/icon/worn_icon_teshari
 	/// Optional Teshari-specific worn icon state for items that need a custom sprite.
@@ -2466,17 +2466,17 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 		return
 	return worn_icon_muzzled
 
-///Returns a taur-compatible worn icon file for this item, if one is defined.
-/obj/item/proc/get_taur_worn_icon_file(taur_clothing_type)
-	switch(taur_clothing_type)
-		if(TAUR_CLOTHING_SNAKE)
-			return worn_icon_taur_snake
-		if(TAUR_CLOTHING_PAW)
-			return worn_icon_taur_paw
-		if(TAUR_CLOTHING_HOOF)
-			return worn_icon_taur_hoof
-		if(TAUR_CLOTHING_BIG)
-			return worn_icon_taur_big
+///Returns a centaur-compatible worn icon file for this item, if one is defined.
+/obj/item/proc/get_centaur_worn_icon_file(centaur_clothing_type)
+	switch(centaur_clothing_type)
+		if(CENTAUR_CLOTHING_SNAKE)
+			return worn_icon_centaur_snake
+		if(CENTAUR_CLOTHING_PAW)
+			return worn_icon_centaur_paw
+		if(CENTAUR_CLOTHING_HOOF)
+			return worn_icon_centaur_hoof
+		if(CENTAUR_CLOTHING_BIG)
+			return worn_icon_centaur_big
 
 ///Returns the state that should be used for the on-mob icon
 /obj/item/proc/get_worn_icon_state(slot_name, inhands)

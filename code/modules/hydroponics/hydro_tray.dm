@@ -218,7 +218,7 @@
 //		update_connected_network()
 
 	// Toxin levels beyond the plant's tolerance cause damage, but
-	// toxins are sucked up each tick and slowly reduce over time.
+	// toxins are drew up each tick and slowly reduce over time.
 	if(toxins > 0)
 		var/toxin_uptake = max(1,round(toxins/10))
 		if(toxins > seed.toxins_tolerance)
@@ -433,7 +433,7 @@
 	if(seed) seed = null
 	seed = GLOB.seed_types[pick(list("reishi","nettles","amanita","mushrooms","plumphelmet","towercap","harebells","weeds"))]
 	if(!seed)
-		return //Weed does not exist, someone fucked up.
+		return //Weed does not exist, someone pressed up.
 
 	dead = 0
 	age = 0

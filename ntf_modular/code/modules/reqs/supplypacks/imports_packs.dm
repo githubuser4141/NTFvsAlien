@@ -81,7 +81,7 @@
 /datum/supply_packs/imports/haltersmart
 	name = "NT Halter smart mag (x1)"
 	contains = list(/obj/item/ammo_magazine/rifle/nt_halter/smart)
-	cost = 5 //its pretty ass and small cap anyway.
+	cost = 5 //its pretty posterior and small cap anyway.
 
 /datum/supply_packs/imports/halterfoxfire
 	name = "NT Halter foxfire mag (x1)"

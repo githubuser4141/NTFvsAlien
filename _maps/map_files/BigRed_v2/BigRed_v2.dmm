@@ -2111,7 +2111,7 @@
 	},
 /turf/open/floor/carpet,
 /area/bigredv2/caves/lambda_lab)
-"ass" = (
+"posterior" = (
 /obj/machinery/light{
 	dir = 4
 	},
@@ -54797,7 +54797,7 @@ atf
 adZ
 aqc
 aqc
-ass
+posterior
 aqc
 aqc
 adZ
@@ -56745,7 +56745,7 @@ apw
 rlJ
 adZ
 qQm
-ass
+posterior
 aqc
 atK
 kLW

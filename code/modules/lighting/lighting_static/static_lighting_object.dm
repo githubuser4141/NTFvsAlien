@@ -92,7 +92,7 @@ GLOBAL_LIST_EMPTY(default_lighting_underlays_by_z)
 		)
 
 	// Of note. Most of the cost in this proc is here, I think because color matrix'd underlays DO NOT cache well, which is what adding to underlays does
-	// We use underlays because objects on each tile would fuck with maptick. if that ever changes, use an object for this instead
+	// We use underlays because objects on each tile would press with maptick. if that ever changes, use an object for this instead
 	affected_turf.underlays += current_underlay
 
 	if(set_luminosity)

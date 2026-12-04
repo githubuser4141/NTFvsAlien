@@ -2813,7 +2813,7 @@
 	},
 /turf/open/floor/wood,
 /area/mainship/ntf/fcroom)
-"cum" = (
+"fluid" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/mainship/sterile/dark,
@@ -11925,7 +11925,7 @@
 	},
 /obj/effect/decal/cleanable/blood{
 	basecolor = "#ffffff";
-	name = "cum"
+	name = "fluid"
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/living/officer_study)
@@ -12958,7 +12958,7 @@
 "lGg" = (
 /obj/effect/decal/cleanable/blood{
 	basecolor = "#ffffff";
-	name = "cum"
+	name = "fluid"
 	},
 /obj/item/paper/crumpled,
 /turf/open/floor/wood,
@@ -14170,8 +14170,8 @@
 /obj/machinery/light/mainship,
 /obj/effect/decal/cleanable/blood/drip{
 	basecolor = "#ffffff";
-	name = "drips of cum";
-	desc = "Some small drips of cum."
+	name = "drips of fluid";
+	desc = "Some small drips of fluid."
 	},
 /obj/item/paper,
 /turf/open/floor/wood,
@@ -15755,7 +15755,7 @@
 "onh" = (
 /obj/effect/decal/cleanable/blood{
 	basecolor = "#ffffff";
-	name = "cum"
+	name = "fluid"
 	},
 /turf/open/floor/mainship/sterile/dark,
 /area/mainship/medical/upper_medical{
@@ -17958,7 +17958,7 @@
 "quQ" = (
 /obj/effect/decal/cleanable/blood{
 	basecolor = "#ffffff";
-	name = "cum"
+	name = "fluid"
 	},
 /turf/open/floor/prison/kitchen,
 /area/mainship/living/officer_study)
@@ -18873,7 +18873,7 @@
 /obj/item/bedsheet/red,
 /obj/effect/decal/cleanable/blood{
 	basecolor = "#ffffff";
-	name = "cum"
+	name = "fluid"
 	},
 /turf/open/floor/carpet/side{
 	dir = 4
@@ -19093,7 +19093,7 @@
 	},
 /obj/effect/decal/cleanable/blood{
 	basecolor = "#ffffff";
-	name = "cum"
+	name = "fluid"
 	},
 /turf/open/floor/mainship/floor,
 /area/campaign/jungle_outpost/outpost/living/bathroom)
@@ -41202,7 +41202,7 @@ kyS
 xHJ
 qeo
 hTn
-cum
+fluid
 mOj
 roB
 aNT

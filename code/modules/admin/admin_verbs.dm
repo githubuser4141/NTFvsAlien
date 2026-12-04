@@ -131,7 +131,7 @@ ADMIN_VERB(logs_current, R_LOG, "Get Current Logs", "View/retrieve logfiles for 
 	user.holder.browse_server_logs("[GLOB.log_directory]/")
 
 ADMIN_VERB(logs_folder, R_LOG, "Get Server Logs Folder", "Please use responsibly.", ADMIN_CATEGORY_MAIN)
-	if(alert(user, "Due to the way BYOND handles files, you WILL need a click macro. This function is also recurive and prone to fucking up, especially if you select the wrong folder. Are you absolutely sure you want to proceed?", "WARNING", "Yes", "No") != "Yes")
+	if(alert(user, "Due to the way BYOND handles files, you WILL need a click macro. This function is also recurive and prone to pressing up, especially if you select the wrong folder. Are you absolutely sure you want to proceed?", "WARNING", "Yes", "No") != "Yes")
 		return
 
 	var/path = user.holder.browse_folders()

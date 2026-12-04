@@ -41,7 +41,7 @@
 	SET_PLANE_EXPLICIT(glow, initial(glow.plane), src)
 	// We're creating a render step that copies ourselves, and draws it to the emissive plane
 	// Then we overlay it, and release "ownership" back to this proc, since we get to keep the appearance it generates
-	// We can't just use an MA from the start cause render_source setting starts going fuckey REALLY quick
+	// We can't just use an MA from the start cause render_source setting starts going odd REALLY quick
 	var/mutable_appearance/glow_appearance = new(glow)
 	add_overlay(glow_appearance)
 	LAZYADD(update_overlays_on_z, glow_appearance)

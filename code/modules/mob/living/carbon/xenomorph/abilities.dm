@@ -1515,23 +1515,23 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	return istype(living_target) && living_target.stat
 
 /////////////////////////////////
-// Impregnate
+// Inoculate
 /////////////////////////////////
 
-/datum/action/ability/activable/xeno/impregnate
-	name = "Impregnate"
+/datum/action/ability/activable/xeno/inoculate
+	name = "Inoculate"
 	action_icon = 'ntf_modular/icons/Xeno/actions.dmi'
-	action_icon_state = "impregnate"
+	action_icon_state = "inoculate"
 	desc = "Infect your victim with a young one without a facehugger. This will burn them a bit due to acidic release."
 	cooldown_duration = 30 SECONDS
 	use_state_flags = ABILITY_USE_STAGGERED
 	ability_cost = 50
 	target_flags = ABILITY_HUMAN_TARGET
 	keybinding_signals = list(
-		KEYBINDING_NORMAL = COMSIG_XENOABILITY_IMPREGNATE,
+		KEYBINDING_NORMAL = COMSIG_XENOABILITY_INOCULATE,
 	)
 
-/datum/action/ability/activable/xeno/impregnate/can_use_ability(atom/A, silent, override_flags)
+/datum/action/ability/activable/xeno/inoculate/can_use_ability(atom/A, silent, override_flags)
 	. = ..()
 	if(!.)
 		return FALSE
@@ -1555,11 +1555,11 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	if(A.gender == X.gender && X.client?.prefs?.xenogender != 4)
 		to_chat(X, span_xenonotice("We can't get anywhere [A.gender == FEMALE ? "clam mashing." : "sword fighting."]."))
 		return FALSE
-	log_combat(X, A, "started to use their impregnate ability on")
-	X.visible_message(span_danger("[X] starts to fuck [A]!"), \
-	span_danger("We start to fuck [A]!"), null, 5)
+	log_combat(X, A, "started to use their inoculate ability on")
+	X.visible_message(span_danger("[X] starts to press [A]!"), \
+	span_danger("We start to press [A]!"), null, 5)
 
-/datum/action/ability/activable/xeno/impregnate/use_ability(mob/living/A)
+/datum/action/ability/activable/xeno/inoculate/use_ability(mob/living/A)
 	var/channel = SSsounds.random_available_channel()
 	var/mob/living/carbon/xenomorph/X = owner
 	if(ishuman(A))
@@ -1567,17 +1567,17 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		X.face_atom(victim)
 		X.do_jitter_animation()
 		A.do_jitter_animation()
-		to_chat(owner, span_warning("We will cum in 7 seconds! Do not walk away until it is done."))
+		to_chat(owner, span_warning("We will fluid in 7 seconds! Do not walk away until it is done."))
 		playsound(X, 'sound/effects/alien_plapping.ogg', 40, channel = channel)
 		if(!do_after(X, 7 SECONDS, FALSE, victim, BUSY_ICON_DANGER, extra_checks = CALLBACK(owner, TYPE_PROC_REF(/mob, break_do_after_checks), list("health" = X.health))))
-			to_chat(owner, span_warning("We stop fucking \the [victim]. [victim.gender == FEMALE ? "They probably were loose anyways." : "They were probably small anyways."]"))
+			to_chat(owner, span_warning("We stop pressing \the [victim]. [victim.gender == FEMALE ? "They probably were loose anyways." : "They were probably small anyways."]"))
 			X.stop_sound_channel(channel)
 			return fail_activate()
-		owner.visible_message(span_warning("[X] fucks [victim]!"), span_warning("We fuck [victim]!"), span_warning("You hear slapping."), 5, victim)
+		owner.visible_message(span_warning("[X] presses [victim]!"), span_warning("We press [victim]!"), span_warning("You hear slapping."), 5, victim)
 		if(victim.stat == CONSCIOUS)
-			to_chat(victim, span_warning("[X] fucks you!"))
+			to_chat(victim, span_warning("[X] presses you!"))
 		if(X.client?.prefs?.xenogender > 2)
-			X.impregify(victim, HOLE_VAGINA, damagemult = 3)
+			X.impregify(victim, OPENING_CANAL, damagemult = 3)
 		else
 			X.xenoimpregify(victim)
 		add_cooldown()
@@ -1587,15 +1587,15 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 		X.face_atom(A)
 		X.do_jitter_animation()
 		A.do_jitter_animation()
-		to_chat(X, span_warning("We will cum in 7 seconds! Do not walk away until it is done."))
+		to_chat(X, span_warning("We will fluid in 7 seconds! Do not walk away until it is done."))
 		playsound(X, 'sound/effects/alien_plapping.ogg', 40, channel = channel)
 		if(!do_after(X, 7 SECONDS, FALSE, victim, BUSY_ICON_DANGER, extra_checks = CALLBACK(X, TYPE_PROC_REF(/mob, break_do_after_checks), list("health" = X.health))))
-			to_chat(X, span_warning("We stop fucking \the [victim]. [victim.gender == FEMALE ? "They probably were loose anyways." : "They were probably small anyways."]"))
+			to_chat(X, span_warning("We stop pressing \the [victim]. [victim.gender == FEMALE ? "They probably were loose anyways." : "They were probably small anyways."]"))
 			X.stop_sound_channel(channel)
 			return fail_activate()
-		X.visible_message(span_warning("[X] fucks [victim]!"), span_warning("We fuck [victim]!"), span_warning("You hear slapping."), 5, victim)
+		X.visible_message(span_warning("[X] presses [victim]!"), span_warning("We press [victim]!"), span_warning("You hear slapping."), 5, victim)
 		if(victim.stat == CONSCIOUS)
-			to_chat(victim, span_warning("[X] fucks you!"))
+			to_chat(victim, span_warning("[X] presses you!"))
 			victim.emote("moan")
 		if(victim.gender == FEMALE)
 			victim.xenoimpregify(X)
@@ -1608,7 +1608,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 /datum/action/ability/activable/xeno/cocoon
 	name = "Cocoon"
 	action_icon_state = "regurgitate"
-	desc = "Devour your victim to cocoon it in your belly. This cocoon will automatically be ejected later, and while the marine inside it still has life force it will give psychic points."
+	desc = "Devour your victim to cocoon it in your abdomen. This cocoon will automatically be ejected later, and while the marine inside it still has life force it will give psychic points."
 	use_state_flags = ABILITY_USE_STAGGERED|ABILITY_USE_FORTIFIED|ABILITY_USE_CRESTED //can't use while staggered, defender fortified or crest down
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_REGURGITATE,
@@ -1677,7 +1677,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 /datum/action/ability/activable/xeno/cocoon/use_ability(atom/A)
 	var/mob/living/carbon/human/victim = A
 	var/channel = SSsounds.random_available_channel()
-	playsound(xeno_owner, 'sound/vore/struggle.ogg', 40, channel = channel)
+	playsound(xeno_owner, 'sound/engulf/struggle.ogg', 40, channel = channel)
 	log_combat(xeno_owner, victim, "started to cocoon")
 	if(!do_after(xeno_owner, devour_time, IGNORE_HELD_ITEM, victim, BUSY_ICON_DANGER, extra_checks = CALLBACK(owner, TYPE_PROC_REF(/mob, break_do_after_checks), list("health" = xeno_owner.health))))
 		to_chat(owner, span_warning("We stop devouring \the [victim]. They probably tasted gross anyways."))
@@ -1695,7 +1695,7 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	xeno_owner.do_jitter_animation()
 	succeed_activate()
 	channel = SSsounds.random_available_channel()
-	playsound(xeno_owner, 'sound/vore/escape.ogg', 40, channel = channel)
+	playsound(xeno_owner, 'sound/engulf/escape.ogg', 40, channel = channel)
 	if(!do_after(xeno_owner, cocoon_production_time, IGNORE_HELD_ITEM, null, BUSY_ICON_DANGER))
 		to_chat(owner, span_warning("We moved too soon and we will have to devour our victim again!"))
 		xeno_owner.eject_victim(FALSE, starting_turf)

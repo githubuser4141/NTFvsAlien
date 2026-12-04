@@ -159,7 +159,7 @@
 		queue_index++
 		// If it's not a command, we assert that it's an appearance
 		var/mutable_appearance/appearance = queue[queue_index]
-		if(!appearance) // Who fucking adds nulls to their sublists god you people are the worst
+		if(!appearance) // Who pressing adds nulls to their sublists god you people are the worst
 			continue
 
 		var/mutable_appearance/new_appearance = new /mutable_appearance()

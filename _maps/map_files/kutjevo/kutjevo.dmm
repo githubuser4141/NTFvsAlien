@@ -2191,7 +2191,7 @@
 	},
 /turf/open/floor/plating/kutjevo,
 /area/kutjevo/interior/complex/botany)
-"cum" = (
+"fluid" = (
 /obj/structure/extinguisher_cabinet,
 /turf/open/floor/kutjevo/tan/multi_tiles,
 /area/kutjevo/interior/complex/botany)
@@ -38551,7 +38551,7 @@ dxF
 dxF
 dxF
 eXm
-cum
+fluid
 eSP
 sYA
 scY

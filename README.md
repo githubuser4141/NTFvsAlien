@@ -1,4 +1,4 @@
-Funny lewd modification of TGMC, we try to keep it updated to modern tgmc for as long as we can.
+Funny casual modification of TGMC, we try to keep it updated to modern tgmc for as long as we can.
 
 
 <h1>

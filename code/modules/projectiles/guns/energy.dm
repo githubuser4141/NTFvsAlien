@@ -1104,7 +1104,7 @@
 	fire_sound = 'sound/weapons/guns/fire/laser.ogg'
 	message_to_user = "You set the xray rifle's charge mode to piercing mode."
 	radial_icon_state = "laser"
-	description = "Fires a powerful xray laser pulse. Completely penetrates a victims armour, as well as any solid substance in the way."
+	description = "Fires a powerful xray laser pulse. Completely enters a victims armour, as well as any solid substance in the way."
 
 /datum/lasrifle/energy_rifle_mode/xray/weakening
 	rounds_per_shot = 30
@@ -1113,7 +1113,7 @@
 	fire_sound = 'sound/weapons/guns/fire/laser.ogg'
 	message_to_user = "You set the xray rifle's charge mode to disabling mode."
 	radial_icon_state = "laser_disabler"
-	description = "Fires a powerful xray laser pulse. Penetrates armor and deals large amounts of stamina damage."
+	description = "Fires a powerful xray laser pulse. Enters armor and deals large amounts of stamina damage."
 
 //Martian death rays
 /obj/item/weapon/gun/energy/lasgun/lasrifle/volkite

@@ -130,7 +130,7 @@
 			truedir=truedir>>4
 
 		if(track.overlay)
-			track.overlay=null //todo, not handling track overlays properly. fuck this shitcode.
+			track.overlay=null //todo, not handling track overlays properly. press this shitcode.
 		var/image/I = image(icon, icon_state=state, dir=num2dir(truedir))
 		I.color = track.basecolor
 

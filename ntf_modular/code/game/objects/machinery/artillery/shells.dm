@@ -20,7 +20,7 @@
 
 /obj/item/mortal_shell/smoke/aphrotox
 	name = "\improper 80mm aphrotoxin gas mortar shell"
-	desc = "An 80mm mortar shell, loaded with horny gas smoke dispersal agents. No effect on xenomorphs. Way slimmer than your typical 80mm."
+	desc = "An 80mm mortar shell, loaded with excited gas smoke dispersal agents. No effect on xenomorphs. Way slimmer than your typical 80mm."
 	icon = 'ntf_modular/icons/obj/ammo/artillery.dmi'
 	icon_state = "mortar_ammo_aphro"
 	ammo_type = /datum/ammo/mortar/smoke/aphrotox

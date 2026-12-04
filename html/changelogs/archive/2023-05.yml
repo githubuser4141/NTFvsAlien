@@ -93,7 +93,7 @@
   - bugfix: Fixed runner being able to start evasion while on fire
   - qol: Changed the light mode common radio color to green
   - bugfix: Toned the shakes down
-  - balance: Defiler's tentacle now staggers instead of a stun
+  - balance: Defiler's tendril now staggers instead of a stun
   - bugfix: The shipside generators work again
   - code_imp: Cleaned up engine code and added docs
   - balance: Supply beacons now lose their signal when the source of the signal is

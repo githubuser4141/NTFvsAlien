@@ -75,7 +75,7 @@
 			for(var/j in ban_details)
 				found += "(BanID #[j["id"]]) applied by [j["admin_key"]] on [j["bantime"]] during round ID [j["round_id"]] for (key:[j["key"]], ip: [j["ip"]], cid:[j["computerid"]])."
 		CHECK_TICK
-	// This fucker has a history of playing on a banned account.
+	// This individual has a history of playing on a banned account.
 	if(length(found))
 		var/msg = "[key_name(client)] has a banned account in connection history! Matches:\n[jointext(found, "\n")]"
 		message_admins(msg)

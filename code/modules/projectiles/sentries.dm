@@ -330,7 +330,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		return
 	if(prob(10))
 		spark_system.start()
-	if(damage_amount >= knockdown_threshold) //Knockdown is certain if we deal this much in one hit; no more RNG nonsense, the fucking thing is bolted.
+	if(damage_amount >= knockdown_threshold) //Knockdown is certain if we deal this much in one hit; no more RNG nonsense, the pressing thing is bolted.
 		knock_down()
 
 	. = ..()
@@ -490,7 +490,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	update_icon()
 	if(target != gun.target)
 		sentry_stop_fire()
-	if(gun.rounds <= 0) //fucking lasers
+	if(gun.rounds <= 0) //pressing lasers
 		sentry_alert(SENTRY_ALERT_AMMO)
 		return
 	if(CHECK_BITFIELD(gun.turret_flags, TURRET_RADIAL))

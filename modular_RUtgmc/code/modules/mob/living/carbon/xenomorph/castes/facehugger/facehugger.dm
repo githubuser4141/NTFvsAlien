@@ -1,7 +1,7 @@
 /mob/living/carbon/xenomorph/facehugger
 	caste_base_type = /datum/xeno_caste/facehugger
 	name = "Facehugger"
-	desc = "This one looks much more active than its fellows. It has some sort of weird alien genital and a strong boney tail."
+	desc = "This one looks much more active than its fellows. It has some sort of weird alien bodyplan and a strong boney tail."
 	icon = 'modular_RUtgmc/icons/Xeno/castes/facehugger.dmi'
 	icon_state = "Facehugger Walking"
 	speak_emote = list("chitters")
@@ -128,7 +128,7 @@
 		host.apply_damage(damage, BRUTE, blocked = MELEE, sharp = TRUE, updating_health = TRUE) //Token brute for the injection
 	host.reagents.add_reagent(injected_chemical_type, amount_injected, no_overdose = TRUE)
 	playsound(host, 'sound/effects/spray3.ogg', 25, 1)
-	host.visible_message(span_danger("[src] penetrates [host] with its sharp probscius!"), span_danger("[src] penetrates you with a sharp probscius before falling down!"))
+	host.visible_message(span_danger("[src] enters [host] with its sharp probscius!"), span_danger("[src] enters you with a sharp probscius before falling down!"))
 
 /mob/living/carbon/xenomorph/facehugger/chemical/melee_effects(mob/living/carbon/human/host)
 	special_pounce(host)

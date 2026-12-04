@@ -597,11 +597,11 @@ then, for every time you included a field, increment fields. */
 	We're pressing on and trying to do it as safely as possible. On the bright side, it has helped us learn more about the species, including potentially psychic aspects regarding their leader castes. Atleast we're getting more funding."}
 
 /obj/item/paper/xenoresearch3
-	name = "Proje- Oh who the fuck cares."
+	name = "Proje- Oh who the press cares."
 	info = {"That coniving son of a bitch! Research has continually been asked by the S.M to hand over some of our fully-grown subjects for "Off-site testing", like we believe him. <BR>
 	Everyone here thinks that he's selling these damn things for profit. It'd make sense since we didn't make too much money to begin with. Does he really not understand the severity of this? <BR>
 	Not even that, he's also cutting our security funding because "Nothing's happened yet, and it costs money!" of course it costs money, because money is all you care about, isn't it? <BR>
-	I'm still on the payroll, so I can't just get in his face about this, but when these papers get out, hot damn if he isn't gonna get the government's ass on him. - E. Reiker"}
+	I'm still on the payroll, so I can't just get in his face about this, but when these papers get out, hot damn if he isn't gonna get the government's posterior on him. - E. Reiker"}
 
 /obj/item/paper/clockresearch1
 	name = "Weird Project"

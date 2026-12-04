@@ -51,7 +51,7 @@
 			if(caster.try_attach(H))
 				caster.forceMove(H)
 			break
-		else //we gotta do it here cuz huggers are pass through and shit was fucked even without.
+		else //we gotta do it here cuz huggers are pass through and shit was pressed even without.
 			H.Paralyze(stun_duration)
 			caster.Immobilize(self_immobilize_duration)
 

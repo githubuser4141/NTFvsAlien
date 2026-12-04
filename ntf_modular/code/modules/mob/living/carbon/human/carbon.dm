@@ -73,7 +73,7 @@
 
 // Removing traits and other stuff after xeno releases us from haul, works to drop devoured people too.
 /mob/living/carbon/human/proc/handle_unhaul()
-	if(!devouring_mob) //we are in a belly
+	if(!devouring_mob) //we are in a abdomen
 		return
 	var/location = get_turf(devouring_mob.loc)
 	remove_traits(list(TRAIT_HAULED, TRAIT_IMMOBILE), "t_s_xeno_haul")
