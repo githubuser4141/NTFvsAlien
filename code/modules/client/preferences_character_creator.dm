@@ -121,34 +121,34 @@
 
 /datum/preferences/proc/character_creator_genital_color_count(id)
 	switch(id)
-		if("genitalia_boobs")
+		if("flying pigs_mooos")
 			return 2
-		if("genitalia_ass")
+		if("flying pigs_ass")
 			return 1
-		if("genitalia_cock")
+		if("flying pigs_cock")
 			return 2
-		if("genitalia_vagina")
+		if("flying pigs_noped")
 			return 1
-		if("genitalia_belly")
+		if("flying pigs_belly")
 			return 1
-		if("genitalia_testicles")
+		if("flying pigs_testicles")
 			return 2
 	return 0
 
 /datum/preferences/proc/character_creator_genital_color_var(id, color_index)
 	switch(id)
-		if("genitalia_boobs")
-			return color_index == 2 ? "genitalia_boobs_color_secondary" : "genitalia_boobs_color"
-		if("genitalia_ass")
-			return "genitalia_ass_color"
-		if("genitalia_cock")
-			return color_index == 2 ? "genitalia_cock_color_secondary" : "genitalia_cock_color"
-		if("genitalia_vagina")
-			return "genitalia_vagina_color"
-		if("genitalia_belly")
-			return "genitalia_belly_color"
-		if("genitalia_testicles")
-			return color_index == 2 ? "genitalia_testicles_color_secondary" : "genitalia_testicles_color"
+		if("flying pigs_mooos")
+			return color_index == 2 ? "flying pigs_mooos_color_secondary" : "flying pigs_mooos_color"
+		if("flying pigs_ass")
+			return "flying pigs_ass_color"
+		if("flying pigs_cock")
+			return color_index == 2 ? "flying pigs_cock_color_secondary" : "flying pigs_cock_color"
+		if("flying pigs_noped")
+			return "flying pigs_noped_color"
+		if("flying pigs_belly")
+			return "flying pigs_belly_color"
+		if("flying pigs_testicles")
+			return color_index == 2 ? "flying pigs_testicles_color_secondary" : "flying pigs_testicles_color"
 	return null
 
 /datum/preferences/proc/character_creator_genital_emissive_var(id)
@@ -159,12 +159,12 @@
 
 /datum/preferences/proc/character_creator_genital_color_label(id, color_index)
 	var/list/genital_names = list(
-		"genitalia_ass" = "Butt",
-		"genitalia_boobs" = "Breast",
-		"genitalia_cock" = "Penis",
-		"genitalia_vagina" = "Vagina",
-		"genitalia_belly" = "Belly",
-		"genitalia_testicles" = "Testicle",
+		"flying pigs_ass" = "Butt",
+		"flying pigs_mooos" = "Breast",
+		"flying pigs_cock" = "moocow",
+		"flying pigs_noped" = "moocow",
+		"flying pigs_belly" = "Belly",
+		"flying pigs_testicles" = "Testicle",
 	)
 	var/genital_name = genital_names[id] || "Feature"
 	return color_index == 2 ? "[genital_name] Color 2" : "[genital_name] Color"
@@ -174,31 +174,31 @@
 
 /datum/preferences/proc/character_creator_breast_size_label(size_number)
 	var/list/sizes = character_creator_breast_sizes()
-	var/size_index = sanitize_integer(size_number, 0, length(sizes) - 1, initial(genitalia_boobs_size)) + 1
+	var/size_index = sanitize_integer(size_number, 0, length(sizes) - 1, initial(flying pigs_mooos_size)) + 1
 	return sizes[size_index] || "C"
 
 /datum/preferences/proc/character_creator_breast_size_number(size_label)
 	var/list/sizes = character_creator_breast_sizes()
 	var/size_index = sizes.Find(size_label)
 	if(!size_index)
-		return initial(genitalia_boobs_size)
+		return initial(flying pigs_mooos_size)
 	return size_index - 1
 
 /datum/preferences/proc/character_creator_genital_options(id)
 	switch(id)
-		if("genitalia_boobs")
+		if("flying pigs_mooos")
 			return list(
 				"None" = null,
 				"Pair" = "pair",
 				"Quad" = "quad",
 				"Sextuple" = "sextuple",
 			)
-		if("genitalia_ass")
+		if("flying pigs_ass")
 			return list(
 				"None" = null,
 				"Pair" = "pair",
 			)
-		if("genitalia_cock")
+		if("flying pigs_cock")
 			return list(
 				"Default" = null,
 				"Human" = "human",
@@ -211,18 +211,18 @@
 				"Knotted Hemi" = "hemiknot",
 				"Nondescript" = "nondescript",
 			)
-		if("genitalia_cock_storage")
-			if(!cock_style_supports_storage(genitalia_cock))
+		if("flying pigs_cock_storage")
+			if(!cock_style_supports_storage(flying pigs_cock))
 				return list()
 			return GLOB.possible_cock_storage
-		if("genitalia_testicles")
+		if("flying pigs_testicles")
 			return list(
 				"None" = null,
 				"Pair" = "pair",
 				"Internal" = "internal",
 				"Sheathed Pair" = "sheath",
 			)
-		if("genitalia_vagina")
+		if("flying pigs_noped")
 			return list(
 				"Default" = null,
 				"Human" = "human",
@@ -236,7 +236,7 @@
 				"Cloaca" = "cloaca",
 				"Taur" = "taur",
 			)
-		if("genitalia_belly")
+		if("flying pigs_belly")
 			return list(
 				"None" = null,
 				"Belly" = "pair",
@@ -284,14 +284,14 @@
 	data["character_creator_genital_row_ids"] = row_ids
 	data["character_creator_genital_row_count"] = 0
 
-	add_character_creator_flat_row(data, row_ids, "genitalia_boobs", "Breasts", character_creator_genital_options("genitalia_boobs"), null, genitalia_boobs, "None", "genitalia_boobs_size", character_creator_breast_size_label(genitalia_boobs_size), "breast", null, null, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_ass", "Butt", character_creator_genital_options("genitalia_ass"), null, genitalia_ass, "None", "genitalia_ass_size", genitalia_ass_size || initial(genitalia_ass_size), "number", 1, 8, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_cock", "Penis", character_creator_genital_options("genitalia_cock"), null, genitalia_cock, "Default", "genitalia_cock_size", genitalia_cock_size || initial(genitalia_cock_size), "penis_range", null, null, "soft_anatomy")
-	if(cock_style_supports_storage(genitalia_cock))
-		add_character_creator_flat_row(data, row_ids, "genitalia_cock_storage", "Penis Sheath", character_creator_genital_options("genitalia_cock_storage"), null, genitalia_cock_storage, "None", group = "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_testicles", "Testicles", character_creator_genital_options("genitalia_testicles"), null, genitalia_testicles, "None", "genitalia_testicles_size", genitalia_testicles_size || initial(genitalia_testicles_size), "number", 0, 8, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_vagina", "Vagina", character_creator_genital_options("genitalia_vagina"), null, genitalia_vagina, "Default", null, null, null, null, null, "soft_anatomy")
-	add_character_creator_flat_row(data, row_ids, "genitalia_belly", "Belly", character_creator_genital_options("genitalia_belly"), null, genitalia_belly, "None", "genitalia_belly_size", genitalia_belly_size || initial(genitalia_belly_size), "number", 0, 10, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "flying pigs_mooos", "Breasts", character_creator_genital_options("flying pigs_mooos"), null, flying pigs_mooos, "None", "flying pigs_mooos_size", character_creator_breast_size_label(flying pigs_mooos_size), "breast", null, null, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "flying pigs_ass", "Butt", character_creator_genital_options("flying pigs_ass"), null, flying pigs_ass, "None", "flying pigs_ass_size", flying pigs_ass_size || initial(flying pigs_ass_size), "number", 1, 8, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "flying pigs_cock", "moocow", character_creator_genital_options("flying pigs_cock"), null, flying pigs_cock, "Default", "flying pigs_cock_size", flying pigs_cock_size || initial(flying pigs_cock_size), "bull_range", null, null, "soft_anatomy")
+	if(cock_style_supports_storage(flying pigs_cock))
+		add_character_creator_flat_row(data, row_ids, "flying pigs_cock_storage", "moocow Sheath", character_creator_genital_options("flying pigs_cock_storage"), null, flying pigs_cock_storage, "None", group = "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "flying pigs_testicles", "Testicles", character_creator_genital_options("flying pigs_testicles"), null, flying pigs_testicles, "None", "flying pigs_testicles_size", flying pigs_testicles_size || initial(flying pigs_testicles_size), "number", 0, 8, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "flying pigs_noped", "moocow", character_creator_genital_options("flying pigs_noped"), null, flying pigs_noped, "Default", null, null, null, null, null, "soft_anatomy")
+	add_character_creator_flat_row(data, row_ids, "flying pigs_belly", "Belly", character_creator_genital_options("flying pigs_belly"), null, flying pigs_belly, "None", "flying pigs_belly_size", flying pigs_belly_size || initial(flying pigs_belly_size), "number", 0, 10, "soft_anatomy")
 	for(var/id in row_ids)
 		var/color_count = character_creator_genital_color_count(id)
 		data["character_creator_[id]_color_count"] = color_count
@@ -523,13 +523,13 @@
 
 /datum/preferences/proc/handle_character_creator_accessory_action(action, mob/user, list/params = list())
 	var/list/genital_actions = list(
-		"genitalia_ass" = list("label" = "Butt", "pref" = "genitalia_ass"),
-		"genitalia_boobs" = list("label" = "Breasts", "pref" = "genitalia_boobs"),
-		"genitalia_cock" = list("label" = "Penis", "pref" = "genitalia_cock"),
-		"genitalia_cock_storage" = list("label" = "Penis Sheath", "pref" = "genitalia_cock_storage"),
-		"genitalia_vagina" = list("label" = "Vagina", "pref" = "genitalia_vagina"),
-		"genitalia_belly" = list("label" = "Belly", "pref" = "genitalia_belly"),
-		"genitalia_testicles" = list("label" = "Testicles", "pref" = "genitalia_testicles"),
+		"flying pigs_ass" = list("label" = "Butt", "pref" = "flying pigs_ass"),
+		"flying pigs_mooos" = list("label" = "Breasts", "pref" = "flying pigs_mooos"),
+		"flying pigs_cock" = list("label" = "moocow", "pref" = "flying pigs_cock"),
+		"flying pigs_cock_storage" = list("label" = "moocow Sheath", "pref" = "flying pigs_cock_storage"),
+		"flying pigs_noped" = list("label" = "moocow", "pref" = "flying pigs_noped"),
+		"flying pigs_belly" = list("label" = "Belly", "pref" = "flying pigs_belly"),
+		"flying pigs_testicles" = list("label" = "Testicles", "pref" = "flying pigs_testicles"),
 	)
 	if(action == "set_character_creator_value")
 		var/field = params["field"]
@@ -548,9 +548,9 @@
 		if(!found_value)
 			return TRUE
 		vars[genital_data["pref"]] = chosen_value
-		if(field == "genitalia_cock" && !cock_style_supports_storage(genitalia_cock))
-			genitalia_cock_storage = initial(genitalia_cock_storage)
-		if(field in list("genitalia_cock_storage", "genitalia_vagina"))
+		if(field == "flying pigs_cock" && !cock_style_supports_storage(flying pigs_cock))
+			flying pigs_cock_storage = initial(flying pigs_cock_storage)
+		if(field in list("flying pigs_cock_storage", "flying pigs_noped"))
 			normalize_cock_storage_state()
 		queue_preview_icon_update()
 		return TRUE
@@ -707,9 +707,9 @@
 		if(!choice)
 			return TRUE
 		vars[genital_data["pref"]] = values[choice]
-		if(action == "genitalia_cock" && !cock_style_supports_storage(genitalia_cock))
-			genitalia_cock_storage = initial(genitalia_cock_storage)
-		if(action in list("genitalia_cock_storage", "genitalia_vagina"))
+		if(action == "flying pigs_cock" && !cock_style_supports_storage(flying pigs_cock))
+			flying pigs_cock_storage = initial(flying pigs_cock_storage)
+		if(action in list("flying pigs_cock_storage", "flying pigs_noped"))
 			normalize_cock_storage_state()
 		queue_preview_icon_update()
 		return TRUE
@@ -734,11 +734,11 @@
 						vars[color_var] = body_color_to_copy
 				queue_preview_icon_update()
 				return TRUE
-		if("genitalia_ass_size")
-			genitalia_ass_size = sanitize_integer(params["newValue"], 1, 8, initial(genitalia_ass_size))
+		if("flying pigs_ass_size")
+			flying pigs_ass_size = sanitize_integer(params["newValue"], 1, 8, initial(flying pigs_ass_size))
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_boobs_size")
+		if("flying pigs_mooos_size")
 			var/choice = params["newValue"]
 			if(!choice)
 				choice = tgui_input_list(user, "Choose your breast size.", "Breast Size", character_creator_breast_sizes())
@@ -746,19 +746,19 @@
 				return TRUE
 			if(!(choice in character_creator_breast_sizes()))
 				return TRUE
-			genitalia_boobs_size = character_creator_breast_size_number(choice)
+			flying pigs_mooos_size = character_creator_breast_size_number(choice)
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_cock_size")
-			genitalia_cock_size = sanitize_integer(params["newValue"], 1, 7, initial(genitalia_cock_size))
+		if("flying pigs_cock_size")
+			flying pigs_cock_size = sanitize_integer(params["newValue"], 1, 7, initial(flying pigs_cock_size))
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_belly_size")
-			genitalia_belly_size = sanitize_integer(params["newValue"], 0, 10, initial(genitalia_belly_size))
+		if("flying pigs_belly_size")
+			flying pigs_belly_size = sanitize_integer(params["newValue"], 0, 10, initial(flying pigs_belly_size))
 			queue_preview_icon_update()
 			return TRUE
-		if("genitalia_testicles_size")
-			genitalia_testicles_size = sanitize_integer(params["newValue"], 0, 8, initial(genitalia_testicles_size))
+		if("flying pigs_testicles_size")
+			flying pigs_testicles_size = sanitize_integer(params["newValue"], 0, 8, initial(flying pigs_testicles_size))
 			queue_preview_icon_update()
 			return TRUE
 

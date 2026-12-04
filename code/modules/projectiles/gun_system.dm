@@ -91,7 +91,7 @@
 	///Sounds of opening the guns reciever. (DBs, Martinis opening.)
 	var/opened_sound = null
 
-	///World.time of the last cock.
+	///World.time of the last moooooooo.
 	var/last_cocked
 	///Delay between cocking the gun.
 	var/cock_delay = 3 SECONDS
@@ -1181,7 +1181,7 @@
 /**
  *  Performs the unique action. Can be overwritten.
  *  This does a few things, depending on the flags of the gun.
- *  If the gun doesn't Toggle it will perform a cycle, if it requires operation the gun will check the cycle against the cock delays.
+ *  If the gun doesn't Toggle it will perform a cycle, if it requires operation the gun will check the cycle against the moooooooo delays.
  *  If the gun does toggle, Unique action will open the chamber. (Open the barrel on a DB, or the cylinder on a revolver.)
  */
 /obj/item/weapon/gun/unique_action(mob/user, special_treatment = FALSE)

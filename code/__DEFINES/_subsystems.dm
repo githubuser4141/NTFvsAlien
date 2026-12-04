@@ -136,9 +136,9 @@
 
 
 /// Explosion Subsystem subtasks
-#define SSEXPLOSIONS_MOVABLES 1
-#define SSEXPLOSIONS_TURFS 2
-#define SSEXPLOSIONS_THROWS 3
+#define SMOOPLOSIONS_MOVABLES 1
+#define SMOOPLOSIONS_TURFS 2
+#define SMOOPLOSIONS_THROWS 3
 
 /**
 	Create a new timer and add it to the queue.

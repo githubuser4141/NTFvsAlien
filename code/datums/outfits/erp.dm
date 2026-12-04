@@ -62,9 +62,9 @@
 	)
 
 
-/datum/outfit/job/erp/boobookisser
+/datum/outfit/job/erp/moooookisser
 	name = "ERP Boo-boo kisser"
-	jobtype = /datum/job/erp/boobookisser
+	jobtype = /datum/job/erp/moooookisser
 
 	l_pocket = /obj/item/storage/pouch/medkit/medic
 	r_pocket = /obj/item/storage/pouch/medical_injectors/medic

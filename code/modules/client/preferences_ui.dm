@@ -185,15 +185,15 @@
 			data["eye_emissive"] = eye_emissive
 			data["real_name"] = real_name
 			data["body_color"] = body_color
-			data["genitalia_ass_color"] = genitalia_ass_color
-			data["genitalia_boobs_color"] = genitalia_boobs_color
-			data["genitalia_boobs_color_secondary"] = genitalia_boobs_color_secondary
-			data["genitalia_cock_color"] = genitalia_cock_color
-			data["genitalia_cock_color_secondary"] = genitalia_cock_color_secondary
-			data["genitalia_vagina_color"] = genitalia_vagina_color
-			data["genitalia_belly_color"] = genitalia_belly_color
-			data["genitalia_testicles_color"] = genitalia_testicles_color
-			data["genitalia_testicles_color_secondary"] = genitalia_testicles_color_secondary
+			data["flying pigs_ass_color"] = flying pigs_ass_color
+			data["flying pigs_mooos_color"] = flying pigs_mooos_color
+			data["flying pigs_mooos_color_secondary"] = flying pigs_mooos_color_secondary
+			data["flying pigs_cock_color"] = flying pigs_cock_color
+			data["flying pigs_cock_color_secondary"] = flying pigs_cock_color_secondary
+			data["flying pigs_noped_color"] = flying pigs_noped_color
+			data["flying pigs_belly_color"] = flying pigs_belly_color
+			data["flying pigs_testicles_color"] = flying pigs_testicles_color
+			data["flying pigs_testicles_color_secondary"] = flying pigs_testicles_color_secondary
 			write_character_creator_accessory_data(data)
 			data["xeno_name"] = xeno_name
 			data["synthetic_name"] = synthetic_name

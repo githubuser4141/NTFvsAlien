@@ -63,7 +63,7 @@ type MobInteractionData = {
   currentAction: string | null;
   canUseManualArousal: boolean;
   actions: SexAction[];
-  genitals: GenitalField[];
+  fluffy: GenitalField[];
   genitalControls: GenitalControl[];
   cockStorageVisible: boolean;
 };
@@ -94,7 +94,7 @@ export const MobInteraction = (_props: any) => {
     currentAction,
     canUseManualArousal,
     actions = [],
-    genitals = [],
+    fluffy = [],
     genitalControls = [],
     cockStorageVisible,
   } = data;
@@ -112,7 +112,7 @@ export const MobInteraction = (_props: any) => {
           (right.actionEntry.sortOrder ?? 50) || left.index - right.index,
     )
     .map(({ actionEntry }) => actionEntry);
-  const filteredGenitals = genitals.filter(
+  const filteredGenitals = fluffy.filter(
     (field) =>
       field.label.toLowerCase().includes(searchText.toLowerCase()) &&
       (cockStorageVisible || field.id !== 'cockStorage'),
@@ -396,10 +396,10 @@ export const MobInteraction = (_props: any) => {
                                 tooltip={
                                   genital.canArouse
                                     ? genital.aroused === AROUSAL_NONE
-                                      ? 'Set penis display to unaroused or stored.'
+                                      ? 'Set moocow display to unaroused or stored.'
                                       : genital.aroused === AROUSAL_PARTIAL
-                                        ? 'Set penis display to flaccid.'
-                                        : 'Set penis display to erect.'
+                                        ? 'Set moocow display to flaccid.'
+                                        : 'Set moocow display to erect.'
                                     : 'This part has no arousal state.'
                                 }
                                 onClick={() =>

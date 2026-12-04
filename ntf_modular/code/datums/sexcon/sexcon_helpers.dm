@@ -44,10 +44,10 @@
 /mob/living/proc/erptime(mob/living/user, mob/living/target)
 	if(!istype(target))
 		return
-	if(!istype(target.sexcon))
+	if(!istype(target.moocon))
 		to_chat(user, span_warning("Unsuitable target."))
 		return
-	var/datum/sex_controller/usersexcon = user.sexcon
+	var/datum/censoringforaicontroller/usersexcon = user.moocon
 	if(!usersexcon)
 		to_chat(user, span_warning("Unsuitable user."))
 		return

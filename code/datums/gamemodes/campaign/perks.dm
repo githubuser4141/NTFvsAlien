@@ -225,18 +225,18 @@ Needed both for a purchase list and effected list (if one perk impacts multiple 
 	var/large_vehicle
 	var/mech
 	var/stamina
-	var/sex
+	var/moocow
 
 /datum/perk/skill_mod/New()
 	. = ..()
 
 /datum/perk/skill_mod/apply_perk(mob/living/carbon/owner)
 	owner.set_skills(owner.skills.modifyRating(unarmed, melee_weapons, combat, pistols, shotguns, rifles, smgs, heavy_weapons, smartgun, \
-	engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, sex))
+	engineer, construction, leadership, medical, surgery, pilot, police, powerloader, large_vehicle, mech, stamina, moocow))
 
 /datum/perk/skill_mod/remove_perk(mob/living/carbon/owner)
 	owner.set_skills(owner.skills.modifyRating(-unarmed, -melee_weapons, -combat, -pistols, -shotguns, -rifles, -smgs, -heavy_weapons, -smartgun, \
-	-engineer, -construction, -leadership, -medical, -surgery, -pilot, -police, -powerloader, -large_vehicle, -mech, -stamina, -sex))
+	-engineer, -construction, -leadership, -medical, -surgery, -pilot, -police, -powerloader, -large_vehicle, -mech, -stamina, -moocow))
 
 /datum/perk/skill_mod/unarmed
 	name = "Hand to hand expertise"
@@ -506,10 +506,10 @@ Needed both for a purchase list and effected list (if one perk impacts multiple 
 	pixel_x = 8
 	pixel_y = 32
 
-/datum/perk/skill_mod/sex
+/datum/perk/skill_mod/moocow
 	name = "Morale Upkeep Training"
-	desc = "Additional sex education, additional anatomy knowledge and advanced \"tactics\" implanted directly into the memory, along with additional sensory modifications allow for enchansed experience during sexual intercourse, both for you and your partner."
+	desc = "Additional moocow education, additional anatomy knowledge and advanced \"tactics\" implanted directly into the memory, along with additional sensory modifications allow for enchansed experience during sexual intercourse, both for you and your partner."
 	ui_icon = "stamina_1"
-	sex = 1
+	moocow = 1
 	all_jobs = TRUE
 	unlock_cost = 300

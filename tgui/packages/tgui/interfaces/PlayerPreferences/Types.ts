@@ -78,7 +78,7 @@ type CharacterCreatorOptionRow = {
   option_values: string[];
   size_id?: string;
   size_value?: string | number;
-  size_kind?: 'breast' | 'number' | 'penis_range';
+  size_kind?: 'breast' | 'number' | 'bull_range';
   size_min?: number;
   size_max?: number;
   color_count?: number;

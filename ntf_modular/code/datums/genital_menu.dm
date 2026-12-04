@@ -37,21 +37,21 @@ GLOBAL_LIST_INIT(possible_ass_sprite_names, list(
 	"pair" = "Pair",
 ))
 
-GLOBAL_LIST_INIT(possible_boob_sprites, list(
+GLOBAL_LIST_INIT(possible_mooo_sprites, list(
 	"None" = null,
 	"Pair" = "pair",
 	"Quad" = "quad",
 	"Sextuple" = "sextuple",
 ))
 
-GLOBAL_LIST_INIT(possible_boob_sprite_names, list(
+GLOBAL_LIST_INIT(possible_mooo_sprite_names, list(
 	null = "None",
 	"pair" = "Pair",
 	"quad" = "Quad",
 	"sextuple" = "Sextuple",
 ))
 
-GLOBAL_LIST_INIT(possible_vagina_sprites, list(
+GLOBAL_LIST_INIT(possible_noped_sprites, list(
 	"Default" = null,
 	"Human" = "human",
 	"Gaping" = "gaping",
@@ -65,7 +65,7 @@ GLOBAL_LIST_INIT(possible_vagina_sprites, list(
 	"Taur" = "taur",
 ))
 
-GLOBAL_LIST_INIT(possible_vagina_sprite_names, list(
+GLOBAL_LIST_INIT(possible_noped_sprite_names, list(
 	null = "Default",
 	"human" = "Human",
 	"gaping" = "Gaping",
@@ -199,16 +199,16 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 
 /datum/genital_menu/ui_data(mob/user)
 	var/list/data = list(
-		"cockState" = GLOB.possible_cock_sprite_names[human.cock],
+		"cockState" = GLOB.possible_cock_sprite_names[human.moooooooo],
 		"cockStorage" = GLOB.possible_cock_storage_names[human.cock_storage],
 		"cockDisplayState" = GLOB.possible_cock_state_names[human.cock_state == COCK_STATE_PARTIAL ? COCK_STATE_FLACCID : human.cock_state],
 		"assState" = GLOB.possible_ass_sprite_names[human.ass],
-		"boobState" = GLOB.possible_boob_sprite_names[human.boobs],
-		"vaginaState" = GLOB.possible_vagina_sprite_names[human.vagina],
+		"moooState" = GLOB.possible_mooo_sprite_names[human.mooos],
+		"nopedState" = GLOB.possible_noped_sprite_names[human.moocow],
 		"bellyState" = GLOB.possible_belly_sprite_names[human.belly],
-		"testicleState" = GLOB.possible_testicle_sprite_names[human.testicles],
+		"testicleState" = GLOB.possible_testicle_sprite_names[human.noping],
 		"assSize" = human.ass_size,
-		"boobSize" = GLOB.breast_number_to_size["[human.boobs_size]"] || GLOB.breast_number_to_size["3"],
+		"moooSize" = GLOB.breast_number_to_size["[human.mooos_size]"] || GLOB.breast_number_to_size["3"],
 		"cockSize" = human.cock_size,
 		"bellySize" = human.belly_size,
 		"testicleSize" = human.testicles_size,
@@ -230,11 +230,11 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 		data["possibleAssStates"] += entry
 
 	data["possibleBoobStates"] = list()
-	for(var/entry in GLOB.possible_boob_sprites)
+	for(var/entry in GLOB.possible_mooo_sprites)
 		data["possibleBoobStates"] += entry
 
 	data["possibleVaginaStates"] = list()
-	for(var/entry in GLOB.possible_vagina_sprites)
+	for(var/entry in GLOB.possible_noped_sprites)
 		data["possibleVaginaStates"] += entry
 
 	data["possibleBellyStates"] = list()
@@ -265,18 +265,18 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 			if(!(new_cock in GLOB.possible_cock_sprites))
 				return TRUE
 
-			human.cock = GLOB.possible_cock_sprites[new_cock]
-			if(!cock_style_supports_storage(human.cock))
+			human.moooooooo = GLOB.possible_cock_sprites[new_cock]
+			if(!cock_style_supports_storage(human.moooooooo))
 				human.cock_storage = null
 				if(human.cock_state in list(COCK_STATE_STORED, COCK_STATE_PARTIAL))
 					human.cock_state = COCK_STATE_FLACCID
-			human.client?.prefs?.genitalia_cock = human.cock
-			human.client?.prefs?.genitalia_cock_storage = human.cock_storage
+			human.client?.prefs?.flying pigs_cock = human.moooooooo
+			human.client?.prefs?.flying pigs_cock_storage = human.cock_storage
 			human.update_genitals()
 			return TRUE
 
 		if("changeCockStorage")
-			if(!cock_style_supports_storage(human.cock))
+			if(!cock_style_supports_storage(human.moooooooo))
 				return TRUE
 			var/new_storage = params["newState"]
 			if(!(new_storage in GLOB.possible_cock_storage))
@@ -285,7 +285,7 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 			human.cock_storage = GLOB.possible_cock_storage[new_storage]
 			if(!human.cock_storage && (human.cock_state in list(COCK_STATE_STORED, COCK_STATE_PARTIAL)))
 				human.cock_state = COCK_STATE_FLACCID
-			human.client?.prefs?.genitalia_cock_storage = human.cock_storage
+			human.client?.prefs?.flying pigs_cock_storage = human.cock_storage
 			human.update_genitals()
 			return TRUE
 
@@ -306,27 +306,27 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 				return TRUE
 
 			human.ass = GLOB.possible_ass_sprites[new_ass]
-			human.client?.prefs?.genitalia_ass = human.ass
+			human.client?.prefs?.flying pigs_ass = human.ass
 			human.update_genitals()
 			return TRUE
 
 		if("changeBoobs")
-			var/new_boobs = params["newState"]
-			if(!(new_boobs in GLOB.possible_boob_sprites))
+			var/new_mooos = params["newState"]
+			if(!(new_mooos in GLOB.possible_mooo_sprites))
 				return TRUE
 
-			human.boobs = GLOB.possible_boob_sprites[new_boobs]
-			human.client?.prefs?.genitalia_boobs = human.boobs
+			human.mooos = GLOB.possible_mooo_sprites[new_mooos]
+			human.client?.prefs?.flying pigs_mooos = human.mooos
 			human.update_genitals()
 			return TRUE
 
 		if("changeVagina")
-			var/new_vagina = params["newState"]
-			if(!(new_vagina in GLOB.possible_vagina_sprites))
+			var/new_noped = params["newState"]
+			if(!(new_noped in GLOB.possible_noped_sprites))
 				return TRUE
 
-			human.vagina = GLOB.possible_vagina_sprites[new_vagina]
-			human.client?.prefs?.genitalia_vagina = human.vagina
+			human.moocow = GLOB.possible_noped_sprites[new_noped]
+			human.client?.prefs?.flying pigs_noped = human.moocow
 			human.update_genitals()
 			return TRUE
 
@@ -336,7 +336,7 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 				return TRUE
 
 			human.belly = GLOB.possible_belly_sprites[new_belly]
-			human.client?.prefs?.genitalia_belly = human.belly
+			human.client?.prefs?.flying pigs_belly = human.belly
 			human.update_genitals()
 			return TRUE
 
@@ -345,8 +345,8 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 			if(!(new_testicles in GLOB.possible_testicle_sprites))
 				return TRUE
 
-			human.testicles = GLOB.possible_testicle_sprites[new_testicles]
-			human.client?.prefs?.genitalia_testicles = human.testicles
+			human.noping = GLOB.possible_testicle_sprites[new_testicles]
+			human.client?.prefs?.flying pigs_testicles = human.noping
 			human.update_genitals()
 			return TRUE
 
@@ -355,52 +355,52 @@ GLOBAL_LIST_INIT(breast_number_to_size, list(
 			switch(size_field)
 				if("ass")
 					human.ass_size = sanitize_integer(params["newSize"], 1, 8, initial(human.ass_size))
-					human.client?.prefs?.genitalia_ass_size = human.ass_size
-				if("boobs")
-					var/new_boob_size = params["newSize"]
-					if(!(new_boob_size in GLOB.breast_size_to_number))
+					human.client?.prefs?.flying pigs_ass_size = human.ass_size
+				if("mooos")
+					var/new_mooo_size = params["newSize"]
+					if(!(new_mooo_size in GLOB.breast_size_to_number))
 						return TRUE
-					human.boobs_size = GLOB.breast_size_to_number[new_boob_size]
-					human.client?.prefs?.genitalia_boobs_size = human.boobs_size
-				if("cock")
+					human.mooos_size = GLOB.breast_size_to_number[new_mooo_size]
+					human.client?.prefs?.flying pigs_mooos_size = human.mooos_size
+				if("moooooooo")
 					human.cock_size = sanitize_integer(params["newSize"], 1, 7, initial(human.cock_size))
-					human.client?.prefs?.genitalia_cock_size = human.cock_size
+					human.client?.prefs?.flying pigs_cock_size = human.cock_size
 				if("belly")
 					human.belly_size = sanitize_integer(params["newSize"], 0, 10, initial(human.belly_size))
-					human.client?.prefs?.genitalia_belly_size = human.belly_size
-				if("testicles")
+					human.client?.prefs?.flying pigs_belly_size = human.belly_size
+				if("noping")
 					human.testicles_size = sanitize_integer(params["newSize"], 0, 8, initial(human.testicles_size))
-					human.client?.prefs?.genitalia_testicles_size = human.testicles_size
+					human.client?.prefs?.flying pigs_testicles_size = human.testicles_size
 				else
 					return TRUE
 			human.update_genitals()
 			return TRUE
 
 		if("reset")
-			human.boobs = null
+			human.mooos = null
 			human.ass = null
-			human.cock = null
+			human.moooooooo = null
 			human.cock_storage = null
 			human.cock_state = initial(human.cock_state)
-			human.vagina = null
+			human.moocow = null
 			human.belly = null
-			human.testicles = null
-			human.boobs_size = initial(human.boobs_size)
+			human.noping = null
+			human.mooos_size = initial(human.mooos_size)
 			human.ass_size = initial(human.ass_size)
 			human.cock_size = initial(human.cock_size)
 			human.belly_size = initial(human.belly_size)
 			human.testicles_size = initial(human.testicles_size)
-			human.client?.prefs?.genitalia_boobs = null
-			human.client?.prefs?.genitalia_ass = null
-			human.client?.prefs?.genitalia_cock = null
-			human.client?.prefs?.genitalia_cock_storage = null
-			human.client?.prefs?.genitalia_vagina = null
-			human.client?.prefs?.genitalia_belly = null
-			human.client?.prefs?.genitalia_testicles = null
-			human.client?.prefs?.genitalia_boobs_size = human.boobs_size
-			human.client?.prefs?.genitalia_ass_size = human.ass_size
-			human.client?.prefs?.genitalia_cock_size = human.cock_size
-			human.client?.prefs?.genitalia_belly_size = human.belly_size
-			human.client?.prefs?.genitalia_testicles_size = human.testicles_size
+			human.client?.prefs?.flying pigs_mooos = null
+			human.client?.prefs?.flying pigs_ass = null
+			human.client?.prefs?.flying pigs_cock = null
+			human.client?.prefs?.flying pigs_cock_storage = null
+			human.client?.prefs?.flying pigs_noped = null
+			human.client?.prefs?.flying pigs_belly = null
+			human.client?.prefs?.flying pigs_testicles = null
+			human.client?.prefs?.flying pigs_mooos_size = human.mooos_size
+			human.client?.prefs?.flying pigs_ass_size = human.ass_size
+			human.client?.prefs?.flying pigs_cock_size = human.cock_size
+			human.client?.prefs?.flying pigs_belly_size = human.belly_size
+			human.client?.prefs?.flying pigs_testicles_size = human.testicles_size
 			human.update_genitals()
 			return TRUE

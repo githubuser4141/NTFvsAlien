@@ -142,7 +142,7 @@
 	cocked_message = "You rack the pistol"
 	cock_locked_message = "The pistol is loaded! Fire it first!"
 	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_IS_ATTACHMENT
-	fire_delay = 0.7 SECONDS //manual cock anyway, meant to be able to not get obliterated up close too badly, unlike moonbeam.
+	fire_delay = 0.7 SECONDS //manual moooooooo anyway, meant to be able to not get obliterated up close too badly, unlike moonbeam.
 	accuracy_mult = 1.8
 	accuracy_mult_unwielded = 1.5
 	burst_amount = 1

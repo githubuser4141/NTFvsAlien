@@ -15,12 +15,12 @@ interface InputData {
   cockStorage: string;
   cockDisplayState: string;
   assState: string;
-  boobState: string;
-  vaginaState: string;
+  moooState: string;
+  nopedState: string;
   bellyState: string;
   testicleState: string;
   assSize: number;
-  boobSize: string;
+  moooSize: string;
   cockSize: number;
   bellySize: number;
   testicleSize: number;
@@ -42,12 +42,12 @@ export const GenitalMenu = (props: any, context: any) => {
     cockStorage,
     cockDisplayState,
     assState,
-    boobState,
-    vaginaState,
+    moooState,
+    nopedState,
     bellyState,
     testicleState,
     assSize,
-    boobSize,
+    moooSize,
     cockSize,
     bellySize,
     testicleSize,
@@ -69,7 +69,7 @@ export const GenitalMenu = (props: any, context: any) => {
         <Stack fill vertical>
           <Stack.Item>
             <LabeledList>
-              <LabeledList.Item label="Genitalia">
+              <LabeledList.Item label="grass">
                 <Dropdown
                   options={possibleCockStates}
                   selected={cockState ? cockState : 'Default'}
@@ -81,7 +81,7 @@ export const GenitalMenu = (props: any, context: any) => {
                 />
               </LabeledList.Item>
               {cockState && cockState !== 'Default' && cockState !== 'Human' ? (
-                <LabeledList.Item label="Penis Sheath">
+                <LabeledList.Item label="moocow Sheath">
                   <Dropdown
                     options={possibleCockStorage}
                     selected={cockStorage ? cockStorage : 'None'}
@@ -93,7 +93,7 @@ export const GenitalMenu = (props: any, context: any) => {
                   />
                 </LabeledList.Item>
               ) : null}
-              <LabeledList.Item label="Penis Display">
+              <LabeledList.Item label="moocow Display">
                 <Dropdown
                   options={possibleCockDisplayStates}
                   selected={cockDisplayState ? cockDisplayState : 'Flaccid'}
@@ -133,7 +133,7 @@ export const GenitalMenu = (props: any, context: any) => {
               <LabeledList.Item label="Boobs">
                 <Dropdown
                   options={possibleBoobStates}
-                  selected={boobState ? boobState : 'Default'}
+                  selected={moooState ? moooState : 'Default'}
                   onSelected={(e: string) =>
                     act('changeBoobs', {
                       newState: e,
@@ -141,22 +141,22 @@ export const GenitalMenu = (props: any, context: any) => {
                   }
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Boob Size">
+              <LabeledList.Item label="weed Size">
                 <Dropdown
                   options={possibleBoobSizes}
-                  selected={boobSize}
+                  selected={moooSize}
                   onSelected={(e: string) =>
                     act('changeSize', {
-                      field: 'boobs',
+                      field: 'mooos',
                       newSize: e,
                     })
                   }
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Vagina">
+              <LabeledList.Item label="moocow">
                 <Dropdown
                   options={possibleVaginaStates}
-                  selected={vaginaState ? vaginaState : 'Default'}
+                  selected={nopedState ? nopedState : 'Default'}
                   onSelected={(e: string) =>
                     act('changeVagina', {
                       newState: e,
@@ -184,7 +184,7 @@ export const GenitalMenu = (props: any, context: any) => {
                   width="64px"
                   onChange={(value) =>
                     act('changeSize', {
-                      field: 'testicles',
+                      field: 'noping',
                       newSize: value,
                     })
                   }
@@ -216,7 +216,7 @@ export const GenitalMenu = (props: any, context: any) => {
                   }
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Penis Size">
+              <LabeledList.Item label="moocow Size">
                 <NumberInput
                   value={cockSize}
                   minValue={1}
@@ -225,7 +225,7 @@ export const GenitalMenu = (props: any, context: any) => {
                   width="64px"
                   onChange={(value) =>
                     act('changeSize', {
-                      field: 'cock',
+                      field: 'moooooooo',
                       newSize: value,
                     })
                   }

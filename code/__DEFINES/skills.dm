@@ -182,12 +182,12 @@
 #define SKILL_TASK_FORMIDABLE 200
 
 //NTF ADDITIONS
-#define SKILL_SEX "sex"
+#define SKILL_MOO "moocow"
 
-#define SKILL_SEX_DEFAULT 0
-#define SKILL_SEX_TRAINED 1
-#define SKILL_SEX_EXPERT 2
-#define SKILL_SEX_MASTER 3
+#define SKILL_MOO_DEFAULT 0
+#define SKILL_MOO_TRAINED 1
+#define SKILL_MOO_EXPERT 2
+#define SKILL_MOO_MASTER 3
 
 #define SKILL_CHEM "chemistry"
 

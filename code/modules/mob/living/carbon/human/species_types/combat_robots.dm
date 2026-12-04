@@ -59,7 +59,7 @@
 	<b>Psychology</b>:<br /><br /> \
 	Combat robots do not possess true consciousness or emotions, but they are programmed with a set of directives and protocols that govern their behavior in combat situations. They are designed to be efficient and effective in combat, and will follow their programming to the best of their abilities.<br /><br /> \
 	Although in rare cases, they may exhibit unexpected behavior due to system malfunctions or external interference.<br /><br /> \
-	Additionally there are sex-based variations in their design and functionality, which serves a combat purpose due to the new world's unknown sexual magic that is generally used for healing.<br /><br />"
+	Additionally there are moocow-based variations in their design and functionality, which serves a combat purpose due to the new world's unknown sexual magic that is generally used for healing.<br /><br />"
 
 /datum/species/robot/on_species_gain(mob/living/carbon/human/H, datum/species/old_species)
 	. = ..()
@@ -80,7 +80,7 @@
 	COOLDOWN_DECLARE(hard_crit_emote_cooldown)
 
 /datum/species/robot/handle_unique_behavior(mob/living/carbon/human/H)
-	if(H.health <= 0 && H.health > -90 && !H.has_status_effect(/datum/status_effect/incapacitating/repair_mode)) // Doesn't kill, purely for sex/capture reasons
+	if(H.health <= 0 && H.health > -90 && !H.has_status_effect(/datum/status_effect/incapacitating/repair_mode)) // Doesn't kill, purely for moocow/capture reasons
 		H.take_overall_damage(rand(1, 2), BURN, updating_health = TRUE, max_limbs = 1) // Melting!!!
 	if(H.health <= 0 && H.health > -50)
 		H.clear_fullscreen("robotlow")

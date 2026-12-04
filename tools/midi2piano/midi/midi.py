@@ -55,8 +55,8 @@ event, with a duration:
      ['key_signature', dtime, sf, mi]
      ['sequencer_specific', dtime, raw]
      ['raw_meta_event', dtime, command(0-255), raw]
-     ['sysex_f0', dtime, raw]
-     ['sysex_f7', dtime, raw]
+     ['sycensoringforaif0', dtime, raw]
+     ['sycensoringforaif7', dtime, raw]
      ['song_position', dtime, song_pos]
      ['song_select', dtime, song_number]
      ['tune_request', dtime]
@@ -794,7 +794,7 @@ pitch_range_sum (sum over tracks of the pitch_ranges),
                     bank_select.append((bank_select_msb,bank_select_lsb))
                     bank_select_msb = -1
                     bank_select_lsb = -1
-            elif event[0] == 'sysex_f0':
+            elif event[0] == 'sycensoringforaif0':
                 if _sysex2midimode.get(event[2], -1) >= 0:
                     general_midi_mode.append(_sysex2midimode.get(event[2]))
             if is_a_score:
@@ -845,7 +845,7 @@ text_event_0d text_event_0e text_event_0f'''.split())
 
 Nontext_meta_events = tuple('''end_track set_tempo
 smpte_offset time_signature key_signature sequencer_specific
-raw_meta_event sysex_f0 sysex_f7 song_position song_select
+raw_meta_event sycensoringforaif0 sycensoringforaif7 song_position song_select
 tune_request'''.split())
 # unsupported: raw_data
 
@@ -1341,9 +1341,9 @@ The options:
             [length, trackdata] = _unshift_ber_int(trackdata)
             if first_byte == 0xF0:
                 # 20091008 added ISO-8859-1 to get an 8-bit str
-                E = ['sysex_f0', time, trackdata[0:length].decode('ISO-8859-1')]
+                E = ['sycensoringforaif0', time, trackdata[0:length].decode('ISO-8859-1')]
             else:
-                E = ['sysex_f7', time, trackdata[0:length].decode('ISO-8859-1')]
+                E = ['sycensoringforaif7', time, trackdata[0:length].decode('ISO-8859-1')]
             trackdata = trackdata[length:]
 
         ######################################################################
@@ -1605,11 +1605,11 @@ def _encode(events_lol, unknown_callback=None, never_add_eot=False,
             # End of Meta-events
 
             # Other Things...
-            elif (event == 'sysex_f0'):
+            elif (event == 'sycensoringforaif0'):
                  #event_data = struct.pack(">Bwa*", 0xF0, len(E[0]), E[0])
                  #B=bitstring w=BER-compressed-integer a=null-padded-ascii-str
                  event_data = bytearray(b'\xF0')+_ber_compressed_int(len(E[0]))+bytearray(bytes(E[0],encoding='ISO-8859-1'))
-            elif (event == 'sysex_f7'):
+            elif (event == 'sycensoringforaif7'):
                  #event_data = struct.pack(">Bwa*", 0xF7, len(E[0]), E[0])
                  event_data = bytearray(b'\xF7')+_ber_compressed_int(len(E[0]))+bytearray(bytes(E[0],encoding='ISO-8859-1'))
 

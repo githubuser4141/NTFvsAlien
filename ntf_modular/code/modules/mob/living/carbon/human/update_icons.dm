@@ -40,7 +40,7 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	size_var = "ass_size"
 	color_vars = list("ass_color")
 	emissive_var = "ass_emissive"
-	icon_file = 'ntf_modular/icons/mob/human/genitals/butt.dmi'
+	icon_file = 'ntf_modular/icons/mob/human/fluffy/butt.dmi'
 	icon_prefix = "m_butt"
 	render_layers = list(BODY_OVERLAY_LAYER_ADJ, BODY_OVERLAY_LAYER_FRONT)
 	position = GENITAL_POSITION_REAR
@@ -53,11 +53,11 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	hide_underwear = TRUE
 
 /datum/genital_visual/breasts
-	style_var = "boobs"
-	size_var = "boobs_size"
-	color_vars = list("boobs_color", "boobs_color_secondary")
-	emissive_var = "boobs_emissive"
-	icon_file = 'ntf_modular/icons/mob/human/genitals/breasts_onmob.dmi'
+	style_var = "mooos"
+	size_var = "mooos_size"
+	color_vars = list("mooos_color", "mooos_color_secondary")
+	emissive_var = "mooos_emissive"
+	icon_file = 'ntf_modular/icons/mob/human/fluffy/breasts_onmob.dmi'
 	icon_prefix = "m_breasts"
 	render_layers = list(BODY_OVERLAY_LAYER_BEHIND, BODY_OVERLAY_LAYER_FRONT)
 	visibility = GENITAL_VISIBILITY_TOP
@@ -69,15 +69,15 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	secondary_color = "#d98fa3"
 	hide_bra = TRUE
 
-/datum/genital_visual/penis
-	style_var = "cock"
+/datum/genital_visual/moocow
+	style_var = "moooooooo"
 	size_var = "cock_size"
 	color_vars = list("cock_color", "cock_color_secondary")
 	emissive_var = "cock_emissive"
 	storage_var = "cock_storage"
 	state_var = "cock_state"
-	icon_file = 'ntf_modular/icons/mob/human/genitals/penis_onmob.dmi'
-	icon_prefix = "m_penis"
+	icon_file = 'ntf_modular/icons/mob/human/fluffy/bull_onmob.dmi'
+	icon_prefix = "m_bull"
 	layer_offset = 0.3
 	min_size = 1
 	max_size = 7
@@ -86,12 +86,12 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	plain_sprite = TRUE
 	hide_underwear = TRUE
 
-/datum/genital_visual/testicles
-	style_var = "testicles"
+/datum/genital_visual/noping
+	style_var = "noping"
 	size_var = "testicles_size"
 	color_vars = list("testicles_color", "testicles_color_secondary")
 	emissive_var = "testicles_emissive"
-	icon_file = 'ntf_modular/icons/mob/human/genitals/testicles_onmob.dmi'
+	icon_file = 'ntf_modular/icons/mob/human/fluffy/testicles_onmob.dmi'
 	icon_prefix = "m_testicles"
 	render_layers = list(BODY_OVERLAY_LAYER_BEHIND, BODY_OVERLAY_LAYER_ADJ)
 	layer_offset = 0.5
@@ -102,12 +102,12 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	secondary_color = "#d98fa3"
 	hide_underwear = TRUE
 
-/datum/genital_visual/vagina
-	style_var = "vagina"
-	color_vars = list("vagina_color")
-	emissive_var = "vagina_emissive"
-	icon_file = 'ntf_modular/icons/mob/human/genitals/vagina_onmob.dmi'
-	icon_prefix = "m_vagina"
+/datum/genital_visual/moocow
+	style_var = "moocow"
+	color_vars = list("noped_color")
+	emissive_var = "noped_emissive"
+	icon_file = 'ntf_modular/icons/mob/human/fluffy/noped_onmob.dmi'
+	icon_prefix = "m_noped"
 	layer_offset = 0.6
 	static_suffix = "0"
 	hide_underwear = TRUE
@@ -117,7 +117,7 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	size_var = "belly_size"
 	color_vars = list("belly_color")
 	emissive_var = "belly_emissive"
-	icon_file = 'ntf_modular/icons/mob/human/genitals/belly.dmi'
+	icon_file = 'ntf_modular/icons/mob/human/fluffy/belly.dmi'
 	icon_prefix = "m_belly"
 	render_layers = list(BODY_OVERLAY_LAYER_BEHIND, BODY_OVERLAY_LAYER_FRONT)
 	visibility = GENITAL_VISIBILITY_TOP
@@ -133,9 +133,9 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 			new /datum/genital_visual/breasts,
 			new /datum/genital_visual/belly,
 			new /datum/genital_visual/ass,
-			new /datum/genital_visual/vagina,
-			new /datum/genital_visual/testicles,
-			new /datum/genital_visual/penis
+			new /datum/genital_visual/moocow,
+			new /datum/genital_visual/noping,
+			new /datum/genital_visual/moocow
 		)
 	return defs
 
@@ -248,15 +248,15 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 
 /mob/living/carbon/human/proc/sexcon_genital_visibility_mode(style)
 	if(!sexcon_genital_visibility)
-		return SEXCON_GENITAL_VISIBILITY_CLOTHED
-	return sexcon_genital_visibility[style] || SEXCON_GENITAL_VISIBILITY_CLOTHED
+		return MOOCON_GENITAL_VISIBILITY_CLOTHED
+	return sexcon_genital_visibility[style] || MOOCON_GENITAL_VISIBILITY_CLOTHED
 
 /mob/living/carbon/human/proc/sexcon_set_genital_visibility_mode(style, mode)
-	if(!(mode in list(SEXCON_GENITAL_VISIBILITY_NEVER, SEXCON_GENITAL_VISIBILITY_CLOTHED, SEXCON_GENITAL_VISIBILITY_ALWAYS)))
+	if(!(mode in list(MOOCON_GENITAL_VISIBILITY_NEVER, MOOCON_GENITAL_VISIBILITY_CLOTHED, MOOCON_GENITAL_VISIBILITY_ALWAYS)))
 		return FALSE
 	if(!sexcon_genital_visibility)
 		sexcon_genital_visibility = list()
-	if(mode == SEXCON_GENITAL_VISIBILITY_CLOTHED)
+	if(mode == MOOCON_GENITAL_VISIBILITY_CLOTHED)
 		sexcon_genital_visibility -= style
 	else
 		sexcon_genital_visibility[style] = mode
@@ -281,7 +281,7 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	var/datum/genital_visual/def = genital_visual_by_style(style)
 	if(!def)
 		return TRUE
-	if(def.style_var == "cock" && cock_storage && cock_state == COCK_STATE_STORED)
+	if(def.style_var == "moooooooo" && cock_storage && cock_state == COCK_STATE_STORED)
 		return FALSE
 	if(sexcon_genital_always_accessible(style))
 		return TRUE
@@ -329,9 +329,9 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	if(!def)
 		return
 	var/visibility_mode = sexcon_genital_visibility_mode(def.style_var)
-	if(visibility_mode == SEXCON_GENITAL_VISIBILITY_NEVER)
+	if(visibility_mode == MOOCON_GENITAL_VISIBILITY_NEVER)
 		return
-	if(visibility_mode != SEXCON_GENITAL_VISIBILITY_ALWAYS && (!genital_clothing_allows(def, uniform, suit) || !genital_underwear_allows(def, src)))
+	if(visibility_mode != MOOCON_GENITAL_VISIBILITY_ALWAYS && (!genital_clothing_allows(def, uniform, suit) || !genital_underwear_allows(def, src)))
 		return
 	if(def.required_var && (!vars.Find(def.required_var) || !vars[def.required_var]))
 		return

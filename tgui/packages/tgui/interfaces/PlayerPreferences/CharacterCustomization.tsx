@@ -121,12 +121,12 @@ export const CharacterCustomization = (props) => {
       valuesByLabel,
     );
   };
-  const penisSizeLabels = Array.from(
+  const bullSizeLabels = Array.from(
     { length: 7 },
     (_, index) => `${index * 10}-${(index + 1) * 10}`,
   );
-  const penisSizeValues = Object.fromEntries(
-    penisSizeLabels.map((label, index) => [label, index + 1]),
+  const bullSizeValues = Object.fromEntries(
+    bullSizeLabels.map((label, index) => [label, index + 1]),
   );
   const breastSizeLabels = [
     'Flat',
@@ -161,18 +161,18 @@ export const CharacterCustomization = (props) => {
     ? previewModes
     : Object.keys(previewModes);
   const genitalColorActions = {
-    genitalia_boobs: [
-      'genitalia_boobs_color',
-      'genitalia_boobs_color_secondary',
+    flying pigs_mooos: [
+      'flying pigs_mooos_color',
+      'flying pigs_mooos_color_secondary',
     ],
-    genitalia_ass: ['genitalia_ass_color'],
-    genitalia_cock: ['genitalia_cock_color', 'genitalia_cock_color_secondary'],
-    genitalia_testicles: [
-      'genitalia_testicles_color',
-      'genitalia_testicles_color_secondary',
+    flying pigs_ass: ['flying pigs_ass_color'],
+    flying pigs_cock: ['flying pigs_cock_color', 'flying pigs_cock_color_secondary'],
+    flying pigs_testicles: [
+      'flying pigs_testicles_color',
+      'flying pigs_testicles_color_secondary',
     ],
-    genitalia_vagina: ['genitalia_vagina_color'],
-    genitalia_belly: ['genitalia_belly_color'],
+    flying pigs_noped: ['flying pigs_noped_color'],
+    flying pigs_belly: ['flying pigs_belly_color'],
   };
   const rowFromData = (id): CharacterCreatorOptionRow => {
     const knownGenitalColors = genitalColorActions[id]?.length;
@@ -240,14 +240,14 @@ export const CharacterCustomization = (props) => {
         '64px',
       );
     }
-    if (row.size_kind === 'penis_range') {
+    if (row.size_kind === 'bull_range') {
       const selectedLabel =
-        penisSizeLabels[((row.size_value as number) ?? 1) - 1] || '0-10';
+        bullSizeLabels[((row.size_value as number) ?? 1) - 1] || '0-10';
       return compactDropdown(
         selectedLabel,
-        penisSizeLabels,
+        bullSizeLabels,
         row.size_id,
-        penisSizeValues,
+        bullSizeValues,
         '86px',
       );
     }
@@ -327,12 +327,12 @@ export const CharacterCustomization = (props) => {
   };
   const creatorColorLabel = (row: CharacterCreatorOptionRow) => {
     const genitalLabels = {
-      genitalia_boobs: 'Breast Color',
-      genitalia_ass: 'Butt Color',
-      genitalia_cock: 'Penis Color',
-      genitalia_testicles: 'Testicles Color',
-      genitalia_vagina: 'Vagina Color',
-      genitalia_belly: 'Belly Color',
+      flying pigs_mooos: 'Breast Color',
+      flying pigs_ass: 'Butt Color',
+      flying pigs_cock: 'moocow Color',
+      flying pigs_testicles: 'Testicles Color',
+      flying pigs_noped: 'moocow Color',
+      flying pigs_belly: 'Belly Color',
     };
     return genitalLabels[row.id] ?? `${row.label} Color`;
   };

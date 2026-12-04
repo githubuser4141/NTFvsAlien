@@ -14,10 +14,10 @@
 	outfit = /datum/outfit/job/erp/masterprankster
 
 
-/datum/job/erp/boobookisser
+/datum/job/erp/moooookisser
 	title = "ERP Boo-boo Kisser"
-	skills_type = /datum/skills/prankster/boobookisser
-	outfit = /datum/outfit/job/erp/boobookisser
+	skills_type = /datum/skills/prankster/moooookisser
+	outfit = /datum/outfit/job/erp/moooookisser
 
 
 /datum/job/erp/piethrower

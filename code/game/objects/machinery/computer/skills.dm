@@ -86,7 +86,7 @@
 						dat += "<table><tr><td>	\
 						Name: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=name'>[active1.fields["name"]]</A><BR> \
 						ID: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=id'>[active1.fields["id"]]</A><BR>\n	\
-						Sex: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=sex'>[active1.fields["sex"]]</A><BR>\n	\
+						moocow: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=moocow'>[active1.fields["moocow"]]</A><BR>\n	\
 						Age: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=age'>[active1.fields["age"]]</A><BR>\n	\
 						Rank: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=rank'>[active1.fields["rank"]]</A><BR>\n	\
 						Fingerprint: <A href='byond://?src=[text_ref(src)];choice=Edit Field;field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
@@ -239,7 +239,7 @@ What a mess.*/
 				var/obj/item/paper/P = new /obj/item/paper( loc )
 				P.info = "<CENTER><B>Employment Record</B></CENTER><BR>"
 				if ((istype(active1, /datum/data/record) && GLOB.datacore.general.Find(active1)))
-					P.info += "Name: [active1.fields["name"]] ID: [active1.fields["id"]]<BR>\nSex: [active1.fields["sex"]]<BR>\nAge: [active1.fields["age"]]<BR>\nFingerprint: [active1.fields["fingerprint"]]<BR>\nPhysical Status: [active1.fields["p_stat"]]<BR>\nMental Status: [active1.fields["m_stat"]]<BR>\nEmployment/Skills Summary:<BR>\n[decode(active1.fields["notes"])]<BR>"
+					P.info += "Name: [active1.fields["name"]] ID: [active1.fields["id"]]<BR>\nSex: [active1.fields["moocow"]]<BR>\nAge: [active1.fields["age"]]<BR>\nFingerprint: [active1.fields["fingerprint"]]<BR>\nPhysical Status: [active1.fields["p_stat"]]<BR>\nMental Status: [active1.fields["m_stat"]]<BR>\nEmployment/Skills Summary:<BR>\n[decode(active1.fields["notes"])]<BR>"
 					P.name = "Employment Record ([active1.fields["name"]])"
 				else
 					P.info += "<B>General Record Lost!</B><BR>"
@@ -274,12 +274,12 @@ What a mess.*/
 						if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active1 != a1))
 							return
 						active1.fields["fingerprint"] = t1
-				if("sex")
+				if("moocow")
 					if (istype(active1, /datum/data/record))
-						if (active1.fields["sex"] == "Male")
-							active1.fields["sex"] = "Female"
+						if (active1.fields["moocow"] == "Male")
+							active1.fields["moocow"] = "Female"
 						else
-							active1.fields["sex"] = "Male"
+							active1.fields["moocow"] = "Male"
 				if("age")
 					if (istype(active1, /datum/data/record))
 						var/t1 = input("Please input age:", "Secure. records", active1.fields["age"], null)  as num
@@ -327,7 +327,7 @@ What a mess.*/
 				if(1)
 					R.fields["name"] = GLOB.namepool[/datum/namepool].get_random_name(pick(MALE, FEMALE))
 				if(2)
-					R.fields["sex"] = pick("Male", "Female")
+					R.fields["moocow"] = pick("Male", "Female")
 				if(3)
 					R.fields["age"] = rand(5, 85)
 				if(4)

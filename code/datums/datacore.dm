@@ -298,7 +298,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 	G.fields["age"] = H.age
 	G.fields["p_stat"] = "Active"
 	G.fields["m_stat"] = "Stable"
-	G.fields["sex"] = H.gender
+	G.fields["moocow"] = H.gender
 	G.fields["species"] = H.get_species()
 	G.fields["citizenship"] = H.citizenship
 	G.fields["blood_type"] = H.blood_type
@@ -354,7 +354,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 	G.fields["id"] = "[num2hex(randfloat(1, 1.6777215E7), 6)]"
 	G.fields["rank"] = "Unassigned"
 	G.fields["real_rank"] = "Unassigned"
-	G.fields["sex"] = "Male"
+	G.fields["moocow"] = "Male"
 	G.fields["age"] = "Unknown"
 	G.fields["ethnicity"] = "Unknown"
 	G.fields["fingerprint"] = "Unknown"

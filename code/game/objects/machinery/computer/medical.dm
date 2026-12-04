@@ -87,7 +87,7 @@
 					if ((istype(src.active1, /datum/data/record) && GLOB.datacore.general.Find(src.active1)))
 						dat += "<table><tr><td>Name: [active1.fields["name"]] \
 								ID: [active1.fields["id"]]<BR>\n	\
-								Sex: <A href='byond://?src=[text_ref(src)];field=sex'>[active1.fields["sex"]]</A><BR>\n	\
+								moocow: <A href='byond://?src=[text_ref(src)];field=moocow'>[active1.fields["moocow"]]</A><BR>\n	\
 								Age: <A href='byond://?src=[text_ref(src)];field=age'>[active1.fields["age"]]</A><BR>\n	\
 								Fingerprint: <A href='byond://?src=[text_ref(src)];field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
 								Physical Status: <A href='byond://?src=[text_ref(src)];field=p_stat'>[active1.fields["p_stat"]]</A><BR>\n	\
@@ -214,12 +214,12 @@
 						if ((!( t1 ) || !( src.authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && !issilicon(usr)) || src.active1 != a1))
 							return
 						src.active1.fields["fingerprint"] = t1
-				if("sex")
+				if("moocow")
 					if (istype(src.active1, /datum/data/record))
-						if (src.active1.fields["sex"] == "Male")
-							src.active1.fields["sex"] = "Female"
+						if (src.active1.fields["moocow"] == "Male")
+							src.active1.fields["moocow"] = "Female"
 						else
-							src.active1.fields["sex"] = "Male"
+							src.active1.fields["moocow"] = "Male"
 				if("age")
 					if (istype(src.active1, /datum/data/record))
 						var/t1 = tgui_input_number(usr, "Please input age:", "Med. records", src.active1.fields["age"])
@@ -434,7 +434,7 @@
 				var/obj/item/paper/P = new /obj/item/paper( src.loc )
 				P.info = "<CENTER><B>Medical Record</B></CENTER><BR>"
 				if (record1)
-					P.info += "Name: [record1.fields["name"]] ID: [record1.fields["id"]]<BR>\nSex: [record1.fields["sex"]]<BR>\nAge: [record1.fields["age"]]<BR>\nFingerprint: [record1.fields["fingerprint"]]<BR>\nPhysical Status: [record1.fields["p_stat"]]<BR>\nMental Status: [record1.fields["m_stat"]]<BR>"
+					P.info += "Name: [record1.fields["name"]] ID: [record1.fields["id"]]<BR>\nSex: [record1.fields["moocow"]]<BR>\nAge: [record1.fields["age"]]<BR>\nFingerprint: [record1.fields["fingerprint"]]<BR>\nPhysical Status: [record1.fields["p_stat"]]<BR>\nMental Status: [record1.fields["m_stat"]]<BR>"
 					P.name = "Medical Record ([record1.fields["name"]])"
 				else
 					P.info += "<B>General Record Lost!</B><BR>"
@@ -462,7 +462,7 @@
 				if(1)
 					R.fields["name"] = GLOB.namepool[/datum/namepool].get_random_name(pick(MALE, FEMALE))
 				if(2)
-					R.fields["sex"] = pick("Male", "Female")
+					R.fields["moocow"] = pick("Male", "Female")
 				if(3)
 					R.fields["age"] = rand(5, 85)
 				if(4)

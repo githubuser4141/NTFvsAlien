@@ -134,7 +134,7 @@
 			return FALSE
 	if(X.on_fire)
 		if(!silent)
-			to_chat(X, span_warning("We feel as if exposing our genitals while on fire is a bad idea..."))
+			to_chat(X, span_warning("We feel as if exposing our fluffy while on fire is a bad idea..."))
 		return FALSE
 	X.visible_message(span_danger("[X] starts to [sexverb] [victim]!"), \
 	span_danger("We start to [sexverb] [victim]!"), null, 5)

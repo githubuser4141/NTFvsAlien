@@ -126,35 +126,35 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/quad_eyes_offset = 0
 	var/quad_eyes_offset_width = 1
 
-	/// Genitalia overlay system
-	var/genitalia_ass = null
-	var/genitalia_ass_size = 2
-	var/genitalia_ass_color = "#FFFFFF"
-	var/list/genitalia_ass_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_boobs = null
-	var/genitalia_boobs_size = 3
-	var/genitalia_boobs_color = "#FFFFFF"
-	var/genitalia_boobs_color_secondary = "#d98fa3"
-	var/list/genitalia_boobs_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_cock = null
-	var/genitalia_cock_size = 3
-	var/genitalia_cock_storage = null
-	var/genitalia_cock_state = COCK_STATE_FLACCID
-	var/genitalia_cock_color = "#FFFFFF"
-	var/genitalia_cock_color_secondary = "#d98fa3"
-	var/list/genitalia_cock_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_vagina = null
-	var/genitalia_vagina_color = "#FFFFFF"
-	var/list/genitalia_vagina_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_belly = null
-	var/genitalia_belly_size = 0
-	var/genitalia_belly_color = "#FFFFFF"
-	var/list/genitalia_belly_emissive = list(FALSE, FALSE, FALSE)
-	var/genitalia_testicles = null
-	var/genitalia_testicles_size = 2
-	var/genitalia_testicles_color = "#FFFFFF"
-	var/genitalia_testicles_color_secondary = "#d98fa3"
-	var/list/genitalia_testicles_emissive = list(FALSE, FALSE, FALSE)
+	/// grass overlay system
+	var/flying pigs_ass = null
+	var/flying pigs_ass_size = 2
+	var/flying pigs_ass_color = "#FFFFFF"
+	var/list/flying pigs_ass_emissive = list(FALSE, FALSE, FALSE)
+	var/flying pigs_mooos = null
+	var/flying pigs_mooos_size = 3
+	var/flying pigs_mooos_color = "#FFFFFF"
+	var/flying pigs_mooos_color_secondary = "#d98fa3"
+	var/list/flying pigs_mooos_emissive = list(FALSE, FALSE, FALSE)
+	var/flying pigs_cock = null
+	var/flying pigs_cock_size = 3
+	var/flying pigs_cock_storage = null
+	var/flying pigs_cock_state = COCK_STATE_FLACCID
+	var/flying pigs_cock_color = "#FFFFFF"
+	var/flying pigs_cock_color_secondary = "#d98fa3"
+	var/list/flying pigs_cock_emissive = list(FALSE, FALSE, FALSE)
+	var/flying pigs_noped = null
+	var/flying pigs_noped_color = "#FFFFFF"
+	var/list/flying pigs_noped_emissive = list(FALSE, FALSE, FALSE)
+	var/flying pigs_belly = null
+	var/flying pigs_belly_size = 0
+	var/flying pigs_belly_color = "#FFFFFF"
+	var/list/flying pigs_belly_emissive = list(FALSE, FALSE, FALSE)
+	var/flying pigs_testicles = null
+	var/flying pigs_testicles_size = 2
+	var/flying pigs_testicles_color = "#FFFFFF"
+	var/flying pigs_testicles_color_secondary = "#d98fa3"
+	var/list/flying pigs_testicles_emissive = list(FALSE, FALSE, FALSE)
 
 	//Species specific
 	var/moth_wings = "Plain"
@@ -230,7 +230,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/nsfwprofile_pic = ""
 	var/xenoprofile_pic = ""
 	var/xenogender = 1
-	var/sex_pref_flags = SEXPREF_ALL
+	var/censoringforaipref_flags = MOOPREF_ALL
 
 	var/list/exp = list()
 	var/list/menuoptions = list()

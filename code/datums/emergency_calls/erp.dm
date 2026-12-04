@@ -37,7 +37,7 @@
 		return
 
 	if(prob(30))
-		var/datum/job/J = SSjob.GetJobType(/datum/job/erp/boobookisser)
+		var/datum/job/J = SSjob.GetJobType(/datum/job/erp/moooookisser)
 		H.apply_assigned_role_to_spawn(J)
 		to_chat(H, "<p style='font-size:1.5em'>[span_notice("You are an ERP Boo-boo Kisser sent to entertain & prank at the NTF distress signal location sent nearby. Use your anti-boo-boo equipment to keep your fellow pranksters alive & FUN!")]</p>")
 		return

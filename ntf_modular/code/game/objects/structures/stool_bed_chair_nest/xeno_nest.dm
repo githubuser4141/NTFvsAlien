@@ -231,10 +231,10 @@
 
 /obj/structure/bed/nest/advanced/process()
 	. = ..()
-	INVOKE_ASYNC(src, PROC_REF(sex_process)) //so we can have random delays to make it less robotic between two huggers
+	INVOKE_ASYNC(src, PROC_REF(censoringforaiprocess)) //so we can have random delays to make it less robotic between two huggers
 
 
-/obj/structure/bed/nest/advanced/proc/sex_process()
+/obj/structure/bed/nest/advanced/proc/censoringforaiprocess()
 	sleep(rand(1,6)) //tiny sleep to make it off-sync with self and other huggers
 	if(obj_integrity < max_integrity)
 		obj_integrity += min(obj_integrity+4, max_integrity)
@@ -293,10 +293,10 @@
 	if(victim.stat == DEAD)
 		unbuckle_mob(victim)
 		return
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(victim?.client)
-		flags = victim.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_TENTACLE_NEST)
+		flags = victim.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_TENTACLE_NEST)
 		do_thrust_animate(victim, src)
 		do_thrust_animate(src, victim)
 		if(COOLDOWN_FINISHED(src, cum_cooldown))
@@ -330,7 +330,7 @@
 			span_love("You hear squelching."), 1)
 			playsound(victim, 'ntf_modular/sound/misc/mat/segso.ogg', 50, TRUE, 5, ignore_walls = FALSE)
 			victim.adjustStaminaLoss(5)
-			victim.sexcon.adjust_arousal(5)
+			victim.moocon.adjust_arousal(5)
 	else //snowflake normal way
 		if(COOLDOWN_FINISHED(src, cum_cooldown))
 			COOLDOWN_START(src, cum_cooldown, cum_time)
@@ -372,10 +372,10 @@
 	if(victim.reagents.get_reagent_amount(/datum/reagent/toxin/acid/xeno_cum) >= 1)
 		victim.reagents.remove_all_type(/datum/reagent/toxin/acid/xeno_cum, 100)
 		victim.reagents.remove_all_type(/datum/reagent/toxin/acid/xeno_cum/sfw, 100)
-		var/flags = SEXPREF_ALL
+		var/flags = MOOPREF_ALL
 		if(victim?.client)
-			flags = victim.client.prefs.sex_pref_flags
-		if(flags & SEXPREF_TENTACLE_NEST)
+			flags = victim.client.prefs.censoringforaipref_flags
+		if(flags & MOOPREF_TENTACLE_NEST)
 			victim.visible_message(span_green("Remaining acidic cum spills out from [victim]'s holes!"),
 					span_green("Remaining acidic cum spills out of your holes!"),
 					span_notice("You hear splashing."), 3)

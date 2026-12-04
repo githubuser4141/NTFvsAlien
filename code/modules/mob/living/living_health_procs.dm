@@ -302,7 +302,7 @@
 	ExtinguishMob()
 	fire_stacks = 0
 	if(admin_revive)
-		sexcon?.set_arousal(0)
+		moocon?.set_arousal(0)
 
 	// shut down ongoing problems
 	bodytemperature = get_standard_bodytemperature()

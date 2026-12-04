@@ -34,7 +34,7 @@ SUBSYSTEM_DEF(explosions)
 	var/list/medMovAtom = list()
 	var/list/highMovAtom = list()
 
-	var/currentpart = SSEXPLOSIONS_TURFS
+	var/currentpart = SMOOPLOSIONS_TURFS
 
 
 /datum/controller/subsystem/explosions/stat_entry(msg)
@@ -72,8 +72,8 @@ SUBSYSTEM_DEF(explosions)
 	return ..()
 
 
-#define SSEX_TURF "turf"
-#define SSEX_OBJ "obj"
+#define SMOO_TURF "turf"
+#define SMOO_OBJ "obj"
 
 
 /proc/dyn_explosion(turf/epicenter, power, flash_range, adminlog = TRUE, ignorecap = TRUE, flame_range = 0, silent = FALSE, smoke = TRUE, animate = FALSE)
@@ -492,8 +492,8 @@ This way we'll be able to draw the explosion's expansion path without having to 
 	var/timer
 	Master.current_ticklimit = TICK_LIMIT_RUNNING //force using the entire tick if we need it.
 
-	if(currentpart == SSEXPLOSIONS_TURFS)
-		currentpart = SSEXPLOSIONS_MOVABLES
+	if(currentpart == SMOOPLOSIONS_TURFS)
+		currentpart = SMOOPLOSIONS_MOVABLES
 
 		timer = TICK_USAGE_REAL
 		var/list/weak_turf = weakTurf
@@ -555,8 +555,8 @@ This way we'll be able to draw the explosion's expansion path without having to 
 		if(length(weak_turf) || length(low_turf) || length(med_turf) || length(high_turf))
 			Master.laggy_byond_map_update_incoming()
 
-	if(currentpart == SSEXPLOSIONS_MOVABLES)
-		currentpart = SSEXPLOSIONS_THROWS
+	if(currentpart == SMOOPLOSIONS_MOVABLES)
+		currentpart = SMOOPLOSIONS_THROWS
 
 		timer = TICK_USAGE_REAL
 		var/list/high_mov_atom = highMovAtom
@@ -607,8 +607,8 @@ This way we'll be able to draw the explosion's expansion path without having to 
 		cost_weakMovAtom = MC_AVERAGE(cost_weakMovAtom, TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer))
 
 
-	if(currentpart == SSEXPLOSIONS_THROWS)
-		currentpart = SSEXPLOSIONS_TURFS
+	if(currentpart == SMOOPLOSIONS_THROWS)
+		currentpart = SMOOPLOSIONS_TURFS
 		timer = TICK_USAGE_REAL
 		var/list/throw_turf = throwTurf
 		throwTurf = list()
@@ -635,4 +635,4 @@ This way we'll be able to draw the explosion's expansion path without having to 
 					)
 		cost_throwTurf = MC_AVERAGE(cost_throwTurf, TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer))
 
-	currentpart = SSEXPLOSIONS_TURFS
+	currentpart = SMOOPLOSIONS_TURFS

@@ -83,10 +83,10 @@
 		target_hole = HOLE_ASS
 	if(fixed_hole)
 		target_hole = fixed_hole
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_TENTACLE_NEST)
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_TENTACLE_NEST)
 		if(COOLDOWN_FINISHED(src, implant_cooldown))
 			COOLDOWN_START(src, implant_cooldown, implant_delay)
 			if(!(wearer.status_flags & XENO_HOST))
@@ -112,7 +112,7 @@
 			span_love("You hear squelching."), 3)
 			wearer.adjustStaminaLoss(2)
 			playsound(wearer, 'ntf_modular/sound/misc/mat/segso.ogg', 50, TRUE, 5, ignore_walls = FALSE)
-			wearer.sexcon.adjust_arousal(5)
+			wearer.moocon.adjust_arousal(5)
 	else //snowflake normal way
 		if(COOLDOWN_FINISHED(src, implant_cooldown))
 			COOLDOWN_START(src, implant_cooldown, implant_delay)

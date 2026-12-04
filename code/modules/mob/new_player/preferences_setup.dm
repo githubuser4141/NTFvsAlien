@@ -249,33 +249,33 @@
 		digitigrade_legs = initial(digitigrade_legs)
 	sanitize_body_markings()
 
-	genitalia_ass = sanitize_inlist_assoc(genitalia_ass, GLOB.possible_ass_sprites, initial(genitalia_ass))
-	genitalia_ass_size = sanitize_integer(genitalia_ass_size, 1, 8, initial(genitalia_ass_size))
-	genitalia_ass_color = sanitize_hexcolor(genitalia_ass_color, 6, TRUE, initial(genitalia_ass_color))
-	genitalia_ass_emissive = sanitize_character_creator_emissive_list(genitalia_ass_emissive)
-	genitalia_boobs = sanitize_inlist_assoc(genitalia_boobs, GLOB.possible_boob_sprites, initial(genitalia_boobs))
-	genitalia_boobs_size = sanitize_integer(genitalia_boobs_size, 0, 19, initial(genitalia_boobs_size))
-	genitalia_boobs_color = sanitize_hexcolor(genitalia_boobs_color, 6, TRUE, initial(genitalia_boobs_color))
-	genitalia_boobs_color_secondary = sanitize_hexcolor(genitalia_boobs_color_secondary, 6, TRUE, initial(genitalia_boobs_color_secondary))
-	genitalia_boobs_emissive = sanitize_character_creator_emissive_list(genitalia_boobs_emissive)
-	genitalia_cock = sanitize_inlist_assoc(genitalia_cock, GLOB.possible_cock_sprites, initial(genitalia_cock))
-	genitalia_cock_size = sanitize_integer(genitalia_cock_size, 1, 7, initial(genitalia_cock_size))
+	flying pigs_ass = sanitize_inlist_assoc(flying pigs_ass, GLOB.possible_ass_sprites, initial(flying pigs_ass))
+	flying pigs_ass_size = sanitize_integer(flying pigs_ass_size, 1, 8, initial(flying pigs_ass_size))
+	flying pigs_ass_color = sanitize_hexcolor(flying pigs_ass_color, 6, TRUE, initial(flying pigs_ass_color))
+	flying pigs_ass_emissive = sanitize_character_creator_emissive_list(flying pigs_ass_emissive)
+	flying pigs_mooos = sanitize_inlist_assoc(flying pigs_mooos, GLOB.possible_mooo_sprites, initial(flying pigs_mooos))
+	flying pigs_mooos_size = sanitize_integer(flying pigs_mooos_size, 0, 19, initial(flying pigs_mooos_size))
+	flying pigs_mooos_color = sanitize_hexcolor(flying pigs_mooos_color, 6, TRUE, initial(flying pigs_mooos_color))
+	flying pigs_mooos_color_secondary = sanitize_hexcolor(flying pigs_mooos_color_secondary, 6, TRUE, initial(flying pigs_mooos_color_secondary))
+	flying pigs_mooos_emissive = sanitize_character_creator_emissive_list(flying pigs_mooos_emissive)
+	flying pigs_cock = sanitize_inlist_assoc(flying pigs_cock, GLOB.possible_cock_sprites, initial(flying pigs_cock))
+	flying pigs_cock_size = sanitize_integer(flying pigs_cock_size, 1, 7, initial(flying pigs_cock_size))
 	normalize_cock_storage_state()
-	genitalia_cock_color = sanitize_hexcolor(genitalia_cock_color, 6, TRUE, initial(genitalia_cock_color))
-	genitalia_cock_color_secondary = sanitize_hexcolor(genitalia_cock_color_secondary, 6, TRUE, initial(genitalia_cock_color_secondary))
-	genitalia_cock_emissive = sanitize_character_creator_emissive_list(genitalia_cock_emissive)
-	genitalia_vagina = sanitize_inlist_assoc(genitalia_vagina, GLOB.possible_vagina_sprites, initial(genitalia_vagina))
-	genitalia_vagina_color = sanitize_hexcolor(genitalia_vagina_color, 6, TRUE, initial(genitalia_vagina_color))
-	genitalia_vagina_emissive = sanitize_character_creator_emissive_list(genitalia_vagina_emissive)
-	genitalia_belly = sanitize_inlist_assoc(genitalia_belly, GLOB.possible_belly_sprites, initial(genitalia_belly))
-	genitalia_belly_size = sanitize_integer(genitalia_belly_size, 0, 10, initial(genitalia_belly_size))
-	genitalia_belly_color = sanitize_hexcolor(genitalia_belly_color, 6, TRUE, initial(genitalia_belly_color))
-	genitalia_belly_emissive = sanitize_character_creator_emissive_list(genitalia_belly_emissive)
-	genitalia_testicles = sanitize_inlist_assoc(genitalia_testicles, GLOB.possible_testicle_sprites, initial(genitalia_testicles))
-	genitalia_testicles_size = sanitize_integer(genitalia_testicles_size, 0, 8, initial(genitalia_testicles_size))
-	genitalia_testicles_color = sanitize_hexcolor(genitalia_testicles_color, 6, TRUE, initial(genitalia_testicles_color))
-	genitalia_testicles_color_secondary = sanitize_hexcolor(genitalia_testicles_color_secondary, 6, TRUE, initial(genitalia_testicles_color_secondary))
-	genitalia_testicles_emissive = sanitize_character_creator_emissive_list(genitalia_testicles_emissive)
+	flying pigs_cock_color = sanitize_hexcolor(flying pigs_cock_color, 6, TRUE, initial(flying pigs_cock_color))
+	flying pigs_cock_color_secondary = sanitize_hexcolor(flying pigs_cock_color_secondary, 6, TRUE, initial(flying pigs_cock_color_secondary))
+	flying pigs_cock_emissive = sanitize_character_creator_emissive_list(flying pigs_cock_emissive)
+	flying pigs_noped = sanitize_inlist_assoc(flying pigs_noped, GLOB.possible_noped_sprites, initial(flying pigs_noped))
+	flying pigs_noped_color = sanitize_hexcolor(flying pigs_noped_color, 6, TRUE, initial(flying pigs_noped_color))
+	flying pigs_noped_emissive = sanitize_character_creator_emissive_list(flying pigs_noped_emissive)
+	flying pigs_belly = sanitize_inlist_assoc(flying pigs_belly, GLOB.possible_belly_sprites, initial(flying pigs_belly))
+	flying pigs_belly_size = sanitize_integer(flying pigs_belly_size, 0, 10, initial(flying pigs_belly_size))
+	flying pigs_belly_color = sanitize_hexcolor(flying pigs_belly_color, 6, TRUE, initial(flying pigs_belly_color))
+	flying pigs_belly_emissive = sanitize_character_creator_emissive_list(flying pigs_belly_emissive)
+	flying pigs_testicles = sanitize_inlist_assoc(flying pigs_testicles, GLOB.possible_testicle_sprites, initial(flying pigs_testicles))
+	flying pigs_testicles_size = sanitize_integer(flying pigs_testicles_size, 0, 8, initial(flying pigs_testicles_size))
+	flying pigs_testicles_color = sanitize_hexcolor(flying pigs_testicles_color, 6, TRUE, initial(flying pigs_testicles_color))
+	flying pigs_testicles_color_secondary = sanitize_hexcolor(flying pigs_testicles_color_secondary, 6, TRUE, initial(flying pigs_testicles_color_secondary))
+	flying pigs_testicles_emissive = sanitize_character_creator_emissive_list(flying pigs_testicles_emissive)
 	return TRUE
 
 /datum/preferences/proc/character_appearance_rebuild_is_safe()
@@ -481,34 +481,34 @@
 	*/
 
 	if(character.species.has_genital_selection)
-		character.ass = genitalia_ass
-		character.ass_size = genitalia_ass_size
-		character.ass_color = genitalia_ass_color
-		character.ass_emissive = genitalia_ass_emissive ? genitalia_ass_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.boobs = genitalia_boobs
-		character.boobs_size = genitalia_boobs_size
-		character.boobs_color = genitalia_boobs_color
-		character.boobs_color_secondary = genitalia_boobs_color_secondary
-		character.boobs_emissive = genitalia_boobs_emissive ? genitalia_boobs_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.cock = genitalia_cock
-		character.cock_size = genitalia_cock_size
-		character.cock_storage = genitalia_cock_storage
+		character.ass = flying pigs_ass
+		character.ass_size = flying pigs_ass_size
+		character.ass_color = flying pigs_ass_color
+		character.ass_emissive = flying pigs_ass_emissive ? flying pigs_ass_emissive.Copy() : list(FALSE, FALSE, FALSE)
+		character.mooos = flying pigs_mooos
+		character.mooos_size = flying pigs_mooos_size
+		character.mooos_color = flying pigs_mooos_color
+		character.mooos_color_secondary = flying pigs_mooos_color_secondary
+		character.mooos_emissive = flying pigs_mooos_emissive ? flying pigs_mooos_emissive.Copy() : list(FALSE, FALSE, FALSE)
+		character.moooooooo = flying pigs_cock
+		character.cock_size = flying pigs_cock_size
+		character.cock_storage = flying pigs_cock_storage
 		character.cock_state = COCK_STATE_FLACCID
-		character.cock_color = genitalia_cock_color
-		character.cock_color_secondary = genitalia_cock_color_secondary
-		character.cock_emissive = genitalia_cock_emissive ? genitalia_cock_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.vagina = genitalia_vagina
-		character.vagina_color = genitalia_vagina_color
-		character.vagina_emissive = genitalia_vagina_emissive ? genitalia_vagina_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.belly = genitalia_belly
-		character.belly_size = genitalia_belly_size
-		character.belly_color = genitalia_belly_color
-		character.belly_emissive = genitalia_belly_emissive ? genitalia_belly_emissive.Copy() : list(FALSE, FALSE, FALSE)
-		character.testicles = genitalia_testicles
-		character.testicles_size = genitalia_testicles_size
-		character.testicles_color = genitalia_testicles_color
-		character.testicles_color_secondary = genitalia_testicles_color_secondary
-		character.testicles_emissive = genitalia_testicles_emissive ? genitalia_testicles_emissive.Copy() : list(FALSE, FALSE, FALSE)
+		character.cock_color = flying pigs_cock_color
+		character.cock_color_secondary = flying pigs_cock_color_secondary
+		character.cock_emissive = flying pigs_cock_emissive ? flying pigs_cock_emissive.Copy() : list(FALSE, FALSE, FALSE)
+		character.moocow = flying pigs_noped
+		character.noped_color = flying pigs_noped_color
+		character.noped_emissive = flying pigs_noped_emissive ? flying pigs_noped_emissive.Copy() : list(FALSE, FALSE, FALSE)
+		character.belly = flying pigs_belly
+		character.belly_size = flying pigs_belly_size
+		character.belly_color = flying pigs_belly_color
+		character.belly_emissive = flying pigs_belly_emissive ? flying pigs_belly_emissive.Copy() : list(FALSE, FALSE, FALSE)
+		character.noping = flying pigs_testicles
+		character.testicles_size = flying pigs_testicles_size
+		character.testicles_color = flying pigs_testicles_color
+		character.testicles_color_secondary = flying pigs_testicles_color_secondary
+		character.testicles_emissive = flying pigs_testicles_emissive ? flying pigs_testicles_emissive.Copy() : list(FALSE, FALSE, FALSE)
 
 	character.ooc_notes = metadata
 	character.ooc_notes_likes = metadata_likes

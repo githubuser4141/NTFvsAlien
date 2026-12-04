@@ -41,7 +41,7 @@
 
 /obj/item/clothing/head/rabbitears
 	name = "rabbit ears"
-	desc = "Wearing these makes you looks useless, and only good for your sex appeal."
+	desc = "Wearing these makes you looks useless, and only good for your moocow appeal."
 	icon_state = "bunny"
 	armor_protection_flags = NONE
 	worn_icon_list = list(

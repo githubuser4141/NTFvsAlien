@@ -1,14 +1,14 @@
 //facehuggers which dont die after job's done but persist and are harder to remove.
 /obj/item/clothing/mask/facehugger/latching
 	name = "evolved larval facehugger"
-	desc = "It has some sort of weird pulsating gigantic (for it's size) alien cock with bountiful massive balls and a strong boney tail."
+	desc = "It has some sort of weird pulsating gigantic (for it's size) alien moooooooo with bountiful massive balls and a strong boney tail."
 	face_tint = TINT_5 //we want those to let more sight since they are persistent
 	var/filter_color
 	var/datum/reagent/injected_chemical_type
 	var/amount_injected = 8
 	var/special_effect_delay = 20 SECONDS
 	var/mob/living/carbon/human/wearer
-	var/cock_flavor = "girthy cock"
+	var/cock_flavor = "girthy moooooooo"
 	var/harmless = FALSE
 	strip_delay = 6 SECONDS //actually if you get facehugged you lose 10 seconds as is, crotch hugs are less disadvantageous for you tho.
 	can_self_remove = TRUE
@@ -23,8 +23,8 @@
 /obj/item/clothing/mask/facehugger/latching/equipped(mob/living/user, slot)
 	. = ..()
 	if(slot == SLOT_UNDERWEAR || slot == SLOT_SHIRT || slot == SLOT_WEAR_MASK)
-		if(!user.sexcon.can_use_vagina() && target_hole == HOLE_VAGINA)
-			target_hole = HOLE_ASS //i aint writing fem hugger on male messages for allat plus their descs have cock and balls
+		if(!user.moocon.can_use_noped() && target_hole == HOLE_VAGINA)
+			target_hole = HOLE_ASS //i aint writing fem hugger on male messages for allat plus their descs have moooooooo and balls
 		wearer = user
 		COOLDOWN_START(src, implant_cooldown, special_effect_delay/2)
 		RegisterSignal(wearer, COMSIG_LIVING_IGNITED, PROC_REF(burn_moment))
@@ -44,11 +44,11 @@
 		add_filter("base_color", -10, color_matrix_filter(filter_color))
 
 /obj/item/clothing/mask/facehugger/latching/proc/special_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
+		flags = wearer.client.prefs.censoringforaipref_flags
 	if(can_implant_embryo(wearer) && !sterile)
-		if(!wearer.client || flags & SEXPREF_FACEHUGGER_LEWD)
+		if(!wearer.client || flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_lovebold("[src] roughly slams it's [cock_flavor] into [wearer]'s [target_hole], a round bulge visibly sliding through as it inserts something into [wearer]!"),
 			span_lovebold("[src] roughly thrusts it's [cock_flavor] into your [target_hole], a round bulge visibly sliding through as it inserts something into you!"),
 			span_notice("You hear squelching."), vision_distance = 1)
@@ -61,7 +61,7 @@
 		else
 			implant_embryo(wearer, target_hole, 1, force_xenohive = hivenumber)
 	else
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_lovebold("[src]'s [cock_flavor] cums thick globs of acidic cum into [wearer]'s [target_hole]!"),
 			span_lovebold("[src]'s [cock_flavor] pumps thick globs of acidic cum into your [target_hole]!"),
 			span_notice("You hear spurting."), vision_distance = 1)
@@ -71,20 +71,20 @@
 			span_danger("[src] injects you with a corrosive substance! It burns!"),
 			span_notice("You hear injecting."), vision_distance = 1)
 			wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno/sfw, 10)
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno, 10)
 	else
 		wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno/sfw, 10)
 	if(!harmless)
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum, 1)
 		else
 			wearer.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum, 1)
 
 /obj/item/clothing/mask/facehugger/latching/proc/thrust_effect()
-	var/flags = wearer?.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		wearer.sexcon.adjust_arousal(5)
+	var/flags = wearer?.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
+		wearer.moocon.adjust_arousal(5)
 	else
 		wearer.adjustOxyLoss(1)
 
@@ -107,9 +107,9 @@
 /obj/item/clothing/mask/facehugger/latching/process()
 	if(stat == DEAD)
 		return PROCESS_KILL
-	INVOKE_ASYNC(src, PROC_REF(sex_process)) //so we can have random delays to make it less robotic between two huggers
+	INVOKE_ASYNC(src, PROC_REF(censoringforaiprocess)) //so we can have random delays to make it less robotic between two huggers
 
-/obj/item/clothing/mask/facehugger/latching/proc/sex_process()
+/obj/item/clothing/mask/facehugger/latching/proc/censoringforaiprocess()
 	sleep(rand(1,6)) //tiny sleep to make it off-sync with self and other huggers
 	if(!attached) //dont go further without a puss
 		return
@@ -133,10 +133,10 @@
 		special_effect()
 		playsound(src, 'ntf_modular/sound/misc/mat/endin.ogg', 50, TRUE, 7, ignore_walls = FALSE)
 	else
-		var/flags = SEXPREF_ALL
+		var/flags = MOOPREF_ALL
 		if(wearer?.client)
-			flags = wearer.client.prefs.sex_pref_flags
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+			flags = wearer.client.prefs.censoringforaipref_flags
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_loveextreme("[src] roughly thrusts it's [cock_flavor] into [wearer]'s [target_hole]!"),
 			span_loveextreme("[src] roughly thrusts it's [cock_flavor] into your [target_hole]!"),
 			span_notice("You hear squelching."), vision_distance = 1)
@@ -152,29 +152,29 @@
 //claw
 /obj/item/clothing/mask/facehugger/latching/clawer
 	name = "evolved clawed facehugger"
-	desc = "It has some sort of horrifying ribbed alien cock with small balls... And has sharp claws too. Fortunately it is easy to remove since most of its legs would be clawing at you."
+	desc = "It has some sort of horrifying ribbed alien moooooooo with small balls... And has sharp claws too. Fortunately it is easy to remove since most of its legs would be clawing at you."
 	filter_color = COLOR_RED
 	special_effect_delay = 15 SECONDS
-	cock_flavor = "ribbed cock"
+	cock_flavor = "ribbed moooooooo"
 	strip_delay = 4 SECONDS //some claws are busy clawing instead of holding i guess
 
 /obj/item/clothing/mask/facehugger/latching/clawer/special_effect()
 	wearer.emote("scream")
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		wearer.visible_message(span_danger("[src] goes in a fucking-frenzy into [wearer]'s [target_hole] with it's [cock_flavor] while cumming!"),span_danger("[src] goes on a fucking-frenzy and shreds your [target_hole] sloppily with it's cumming [cock_flavor]!"), vision_distance = 1)
 	else
 		wearer.visible_message(span_danger("[src] goes in a frenzy!"),span_danger("[src] goes on a frenzy!"), vision_distance = 1)
 	wearer.do_attack_animation(wearer, ATTACK_EFFECT_REDSLASH)
 	wearer.do_attack_animation(wearer, ATTACK_EFFECT_CLAW)
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		wearer.sexcon.adjust_arousal(5)
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
+		wearer.moocon.adjust_arousal(5)
 	else
 		wearer.adjustOxyLoss(1)
 	wearer.apply_damage(CARRIER_SLASH_HUGGER_DAMAGE*2, BRUTE, BODY_ZONE_PRECISE_GROIN, MELEE)
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno, 7)
 		wearer.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum, 3)
 	else
@@ -182,15 +182,15 @@
 		wearer.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum/sfw, 3)
 
 /obj/item/clothing/mask/facehugger/latching/clawer/thrust_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		wearer.sexcon.adjust_arousal(5)
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
+		wearer.moocon.adjust_arousal(5)
 	else
 		wearer.adjustOxyLoss(1)
 	if(prob(20))
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_danger("[src] roughly fucks [wearer] with a [cock_flavor], damaging [wearer.p_their()] [target_hole]!"),span_danger("[src] churns your [target_hole] painfully with it's [cock_flavor]!"), vision_distance = 1)
 		wearer.apply_damage(CARRIER_SLASH_HUGGER_DAMAGE/2, BRUTE, BODY_ZONE_PRECISE_GROIN, MELEE)
 	if(prob(20))
@@ -208,7 +208,7 @@
 			affecting = BODY_ZONE_CHEST //Gotta have a torso?!
 		the_damage = wearer.check_shields(COMBAT_MELEE_ATTACK, the_damage, MELEE, shield_flags = SHIELD_FLAG_XENOMORPH)
 		wearer.apply_damage(the_damage, BRUTE, affecting, MELEE) //Crap base damage after armour...
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_danger("[src] frantically claws [wearer] while fucking [wearer.p_their()] [target_hole]!"),span_danger("[src] frantically fucks your [target_hole] and claws you!"), vision_distance = 1)
 		else
 			wearer.visible_message(span_danger("[src] frantically claws [wearer]!"),span_danger("[src] frantically claws you!"), vision_distance = 1)
@@ -216,7 +216,7 @@
 //chemical base -----------------------------
 /obj/item/clothing/mask/facehugger/latching/chemical
 	name = "evolved chemical facehugger base"
-	desc = "It has some sort of weird slimy wriggly thick alien cock with MASSIVE balls storing chemicals..."
+	desc = "It has some sort of weird slimy wriggly thick alien moooooooo with MASSIVE balls storing chemicals..."
 	injected_chemical_type = /datum/reagent/toxin/acid/potent_xenocum
 	filter_color = COLOR_GREEN
 	special_effect_delay = 20 SECONDS
@@ -235,10 +235,10 @@
 
 /obj/item/clothing/mask/facehugger/latching/chemical/special_effect()
 	wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno, 10)
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		wearer.visible_message(span_loveextreme("[src] slams it's [cock_flavor] ballsdeep into [wearer]'s [target_hole] and it's balls start to throb strongly, pumping thick globs of something inside!"),span_loveextreme("[src] slams it's [cock_flavor] ballsdeep into your [target_hole] and it's balls start to throb strongly, pumping thick globs of something inside!"), vision_distance = 1)
 		wearer.visible_message(span_lovebold("[injected_chemical_type.name] gas explodes out of [wearer]'s [target_hole], around [src]'s [cock_flavor]!"),span_lovebold("[injected_chemical_type.name] gas explodes out of your [target_hole], around [src]'s [cock_flavor]!"), vision_distance = 1)
 	else
@@ -253,63 +253,63 @@
 		wearer.reagents.add_reagent(injected_chemical_type, amount_injected, no_overdose = TRUE)
 
 /obj/item/clothing/mask/facehugger/latching/chemical/thrust_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
+		flags = wearer.client.prefs.censoringforaipref_flags
 	if(prob(5))
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_love("[src] slams it's [cock_flavor] ballsdeep into [wearer]'s [target_hole]! Leaking slightly..!"),span_love("[src] slams it's [cock_flavor] ballsdeep into your [target_hole]! Leaking slightly..!"), vision_distance = 1)
-			wearer.sexcon.adjust_arousal(5)
+			wearer.moocon.adjust_arousal(5)
 		else
 			wearer.visible_message(span_danger("[src] injects [wearer] with something!"),span_danger("[src] injects you with something!"), vision_distance = 1)
 			wearer.adjustOxyLoss(1)
 		wearer.reagents.add_reagent(injected_chemical_type, 1)
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		wearer.sexcon.adjust_arousal(5)
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
+		wearer.moocon.adjust_arousal(5)
 	else
 		wearer.adjustOxyLoss(1)
 
 //aphrotox
 /obj/item/clothing/mask/facehugger/latching/chemical/aphrotox
 	name = "evolved aphrotoxin facehugger"
-	desc = "It has some sort of weird slimy wriggly thick alien cock with MASSIVE balls storing some <b>pink</b> glowing chemical..."
-	cock_flavor = "tentacle-like cock"
+	desc = "It has some sort of weird slimy wriggly thick alien moooooooo with MASSIVE balls storing some <b>pink</b> glowing chemical..."
+	cock_flavor = "tentacle-like moooooooo"
 	injected_chemical_type = /datum/reagent/toxin/xeno_aphrotoxin
 	filter_color = COLOR_PINK
 
 /obj/item/clothing/mask/facehugger/latching/chemical/aphrotox/thrust_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
+		flags = wearer.client.prefs.censoringforaipref_flags
 	if(prob(5))
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_love("[src] slams it's [cock_flavor] ballsdeep into [wearer] and seemingly writhes it around [wearer.p_their()] [target_hole]! Rubbing pheromones inside..."),span_love("[src] slams it's [cock_flavor] ballsdeep into your [target_hole] writhes it around! You feel hotter..."), vision_distance = 1)
-			wearer.sexcon.adjust_arousal(5)
+			wearer.moocon.adjust_arousal(5)
 		else
 			wearer.visible_message(span_danger("[src] injects [wearer] with something!"),span_danger("[src] injects you with something!"), vision_distance = 1)
 			wearer.adjustOxyLoss(1)
 		wearer.reagents.add_reagent(injected_chemical_type, 1)
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		wearer.sexcon.adjust_arousal(5)
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
+		wearer.moocon.adjust_arousal(5)
 	else
 		wearer.adjustOxyLoss(1)
 
 /obj/item/clothing/mask/facehugger/latching/chemical/ozelomelyn
 	name = "evolved ozelomelyn facehugger"
-	desc = "It has some sort of knotted, thick alien cock with MASSIVE balls storing some <b>white</b> glowing chemical... Seems it uses the knot to pressurize gas inside it's victims before making it explode out all at once."
-	cock_flavor = "knotted cock"
+	desc = "It has some sort of knotted, thick alien moooooooo with MASSIVE balls storing some <b>white</b> glowing chemical... Seems it uses the knot to pressurize gas inside it's victims before making it explode out all at once."
+	cock_flavor = "knotted moooooooo"
 	injected_chemical_type = /datum/reagent/toxin/xeno_ozelomelyn
 	filter_color = COLOR_MAGENTA
 
 /obj/item/clothing/mask/facehugger/latching/chemical/neuro
 	name = "evolved neurotoxin facehugger"
-	desc = "It has some sort of knotted, thick alien cock with MASSIVE balls storing some <b>dark orange</b> glowing chemical... Seems it uses the knot to pressurize gas inside it's victims before making it explode out all at once."
+	desc = "It has some sort of knotted, thick alien moooooooo with MASSIVE balls storing some <b>dark orange</b> glowing chemical... Seems it uses the knot to pressurize gas inside it's victims before making it explode out all at once."
 	filter_color = COLOR_DARK_ORANGE
 	injected_chemical_type = /datum/reagent/toxin/xeno_neurotoxin
 
 /obj/item/clothing/mask/facehugger/latching/chemical/neuro
 	name = "evolved neurotoxin facehugger"
-	desc = "It has some sort of knotted, thick alien cock with MASSIVE balls storing some <b>dark orange</b> glowing chemical... Seems it uses the knot to pressurize gas inside it's victims before making it explode out all at once."
+	desc = "It has some sort of knotted, thick alien moooooooo with MASSIVE balls storing some <b>dark orange</b> glowing chemical... Seems it uses the knot to pressurize gas inside it's victims before making it explode out all at once."
 	filter_color = COLOR_DARK_ORANGE
 	injected_chemical_type = /datum/reagent/toxin/xeno_neurotoxin
 
@@ -317,7 +317,7 @@
 /obj/item/clothing/mask/facehugger/latching/chemical/acid
 	name = "evolved acid facehugger"
 	desc = "This repulsive looking thing's balls are bloated with throbbing, MASSIVE putrescent green sacks of flesh beneath massive similiarly green and massive shaft."
-	cock_flavor = "acid-dripping cock"
+	cock_flavor = "acid-dripping moooooooo"
 	filter_color = COLOR_GREEN
 	impact_time = 1 SECONDS
 	activate_time = 1.5 SECONDS
@@ -329,10 +329,10 @@
 	amount_injected = 5
 
 /obj/item/clothing/mask/facehugger/latching/chemical/acid/special_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		injected_chemical_type = /datum/reagent/toxin/acid/potent_xenocum
 		wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno, 10)
 		wearer.visible_message(span_loveextreme("[src] slams it's [cock_flavor] ballsdeep into [wearer]'s [target_hole] and it's balls start to throb strongly, pumping thick globs of something inside!"),span_loveextreme("[src] slams it's [cock_flavor] ballsdeep into your [target_hole] and it's balls start to throb strongly, pumping thick globs of something inside!"), vision_distance = 1)
@@ -349,8 +349,8 @@
 //resin
 /obj/item/clothing/mask/facehugger/latching/chemical/resin
 	name = "evolved resin facehugger"
-	desc = "This truly bizzare creature has MASSIVE, purple, bloated balls and it's sticky massive cock drips with purple, viscous resin."
-	cock_flavor = "resin-coated cock"
+	desc = "This truly bizzare creature has MASSIVE, purple, bloated balls and it's sticky massive moooooooo drips with purple, viscous resin."
+	cock_flavor = "resin-coated moooooooo"
 	filter_color = COLOR_STRONG_VIOLET
 	impact_time = 1 SECONDS
 	activate_time = 1.5 SECONDS
@@ -361,11 +361,11 @@
 	injected_chemical_type = /datum/reagent/consumable/nutriment/cum/xeno/resin
 
 /obj/item/clothing/mask/facehugger/latching/chemical/resin/special_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
+		flags = wearer.client.prefs.censoringforaipref_flags
 	wearer.emote("scream")
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		injected_chemical_type = /datum/reagent/consumable/nutriment/cum/xeno/resin
 		wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno/resin, 5)
 		wearer.reagents.add_reagent(/datum/reagent/toxin/acid/xeno_cum, 1)
@@ -384,20 +384,20 @@
 		wearer.reagents.add_reagent(injected_chemical_type, amount_injected, no_overdose = TRUE)
 
 /obj/item/clothing/mask/facehugger/latching/chemical/resin/thrust_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
+		flags = wearer.client.prefs.censoringforaipref_flags
 	if(prob(5))
-		if(flags & SEXPREF_FACEHUGGER_LEWD)
+		if(flags & MOOPREF_FACEHUGGER_LEWD)
 			wearer.visible_message(span_love("[src] slams it's [cock_flavor] ballsdeep into [wearer] and gets stuck in the resin filled [target_hole] for a moment! Leaking more resin inside..."),span_love("[src] slams it's [cock_flavor] ballsdeep into your [target_hole] and seems to get stuck in the resin packed hole for a moment! Leaking more resin inside..."), vision_distance = 1)
 			wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno/resin, 2)
-			wearer.sexcon.adjust_arousal(5)
+			wearer.moocon.adjust_arousal(5)
 		else
 			wearer.visible_message(span_danger("[src] covers [wearer] in resin!"),span_danger("[src] covers you in resin!"), vision_distance = 1)
 			wearer.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/xeno/resin/sfw, 2)
 			wearer.adjustOxyLoss(1)
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
-		wearer.sexcon.adjust_arousal(5)
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
+		wearer.moocon.adjust_arousal(5)
 	else
 		wearer.adjustOxyLoss(1)
 
@@ -452,7 +452,7 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 //harmless corrupted special pet huggers
 /obj/item/clothing/mask/facehugger/latching/friendly
 	name = "Jamal"
-	desc = "It has some sort of weird pulsating gigantic (for his size) alien cock with bountiful massive balls and a strong boney tail. This one seems to be modified to not have acidic-enough cum to hurt anyone and does not expire in a short time unlike usual huggers. Friend shaped? doubt. It's non-expirity cost it, it's fertility."
+	desc = "It has some sort of weird pulsating gigantic (for his size) alien moooooooo with bountiful massive balls and a strong boney tail. This one seems to be modified to not have acidic-enough cum to hurt anyone and does not expire in a short time unlike usual huggers. Friend shaped? doubt. It's non-expirity cost it, it's fertility."
 	filter_color = COLOR_RED_LIGHT
 	hivenumber = XENO_HIVE_CORRUPTED
 	harmless = TRUE
@@ -460,10 +460,10 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	special_effect_delay = 30 SECONDS
 
 /obj/item/clothing/mask/facehugger/latching/friendly/special_effect()
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		wearer.visible_message(span_lovebold("[src]'s [cock_flavor] cums thick globs of acidic cum into [wearer]'s [target_hole]!"),
 		span_lovebold("[src]'s [cock_flavor] pumps thick globs of acidic cum into your [target_hole]!"),
 		span_notice("You hear spurting."), vision_distance = 1)
@@ -479,10 +479,10 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 
 /obj/item/clothing/mask/facehugger/latching/chemical/medical
 	name = "medi-hugger"
-	desc = "This truly bizzare creature has MASSIVE, bloated balls and his slippery, massive cock drips with strange reagents... \
+	desc = "This truly bizzare creature has MASSIVE, bloated balls and his slippery, massive moooooooo drips with strange reagents... \
 	This one has the Novamed and Ninetails Corp logo tattooed on his left and right ballsack seperately. Looks like it can reproduce <b>injected</b> chemicals given \
 	time and inject people in his own way or can be removed by drawing from it using a syringe perhaps. \ <br><br>Clearly this creature is one of a kind, bioengineered greatenss and can not be replaced without assistance of high command and research division's efforts all over again. Handle with care and keep away from ungas."
-	cock_flavor = "medicine-coated cock"
+	cock_flavor = "medicine-coated moooooooo"
 	hivenumber = XENO_HIVE_CORRUPTED
 	filter_color = COLOR_CYAN
 	strip_delay = 2 SECONDS
@@ -501,7 +501,7 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	else
 		. += span_notice("His balls are sad and empty... Waiting something to be injected to replicate it.</span>")
 	if(last_came && (last_came + 3 MINUTES) > world.time)
-		. += span_notice("He looks happy, easy to tell due to his cock throbbing, likely boosting chemical production.</span>")
+		. += span_notice("He looks happy, easy to tell due to his moooooooo throbbing, likely boosting chemical production.</span>")
 	if(!reagents.total_volume)
 		. += span_notice("\The [src]'s balls are empty!")
 	else if (reagents.total_volume<= reagents.maximum_volume*0.3)
@@ -525,7 +525,7 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 		var/produced_amount = rand(1,2)
 		visible_message(span_notice("[src]'s balls churn as it produces some more reagents..."), vision_distance = 1)
 		playsound(get_turf(src), 'sound/effects/bubbles.ogg', 10, TRUE, 1)
-		if(last_came && (last_came + 3 MINUTES) > world.time) //sex boost
+		if(last_came && (last_came + 3 MINUTES) > world.time) //moocow boost
 			produced_amount *= 3
 		if(reagents.has_reagent(/datum/reagent/toxin/acid))
 			Shake(duration = 0.5 SECONDS)
@@ -534,16 +534,16 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 		reagents.add_reagent(producing_reagent.type, produced_amount)
 	. = ..()
 
-/obj/item/clothing/mask/facehugger/latching/chemical/medical/sex_process()
+/obj/item/clothing/mask/facehugger/latching/chemical/medical/censoringforaiprocess()
 	if(!attached) //dont go further without a puss
 		return
 	if(!wearer)
 		reset_attach_status()
 		return
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(!(flags & SEXPREF_FACEHUGGER_LEWD))
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(!(flags & MOOPREF_FACEHUGGER_LEWD))
 		visible_message(span_warning("[src] wonders what the hell you want from it with your prefs disabled."), vision_distance = 1)
 		reset_attach_status()
 	if(!producing_reagent && reagents.total_volume < 2)
@@ -595,8 +595,8 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	if(prob(15))
 		wearer.visible_message(span_love("[src] slams it's [cock_flavor] ballsdeep into [wearer]'s [target_hole]! Leaking slightly..!"),span_love("[src] slams it's [cock_flavor] ballsdeep into your [target_hole]! Leaking slightly..!"), vision_distance = 1)
 		reagents.trans_to(wearer, 2)
-		wearer.sexcon.adjust_arousal(5)
-	wearer.sexcon.adjust_arousal(5)
+		wearer.moocon.adjust_arousal(5)
+	wearer.moocon.adjust_arousal(5)
 
 
 //immortal
@@ -610,8 +610,8 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 
 /obj/item/clothing/mask/facehugger/latching/chemical/tricordrazine
 	name = "evolved tricordrazine facehugger"
-	desc = "It has some sort of weird jelly-like floppy thick alien cock with MASSIVE balls storing some <b>gray</b> glowing chemical... It can also fix overdose of tricordrazine."
-	cock_flavor = "jelly-like cock"
+	desc = "It has some sort of weird jelly-like floppy thick alien moooooooo with MASSIVE balls storing some <b>gray</b> glowing chemical... It can also fix overdose of tricordrazine."
+	cock_flavor = "jelly-like moooooooo"
 	injected_chemical_type = /datum/reagent/medicine/tricordrazine
 	filter_color = COLOR_REAGENT_TRICORDRAZINE
 
@@ -619,12 +619,12 @@ GLOBAL_LIST_INIT(hugger_to_latching, list(
 	. = ..()
 	if(wearer.reagents.get_reagent_amount(injected_chemical_type) > REAGENTS_OVERDOSE)
 		wearer.reagents.remove_all_type(injected_chemical_type)
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(wearer?.client)
-		flags = wearer.client.prefs.sex_pref_flags
-	if(flags & SEXPREF_FACEHUGGER_LEWD)
+		flags = wearer.client.prefs.censoringforaipref_flags
+	if(flags & MOOPREF_FACEHUGGER_LEWD)
 		wearer.visible_message(span_love("[src] ferociously slams it's [cock_flavor] ballsdeep into [wearer]'s [target_hole], expelling excess chemicals..!"),span_love("[src] ferociously slams it's [cock_flavor] ballsdeep into your [target_hole], expelling excess chemicals ..!"), vision_distance = 1)
-		wearer.sexcon.adjust_arousal(5)
+		wearer.moocon.adjust_arousal(5)
 	else
 		wearer.visible_message(span_notice("[src] filters something out of [wearer]'s blood!"),span_notice("[src] filters something out of your blood!"), vision_distance = 1)
 		wearer.adjustOxyLoss(1)

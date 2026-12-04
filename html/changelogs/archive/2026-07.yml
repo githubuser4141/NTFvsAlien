@@ -65,7 +65,7 @@
   - rscadd: Added species-specific worn icon fallback handling for Teshari.
   - rscadd: Added lightweight genital display states, including stored, partial, flaccid,
       and erect visuals.
-  - rscadd: Added sheath and slit storage handling for penis customization.
+  - rscadd: Added sheath and slit storage handling for moocow customization.
   - rscadd: Added a tester-only Teshari species picker whitelist while Teshari remains
       unavailable for normal roundstart selection.
   - imageadd: Added new Teshari, taur, xeno hybrid, humanoid greyscale, and clothing
@@ -100,7 +100,7 @@
 2026-07-06:
   Colfer1:
   - rscadd: Surrender now actually works, your welcome
-  - balance: Synths can have sex now (They get sex skill)
+  - balance: Synths can have moocow now (They get moocow skill)
   SpooksAnno:
   - bugfix: Fixed active factory conveyors not picking up newly-produced factory parts.
   - bugfix: Fixed hivelords not naturally regenerating to their displayed maximum
@@ -166,7 +166,7 @@
   - balance: nerfs MINIB 9MM spec damage and slight buff to sunder
   Colfer1:
   - bugfix: Survivors shouldn't spawn on the planet anymore, unless it is colony fall
-  - qol: stripper survivors have sex skill now
+  - qol: stripper survivors have moocow skill now
   - balance: rebalanced some of widows stuff
 2026-07-14:
   CaputCapital:
@@ -184,7 +184,7 @@
   EaglePhntm:
   - rscadd: Steals day and night cycles from somewhere.
   tempelers:
-  - rscadd: Added Sex 2 to SO/Colony Administrator.
+  - rscadd: Added moocow 2 to SO/Colony Administrator.
 2026-07-18:
   EaglePhntm:
   - balance: tanks now have very high HVH armor
@@ -198,7 +198,7 @@
   - balance: Athena APC melee armor increased from 40 to 45
   tempelers:
   - balance: reduces admin slots.
-  - bugfix: Fixes sex not being properly 2.
+  - bugfix: Fixes moocow not being properly 2.
 2026-07-19:
   CaputCapital:
   - balance: KHM4 damage switched from 1.05 to 1, damage falloff mult from 1 to 1.2.
@@ -289,7 +289,7 @@
   - balance: 'Colony fall evo requirements increased: Shrike: 6 -> 8, Queen: 8 ->
       10, King, Dragon: 12 -> 14'
   SpooksAnno:
-  - bugfix: Fixed simple sexcon interactions not applying quick-heal/healsex effects
+  - bugfix: Fixed simple moocon interactions not applying quick-heal/healsex effects
       for opted-in targets.
 2026-07-29:
   CaputCapital:

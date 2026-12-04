@@ -48,8 +48,8 @@ numeric-key objects or drop shapes in ways that are hard to debug.
 
 Each row follows this contract:
 
-- `id`: stable preference/action id, such as `genitalia_cock`.
-- `label`: user-facing row label, such as `Penis`.
+- `id`: stable preference/action id, such as `flying pigs_cock`.
+- `label`: user-facing row label, such as `moocow`.
 - `value`: stored sprite id, such as `human`.
 - `display`: user-facing selected label, such as `Human`.
 - `option_labels`: user-facing dropdown labels.
@@ -62,18 +62,18 @@ Each row follows this contract:
 Rows are discovered through:
 
 ```dm
-data["character_creator_genital_row_ids"] = list("genitalia_boobs", "genitalia_ass")
+data["character_creator_genital_row_ids"] = list("flying pigs_mooos", "flying pigs_ass")
 data["character_creator_part_row_ids"] = list("digitigrade_legs", "moth_wings", "tail")
 ```
 
 Each row then stores top-level keys:
 
 ```dm
-data["character_creator_genitalia_cock_label"] = "Penis"
-data["character_creator_genitalia_cock_value"] = "human"
-data["character_creator_genitalia_cock_display"] = "Human"
-data["character_creator_genitalia_cock_option_labels"] = list("Default", "Human")
-data["character_creator_genitalia_cock_option_values"] = list("", "human")
+data["character_creator_flying pigs_cock_label"] = "moocow"
+data["character_creator_flying pigs_cock_value"] = "human"
+data["character_creator_flying pigs_cock_display"] = "Human"
+data["character_creator_flying pigs_cock_option_labels"] = list("Default", "Human")
+data["character_creator_flying pigs_cock_option_values"] = list("", "human")
 ```
 
 TGUI renders these rows generically and sends changes through:
@@ -117,7 +117,7 @@ For body-part accessories, the common convention is:
 - Tertiary: accent, markings, or special highlight layer.
 
 Genital/body feature colors use the same idea but each feature owns its own
-color count. For example breasts and testicles currently use multiple colors,
+color count. For example breasts and noping currently use multiple colors,
 while butt and belly are single-color.
 
 ## Why Labels Are Still Used By TGUI
@@ -264,7 +264,7 @@ Add the display label and stored sprite id in
 Example:
 
 ```dm
-GLOBAL_LIST_INIT(possible_vagina_sprites, list(
+GLOBAL_LIST_INIT(possible_noped_sprites, list(
   "Default" = null,
   "Human" = "human",
   "Slit" = "slit",

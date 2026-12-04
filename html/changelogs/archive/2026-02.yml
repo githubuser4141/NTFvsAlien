@@ -110,9 +110,9 @@
   - server: AMIA interface for integration
   OrbisAnima:
   - code_imp: Added a new proc for xenos to return a number based on their tier. I
-      use it to simulate their sex skill.
-  - code_imp: Added a new proc to sexcon to calculate how much of a sex reagent is
-      extracted, based on the sex skill of the user, and the one being milked of race
+      use it to simulate their moocow skill.
+  - code_imp: Added a new proc to moocon to calculate how much of a moocow reagent is
+      extracted, based on the moocow skill of the user, and the one being milked of race
       (xenos make more).
   - bugfix: Fixed cum into a container to produce cum for force ejaculation.
   - qol: Added the ability to use glasses and bottles or cups in addition to beakers

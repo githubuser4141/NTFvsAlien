@@ -232,43 +232,43 @@
 		particle_holder.particles.spawning = 1 + round(debuff_owner.reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin) / 4)
 	var/arousal_to_add = 5
 	var/power = 0 //stamina damage to do
-	var/flags = SEXPREF_ALL
+	var/flags = MOOPREF_ALL
 	if(L?.client)
-		flags = L.client.prefs.sex_pref_flags
-	if(L.sexcon)
+		flags = L.client.prefs.censoringforaipref_flags
+	if(L.moocon)
 		arousal_to_add += min(25, (L.reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)))
-		switch(L.sexcon.arousal)
+		switch(L.moocon.arousal)
 			if(1 to MAX_AROUSAL*0.3)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock throb a little," : "vagina get a bit wet,"] distracting you.") )
+					if(flags & MOOPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "moooooooo throb a little," : "moocow get a bit wet,"] distracting you.") )
 					else
 						to_chat(L, span_warning("You off...") )
 			if(MAX_AROUSAL*0.3 to MAX_AROUSAL*0.5)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock harden and throb." : "vagina drip down your legs."] your knees feel weak!") )
+					if(flags & MOOPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "moooooooo harden and throb." : "moocow drip down your legs."] your knees feel weak!") )
 					else
 						to_chat(L, span_warning("You weak and disoriented...") )
 			if(MAX_AROUSAL*0.5 to MAX_AROUSAL*0.7)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
+					if(flags & MOOPREF_APHRO)
 						L.emote("blush")
 					L.AdjustConfused(1 SECONDS)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock throb with need!" : "vagina is dripping a trail!"] Your legs tremble, too weak to walk for a moment.") )
+					if(flags & MOOPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "moooooooo throb with need!" : "moocow is dripping a trail!"] Your legs tremble, too weak to walk for a moment.") )
 					else
 						to_chat(L, span_warning("You feel confused and nauseous..!") )
 				power = 5
 			if(MAX_AROUSAL*0.7 to MAX_AROUSAL)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
+					if(flags & MOOPREF_APHRO)
 						L.emote("moan")
 					L.AdjustConfused(2 SECONDS)
 				if(prob(15))
-					if(flags & SEXPREF_APHRO)
-						to_chat(L, span_warning("You feel your [L.gender==MALE ? "cock throb hard as steel!" : "vagina is dripping like a waterfall!"] your legs almost give up as you come near orgasm!") )
+					if(flags & MOOPREF_APHRO)
+						to_chat(L, span_warning("You feel your [L.gender==MALE ? "moooooooo throb hard as steel!" : "moocow is dripping like a waterfall!"] your legs almost give up as you come near orgasm!") )
 					else
 						to_chat(L, span_warning("You feel extremely sick and disoriented..!") )
 				power = 5
@@ -280,16 +280,16 @@
 		COOLDOWN_START(src, neuro_stun_cd, 5 MINUTES) //only do the hard stun once every five minutes, unless the reagent is cleared completely
 	else
 		L.adjustStaminaLoss(applied_damage)
-	if(L.sexcon.arousal + arousal_to_add < (MAX_AROUSAL - 30))
-		if(flags & SEXPREF_APHRO)
-			L.sexcon.adjust_arousal(arousal_to_add)
+	if(L.moocon.arousal + arousal_to_add < (MAX_AROUSAL - 30))
+		if(flags & MOOPREF_APHRO)
+			L.moocon.adjust_arousal(arousal_to_add)
 		else
 			L.adjustOxyLoss(max(1, arousal_to_add/8))
 	else //rest here shouldnt be relevant if pref is off
 		if(prob(5))
-			if(flags & SEXPREF_APHRO)
+			if(flags & MOOPREF_APHRO)
 				to_chat(L, span_warning("You HAVE to [L.gender==MALE ? "fuck!" : "get fucked!"] you are going crazy with need!") )
-				L.sexcon.adjust_arousal(5) //slow creep of cooming
+				L.moocon.adjust_arousal(5) //slow creep of cooming
 	return ..()
 
 /// Called when the debuff's owner uses the Resist action for this debuff.
@@ -300,19 +300,19 @@
 /// Resisting the debuff will allow the debuff's owner to remove some stacks from themselves.
 /datum/reagent/toxin/xeno_aphrotoxin/proc/resist_debuff()
 	var/channel = SSsounds.random_available_channel()
-	var/flags = debuff_owner.client.prefs.sex_pref_flags
+	var/flags = debuff_owner.client.prefs.censoringforaipref_flags
 	if(length(debuff_owner.do_actions))
 		return
 	if(clothesundoed != 1)
 		if(debuff_ownerhuman.w_uniform)
-			if(flags & SEXPREF_APHRO)
-				debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to undo [debuff_ownerhuman.p_their()] clothes and expose [debuff_ownerhuman.p_their()] [debuff_ownerhuman.gender==MALE ? "cock" : "pussy"]!"), span_warning("You begin to undo your clothes and expose your [debuff_ownerhuman.gender==MALE ? "cock" : "pussy"]."), span_warning("You hear ruffling."), 5)
+			if(flags & MOOPREF_APHRO)
+				debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to undo [debuff_ownerhuman.p_their()] clothes and expose [debuff_ownerhuman.p_their()] [debuff_ownerhuman.gender==MALE ? "moooooooo" : "pussy"]!"), span_warning("You begin to undo your clothes and expose your [debuff_ownerhuman.gender==MALE ? "moooooooo" : "pussy"]."), span_warning("You hear ruffling."), 5)
 			if(!do_after(debuff_owner, 1.5 SECONDS, TRUE, debuff_owner, BUSY_ICON_CLOCK))
 				debuff_owner?.balloon_alert(debuff_owner, "Interrupted")
 				return
 	clothesundoed = 1
 	playsound(debuff_owner, "sound/effects/squelch2.ogg", 30, channel = channel)
-	debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub her slit"]!"), span_warning("You begin to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub your vagina"]."), span_warning("You hear slapping."), 5)
+	debuff_ownerhuman.visible_message(span_warning("[debuff_ownerhuman] begins to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub her slit"]!"), span_warning("You begin to [debuff_ownerhuman.gender==MALE ? "jack off" : "rub your moocow"]."), span_warning("You hear slapping."), 5)
 	if(!do_after(debuff_owner, 10 SECONDS, TRUE, debuff_owner, BUSY_ICON_GENERIC))
 		debuff_owner?.balloon_alert(debuff_owner, "Interrupted.")
 		debuff_owner.stop_sound_channel(channel)
@@ -321,23 +321,23 @@
 	if(!debuff_owner)
 		debuff_owner.stop_sound_channel(channel)
 		return
-	if(flags & SEXPREF_APHRO)
+	if(flags & MOOPREF_APHRO)
 		debuff_owner.emote("moan")
 		debuff_owner.visible_message(span_warning("[debuff_owner] cums on the floor!"), span_warning("You cum on the floor."), span_warning("You hear a splatter."), 5)
 		debuff_owner.balloon_alert(debuff_owner, "Orgasmed.")
-		debuff_owner.sexcon.set_arousal(0)
+		debuff_owner.moocon.set_arousal(0)
 	debuff_owner.adjustStaminaLoss(75)
 
-	if(flags & SEXPREF_APHRO)
+	if(flags & MOOPREF_APHRO)
 		playsound(debuff_owner.loc, "sound/effects/splat.ogg", 30)
 	else
 		playsound(debuff_owner.loc, 'sound/effects/slosh.ogg', 30)
 	debuff_owner.reagents.remove_reagent(/datum/reagent/toxin/xeno_aphrotoxin, 20)
 	debuff_owner.update_eye_blur()
-	if(flags & SEXPREF_APHRO)
-		debuff_owner.sexcon?.ejaculate(debuff_owner)
+	if(flags & MOOPREF_APHRO)
+		debuff_owner.moocon?.ejaculate(debuff_owner)
 	if(debuff_owner.getStaminaLoss() > 150)
-		if(flags & SEXPREF_APHRO)
+		if(flags & MOOPREF_APHRO)
 			debuff_owner.visible_message(span_warning("[debuff_owner] manages to black out from cumming too hard..."), 4)
 			debuff_owner.reagents.remove_reagent(/datum/reagent/toxin/xeno_aphrotoxin, 50) //gonna be knocked out so lets
 		debuff_owner.SetUnconscious(8 SECONDS)
