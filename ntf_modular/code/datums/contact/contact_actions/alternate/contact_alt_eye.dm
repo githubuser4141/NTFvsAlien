@@ -1,19 +1,19 @@
-/datum/contact_action/force_eye_contact
-	name = "Guided eye contact"
+/datum/contact_action/contact_alt_eye
+	name = "Alternate eye contact"
 	stamina_cost = 2.0
 	menu_color = "red"
 
-/datum/contact_action/force_eye_contact/shows_on_menu(mob/living/carbon/user, mob/living/carbon/target)
+/datum/contact_action/contact_alt_eye/shows_on_menu(mob/living/carbon/user, mob/living/carbon/target)
 	if(user == target)
 		return FALSE
 	return TRUE
 
-/datum/contact_action/force_eye_contact/can_perform(mob/living/carbon/user, mob/living/carbon/target)
+/datum/contact_action/contact_alt_eye/can_perform(mob/living/carbon/user, mob/living/carbon/target)
 	if(user == target)
 		return FALSE
 	return TRUE
 
-/datum/contact_action/force_eye_contact/on_start(mob/living/carbon/user, mob/living/carbon/target)
+/datum/contact_action/contact_alt_eye/on_start(mob/living/carbon/user, mob/living/carbon/target)
 	target.visible_message(span_warning("[user] makes contact with [target]."))
 	var/flags = user.client?.prefs.contact_pref_flags
 	if(ishuman(user))
@@ -32,7 +32,7 @@
 				to_chat(H, span_warning("Your eye hurts!"))
 	playsound(user, pick(list('ntf_modular/sound/misc/mat/insert (1).ogg','ntf_modular/sound/misc/mat/insert (2).ogg')), 20, TRUE, 7, ignore_walls = FALSE)
 
-/datum/contact_action/force_eye_contact/on_perform(mob/living/carbon/user, mob/living/carbon/target)
+/datum/contact_action/contact_alt_eye/on_perform(mob/living/carbon/user, mob/living/carbon/target)
 	if(target.contact.do_message_signature("[type]"))
 		target.visible_message(target.contact.spanify_force("[target] [target.contact.get_generic_force_adjective()] presses [user]'s eye."))
 	playsound(user, 'ntf_modular/sound/misc/mat/segso.ogg', 50, TRUE, 5, ignore_walls = FALSE)
@@ -90,11 +90,11 @@
 						user.adjustBrainLoss(0.2)
 	user.contact.handle_passive_outflow(target)
 
-/datum/contact_action/force_eye_contact/on_finish(mob/living/carbon/user, mob/living/carbon/target)
+/datum/contact_action/contact_alt_eye/on_finish(mob/living/carbon/user, mob/living/carbon/target)
 	playsound(src, pick(list('ntf_modular/sound/misc/cork_pop.ogg','ntf_modular/sound/misc/cork_pop (2).ogg')), 75, TRUE, 7, ignore_walls = FALSE)
 	target.visible_message(span_warning("[user] makes contact with [target]."))
 
-/datum/contact_action/force_eye_contact/is_finished(mob/living/carbon/user, mob/living/carbon/target)
+/datum/contact_action/contact_alt_eye/is_finished(mob/living/carbon/user, mob/living/carbon/target)
 	if(target.contact.finished_check())
 		return TRUE
 	return FALSE

@@ -161,45 +161,45 @@
 /datum/contact_action/ear_contact
 	require_user_protrusion = TRUE
 
-/datum/contact_action/force_ear_contact
+/datum/contact_action/contact_alt_ear
 	require_target_protrusion = TRUE
 
 /datum/contact_action/chest_press_alt
 	require_user_protrusion = TRUE
 	require_target_mammaries = TRUE
 
-/datum/contact_action/force_chest_press_alt
+/datum/contact_action/contact_alt_chest_2
 	require_user_mammaries = TRUE
 	require_target_protrusion = TRUE
 
 /datum/contact_action/mouthcontact
 	require_target_protrusion = TRUE
 
-/datum/contact_action/force_mouthcontact
+/datum/contact_action/contact_alt_mouth
 	require_user_protrusion = TRUE
 
 /datum/contact_action/lower_contact
 	require_target_gonads = TRUE
 
-/datum/contact_action/force_lower_contact
+/datum/contact_action/contact_alt_lower
 	require_user_gonads = TRUE
 
 /datum/contact_action/chest_contact
 	require_target_mammaries = TRUE
 
-/datum/contact_action/force_chest_contact
+/datum/contact_action/contact_alt_chest
 	require_user_mammaries = TRUE
 
 /datum/contact_action/frontmouth
 	require_target_canal = TRUE
 
-/datum/contact_action/force_frontmouth
+/datum/contact_action/contact_alt_mouth_front
 	require_user_canal = TRUE
 
 /datum/contact_action/lower_nuzzle
 	require_target_canal = TRUE
 
-/datum/contact_action/force_lower_nuzzle
+/datum/contact_action/contact_alt_lower_2
 	require_user_canal = TRUE
 
 /datum/contact_action/facecontact
@@ -240,13 +240,13 @@
 /datum/contact_action/legcontact
 	require_user_protrusion = TRUE
 
-/datum/contact_action/force_legcontact
+/datum/contact_action/contact_alt_leg
 	require_target_protrusion = TRUE
 
 /datum/contact_action/footcontact
 	require_target_protrusion = TRUE
 
-/datum/contact_action/force_footcontact
+/datum/contact_action/contact_alt_foot_2
 	require_user_protrusion = TRUE
 
 /datum/contact_action/bodypress
@@ -260,14 +260,14 @@
 	require_user_tail = TRUE
 	require_target_canal = TRUE
 
-/datum/contact_action/force_drain_bodyplan
+/datum/contact_action/contact_alt_drain
 	require_target_protrusion = TRUE
 
-/datum/contact_action/force_drain_chest
+/datum/contact_action/contact_alt_drain_chest
 	require_target_mammaries = TRUE
 
 /datum/contact_action/eye_contact
 	require_user_protrusion = TRUE
 
-/datum/contact_action/force_eye_contact
+/datum/contact_action/contact_alt_eye
 	require_target_protrusion = TRUE
