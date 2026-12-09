@@ -98,10 +98,6 @@
 		return "A survey is already running."
 	if(on_cooldown())
 		return "The survey arrays are cooling down."
-	if(new_type == GEO_SURVEY_DEEP && geo_count_deposits(DEPOSIT_MAJOR) >= GEO_SURVEY_MAX_MAJOR)
-		return "Too many large deposits are already charted. Drill one out first."
-	if(new_type == GEO_SURVEY_SHALLOW && geo_count_deposits(DEPOSIT_VEIN) >= GEO_SURVEY_MAX_VEINS)
-		return "Too many ore veins are already charted. Drill some out first."
 	return null
 
 /obj/machinery/computer/geo_survey/proc/start_survey(new_type, mob/user)
@@ -138,19 +134,21 @@
 	stop_processing()
 	var/z_level = survey_z()
 	var/list/obj/effect/geo_deposit/found = list()
-	if(finished_type == GEO_SURVEY_DEEP)
-		var/turf/spot = geo_find_deposit_turf(z_level, DEPOSIT_MAJOR)
-		if(spot)
-			found += new /obj/effect/geo_deposit(spot, DEPOSIT_MAJOR)
-		cooldown_until = world.time + GEO_SURVEY_DEEP_COOLDOWN
-	else
-		for(var/i in 1 to GEO_SURVEY_VEINS_PER_SCAN)
-			if(geo_count_deposits(DEPOSIT_VEIN) >= GEO_SURVEY_MAX_VEINS)
+	var/list/lost_sites = list()
+	var/deposit_type = finished_type == GEO_SURVEY_DEEP ? DEPOSIT_MAJOR : DEPOSIT_VEIN
+	var/max_sites = finished_type == GEO_SURVEY_DEEP ? GEO_SURVEY_MAX_MAJOR : GEO_SURVEY_MAX_VEINS
+	for(var/i in 1 to (finished_type == GEO_SURVEY_DEEP ? 1 : GEO_SURVEY_VEINS_PER_SCAN))
+		// Past the cap, the oldest untouched site's signal fades to make room, so a site nobody
+		// can reach (walled over, say) never blocks surveys for good.
+		if(geo_count_deposits(deposit_type) >= max_sites)
+			var/lost = geo_retire_oldest_deposit(deposit_type)
+			if(!lost)
 				break
-			var/turf/spot = geo_find_deposit_turf(z_level, DEPOSIT_VEIN)
-			if(spot)
-				found += new /obj/effect/geo_deposit(spot, DEPOSIT_VEIN)
-		cooldown_until = world.time + GEO_SURVEY_SHALLOW_COOLDOWN
+			lost_sites += lost
+		var/turf/spot = geo_find_deposit_turf(z_level, deposit_type)
+		if(spot)
+			found += new /obj/effect/geo_deposit(spot, deposit_type)
+	cooldown_until = world.time + (finished_type == GEO_SURVEY_DEEP ? GEO_SURVEY_DEEP_COOLDOWN : GEO_SURVEY_SHALLOW_COOLDOWN)
 
 	var/list/found_text = list()
 	for(var/obj/effect/geo_deposit/deposit in found)
@@ -159,7 +157,7 @@
 		"time" = stationTimestamp("hh:mm"),
 		"type" = finished_type == GEO_SURVEY_DEEP ? "Deep survey" : "Shallow survey",
 		"by" = survey_starter,
-		"result" = length(found_text) ? jointext(found_text, "; ") : "No deposits found.",
+		"result" = "[length(found_text) ? jointext(found_text, "; ") : "No deposits found."][length(lost_sites) ? " Signal lost from older site(s): [jointext(lost_sites, ", ")]." : ""]",
 	))
 
 	if(length(found))
@@ -172,9 +170,26 @@
 		say("Survey complete. No deposits worth drilling were found.")
 	updateUsrDialog()
 
+/// Where printouts come out: at the user's feet, else on a free tile next to the computer (in front first), so they never hide on the computer itself.
+/obj/machinery/computer/geo_survey/proc/print_spot(mob/user)
+	if(user && get_dist(user, src) <= 1)
+		return get_turf(user)
+	for(var/direction in list(dir) + GLOB.alldirs)
+		var/turf/spot = get_step(src, direction)
+		if(!spot || spot.density)
+			continue
+		var/blocked = FALSE
+		for(var/atom/movable/thing in spot)
+			if(thing.density)
+				blocked = TRUE
+				break
+		if(!blocked)
+			return spot
+	return get_turf(src)
+
 /// Prints a sheet with a site's coordinates.
 /obj/machinery/computer/geo_survey/proc/print_site(obj/effect/geo_deposit/deposit, mob/user)
-	var/obj/item/paper/printout = new(get_turf(user) || get_turf(src))
+	var/obj/item/paper/printout = new(print_spot(user))
 	printout.name = "survey printout ([deposit.site_id])"
 	printout.info = {"<center><b>GEOLOGICAL SURVEY</b></center><hr>
 		<b>Site:</b> [deposit.site_id]<br>

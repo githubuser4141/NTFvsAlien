@@ -5,7 +5,7 @@
  * built-in backpack) and covers your shoes. Everything else works as with ordinary body armor:
  * uniform, pockets, suit storage, belt, gloves, headset.
  *
- * - Climb in: drag the frame onto yourself, or use it in hand (POWER_ARMOR_SEAL_TIME). Your suit,
+ * - Climb in: double-click the frame, or drag yourself onto it (POWER_ARMOR_SEAL_TIME). Your suit,
  *   head and back slots must be free and all four modules fitted.
  * - Climb out: the "Exit power armor" button. Someone else can crowbar out a wearer who is down.
  * - Power: a cell, fitted by clicking the suit with it (worn or not) and taken out with Alt-click.
@@ -18,7 +18,7 @@
  */
 /obj/item/clothing/suit/power_armor
 	name = "power armor frame"
-	desc = "A servo-assisted armored frame. Climb into it by dragging it onto yourself."
+	desc = "A servo-assisted armored frame. Double-click it, or drag yourself onto it, to climb in."
 	icon = 'icons/obj/clothing/suits/marine_armor.dmi'
 	icon_state = "xarmor"
 	worn_icon_state = "armor"
@@ -110,6 +110,8 @@
 	var/list/alarm_cooldowns = list()
 	/// The last alarm message, for tests and examine.
 	var/last_alarm
+	/// Integrity doll on the wearer's HUD.
+	var/atom/movable/screen/power_armor_doll/hud_doll
 
 /obj/item/clothing/suit/power_armor/Initialize(mapload)
 	. = ..()
@@ -153,13 +155,13 @@
 	if(panel_open)
 		. += span_notice("Its alarm wiring panel is open.")
 	if(!wearer)
-		. += span_notice("Drag it onto yourself to climb in. Screwdriver: wiring panel. Crowbar: pull a module. Nanopaste: repair in place. Alt-click: take out the cell.")
+		. += span_notice("Double-click it or drag yourself onto it to climb in. Screwdriver: wiring panel. Crowbar: pull a module. Nanopaste: repair in place. Alt-click: take out the cell.")
 
 /obj/item/clothing/suit/power_armor/mob_can_equip(mob/user, slot, warning = TRUE, override_nodrop = FALSE, bitslot = FALSE)
 	var/real_slot = bitslot ? slotbit2slotdefine(slot) : slot
 	if(real_slot == SLOT_WEAR_SUIT && !sealing)
 		if(warning)
-			to_chat(user, span_warning("You have to climb into [src]: drag it onto yourself."))
+			to_chat(user, span_warning("You have to climb into [src]: double-click it or drag yourself onto it."))
 		return FALSE
 	return ..()
 
@@ -177,16 +179,22 @@
 
 // Climbing in.
 
-/obj/item/clothing/suit/power_armor/MouseDrop(atom/over, src_location, over_location, src_control, over_control, params)
-	if(over == usr && ishuman(usr) && Adjacent(usr) && !wearer)
+/// Double-click the frame (on the floor or in hand) to climb in.
+/obj/item/clothing/suit/power_armor/DblClick(location, control, params)
+	var/list/modifiers = params2list(params)
+	if(!wearer && ishuman(usr) && usr.Adjacent(src) && !modifiers["shift"] && !modifiers["ctrl"] && !modifiers["alt"] && !modifiers["middle"])
 		INVOKE_ASYNC(src, PROC_REF(try_enter), usr)
-		return TRUE
+		return
 	return ..()
 
-/obj/item/clothing/suit/power_armor/attack_self(mob/user)
+/// Drag yourself onto the frame to climb in.
+/obj/item/clothing/suit/power_armor/MouseDrop_T(atom/dropping, mob/user, params)
 	. = ..()
-	if(!wearer && ishuman(user))
+	if(.)
+		return
+	if(dropping == user && !wearer && ishuman(user) && user.Adjacent(src))
 		INVOKE_ASYNC(src, PROC_REF(try_enter), user)
+		return TRUE
 
 /// Why `user` can't climb in right now, or null if they can.
 /obj/item/clothing/suit/power_armor/proc/enter_blocker(mob/living/carbon/human/user)
@@ -266,9 +274,11 @@
 	RegisterSignal(user, MOB_GET_DO_AFTER_COEFFICIENT, PROC_REF(on_do_after_coefficient))
 	RegisterSignal(user, COMSIG_LIVING_SET_LYING_ANGLE, PROC_REF(on_lying_changed))
 	RegisterSignal(user, COMSIG_ATOM_ATTACKBY, PROC_REF(on_wearer_attackby))
+	RegisterSignal(user, COMSIG_MOB_LOGIN, PROC_REF(show_hud))
 	last_wearer_move = world.time
 	was_powered = is_powered()
 	alarm_cooldowns = list()
+	show_hud()
 	update_effects()
 	START_PROCESSING(SSobj, src)
 	playsound(user, was_powered ? 'sound/mecha/nominal.ogg' : 'sound/mecha/lowpower.ogg', 30, FALSE)
@@ -278,7 +288,8 @@
 		return
 	var/mob/living/carbon/human/user = wearer
 	STOP_PROCESSING(SSobj, src)
-	UnregisterSignal(user, list(COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_MOVABLE_MOVED, MOB_GET_DO_AFTER_COEFFICIENT, COMSIG_LIVING_SET_LYING_ANGLE, COMSIG_ATOM_ATTACKBY))
+	UnregisterSignal(user, list(COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_MOVABLE_MOVED, MOB_GET_DO_AFTER_COEFFICIENT, COMSIG_LIVING_SET_LYING_ANGLE, COMSIG_ATOM_ATTACKBY, COMSIG_MOB_LOGIN))
+	hide_hud(user)
 	for(var/slot in modules)
 		var/obj/item/power_armor_module/module = modules[slot]
 		module.remove_armor()
@@ -376,6 +387,7 @@
 	var/drain_mult = torso ? (2 - torso.integrity_fraction()) : 2
 	use_power(idle_drain * drain_mult * seconds_per_tick)
 	check_power_state()
+	hud_doll?.refresh()
 	process_module_effects(seconds_per_tick)
 	check_alarms()
 

@@ -16,10 +16,34 @@
 } while (FALSE)
 #endif
 
-/datum/unit_test/geo_survey
+/**
+ * Runs every geo survey test one after another (the smoke test below and the scripted playthrough),
+ * logging each result to tests.log. NTF's runner only runs one focused test, so building with
+ * -DGEO_SURVEY_TEST_FOCUS focuses this one.
+ */
+/datum/unit_test/geo_survey_all
+	priority = TEST_DEL_WORLD
 #ifdef GEO_SURVEY_TEST_FOCUS
 	focus = TRUE
 #endif
+
+/datum/unit_test/geo_survey_all/Run()
+	if(!focus)
+		return
+	for(var/test_type in list(/datum/unit_test/geo_survey, /datum/unit_test/geo_survey_playthrough))
+		var/datum/unit_test/test = new test_type
+		GLOB.current_test = test
+		var/started = REALTIMEOFDAY
+		test.Run()
+		GLOB.current_test = src
+		var/list/entry = list("[test.succeeded ? "PASS" : "FAIL"]: [test_type] [(REALTIMEOFDAY - started) / 10]s")
+		for(var/i in 1 to LAZYLEN(test.fail_reasons))
+			entry += "\tREASON #[i]: [test.fail_reasons[i]]"
+			Fail("[test_type]: [test.fail_reasons[i]]")
+		log_test(entry.Join("\n"))
+		qdel(test)
+
+/datum/unit_test/geo_survey
 
 /datum/unit_test/geo_survey/Run()
 	var/turf/start = run_loc_floor_bottom_left

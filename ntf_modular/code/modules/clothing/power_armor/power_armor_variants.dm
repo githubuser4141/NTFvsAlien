@@ -8,7 +8,7 @@
 // Light: TDF "Ace" hardsuit sprites. Quick, cheap on power, easiest to knock over.
 /obj/item/clothing/suit/power_armor/light
 	name = "\improper PA-1 light power armor"
-	desc = "A light servo frame for scouts and pointmen. Stops pistol rounds cold and takes the edge off rifle fire. Drag it onto yourself to climb in."
+	desc = "A light servo frame for scouts and pointmen. Stops pistol rounds cold and takes the edge off rifle fire. Double-click it, or drag yourself onto it, to climb in."
 	icon = 'icons/mob/modular/tdf_armor.dmi'
 	worn_icon_list = list(
 		slot_wear_suit_str = 'icons/mob/modular/tdf_armor.dmi',
@@ -47,7 +47,7 @@
 // Medium: B18 sprites. The all-rounder; rifle fire doesn't get through.
 /obj/item/clothing/suit/power_armor/medium
 	name = "\improper PA-2 power armor"
-	desc = "A general-issue servo frame. Rifle rounds spend themselves on the plating instead of the wearer. Drag it onto yourself to climb in."
+	desc = "A general-issue servo frame. Rifle rounds spend themselves on the plating instead of the wearer. Double-click it, or drag yourself onto it, to climb in."
 	icon = 'icons/obj/clothing/suits/marine_armor.dmi'
 	worn_icon_list = list(
 		slot_wear_suit_str = 'icons/mob/clothing/suits/marine_armor.dmi',
@@ -72,7 +72,7 @@
 // Heavy: commando sprites. Slow and hungry, but very hard to put down or hurt.
 /obj/item/clothing/suit/power_armor/heavy
 	name = "\improper PA-3 heavy power armor"
-	desc = "An assault servo frame with layered plating. Shrugs off rifle fire and most claws. Drag it onto yourself to climb in."
+	desc = "An assault servo frame with layered plating. Shrugs off rifle fire and most claws. Double-click it, or drag yourself onto it, to climb in."
 	icon = 'icons/obj/clothing/suits/ert_suits.dmi'
 	worn_icon_list = list(
 		slot_wear_suit_str = 'icons/mob/clothing/suits/ert_suits.dmi',

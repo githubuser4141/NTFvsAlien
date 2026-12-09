@@ -35,6 +35,7 @@
 		wearer.overlay_fullscreen("power_armor_sensors", /atom/movable/screen/fullscreen/impaired, 1)
 	else
 		wearer.clear_fullscreen("power_armor_sensors")
+	hud_doll?.refresh()
 
 /// do_after multiplier: EMPs, no power and damaged arms all make the wearer clumsy.
 /obj/item/clothing/suit/power_armor/proc/get_action_slowdown()

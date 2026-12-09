@@ -134,7 +134,8 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 /obj/effect/geo_deposit/proc/extract(obj/machinery/deposit_drill/working_drill, faction)
 	var/turf/drill_turf = get_turf(working_drill)
 	var/turf/drop_turf = drill_turf
-	for(var/direction in GLOB.cardinals)
+	// Cardinals first, then diagonals: never under the drill's sprite if there's any room.
+	for(var/direction in GLOB.cardinals + GLOB.diagonals)
 		var/turf/candidate = get_step(drill_turf, direction)
 		if(!candidate || candidate.density || isspaceturf(candidate))
 			continue
@@ -229,6 +230,19 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 			return candidate
 	return null
 
+/// Removes the oldest deposit of a type that nobody has started drilling. Returns its site id, or null if there's none.
+/proc/geo_retire_oldest_deposit(deposit_type)
+	var/obj/effect/geo_deposit/oldest
+	for(var/obj/effect/geo_deposit/deposit in GLOB.geo_deposits)
+		if(deposit.deposit_type != deposit_type || deposit.drill || deposit.drill_fraction > 0)
+			continue
+		if(!oldest || deposit.found_at < oldest.found_at)
+			oldest = deposit
+	if(!oldest)
+		return null
+	. = oldest.site_id
+	qdel(oldest)
+
 /// Counts deposits of a type that haven't been drilled out yet.
 /proc/geo_count_deposits(deposit_type)
 	. = 0
@@ -288,6 +302,21 @@ GLOBAL_LIST_INIT(geo_vein_ore_weights, list(
 		total += ore.assay_value
 	if(total)
 		. += span_notice("Its manifest values the ore inside at [total] supply points raw.")
+
+// The export pad only sells a few kinds of loose item, and ore isn't one. So that ore tipped out of
+// its crate can still be sold there, any loose assayed ore on the pad is boxed up when it's used.
+/obj/machinery/exportpad/attack_hand(mob/living/user)
+	if(anchored && powered())
+		var/turf/pad_turf = get_turf(src)
+		var/obj/structure/closet/crate/ore_haul/bundle
+		for(var/obj/item/ore/ore in pad_turf)
+			if(!ore.assay_value)
+				continue
+			if(!bundle)
+				bundle = new(pad_turf)
+				bundle.name = "loose ore bundle"
+			ore.forceMove(bundle)
+	return ..()
 
 /*
  * Artifacts

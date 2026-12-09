@@ -58,6 +58,8 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 	var/last_tick = 0
 	/// world.time of the next screen shake
 	var/next_shake = 0
+	/// What the last scan found, as told to the scanner
+	var/last_scan_report
 
 /obj/machinery/deposit_drill/Initialize(mapload)
 	. = ..()
@@ -122,6 +124,7 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 		return
 	if(machine_stat & BROKEN)
 		balloon_alert(user, "wrecked")
+		to_chat(user, span_warning("[src] is wrecked. Weld it back together before it can scan or drill."))
 		return TRUE
 	switch(drill_state)
 		if(DRILL_STATE_DRILLING)
@@ -143,6 +146,7 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 	if(!anchored)
 		if(!auto_anchor)
 			to_chat(user, span_warning("[src] has to be wrenched down before it can scan."))
+			balloon_alert(user, "wrench it down first")
 			return
 		bolted_for_scan = TRUE
 		setAnchored(TRUE)
@@ -174,19 +178,27 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 
 	if(!nearest)
 		playsound(src, 'sound/machines/buzz-two.ogg', 25, FALSE)
-		say("No deposit signal within [scan_range] meters.")
+		report_scan(user, "No deposit signal within [scan_range] meters.")
 	else if(nearest.drill && nearest.drill != src)
 		playsound(src, 'sound/machines/buzz-two.ogg', 25, FALSE)
-		say("Signal is masked: another drill is already working site [nearest.site_id].")
+		report_scan(user, "Signal is masked: another drill is already working site [nearest.site_id].")
 	else if(nearest_dist == 0)
 		lock_on(nearest, user)
 		return
 	else
 		playsound(src, 'sound/machines/ping.ogg', 25, FALSE)
-		say("[nearest.deposit_type == DEPOSIT_MAJOR ? "Strong" : "Faint"] deposit signal: [bearing_text(nearest)].")
+		report_scan(user, "[nearest.deposit_type == DEPOSIT_MAJOR ? "Strong" : "Faint"] deposit signal: [bearing_text(nearest)].")
 	if(bolted_for_scan)
 		release_bolts()
 	update_icon()
+
+/// Tells the scanner what the scan found (in chat, so it can be read back) and says it aloud for anyone nearby.
+/obj/machinery/deposit_drill/proc/report_scan(mob/user, report)
+	last_scan_report = report
+	say(report)
+	if(user)
+		to_chat(user, span_notice("[icon2html(src, user)] [src]: [report]"))
+		balloon_alert(user, "scan done")
 
 /// Where the deposit is from here, as this model's sensors tell it.
 /obj/machinery/deposit_drill/proc/bearing_text(obj/effect/geo_deposit/deposit)
@@ -220,7 +232,7 @@ GLOBAL_LIST_EMPTY(deposit_drills)
 	playsound(src, 'sound/machines/hydraulics_2.ogg', 50, TRUE)
 	playsound(src, 'sound/effects/drill.ogg', 60, TRUE)
 	visible_message(span_warning("[src] locks onto site [deposit.site_id], clamps itself to the ground and roars to life!"))
-	say("Deposit locked. Drilling. Estimated time: [DisplayTimeText(time_left(), 1)].")
+	report_scan(user, "Deposit locked. Drilling site [deposit.site_id]. Estimated time: [DisplayTimeText(time_left(), 1)].")
 	log_game("[key_name(user)] started drilling [deposit.deposit_type] deposit [deposit.site_id] for [faction] at [AREACOORD(src)]")
 	if(deposit.deposit_type == DEPOSIT_MAJOR)
 		announce_drilling(TRUE)

@@ -45,6 +45,12 @@
 		TEST_ASSERT(HAS_TRAIT(suit, TRAIT_NODROP) && HAS_TRAIT(suit.helmet, TRAIT_NODROP) && HAS_TRAIT(suit.backpack, TRAIT_NODROP), "[suit_type] parts can be taken off")
 		TEST_ASSERT(chest.soft_armor.getRating(BULLET) > bare_armor, "[suit_type] gave the chest no armor")
 		TEST_ASSERT_EQUAL(wearer.get_power_armor(), suit, "get_power_armor() doesn't find [suit_type]")
+		TEST_ASSERT(suit.hud_doll, "[suit_type] gave the wearer no integrity doll")
+		TEST_ASSERT(findtext(suit.hud_doll.maptext, "PWR"), "[suit_type] doll doesn't show power")
+		var/obj/item/power_armor_module/legs = suit.modules[POWER_ARMOR_LEGS]
+		legs.take_integrity_damage(legs.max_integrity_pa * 0.6)
+		TEST_ASSERT_EQUAL(suit.hud_doll.integrity_color(legs.integrity_fraction()), "#ff8800", "[suit_type] doll shows 40% legs wrong")
+		legs.repair(legs.max_integrity_pa)
 
 		suit.unseal(wearer)
 		TEST_ASSERT_EQUAL(wearer.wear_suit, null, "[suit_type] still worn after unsealing")
@@ -54,6 +60,7 @@
 		TEST_ASSERT_EQUAL(suit.helmet.loc, suit, "[suit_type] helmet didn't go back in the frame")
 		TEST_ASSERT_EQUAL(suit.backpack.loc, suit, "[suit_type] backpack didn't go back in the frame")
 		TEST_ASSERT(!HAS_TRAIT(suit, TRAIT_NODROP), "[suit_type] still locked after unsealing")
+		TEST_ASSERT_EQUAL(suit.hud_doll, null, "[suit_type] left its doll behind")
 		TEST_ASSERT_EQUAL(chest.soft_armor.getRating(BULLET), bare_armor, "[suit_type] left its armor on the chest")
 
 	// Occupied slots and missing modules block it.
@@ -222,6 +229,73 @@
 	suit.last_alarm = null
 	suit.check_alarms()
 	TEST_ASSERT_EQUAL(suit.last_alarm, null, "Unpowered suit sounded an alarm")
+
+/**
+ * Nothing in a power armor holds on to a reference after deletion: suits deleted unworn, deleted while
+ * worn, and with their wearer deleted while sealed in. Slow (waits on the garbage collector), so it
+ * only runs in a focused build; create_and_destroy covers the full run.
+ */
+/datum/unit_test/power_armor_gc
+
+/datum/unit_test/power_armor_gc/Run()
+	if(!POWER_ARMOR_FOCUS)
+		return
+	var/turf/spawn_at = run_loc_floor_bottom_left
+	for(var/suit_type in list(/obj/item/clothing/suit/power_armor/light, /obj/item/clothing/suit/power_armor/medium, /obj/item/clothing/suit/power_armor/heavy))
+		// Unworn.
+		qdel(new suit_type(spawn_at))
+		// Deleted while worn, after an EMP (so a timer is pending).
+		var/mob/living/carbon/human/wearer = new(spawn_at)
+		wearer.equip_to_slot_or_del(new /obj/item/clothing/under/marine, SLOT_W_UNIFORM)
+		var/obj/item/clothing/suit/power_armor/suit = new suit_type(spawn_at)
+		suit.seal(wearer)
+		suit.emp_act(EMP_HEAVY)
+		qdel(suit)
+		qdel(wearer)
+		// Wearer deleted while sealed in, then the suit.
+		wearer = new(spawn_at)
+		wearer.equip_to_slot_or_del(new /obj/item/clothing/under/marine, SLOT_W_UNIFORM)
+		suit = new suit_type(spawn_at)
+		suit.seal(wearer)
+		qdel(wearer)
+		qdel(suit)
+		// Sealed, unsealed, then deleted.
+		wearer = new(spawn_at)
+		wearer.equip_to_slot_or_del(new /obj/item/clothing/under/marine, SLOT_W_UNIFORM)
+		suit = new suit_type(spawn_at)
+		suit.seal(wearer)
+		suit.unseal(wearer)
+		qdel(suit)
+		qdel(wearer)
+		wearer = null
+		suit = null
+
+	// Wait for the garbage collector to get through everything deleted so far.
+	SSgarbage.collection_timeout[GC_QUEUE_CHECK] = 10 SECONDS
+	var/start_time = world.time
+	sleep(2 SECONDS + SSgarbage.collection_timeout[GC_QUEUE_FILTER] + SSgarbage.collection_timeout[GC_QUEUE_CHECK])
+	for(var/attempt in 1 to 30)
+		var/oldest = INFINITY
+		for(var/index in 1 to GC_QUEUE_HARDDELETE)
+			var/list/queue = SSgarbage.queues[index]
+			if(length(queue))
+				var/list/packet = queue[1]
+				oldest = min(oldest, packet[GC_QUEUE_ITEM_GCD_DESTROYED])
+		if(oldest > start_time && !length(SSgarbage.queues[GC_QUEUE_HARDDELETE]))
+			break
+		SSgarbage.next_fire = 1
+		sleep(5 SECONDS)
+
+	var/checked = 0
+	for(var/path in SSgarbage.items)
+		if(!findtext("[path]", "power_armor"))
+			continue
+		var/datum/qdel_item/item = SSgarbage.items[path]
+		checked += item.qdels
+		if(item.failures)
+			Fail("[item.name] hard deleted [item.failures] times out of [item.qdels]")
+	TEST_ASSERT(checked >= 12, "Only [checked] power armor deletions were tracked")
+	log_test("power_armor_gc: [checked] power armor objects deleted cleanly")
 
 /**
  * Runs every power armor test. NTF's test runner runs only the first focused test it finds, so
