@@ -202,6 +202,37 @@
 	if(get_dist(pilot, landing) <= 1 && !is_blocked_turf(landing))
 		pilot.forceMove(landing)
 
+/**
+ * NTF lets a crowbar pry any mech's pilots out in two seconds, but only with the maintenance panel
+ * locked. Here it works whenever the panel is bolted shut (open or unbolted, the crowbar works the
+ * panel instead), so a pilot who dies inside can always be got out. A locked hatch holds out much
+ * longer, and the pilots hear it coming.
+ */
+/obj/vehicle/sealed/mecha/modular/crowbar_act(mob/living/user, obj/item/tool)
+	if(!can_pry_open() || (user in occupants))
+		return ..()
+	. = TRUE
+	var/hatch_word = body?.hatch_descriptor || "hatch"
+	var/was_locked = hatch_locked
+	if(was_locked)
+		user.visible_message(span_warning("[user] jams [tool] into [src]'s locked [hatch_word] and starts forcing it open!"), span_warning("You jam [tool] into [src]'s locked [hatch_word] and start forcing it open. This will take a while..."))
+		to_chat(occupants, "[icon2html(src, occupants)][span_userdanger("Someone is forcing the [hatch_word] open!")]")
+		playsound(src, 'sound/effects/metal_creaking.ogg', 50, TRUE)
+	else
+		user.visible_message(span_warning("[user] starts prying [src]'s [hatch_word] open!"), span_notice("You start prying [src]'s [hatch_word] open."))
+		to_chat(occupants, "[icon2html(src, occupants)][span_danger("Someone is prying the [hatch_word] open!")]")
+	if(!tool.use_tool(src, user, was_locked ? MECH_LOCKED_HATCH_PRY_TIME : MECH_HATCH_PRY_TIME, volume = 50) || !can_pry_open() || (hatch_locked && !was_locked))
+		return
+	user.visible_message(span_warning("[user] wrenches [src]'s [body?.hatch_descriptor || "hatch"] open!"), span_warning("You wrench [src]'s [body?.hatch_descriptor || "hatch"] open!"))
+	log_message("Hatch forced open by [key_name(user)].", LOG_MECHA)
+	for(var/mob/ejectee as anything in occupants.Copy())
+		mob_exit(ejectee, TRUE, TRUE)
+
+/// TRUE if a crowbar from outside can pry the pilots out: someone's inside, it's standing, and the
+/// maintenance panel is bolted shut (otherwise the crowbar works the panel).
+/obj/vehicle/sealed/mecha/modular/proc/can_pry_open()
+	return LAZYLEN(occupants) && !flipped && (construction_state == MECHA_LOCKED || construction_state == MECHA_SECURE_BOLTS)
+
 /obj/vehicle/sealed/mecha/modular/mob_exit(mob/M, silent, forced)
 	// Getting out opens the hatch. Only a forced exit gets through a locked one.
 	if(forced)

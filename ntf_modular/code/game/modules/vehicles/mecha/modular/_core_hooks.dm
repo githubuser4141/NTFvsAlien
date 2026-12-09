@@ -244,7 +244,10 @@
 	if(user.incapacitated(TRUE))
 		return
 	if(construction_state)
-		balloon_alert(user, "end maintenance first!")
+		balloon_alert(user, "maintenance panel open!")
+		if(!TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_MESSAGE))
+			to_chat(user, "[icon2html(src, user)][span_warning("Equipment and arms are locked out while the maintenance panel is open. [get_maintenance_steps()]")]")
+			TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 		return
 	if(!get_charge())
 		return

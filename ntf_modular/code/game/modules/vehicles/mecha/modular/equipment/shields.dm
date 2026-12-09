@@ -1,31 +1,42 @@
 /*
  * Exosuit shields. Modular exosuits only.
  *
- * Ballistic shield: held in a hand. Raised (one click on its hardpoint button; needs power to
- * unfold but draws none, and folds when the power goes), it blocks most of
- * any hit from the front and its hand's side, taking the blocked damage itself until it breaks;
- * folded, it blocks nothing. Needs a working arm to hold it up. Sprite from CEV-Eris (CC BY-SA 3.0).
+ * Ballistic shield: a thick steel plate held in a hand. Raised (one click on its hardpoint button;
+ * needs power to unfold but draws none, and folds when the power goes), it stands in front of the
+ * chassis and the arm holding it, against hits from the front and that arm's side. Like real armour
+ * plate it doesn't soak a share of every hit: a hit that can't out-penetrate it is stopped dead,
+ * one that can punches through, slowed, and carries on to the armour behind. Every hit dents it,
+ * and a dented, holed plate stops less. Legs, the sensors and the other arm stick out past it.
+ * Folded, it covers nothing. Needs a working arm to hold it up. Sprite from CEV-Eris (CC BY-SA 3.0).
  *
  * Energy shield: mounted on the back. While raised and powered, absorbs most incoming damage,
  * paying for it from the exosuit's cell. Collapses when the cell can't pay. Raised and lowered by
  * one click on its hardpoint button.
  */
 
-/// Runs incoming damage through mounted shields. Returns the damage left over.
+/// Runs damage that's got through the armour through the energy shield. Returns the damage left over.
+/// (The ballistic shield is a plate in front of the armour instead: see get_covering_plate().)
 /obj/vehicle/sealed/mecha/modular/proc/apply_shields(damage, damage_type, attack_dir)
 	if(damage <= 0)
 		return damage
 	if(damage_type != BRUTE && damage_type != BURN)
 		return damage
-	for(var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/shield in flat_equipment)
-		damage = shield.block_hit(damage, attack_dir)
 	for(var/obj/item/mecha_parts/mecha_equipment/shield_generator/generator in flat_equipment)
 		damage = generator.absorb(damage)
 	return damage
 
+/// A raised ballistic shield standing between an attack from `attack_dir` and `part`, or null.
+/obj/vehicle/sealed/mecha/modular/proc/get_covering_plate(obj/item/mech_part/part, attack_dir)
+	if(!part || !attack_dir)
+		return null
+	for(var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/shield in flat_equipment)
+		if(shield.covers(attack_dir) && shield.covers_part(part))
+			return shield
+	return null
+
 /obj/item/mecha_parts/mecha_equipment/ballistic_shield
 	name = "exosuit ballistic shield"
-	desc = "A folding slab of armour plating with a handle. Raised, it blocks most hits from the front and its own side."
+	desc = "A telescopic slab of hardened steel plate, unfolded by electromagnets. It stops anything that can't punch through it outright, and wears down with every hit. Requires power to unfold."
 	icon = 'ntf_modular/icons/mecha/modular/mech_equipment.dmi'
 	icon_state = "mech_shield"
 	mech_overlay_icon = 'ntf_modular/icons/mecha/modular/ballistic_shield.dmi'
@@ -36,8 +47,13 @@
 	hides_behind_on_far_side = TRUE
 	max_integrity = 400
 	modular_hardpoints = list(HARDPOINT_LEFT_HAND, HARDPOINT_RIGHT_HAND)
-	/// Fraction of a frontal hit the shield takes instead of the exosuit.
-	var/block_fraction = 0.75
+	/// The plate's armour when whole. A hit whose penetration doesn't beat it is stopped dead; one
+	/// that does goes through, slowed. Steel stops bullets and blades well and lasers less so.
+	var/list/plate_armor = list(MELEE = 70, BULLET = 45, LASER = 35, ENERGY = 30, BOMB = 50)
+	/// Share of its rating a plate worn down to nothing still has: dented and holed, it stops less.
+	var/worn_rating = 0.5
+	/// Share of a stopped hit's damage the plate itself takes as dents and spalling.
+	var/stop_wear = 0.5
 	/// Unfolded and held up. Only a raised shield blocks.
 	var/raised = FALSE
 
@@ -105,16 +121,43 @@
 		return TRUE
 	return relative == (mounted_hardpoint == HARDPOINT_LEFT_HAND ? 270 : 90)
 
-/obj/item/mecha_parts/mecha_equipment/ballistic_shield/proc/block_hit(damage, attack_dir)
-	if(!covers(attack_dir))
-		return damage
-	var/blocked = damage * block_fraction
-	playsound(chassis, 'sound/effects/shieldbash.ogg', 50, TRUE)
+/// TRUE if the plate stands in front of `part`: the chassis and the arm holding it.
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/proc/covers_part(obj/item/mech_part/part)
+	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(!istype(mech) || !part)
+		return FALSE
+	return part == mech.body || part == mech.get_arm_for_hand(mounted_hardpoint)
+
+/// The plate's armour against `armor_type` as it is now: less the more worn it is.
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/proc/get_plate_rating(armor_type)
+	var/base = plate_armor[armor_type] || 0
+	return base * (worn_rating + (1 - worn_rating) * obj_integrity / max_integrity)
+
+/**
+ * A hit on the plate, before it reaches anything behind it. Stopped dead if its penetration doesn't
+ * beat the plate's rating; otherwise it punches through with what NTF's mech formula lets past
+ * (penetration over the rating, as a share of the rating). The plate takes the rest as wear.
+ * Returns list(damage that carries on, the plate's rating, to take off the hit's penetration).
+ */
+/obj/item/mecha_parts/mecha_equipment/ballistic_shield/proc/plate_hit(damage, armor_type, penetration)
+	if(damage <= 0 || !armor_type)
+		return list(damage, 0)
+	var/rating = get_plate_rating(armor_type)
+	var/through = clamp((penetration - rating) / max(rating, 1), 0, 1)
+	var/passed = damage * through
 	var/obj/vehicle/sealed/mecha/mech = chassis
-	take_damage(blocked, BRUTE, MELEE, FALSE)
+	if(passed < DAMAGE_PRECISION)
+		passed = 0
+		playsound(mech, pick('sound/bullets/bullet_ricochet1.ogg', 'sound/bullets/bullet_ricochet2.ogg', 'sound/bullets/bullet_ricochet3.ogg'), 40, TRUE)
+		take_damage(damage * stop_wear, BRUTE, null, FALSE)
+	else
+		playsound(mech, 'sound/effects/clang.ogg', 50, TRUE)
+		to_chat(mech?.occupants, span_danger("Something punches through the ballistic shield!"))
+		// Punched clean through: it's holed, even when a round overmatches it completely.
+		take_damage(max(damage - passed, damage * stop_wear * 0.5), BRUTE, null, FALSE)
 	if(QDELETED(src))
 		to_chat(mech?.occupants, span_userdanger("The ballistic shield breaks apart!"))
-	return damage - blocked
+	return list(passed, rating)
 
 /obj/item/mecha_parts/mecha_equipment/shield_generator
 	name = "exosuit energy shield"

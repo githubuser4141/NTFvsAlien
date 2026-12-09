@@ -6,7 +6,7 @@
  * sits where it is. Legs are optional.
  */
 /obj/item/mech_part/legs
-	part_armor = list(MELEE = 20, BULLET = 15, LASER = 10, ENERGY = 10, BOMB = 15)
+	part_armor = list(MELEE = 50, BULLET = 15, LASER = 10, ENERGY = 10, BOMB = 15)
 	name = "exosuit leg"
 	paired = FALSE
 	icon_state = "loader_legs"
@@ -26,6 +26,8 @@
 	var/footprint = 2
 	/// Damaged legs can stumble and topple the exosuit. Off for legs that can't trip, like tracks.
 	var/trips_when_damaged = TRUE
+	/// Heavy equipment doesn't slow these legs down (tracks).
+	var/ignores_load = FALSE
 	var/step_sound = 'sound/mecha/mechstep.ogg'
 	var/turn_sound = 'sound/mecha/mechturn.ogg'
 
@@ -65,7 +67,7 @@
 	return get_modular_mech_half_image(state, icon_file, side, painted ? color : null, painted ? decal : null, "[icon_state]_mask")
 
 /obj/item/mech_part/legs/powerloader
-	part_armor = list(MELEE = 30, BULLET = 15, LASER = 10, ENERGY = 10, BOMB = 20)
+	part_armor = list(MELEE = 50, BULLET = 15, LASER = 15, ENERGY = 10, BOMB = 10)
 	name = "exosuit leg"
 	exosuit_desc_string = "a reinforced hydraulic leg"
 	desc = "Wide-set and stable, but not particularly fast. Fits either side of an exosuit."
@@ -79,7 +81,7 @@
 	footprint = 3
 
 /obj/item/mech_part/legs/light
-	part_armor = list(MELEE = 15, BULLET = 10, LASER = 10, ENERGY = 5, BOMB = 10)
+	part_armor = list(MELEE = 40, BULLET = 5, LASER = 5, ENERGY = 5, BOMB = 0)
 	name = "light leg"
 	exosuit_desc_string = "a flexible electromechanic leg"
 	desc = "Built from lightweight, flexible polymers. It can take a long fall without damage, as long as the exosuit lands on its feet. Fits either side of an exosuit."
@@ -94,7 +96,7 @@
 	footprint = 1
 
 /obj/item/mech_part/legs/heavy
-	part_armor = list(MELEE = 55, BULLET = 55, LASER = 45, ENERGY = 15, BOMB = 45)
+	part_armor = list(MELEE = 80, BULLET = 70, LASER = 50, ENERGY = 15, BOMB = 50)
 	name = "heavy leg"
 	exosuit_desc_string = "a heavy hydraulic leg"
 	desc = "An oversized actuator struggles to move this armoured leg. Fits either side of an exosuit."
@@ -107,7 +109,7 @@
 	footprint = 2
 
 /obj/item/mech_part/legs/combat
-	part_armor = list(MELEE = 40, BULLET = 40, LASER = 30, ENERGY = 10, BOMB = 30)
+	part_armor = list(MELEE = 75, BULLET = 50, LASER = 40, ENERGY = 10, BOMB = 30)
 	name = "combat leg"
 	exosuit_desc_string = "a sleek hydraulic leg"
 	desc = "A fast, sure-footed leg for front-line exosuits. Fits either side of an exosuit."
@@ -125,7 +127,7 @@
  */
 
 /obj/item/mech_part/legs/spider
-	part_armor = list(MELEE = 35, BULLET = 30, LASER = 20, ENERGY = 10, BOMB = 30)
+	part_armor = list(MELEE = 50, BULLET = 50, LASER = 50, ENERGY = 10, BOMB = 30)
 	name = "quadlegs"
 	gender = PLURAL
 	exosuit_desc_string = "hydraulic quadlegs"
@@ -142,7 +144,7 @@
 	footprint = 3
 
 /obj/item/mech_part/legs/tracks
-	part_armor = list(MELEE = 60, BULLET = 55, LASER = 40, ENERGY = 15, BOMB = 50)
+	part_armor = list(MELEE = 90, BULLET = 70, LASER = 60, ENERGY = 15, BOMB = 50)
 	name = "tracks"
 	gender = PLURAL
 	exosuit_desc_string = "armored tracks"
@@ -158,3 +160,4 @@
 	stability = 75
 	footprint = 3
 	trips_when_damaged = FALSE
+	ignores_load = TRUE

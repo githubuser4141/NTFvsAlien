@@ -49,7 +49,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/pdw
 	name = "mounted PDW"
-	desc = "A compact automatic weapon in a light pistol calibre, scaled up for an exosuit. Light, fast-firing and good against soft targets."
+	desc = "A compact automatic weapon chambered in 9mm NATO."
 	fire_sound = 'sound/weapons/guns/fire/colt.ogg'
 	fire_mode = GUN_FIREMODE_AUTOMATIC
 	projectile_delay = 0.15 SECONDS
@@ -63,7 +63,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/rifle
 	name = "mounted assault rifle"
-	desc = "An automatic rifle, rebuilt to bolt onto an exosuit."
+	desc = "An automatic rifle chambered in 5.56 NATO."
 	fire_sound = 'sound/weapons/guns/fire/m16.ogg'
 	fire_mode = GUN_FIREMODE_AUTOMATIC
 	projectile_delay = 0.2 SECONDS
@@ -77,7 +77,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/machine_gun
 	name = "mounted machine gun"
-	desc = "A belt-fed general purpose machine gun. Too heavy to mount anywhere but an arm."
+	desc = "A belt-fed general purpose machine gun chambered in 7.62 NATO. Can only be attached to a arm mount."
 	icon_state = "mech_uac2"
 	mech_overlay_state = "mech_ballistic2"
 	fire_sound = 'sound/weapons/guns/fire/m16.ogg'
@@ -95,7 +95,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/antimateriel
 	name = "mounted anti-materiel rifle"
-	desc = "A semi-automatic heavy rifle. Each shot punches through armour and wrecks machinery."
+	desc = "A semi-automatic heavy rifle chambered in .50 BMG. Can only be attached to a arm mount."
 	icon_state = "railauto"
 	mech_overlay_state = "railauto"
 	fire_sound = 'sound/weapons/guns/fire/sniper.ogg'
@@ -113,7 +113,7 @@
  */
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/exosuit/grenade_launcher
 	name = "mounted grenade launcher"
-	desc = "A launcher for variable-payload grenades, for an exosuit's arm or shoulder. The payload is chosen as each round is fired. Don't fire it at anything close."
+	desc = "A launcher for variable-payload grenades, for an exosuit's arm or shoulder, contains cutting-edge matter fabrication technology, allowing it to modify its payload on the fly. "
 	icon_state = "mech_grenadelnchr"
 	mech_overlay_state = "mech_launcher"
 	// The launcher sprite only comes in shoulder versions.
@@ -180,7 +180,7 @@
  * Ammo boxes. Load by hand into an exosuit with a matching weapon.
  */
 
-/obj/item/mecha_ammo/exosuit_57
+/obj/item/mecha_ammo/exosuit_57 // 9mm
 	name = "PDW exosuit ammo box"
 	desc = "A box of linked pistol-calibre rounds for an exosuit PDW."
 	icon_state = "lmg"

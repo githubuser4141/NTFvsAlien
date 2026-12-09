@@ -137,7 +137,8 @@
 	var/obj/item/mech_part/chassis/body = mech.body
 	// Only the chest wears down the frame. A wrecked chassis part isn't a broken frame.
 	// Wrecks the leg without tearing it off: losing a leg can topple the exosuit, and the fall
-	// lands on a random part, the chassis included.
+	// lands on a random part, the chassis included. Nor may the wrecked leg trip it over.
+	mech.left_leg.trips_when_damaged = FALSE
 	mech.pending_hit_zone = BODY_ZONE_L_LEG
 	mech.take_damage(mech.left_leg.max_damage * 1.2, BRUTE)
 	TEST_ASSERT(mech.left_leg?.is_wrecked(), "The leg didn't wreck")
@@ -907,7 +908,7 @@
 	// Ballistic shield: folded it blocks nothing; raised, the front.
 	TEST_ASSERT(!shield.raised, "Ballistic shield starts raised")
 	TEST_ASSERT(!shield.covers(NORTH), "Folded ballistic shield blocks")
-	TEST_ASSERT_EQUAL(mech.apply_shields(40, BRUTE, NORTH), 40, "Folded ballistic shield reduced a hit")
+	TEST_ASSERT_NULL(mech.get_covering_plate(mech.body, NORTH), "Folded ballistic shield covers the chassis")
 	TEST_ASSERT(shield.hud_instant_toggle(), "Ballistic shield isn't a one-click switch")
 	shield.hud_toggle(null)
 	TEST_ASSERT(!shield.raised, "Ballistic shield unfolded with the power off")
@@ -924,10 +925,23 @@
 	TEST_ASSERT_EQUAL(shield.get_hud_state_text(), "UP", "HUD doesn't show the shield up")
 	TEST_ASSERT(shield.covers(NORTH), "Ballistic shield doesn't cover the front")
 	TEST_ASSERT(!shield.covers(SOUTH), "Ballistic shield covers the back")
+	// A steel plate in front of the chassis and the arm holding it; the legs stick out below it.
+	TEST_ASSERT_EQUAL(mech.get_covering_plate(mech.body, NORTH), shield, "Raised shield doesn't cover the chassis from the front")
+	TEST_ASSERT_EQUAL(mech.get_covering_plate(mech.left_arm, NORTH), shield, "Raised shield doesn't cover the arm holding it")
+	TEST_ASSERT_NULL(mech.get_covering_plate(mech.left_leg, NORTH), "Raised shield covers the legs")
+	TEST_ASSERT_NULL(mech.get_covering_plate(mech.body, SOUTH), "Raised shield covers the back")
+	TEST_ASSERT_EQUAL(mech.apply_shields(40, BRUTE, NORTH), 40, "The ballistic shield still soaks a share of hits behind the armour")
+	// It stops what can't punch through it dead, dented; what can goes through, slowed.
 	var/shield_hp = shield.obj_integrity
-	TEST_ASSERT(mech.apply_shields(40, BRUTE, NORTH) < 40, "Frontal hit wasn't reduced")
-	TEST_ASSERT(shield.obj_integrity < shield_hp, "Ballistic shield didn't take the blocked damage")
-	TEST_ASSERT_EQUAL(mech.apply_shields(40, BRUTE, SOUTH), 40, "Hit from behind was blocked")
+	var/list/rifle_hit = shield.plate_hit(25, BULLET, 5)
+	TEST_ASSERT_EQUAL(rifle_hit[1], 0, "A rifle round got through the plate")
+	TEST_ASSERT(shield.obj_integrity < shield_hp, "A stopped round didn't dent the plate")
+	var/list/sniper_hit = shield.plate_hit(90, BULLET, 60)
+	TEST_ASSERT(sniper_hit[1] > 0 && sniper_hit[1] < 90, "A heavy round didn't punch through slowed: [sniper_hit[1]] of 90")
+	// A battered plate stops less.
+	var/fresh_rating = shield.get_plate_rating(BULLET)
+	shield.take_damage(shield.max_integrity / 2, BRUTE, null, FALSE)
+	TEST_ASSERT(shield.get_plate_rating(BULLET) < fresh_rating, "A battered plate is as good as new")
 	mech.left_arm.take_part_damage(mech.left_arm.max_damage, BRUTE)
 	TEST_ASSERT(!shield.covers(NORTH), "Ballistic shield works with wrecked arms")
 	TEST_ASSERT(!shield.raised, "Ballistic shield stayed up after its arm was wrecked and it fell off")
@@ -963,6 +977,8 @@
 	mech.power = MECH_POWER_ON
 	mech.setDir(NORTH)
 	shield.set_raised(TRUE)
+	// The bullet punches through the cockpit: keep the pilot out of its way, so it's all hull damage.
+	mech.body.pilot_exposure = 0
 
 	// Ballistic shield, real bullet from the north. The shield takes 3x what the hull takes
 	// (75% blocked). If shields ran twice per bullet it would take far more.
@@ -978,10 +994,22 @@
 	mech.bullet_act(bullet)
 	var/shield_loss = shield_before - shield.obj_integrity
 	var/hull_loss = hull_before - mech.obj_integrity
-	TEST_ASSERT(shield_loss > 0, "Ballistic shield didn't block a frontal bullet")
-	TEST_ASSERT(hull_loss > 0, "Frontal bullet did no hull damage at all")
-	TEST_ASSERT(shield_loss <= hull_loss * 3.5, "Ballistic shield took [shield_loss] for [hull_loss] hull damage: shields applied more than once per bullet")
+	TEST_ASSERT(shield_loss > 0, "A bullet punching through the ballistic shield didn't hole it")
+	TEST_ASSERT(hull_loss > 0, "A bullet that overmatches the ballistic shield did no hull damage")
 	qdel(bullet)
+
+	// An ordinary rifle round off the same plate: stopped dead, the hull untouched.
+	var/atom/movable/projectile/rifle_round = new(get_step(mech, NORTH))
+	rifle_round.generate_bullet(GLOB.ammo_list[/datum/ammo/bullet/rifle])
+	rifle_round.setDir(SOUTH)
+	rifle_round.starting_turf = get_turf(rifle_round)
+	rifle_round.def_zone = BODY_ZONE_CHEST
+	shield_before = shield.obj_integrity
+	hull_before = mech.obj_integrity
+	mech.bullet_act(rifle_round)
+	TEST_ASSERT_EQUAL(mech.obj_integrity, hull_before, "A rifle round got through the ballistic shield to the hull")
+	TEST_ASSERT(shield.obj_integrity < shield_before, "A rifle round stopped by the ballistic shield didn't dent it")
+	qdel(rifle_round)
 
 	// Energy shield: select the back hardpoint and click a far tile, as a pilot would.
 	mech.select_hardpoint(HARDPOINT_BACK)

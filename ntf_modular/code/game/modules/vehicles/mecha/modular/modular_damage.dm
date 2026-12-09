@@ -95,6 +95,8 @@
 	var/rolled_zone
 	/// TRUE while a projectile's hit is being applied.
 	var/handling_projectile = FALSE
+	/// While a projectile that punched through the ballistic shield is applied: its penetration left.
+	var/plate_penetration_left
 
 /obj/vehicle/sealed/mecha/modular/modify_by_armor(damage_amount, armor_type, penetration, def_zone, attack_dir)
 	. = ..()
@@ -122,6 +124,21 @@
 		// The chassis's share comes off its frame; it's been through the armour already.
 		return ..(blast, damage_type, null, FALSE, attack_dir, 0, blame_mob)
 	var/obj/item/mech_part/part = zone ? zone_to_part(zone) : pick_random_part()
+	if(handling_projectile)
+		// Already past the ballistic shield (see bullet_act()), with what penetration it had left.
+		if(!isnull(plate_penetration_left))
+			armour_penetration = plate_penetration_left
+	else if(armor_type)
+		// A raised ballistic shield in the way stops the hit or slows it. A blow's sheer force
+		// counts towards punching through, as it does against the cockpit.
+		var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/plate = get_covering_plate(part, attack_dir)
+		if(plate)
+			var/force = armor_type == MELEE ? damage_amount * MECH_CRUSH_FORCE_PENETRATION : 0
+			var/list/past = plate.plate_hit(damage_amount, armor_type, armour_penetration + force)
+			damage_amount = past[1]
+			armour_penetration = max(armour_penetration - past[2], 0)
+			if(damage_amount < DAMAGE_PRECISION)
+				return 0
 	if(part != body)
 		return take_limb_damage(part, damage_amount, damage_type, armor_type, effects, attack_dir, armour_penetration)
 	// An overwhelming blow to the chest bends the cockpit in on the pilot. What reaches them
@@ -177,16 +194,21 @@
 	var/total_weight = 0
 	for(var/obj/item/mech_part/part as anything in parts)
 		total_weight += part.w_class
+	var/list/raw_shares = list()
+	for(var/obj/item/mech_part/part as anything in parts)
+		raw_shares[part] = amount * part.w_class / total_weight
+		// A raised ballistic shield takes the blast for what's behind it, unless it's big enough to
+		// punch through.
+		var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/plate = get_covering_plate(part, attack_dir)
+		if(plate)
+			raw_shares[part] = plate.plate_hit(raw_shares[part], BOMB, armour_penetration + raw_shares[part] * MECH_CRUSH_FORCE_PENETRATION)[1]
 	// A big enough blast throws the cockpit about, pilot and all. What reaches them comes off the
 	// chassis's share.
-	var/crushed = crush_pilots(amount * body.w_class / total_weight, damage_type, BOMB, armour_penetration, attack_dir)
+	raw_shares[body] -= crush_pilots(raw_shares[body], damage_type, BOMB, armour_penetration, attack_dir)
 	var/list/shares = list()
 	var/total = 0
 	for(var/obj/item/mech_part/part as anything in parts)
-		var/raw_share = amount * part.w_class / total_weight
-		if(part == body)
-			raw_share -= crushed
-		var/share = armor_for_part(part, raw_share, BOMB, armour_penetration, attack_dir)
+		var/share = armor_for_part(part, raw_shares[part], BOMB, armour_penetration, attack_dir)
 		shares[part] = share
 		total += share
 	if(total < DAMAGE_PRECISION)
@@ -238,32 +260,43 @@
 	if(!zone)
 		zone = BODY_ZONE_CHEST
 	proj.def_zone = zone
+	var/full_damage = proj.damage
+	var/full_penetration = proj.penetration
+	// A raised ballistic shield in front of the part: the shot stops there, or punches through slowed
+	// and blunted, before it reaches the armour, the cockpit or anyone in it.
+	var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/plate = get_covering_plate(zone_to_part(zone), REVERSE_DIR(proj.dir))
+	if(plate)
+		var/list/past = plate.plate_hit(proj.damage, proj.ammo.armor_type, proj.penetration)
+		if(past[1] < DAMAGE_PRECISION)
+			return TRUE
+		proj.damage = past[1]
+		proj.penetration = max(proj.penetration - past[2], 0)
+		plate_penetration_left = max(proj.ammo.penetration - past[2], 0)
 	var/mob/living/pilot
 	var/pilot_share = get_pilot_share(proj)
 	if(pilot_share > 0)
 		pilot = pick_pilot()
-	if(!pilot)
-		pending_hit_zone = zone
-		handling_projectile = TRUE
-		. = ..()
-		handling_projectile = FALSE
-		pending_hit_zone = null
-		return
 	// The pilot gets their share and the exosuit the rest: never more damage in all than the shot
 	// carries.
-	var/full_damage = proj.damage
-	var/pilot_damage = full_damage * pilot_share
-	if(pilot_damage < full_damage)
-		proj.damage = full_damage - pilot_damage
+	var/carried = proj.damage
+	var/pilot_damage = pilot ? carried * pilot_share : 0
+	if(pilot_damage < carried)
+		proj.damage = carried - pilot_damage
 		pending_hit_zone = zone
 		handling_projectile = TRUE
 		. = ..()
 		handling_projectile = FALSE
 		pending_hit_zone = null
-	proj.damage = pilot_damage
-	if(!QDELETED(pilot) && (pilot in occupants) && proj.damage >= 1)
-		pilot.bullet_act(proj)
+	if(pilot)
+		// The energy shield takes its cut of the pilot's share too.
+		if(!QDELETED(src))
+			pilot_damage = apply_shields(pilot_damage, proj.ammo.damage_type, REVERSE_DIR(proj.dir))
+		proj.damage = pilot_damage
+		if(!QDELETED(pilot) && (pilot in occupants) && proj.damage >= 1)
+			pilot.bullet_act(proj)
 	proj.damage = full_damage
+	proj.penetration = full_penetration
+	plate_penetration_left = null
 
 /**
  * Where a projectile lands on the exosuit. Shots aimed at a part land on it, though the further
@@ -367,11 +400,15 @@
 	var/through = amount * MECH_CRUSH_TRANSFER * get_cockpit_penetration(armor_type, armour_penetration + amount * MECH_CRUSH_FORCE_PENETRATION, attack_dir)
 	if(through < 1)
 		return 0
-	var/each = through / length(pilots)
+	// Shields soak up their cut before it reaches the cockpit. Either way it's off the exosuit's share.
+	var/reaching = apply_shields(through, damage_type, attack_dir)
+	if(reaching < 1)
+		return through
+	var/each = reaching / length(pilots)
 	for(var/mob/living/pilot as anything in pilots)
 		pilot.take_overall_damage(each, damage_type == BURN ? BURN : BRUTE, armor_type, FALSE, FALSE, TRUE, armour_penetration, 2)
 		to_chat(pilot, span_userdanger(armor_type == BOMB ? "The blast slams you around the cockpit!" : "The cockpit buckles in on you!"))
-	log_message("[through] damage got through the chassis to the pilots ([armor_type]).", LOG_MECHA)
+	log_message("[reaching] damage got through the chassis to the pilots ([armor_type]).", LOG_MECHA)
 	return through
 
 /obj/vehicle/sealed/mecha/modular/attackby(obj/item/W, mob/user, params)
@@ -665,7 +702,8 @@
 	wreck.name = "[name] wreckage"
 	wreck.desc = "The broken-apart remains of [src], lying on its side. Its parts could be pried out."
 	wreck.build_wreck_appearance(src)
-	body.frame_integrity = 0
+	if(body)
+		body.frame_integrity = 0
 	// Equipment first: taking the parts off would drop it on the floor.
 	for(var/obj/item/mecha_parts/mecha_equipment/equipment as anything in LAZYCOPY(flat_equipment))
 		if(equipment.detachable)

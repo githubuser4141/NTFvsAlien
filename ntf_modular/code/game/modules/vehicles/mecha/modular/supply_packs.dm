@@ -207,11 +207,6 @@
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter)
 	cost = 15
 
-/datum/supply_packs/modular_exosuit/combat/plasma_cutter_advanced
-	name = "Mounted Advanced Plasma Cutter"
-	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/advanced)
-	cost = 20
-
 /datum/supply_packs/modular_exosuit/combat/taser
 	name = "Mounted Taser Carbine"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/taser)

@@ -58,7 +58,7 @@
 		. += " - Software: [program]"
 
 /obj/item/mech_part/sensors/powerloader
-	part_armor = list(MELEE = 20, BULLET = 10, LASER = 10, ENERGY = 10, BOMB = 10)
+	part_armor = list(MELEE = 50, BULLET = 10, LASER = 10, ENERGY = 10, BOMB = 0)
 	name = "exosuit sensors"
 	gender = PLURAL
 	exosuit_desc_string = "simple collision detection sensors"
@@ -68,7 +68,7 @@
 	prebuilt_software = list(/obj/item/mech_software_board/utility, /obj/item/mech_software_board/engineering)
 
 /obj/item/mech_part/sensors/light
-	part_armor = list(MELEE = 10, BULLET = 10, LASER = 10, ENERGY = 5, BOMB = 5)
+	part_armor = list(MELEE = 25, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0)
 	name = "light sensors"
 	gender = PLURAL
 	exosuit_desc_string = "advanced sensor array"
@@ -81,7 +81,7 @@
 	prebuilt_software = list(/obj/item/mech_software_board/medical, /obj/item/mech_software_board/utility)
 
 /obj/item/mech_part/sensors/heavy
-	part_armor = list(MELEE = 50, BULLET = 50, LASER = 40, ENERGY = 15, BOMB = 40)
+	part_armor = list(MELEE = 65, BULLET = 50, LASER = 50, ENERGY = 15, BOMB = 25)
 	name = "heavy sensors"
 	exosuit_desc_string = "a reinforced monoeye"
 	desc = "A single sensor moves inside a recessed slit in the armour plates."
@@ -91,7 +91,7 @@
 	prebuilt_software = list(/obj/item/mech_software_board/weapons)
 
 /obj/item/mech_part/sensors/combat
-	part_armor = list(MELEE = 35, BULLET = 35, LASER = 30, ENERGY = 15, BOMB = 25)
+	part_armor = list(MELEE = 50, BULLET = 50, LASER = 25, ENERGY = 15, BOMB = 5)
 	name = "combat sensors"
 	gender = PLURAL
 	exosuit_desc_string = "high-resolution thermal sensors"

@@ -138,6 +138,12 @@
 	STOP_PROCESSING(SSobj, src)
 	patient = null
 
+// A conscious patient can climb out on their own, as from NTF's sleepers.
+/obj/item/mecha_parts/mecha_equipment/medical/sleeper/relaymove(mob/living/user, direct)
+	if(user != patient || user.incapacitated(TRUE))
+		return
+	go_out()
+
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/Exited(atom/movable/gone, direction)
 	. = ..()
 	if(gone == patient)

@@ -348,7 +348,14 @@
 	if(!length(get_leg_parts()))
 		fall_damage = 90
 	if(fall_damage)
-		damage_parts(rand(fall_damage / 2, fall_damage) * levels, BRUTE, BODY_ZONE_L_LEG)
+		var/impact = rand(fall_damage / 2, fall_damage) * levels
+		// The legs share the landing; with none, the chassis takes it.
+		var/list/landing_legs = get_leg_parts()
+		if(length(landing_legs))
+			for(var/obj/item/mech_part/legs/leg as anything in landing_legs)
+				apply_part_damage(leg, impact / length(landing_legs), BRUTE)
+		else
+			apply_part_damage(body, impact, BRUTE)
 	if(!QDELETED(src))
 		try_topple(fall_damage ? 50 * levels : 10, "lands badly")
 

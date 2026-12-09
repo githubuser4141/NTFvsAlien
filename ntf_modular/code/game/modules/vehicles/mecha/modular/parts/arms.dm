@@ -65,7 +65,7 @@
 	return null
 
 /obj/item/mech_part/arms/integrated/crawler
-	part_armor = list(MELEE = 55, BULLET = 50, LASER = 40, ENERGY = 15, BOMB = 45)
+	part_armor = list(MELEE = 75, BULLET = 70, LASER = 70, ENERGY = 15, BOMB = 45)
 	name = "crawler claws"
 	gender = PLURAL
 	exosuit_desc_string = "a pair of built-in claws"
@@ -76,7 +76,7 @@
 	max_damage = 150
 
 /obj/item/mech_part/arms/powerloader
-	part_armor = list(MELEE = 30, BULLET = 15, LASER = 10, ENERGY = 10, BOMB = 15)
+	part_armor = list(MELEE = 50, BULLET = 10, LASER = 10, ENERGY = 10, BOMB = 15)
 	name = "exosuit arm"
 	exosuit_desc_string = "a heavy-duty industrial lifter"
 	desc = "A heavy-duty industrial manipulator that lets you poke untold dangers from the relative safety of your cockpit. Fits either side of an exosuit."
@@ -87,7 +87,7 @@
 	single_state = "loader_arms"
 
 /obj/item/mech_part/arms/light
-	part_armor = list(MELEE = 15, BULLET = 10, LASER = 10, ENERGY = 5, BOMB = 10)
+	part_armor = list(MELEE = 40, BULLET = 5, LASER = 5, ENERGY = 5, BOMB = 10)
 	name = "light arm"
 	exosuit_desc_string = "a lightweight, segmented manipulator"
 	desc = "As flexible as it is fragile, this manipulator can follow a pilot's movements in close to real time. Fits either side of an exosuit."
@@ -99,7 +99,7 @@
 	single_state = "light_arms"
 
 /obj/item/mech_part/arms/heavy
-	part_armor = list(MELEE = 55, BULLET = 55, LASER = 45, ENERGY = 15, BOMB = 45)
+	part_armor = list(MELEE = 80, BULLET = 70, LASER = 50, ENERGY = 20, BOMB = 50)
 	name = "heavy arm"
 	exosuit_desc_string = "a super-heavy reinforced manipulator"
 	desc = "Built to keep working long after anything else would have fallen apart. It can take a beating, and it can give one. Fits either side of an exosuit."
@@ -111,7 +111,7 @@
 	single_state = "heavy_arms"
 
 /obj/item/mech_part/arms/combat
-	part_armor = list(MELEE = 40, BULLET = 40, LASER = 30, ENERGY = 10, BOMB = 30)
+	part_armor = list(MELEE = 75, BULLET = 50, LASER = 40, ENERGY = 10, BOMB = 30)
 	name = "combat arm"
 	exosuit_desc_string = "a flexible, advanced manipulator"
 	desc = "A fast, precise manipulator built to keep a weapon on target. Fits either side of an exosuit."

@@ -114,7 +114,7 @@
 	if(length(missing))
 		to_chat(user, span_warning("[src] has no [english_list(missing)]. It'll still go up, but won't work properly until it does."))
 	var/turf/here = loc
-	if(here.density || (locate(/obj/vehicle) in here) || (locate(/obj/structure) in here))
+	if(!can_deploy_at(here))
 		to_chat(user, span_warning("There's no room to set [src] up here."))
 		return
 	user.visible_message(span_notice("[user] starts bolting [src] upright."), span_notice("You start bolting [src] upright."))
@@ -122,6 +122,16 @@
 		return
 	var/obj/vehicle/sealed/mecha/modular/mech = deploy_chassis(here, user.dir)
 	user.visible_message(span_notice("[user] sets up [mech]."), span_notice("You set up [mech]. Legs, arms and sensors are all optional: without legs it can't walk."))
+
+/// TRUE if there's room to set the chassis up on `where`: no wall, vehicle or anything solid in the
+/// way. Things on the floor (cables, pipes, catwalks...) don't matter.
+/obj/item/mech_part/chassis/proc/can_deploy_at(turf/where)
+	if(!where || where.density || (locate(/obj/vehicle) in where))
+		return FALSE
+	for(var/obj/thing in where)
+		if(thing.density)
+			return FALSE
+	return TRUE
 
 /// Turns this chassis into a bare exosuit at `where`, maintenance panel open. Returns the exosuit.
 /obj/item/mech_part/chassis/proc/deploy_chassis(turf/where, facing = SOUTH)
@@ -181,7 +191,7 @@
 
 /obj/item/mech_part/chassis/powerloader
 	cockpit_armor = COCKPIT_LIGHT
-	part_armor = list(MELEE = 25, BULLET = 15, LASER = 10, ENERGY = 10, BOMB = 20)
+	part_armor = list(MELEE = 50, BULLET = 25, LASER = 50, ENERGY = 10, BOMB = 25)
 	name = "open exosuit chassis"
 	exosuit_desc_string = "an industrial rollcage"
 	desc = "An industrial roll cage. Technically up to safety code. Technically."
@@ -200,7 +210,7 @@
 
 /obj/item/mech_part/chassis/light
 	cockpit_armor = COCKPIT_LIGHT
-	part_armor = list(MELEE = 20, BULLET = 15, LASER = 15, ENERGY = 15, BOMB = 10)
+	part_armor = list(MELEE = 25, BULLET = 5, LASER = 10, ENERGY = 15, BOMB = 0)
 	name = "light exosuit chassis"
 	exosuit_desc_string = "an open and light chassis"
 	desc = "Ultralight materials and clear aluminium laminates make for a bright, roomy cockpit."
@@ -220,7 +230,7 @@
 
 /obj/item/mech_part/chassis/pod
 	cockpit_armor = COCKPIT_REINFORCED
-	part_armor = list(MELEE = 25, BULLET = 20, LASER = 10, ENERGY = 10, BOMB = 15)
+	part_armor = list(MELEE = 50, BULLET = 20, LASER = 25, ENERGY = 10, BOMB = 5)
 	name = "spherical exosuit chassis"
 	exosuit_desc_string = "a spherical chassis"
 	desc = "A cheap, round cockpit pod. Nobody is sure why these keep turning up at every government facility."
@@ -239,7 +249,7 @@
 
 /obj/item/mech_part/chassis/heavy
 	cockpit_armor = COCKPIT_HEAVY
-	part_armor = list(MELEE = 60, BULLET = 60, LASER = 50, ENERGY = 20, BOMB = 50)
+	part_armor = list(MELEE = 80, BULLET = 70, LASER = 50, ENERGY = 20, BOMB = 50)
 	name = "reinforced exosuit chassis"
 	exosuit_desc_string = "a heavily armoured chassis"
 	desc = "A veritable juggernaut that protects its pilot in the most hostile of environments. It handles like a battlecruiser."
@@ -257,7 +267,7 @@
 
 /obj/item/mech_part/chassis/combat
 	cockpit_armor = COCKPIT_ARMORED
-	part_armor = list(MELEE = 45, BULLET = 45, LASER = 35, ENERGY = 15, BOMB = 35)
+	part_armor = list(MELEE = 75, BULLET = 50, LASER = 50, ENERGY = 15, BOMB = 25)
 	name = "sealed exosuit chassis"
 	exosuit_desc_string = "an armoured chassis"
 	desc = "A sealed, armoured cockpit for front-line exosuits."
@@ -284,7 +294,7 @@
  * from behind. Its software comes from a control module fitted in the chassis itself.
  */
 /obj/item/mech_part/chassis/crawler
-	part_armor = list(MELEE = 60, BULLET = 55, LASER = 45, ENERGY = 15, BOMB = 50)
+	part_armor = list(MELEE = 90, BULLET = 75, LASER = 75, ENERGY = 15, BOMB = 50)
 	name = "crawler chassis"
 	desc = "A low-slung, heavily armoured walker frame with a pair of claws built in. Very sturdy, but the pilot sits in the open and is only really covered from the front."
 	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'
@@ -324,7 +334,7 @@
  */
 /obj/item/mech_part/chassis/cubical
 	cockpit_armor = COCKPIT_ARMORED
-	part_armor = list(MELEE = 50, BULLET = 50, LASER = 40, ENERGY = 15, BOMB = 40)
+	part_armor = list(MELEE = 85, BULLET = 70, LASER = 60, ENERGY = 15, BOMB = 40)
 	name = "cubical exosuit chassis"
 	desc = "A boxy, sealed cockpit built like a strongbox: thick walls on every side and one cramped hatch. Slow to climb into, hard to crack."
 	icon = 'ntf_modular/icons/mecha/modular/mech_parts_extra.dmi'

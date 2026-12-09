@@ -16,6 +16,10 @@
 #define MECH_MOUNT_TIME (2 SECONDS)
 /// Time to lock or unlock a modular exosuit's maintenance panel with a screwdriver.
 #define MECH_MAINT_LOCK_TIME (2 SECONDS)
+/// Time to crowbar an unlocked cockpit open from outside and pull the pilots out (NTF's own time).
+#define MECH_HATCH_PRY_TIME (2 SECONDS)
+/// Time to crowbar a locked cockpit hatch open from outside and pull the pilots out.
+#define MECH_LOCKED_HATCH_PRY_TIME (15 SECONDS)
 
 /// Hits on a wrecked arm, leg or head add up; at this fraction of its max damage it's blown off.
 #define MECH_LIMB_SEVER_FRACTION 0.5

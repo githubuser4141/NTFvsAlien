@@ -9,11 +9,10 @@
  * of their own: every hit damages only the part it lands on. The exosuit has no health of its own:
  * its integrity is the chassis's frame (see chassis/mech_health), and breaking that wrecks it.
  *
- * Built on the normal /tg/ mech, so occupants, equipment, cabin air and the mech bay work as
- * usual. Unlike /tg/ mechs there's no tgui panel and no action buttons: everything is done from
- * the pilot HUD and with tools. No internal-damage malfunctions either; damage goes to the parts.
+ * Built on NTF's mech, so occupants, equipment and the mech bay work as usual. Unlike other
+ * mechs there's no tgui panel and no action buttons: everything is done from the pilot HUD and
+ * with tools. No internal-damage malfunctions either; damage goes to the parts.
  * Design reference: Baystation12 exosuits.
- * See WorkInProgress/modular_mechs/PLAN.md.
  */
 /obj/vehicle/sealed/mecha/modular
 	name = "exosuit"
@@ -374,7 +373,13 @@
 			move_delay *= 3
 			turn_delay *= 1.5
 			allow_diagonal_movement = FALSE
-	// Heavy equipment slows it down, as on any NTF mech.
+	// Heavy equipment slows it down, as on any NTF mech, unless every leg shrugs off the load.
+	var/load_slows = !length(leg_parts)
+	for(var/obj/item/mech_part/legs/leg as anything in leg_parts)
+		if(!leg.ignores_load)
+			load_slows = TRUE
+	if(!load_slows)
+		return
 	for(var/obj/item/mecha_parts/mecha_equipment/equip as anything in flat_equipment)
 		move_delay += equip.slowdown
 
@@ -440,7 +445,12 @@
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	M.clear_fullscreen("modular_mech_blind", 0)
-	return ..()
+	. = ..()
+	// However the last pilot left (gibbed, deleted, dragged out by something), there's nobody left
+	// inside to unlock the hatch, and it can't be unlocked from outside.
+	if(!LAZYLEN(occupants) && hatch_locked)
+		hatch_locked = FALSE
+		update_hud()
 
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
 	if(!is_complete())
@@ -555,6 +565,9 @@
 		.["[head.software.name] (sensors)"] = head.software
 	if(body?.software)
 		.["[body.software.name] (chassis)"] = body.software
+	// So a flat cell can be swapped without stripping the exosuit down to its chassis.
+	if(body?.cell)
+		.["[body.cell.name] (chassis)"] = body.cell
 
 /// The base mech's examine lines for its integrity. Modular exosuits describe their chassis's frame instead.
 GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "It's slightly damaged.", "It's badly damaged.", "It's heavily damaged.", "It's falling apart."))
@@ -589,6 +602,19 @@ GLOBAL_LIST_INIT(modular_mech_base_integrity_lines, list("It's fully intact.", "
 		. += span_notice("Its equipment could be unbolted with a wrench.")
 	if(parts_accessible())
 		. += span_notice("The maintenance panel is open. Parts can be removed with a crowbar (right-click) or installed by hand.")
+	if(construction_state != MECHA_LOCKED)
+		. += span_warning("Its equipment and arms won't work until the panel is shut. [get_maintenance_steps()]")
+
+/// What's left to do, from outside, to shut the maintenance panel so the exosuit can be used.
+/obj/vehicle/sealed/mecha/modular/proc/get_maintenance_steps()
+	switch(construction_state)
+		if(MECHA_OPEN_HATCH)
+			return "From outside: close the panel with a crowbar, tighten its bolts with a wrench, then lock it with a screwdriver."
+		if(MECHA_LOOSE_BOLTS)
+			return "From outside: tighten the panel's bolts with a wrench, then lock it with a screwdriver."
+		if(MECHA_SECURE_BOLTS)
+			return "From outside: lock the panel with a screwdriver."
+	return ""
 
 /obj/vehicle/sealed/mecha/modular/proc/get_missing_part_names()
 	. = list()

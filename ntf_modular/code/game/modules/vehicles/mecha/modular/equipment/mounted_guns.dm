@@ -35,7 +35,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/taser
 	name = "mounted taser carbine"
-	desc = "A stun carbine rebuilt to draw power from an exosuit. Its bolts tire people out rather than hurting them."
+	desc = "A stun carbine rebuilt to draw power from an exosuit."
 	icon_state = "mech_taser"
 	mech_overlay_state = "mech_taser"
 	fire_sound = 'sound/weapons/guns/fire/taser.ogg'
@@ -56,7 +56,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/ion
 	name = "mounted ion rifle"
-	desc = "An ion rifle rebuilt to draw power from an exosuit. Its charged bolts overload nerves and electronics alike."
+	desc = "An ion rifle rebuilt to draw power from an exosuit."
 	icon_state = "mech_ionrifle"
 	mech_overlay_state = "mech_ionrifle"
 	ammotype = /datum/ammo/energy/lasgun/marine/shocking
@@ -66,16 +66,10 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter
 	name = "mounted plasma cutter"
-	desc = "A plasma torch rebuilt to draw power from an exosuit. Short-ranged, but it cuts through most things."
+	desc = "A plasma torch rebuilt to draw power from an exosuit."
 	icon_state = "mech_plasma"
 	mech_overlay_state = "mech_plasma"
 	ammotype = /datum/ammo/energy/plasma
 	required_software = MECH_SOFTWARE_UTILITY
 	projectile_delay = 0.8 SECONDS
 	energy_drain = 30
-
-/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/advanced
-	name = "mounted advanced plasma cutter"
-	desc = "An advanced plasma torch rebuilt to draw power from an exosuit. Cuts faster."
-	projectile_delay = 0.5 SECONDS
-	energy_drain = 25

@@ -535,4 +535,151 @@
 	if(!QDELETED(blasted))
 		blasted.remove_occupant(blasted_pilot)
 
+/// Fixes from the review: shields cover the pilot too, a chassis sets up over cables, both legs
+/// take a fall, and the pilot is told how to shut the maintenance panel.
+/datum/unit_test/modular_mech_review_fixes
+
+/datum/unit_test/modular_mech_review_fixes/proc/shoot_from_front(obj/vehicle/sealed/mecha/modular/mech)
+	var/atom/movable/projectile/laser = new(get_turf(mech))
+	laser.generate_bullet(GLOB.ammo_list[/datum/ammo/energy/lasgun/marine])
+	laser.starting_turf = get_turf(laser)
+	laser.def_zone = BODY_ZONE_CHEST
+	laser.setDir(SOUTH)
+	mech.rolled_projectile = laser
+	mech.rolled_zone = BODY_ZONE_CHEST
+	mech.bullet_act(laser)
+	qdel(laser)
+
+/datum/unit_test/modular_mech_review_fixes/Run()
+	// An open cockpit, a pilot always in the way: the energy shield takes its cut of their share.
+	var/obj/vehicle/sealed/mecha/modular/premade/heavy/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/heavy)
+	mech.setDir(NORTH)
+	var/obj/item/mecha_parts/mecha_equipment/shield_generator/generator = mech.hardpoints[HARDPOINT_BACK]
+	TEST_ASSERT(istype(generator), "Heavy exosuit has no energy shield")
+	var/mob/living/carbon/human/pilot = allocate_pilot()
+	mech.add_occupant(pilot)
+	mech.body.pilot_coverage = 0
+	mech.body.pilot_exposure = 100
+	shoot_from_front(mech)
+	var/unshielded = pilot.getFireLoss()
+	TEST_ASSERT(unshielded > 0, "A shot into an open cockpit missed an exposed pilot")
+	pilot.heal_limb_damage(200, 200)
+	mech.power = MECH_POWER_ON
+	generator.set_raised(TRUE)
+	var/charge_before = mech.cell.charge
+	shoot_from_front(mech)
+	TEST_ASSERT(pilot.getFireLoss() < unshielded, "The energy shield didn't protect the pilot ([pilot.getFireLoss()] vs [unshielded])")
+	TEST_ASSERT(mech.cell.charge < charge_before, "The energy shield protected the pilot for free")
+	generator.set_raised(FALSE)
+	mech.remove_occupant(pilot)
+
+	// Cables and pipes on the floor don't stop a chassis being set up; something solid does.
+	var/obj/item/mech_part/chassis/chassis = allocate(/obj/item/mech_part/chassis/combat)
+	var/turf/cabled = run_loc_floor_top_right
+	allocate(/obj/structure/cable, cabled)
+	TEST_ASSERT(chassis.can_deploy_at(cabled), "A cable on the floor stopped a chassis being set up")
+	var/turf/blocked = locate(cabled.x - 1, cabled.y, cabled.z)
+	allocate(/obj/structure/table, blocked)
+	TEST_ASSERT(!chassis.can_deploy_at(blocked), "A chassis could be set up on a table")
+
+	// A fall lands on both legs.
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/faller = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
+	faller.onZImpact(get_turf(faller), 1)
+	if(!QDELETED(faller))
+		TEST_ASSERT(faller.left_leg?.get_total_damage() > 0, "The left leg took nothing from a fall")
+		TEST_ASSERT(faller.right_leg?.get_total_damage() > 0, "The right leg took nothing from a fall")
+
+	// The maintenance panel says what's left to do, and nothing once it's locked.
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/serviced = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
+	serviced.construction_state = MECHA_OPEN_HATCH
+	TEST_ASSERT(findtext(serviced.get_maintenance_steps(), "crowbar"), "An open panel doesn't say to close it with a crowbar")
+	serviced.construction_state = MECHA_SECURE_BOLTS
+	TEST_ASSERT(findtext(serviced.get_maintenance_steps(), "screwdriver"), "An unlocked panel doesn't say to lock it with a screwdriver")
+	serviced.construction_state = MECHA_LOCKED
+	TEST_ASSERT_EQUAL(serviced.get_maintenance_steps(), "", "A locked panel still has steps left")
+
+/// Ways the cockpit could shut people in or out for good.
+/datum/unit_test/modular_mech_softlocks
+
+/datum/unit_test/modular_mech_softlocks/proc/board(obj/vehicle/sealed/mecha/modular/mech, mob/living/pilot)
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot)
+
+/datum/unit_test/modular_mech_softlocks/Run()
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
+	var/mob/living/carbon/human/pilot = allocate_pilot()
+	var/mob/living/carbon/human/outsider = allocate_pilot()
+	TEST_ASSERT_EQUAL(mech.power, MECH_POWER_OFF, "Premade exosuit didn't start powered off")
+
+	// A closed hatch keeps people out until someone opens it by hand.
+	mech.set_hatch(TRUE)
+	TEST_ASSERT(!mech.mob_try_enter(outsider), "Climbed in through a closed hatch")
+	TEST_ASSERT(!(outsider in mech.occupants), "Climbed in through a closed hatch")
+	mech.attack_hand(outsider)
+	TEST_ASSERT(!mech.hatch_closed, "Opening the hatch by hand from outside didn't")
+
+	// Locked in: no leaving and no opening from outside, but the pilot can unlock with the power off.
+	board(mech, pilot)
+	mech.set_hatch(TRUE, pilot)
+	TEST_ASSERT(mech.set_hatch_lock(TRUE, pilot), "Couldn't lock the hatch")
+	mech.resisted_against(pilot)
+	TEST_ASSERT(pilot in mech.occupants, "Got out through a locked hatch")
+	TEST_ASSERT(!mech.set_hatch(FALSE, outsider), "Opened a locked hatch from outside")
+	TEST_ASSERT(mech.set_hatch_lock(FALSE, pilot), "Couldn't unlock the hatch with the power off")
+	TEST_ASSERT(mech.set_hatch_lock(TRUE, pilot), "Couldn't lock the hatch again")
+
+	// Leaving any other way (here, simply moved out) mustn't leave an empty exosuit locked for good.
+	pilot.forceMove(get_turf(mech))
+	TEST_ASSERT(!(pilot in mech.occupants), "A pilot moved out still counts as inside")
+	TEST_ASSERT(!mech.hatch_locked, "An empty exosuit kept its hatch locked")
+	TEST_ASSERT(mech.set_hatch(FALSE, outsider), "Couldn't open an empty exosuit's hatch from outside")
+
+	// A forced exit gets through a locked hatch and leaves it open.
+	board(mech, pilot)
+	mech.set_hatch(TRUE, pilot)
+	mech.set_hatch_lock(TRUE, pilot)
+	mech.mob_exit(pilot, TRUE, TRUE)
+	TEST_ASSERT(!(pilot in mech.occupants), "A forced exit left the pilot inside")
+	TEST_ASSERT(!mech.hatch_locked && !mech.hatch_closed, "A forced exit left the hatch shut")
+
+	// A crowbar pries an occupied exosuit open whenever the panel is bolted; open, it works the panel;
+	// toppled, it levers the exosuit up first.
+	board(mech, pilot)
+	mech.construction_state = MECHA_SECURE_BOLTS
+	TEST_ASSERT(mech.can_pry_open(), "Can't pry a pilot out with the panel bolted but unlocked")
+	mech.construction_state = MECHA_LOCKED
+	TEST_ASSERT(mech.can_pry_open(), "Can't pry a pilot out with the panel locked")
+	mech.construction_state = MECHA_OPEN_HATCH
+	TEST_ASSERT(!mech.can_pry_open(), "A crowbar pries instead of closing an open panel")
+	mech.construction_state = MECHA_LOCKED
+	mech.set_hatch(TRUE, pilot)
+	mech.set_hatch_lock(TRUE, pilot)
+	mech.fall_over(MECH_FLIP_LEFT)
+	TEST_ASSERT(pilot in mech.occupants, "A locked-in pilot fell out of a toppled exosuit")
+	TEST_ASSERT(!mech.can_pry_open(), "A toppled exosuit gets pried instead of levered up")
+	mech.set_upright()
+	TEST_ASSERT(mech.can_pry_open(), "Can't pry the pilot out once it's back up")
+
+	// Destroyed with the pilot locked in: they come out.
+	qdel(mech)
+	TEST_ASSERT(!QDELETED(pilot) && isturf(pilot.loc), "A pilot locked in a destroyed exosuit didn't come out")
+
+	// A flat cell can be swapped without stripping the exosuit.
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/flat = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
+	var/list/removable = flat.get_removable_subparts()
+	var/cell_listed = FALSE
+	for(var/label in removable)
+		if(removable[label] == flat.body.cell)
+			cell_listed = TRUE
+	TEST_ASSERT(cell_listed, "The power cell can't be taken out of a built exosuit")
+
+	// A conscious patient can climb out of the mounted sleeper on their own.
+	var/obj/item/mecha_parts/mecha_equipment/medical/sleeper/sleeper = allocate(/obj/item/mecha_parts/mecha_equipment/medical/sleeper)
+	var/mob/living/carbon/human/patient = allocate_pilot()
+	patient.forceMove(sleeper)
+	sleeper.patient = patient
+	sleeper.relaymove(patient, NORTH)
+	TEST_ASSERT(isturf(patient.loc), "A conscious patient couldn't climb out of the sleeper")
+	TEST_ASSERT_NULL(sleeper.patient, "The sleeper still thinks it holds a patient")
+
 #endif
