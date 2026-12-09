@@ -628,11 +628,21 @@
 	TEST_ASSERT(mech.set_hatch_lock(FALSE, pilot), "Couldn't unlock the hatch with the power off")
 	TEST_ASSERT(mech.set_hatch_lock(TRUE, pilot), "Couldn't lock the hatch again")
 
-	// Leaving any other way (here, simply moved out) mustn't leave an empty exosuit locked for good.
+	// Leaving any other way (here, simply moved out) leaves the hatch locked. A crowbar forces it.
 	pilot.forceMove(get_turf(mech))
 	TEST_ASSERT(!(pilot in mech.occupants), "A pilot moved out still counts as inside")
-	TEST_ASSERT(!mech.hatch_locked, "An empty exosuit kept its hatch locked")
-	TEST_ASSERT(mech.set_hatch(FALSE, outsider), "Couldn't open an empty exosuit's hatch from outside")
+	TEST_ASSERT(mech.hatch_locked, "An empty exosuit's hatch unlocked itself")
+	TEST_ASSERT(!mech.set_hatch(FALSE, outsider), "Opened an empty exosuit's locked hatch by hand")
+	mech.construction_state = MECHA_OPEN_HATCH
+	TEST_ASSERT(!mech.can_pry_open(), "A crowbar forces the hatch instead of closing an open panel")
+	mech.construction_state = MECHA_LOCKED
+	TEST_ASSERT(mech.can_pry_open(), "An empty exosuit's locked hatch can't be forced")
+	var/obj/item/tool/crowbar/crowbar = allocate(/obj/item/tool/crowbar)
+	outsider.put_in_hands(crowbar)
+	crowbar.melee_attack_chain(outsider, mech)
+	TEST_ASSERT(!mech.hatch_locked && !mech.hatch_closed, "Forcing an empty exosuit's locked hatch didn't open it")
+	TEST_ASSERT(!mech.can_pry_open(), "An empty exosuit with an open hatch can still be pried")
+	outsider.drop_all_held_items()
 
 	// A forced exit gets through a locked hatch and leaves it open.
 	board(mech, pilot)

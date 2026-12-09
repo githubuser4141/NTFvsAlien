@@ -445,12 +445,7 @@
 
 /obj/vehicle/sealed/mecha/modular/remove_occupant(mob/M)
 	M.clear_fullscreen("modular_mech_blind", 0)
-	. = ..()
-	// However the last pilot left (gibbed, deleted, dragged out by something), there's nobody left
-	// inside to unlock the hatch, and it can't be unlocked from outside.
-	if(!LAZYLEN(occupants) && hatch_locked)
-		hatch_locked = FALSE
-		update_hud()
+	return ..()
 
 /obj/vehicle/sealed/mecha/modular/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
 	if(!is_complete())

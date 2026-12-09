@@ -26,6 +26,10 @@
 	var/footprint = 2
 	/// Damaged legs can stumble and topple the exosuit. Off for legs that can't trip, like tracks.
 	var/trips_when_damaged = TRUE
+	/// How much grip the legs get when hauling on a towline: pulling power and footing, per unit of mass.
+	var/tow_traction = 1
+	/// Braced wide enough that being dragged by a towline doesn't knock the exosuit over.
+	var/tow_braced = FALSE
 	/// Heavy equipment doesn't slow these legs down (tracks).
 	var/ignores_load = FALSE
 	var/step_sound = 'sound/mecha/mechstep.ogg'
@@ -142,6 +146,8 @@
 	turn_sound = 'sound/mecha/mechmove03.ogg'
 	stability = 70
 	footprint = 3
+	tow_traction = 1.5
+	tow_braced = TRUE
 
 /obj/item/mech_part/legs/tracks
 	part_armor = list(MELEE = 90, BULLET = 70, LASER = 60, ENERGY = 15, BOMB = 50)
@@ -160,4 +166,6 @@
 	stability = 75
 	footprint = 3
 	trips_when_damaged = FALSE
+	tow_traction = 2
+	tow_braced = TRUE
 	ignores_load = TRUE

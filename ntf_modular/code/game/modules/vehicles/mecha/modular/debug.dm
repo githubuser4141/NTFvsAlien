@@ -34,6 +34,7 @@
 	// Bay-style equipment.
 	new /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter(here)
 	new /obj/item/mecha_parts/mecha_equipment/modular_clamp(here)
+	new /obj/item/mecha_parts/mecha_equipment/towing_winch(here)
 	new /obj/item/mecha_parts/mecha_equipment/drill/modular(here)
 	new /obj/item/mech_drill_head/titanium(here)
 	new /obj/item/mecha_parts/mecha_equipment/mender(here)

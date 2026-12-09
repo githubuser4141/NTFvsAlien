@@ -133,7 +133,7 @@
 
 /obj/vehicle/sealed/mecha/modular/premade/recovery
 	name = "recovery exosuit"
-	desc = "An open-cage loader on wide tracks with a clamp in each hand. Built to haul toppled exosuits back onto their feet."
+	desc = "An open-cage loader on wide tracks with a clamp in each hand and a towing winch on its back. Built to haul toppled exosuits back onto their feet, and wrecks out of the way."
 	body_type = /obj/item/mech_part/chassis/powerloader
 	arms_type = /obj/item/mech_part/arms/powerloader
 	legs_type = /obj/item/mech_part/legs/tracks
@@ -144,6 +144,7 @@
 		HARDPOINT_RIGHT_SHOULDER = /obj/item/mecha_parts/mecha_equipment/spotlight,
 		HARDPOINT_LEFT_HAND = /obj/item/mecha_parts/mecha_equipment/modular_clamp,
 		HARDPOINT_RIGHT_HAND = /obj/item/mecha_parts/mecha_equipment/modular_clamp,
+		HARDPOINT_BACK = /obj/item/mecha_parts/mecha_equipment/towing_winch,
 	)
 
 /obj/vehicle/sealed/mecha/modular/premade/scout

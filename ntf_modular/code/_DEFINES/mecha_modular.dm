@@ -115,3 +115,31 @@
 #else
 #define MODULAR_MECH_FOCUS FALSE
 #endif
+
+/*
+ * Towing winch (equipment/towing.dm). Forces are in NTF's move_force/move_resist units, where an
+ * ordinary person or crate resists with 1000.
+ */
+/// An exosuit's mass per point of its parts' max_damage, in move_resist units.
+#define MECH_TOW_MASS_PER_HEALTH 10
+/// Mass each piece of mounted equipment adds, before MECH_TOW_MASS_PER_HEALTH.
+#define MECH_TOW_EQUIPMENT_MASS 25
+/// How hard the winch motor reels in.
+#define MECH_TOW_WINCH_FORCE 20000
+/// Tension the towline takes before it snaps.
+#define MECH_TOW_LINE_STRENGTH 15000
+/// Load of anything that isn't a modular exosuit but is a vehicle (mechs, power loaders...).
+#define MECH_TOW_VEHICLE_LOAD 8000
+/// Furthest the hook can be thrown, and the longest the line runs out to.
+#define MECH_TOW_HOOK_RANGE 6
+/// Time between winch reels, each one tile of line.
+#define MECH_TOW_REEL_DELAY (1 SECONDS)
+/// Power each reel of the winch uses.
+#define MECH_TOW_REEL_POWER 30
+/// Percent chance an exosuit dragged by its own towline falls over, unless its legs are made to anchor.
+#define MECH_TOW_TOPPLE_CHANCE 70
+/// Time for someone hooked to work the hook loose.
+#define MECH_TOW_UNHOOK_TIME (3 SECONDS)
+/// Towline modes.
+#define MECH_TOW_MODE_TOW "tow"
+#define MECH_TOW_MODE_WINCH "winch"

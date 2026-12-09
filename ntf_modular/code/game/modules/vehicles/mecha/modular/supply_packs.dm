@@ -161,6 +161,11 @@
 	contains = list(/obj/item/mecha_parts/mecha_equipment/modular_clamp)
 	cost = 10
 
+/datum/supply_packs/modular_exosuit/towing_winch
+	name = "Exosuit Towing Winch"
+	contains = list(/obj/item/mecha_parts/mecha_equipment/towing_winch)
+	cost = 15
+
 /datum/supply_packs/modular_exosuit/spotlight
 	name = "Exosuit Spotlight"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/spotlight)
