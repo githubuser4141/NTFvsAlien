@@ -143,3 +143,24 @@
 /// Towline modes.
 #define MECH_TOW_MODE_TOW "tow"
 #define MECH_TOW_MODE_WINCH "winch"
+/// Free spool: the drum lets line out as the ends move apart (up to MECH_TOW_HOOK_RANGE), so it's never taut till then.
+#define MECH_TOW_MODE_SLACK "slack"
+/// Damage from a snapped line whipping across anyone standing along it.
+#define MECH_TOW_WHIPLASH_DAMAGE 25
+/// Time to cut through the line with wirecutters.
+#define MECH_TOW_CUT_TIME (4 SECONDS)
+/// Load of a wreck other than a modular exosuit's: a dead mech dragging on its side.
+#define MECH_TOW_WRECK_LOAD 6000
+
+/// Spotlight modes (equipment/spotlight.dm): lit all round, or a beam thrown ahead.
+#define MECH_SPOTLIGHT_FLOOD "flood"
+#define MECH_SPOTLIGHT_BEAM "beam"
+/// Furthest ahead a spotlight beam lands, in tiles.
+#define MECH_SPOTLIGHT_BEAM_REACH 3
+/// A beam's light range and power at 100% brightness: tighter than the floodlight, but brighter.
+#define MECH_SPOTLIGHT_BEAM_RANGE 4
+#define MECH_SPOTLIGHT_BEAM_POWER 1.5
+
+/// Gravitational catapult modes (equipment/foundation_equipment.dm).
+#define MECH_CATAPULT_SINGLE "single"
+#define MECH_CATAPULT_AREA "area"

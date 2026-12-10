@@ -92,6 +92,28 @@
 /obj/item/mecha_parts/mecha_equipment/modular_clamp/get_hud_status_value()
 	return carrying ? 1 : null
 
+/obj/item/mecha_parts/mecha_equipment/modular_clamp/can_hud_toggle()
+	return TRUE
+
+/obj/item/mecha_parts/mecha_equipment/modular_clamp/get_hud_control_label()
+	return "drop"
+
+/// Its hardpoint button sets down whatever it's carrying: in front if there's room, otherwise underfoot.
+/obj/item/mecha_parts/mecha_equipment/modular_clamp/hud_toggle(mob/user)
+	if(!carrying || !chassis)
+		return
+	var/turf/drop_turf = get_step(chassis, chassis.dir)
+	if(!drop_turf || drop_turf.density)
+		drop_turf = get_turf(chassis)
+	else
+		for(var/atom/movable/blocker in drop_turf)
+			if(blocker.density)
+				drop_turf = get_turf(chassis)
+				break
+	chassis.visible_message(span_notice("[chassis] sets down [carrying]."))
+	playsound(chassis, 'sound/mecha/hydraulic.ogg', 50, TRUE)
+	drop_carried(drop_turf)
+
 /**
  * Drill heads for the modular drill. They wear out.
  */
@@ -235,6 +257,16 @@
 
 /obj/item/mecha_parts/mecha_equipment/mech_flash/can_attach(obj/vehicle/sealed/mecha/M, attach_right = FALSE)
 	return FALSE
+
+/obj/item/mecha_parts/mecha_equipment/mech_flash/can_hud_toggle()
+	return TRUE
+
+/obj/item/mecha_parts/mecha_equipment/mech_flash/get_hud_control_label()
+	return "flash"
+
+// Its hardpoint button flashes straight away, as Foundation's did, without clicking anything.
+/obj/item/mecha_parts/mecha_equipment/mech_flash/hud_toggle(mob/user)
+	action(user, chassis)
 
 /obj/item/mecha_parts/mecha_equipment/mech_flash/action(mob/source, atom/target, list/modifiers)
 	if(!action_checks(target))

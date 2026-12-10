@@ -1,7 +1,7 @@
 /*
  * Power and the cockpit hatch.
  *
- * Hatch: the HATCH and LOCK buttons, or click the exosuit from inside (alt-click to lock). From
+ * Hatch: the HATCH and LOCK buttons, or left-click the exosuit from inside to open or close it, right-click (or alt-click) to lock or unlock it. From
  * outside, click (or right-click) it with an empty hand to open or close it, if it's unlocked.
  *
  * Exosuits start powered off. The pilot powers up (a short delay); while on, every part drains
@@ -37,26 +37,24 @@
 	if(power != MECH_POWER_OFF)
 		return FALSE
 	if(!is_complete())
-		to_chat(user, "[icon2html(src, user)][span_warning("Missing parts. Unable to power up.")]")
+		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: Chassis I/O not found")]")
 		return FALSE
 	if(!has_power_to_start())
-		to_chat(user, "[icon2html(src, user)][span_warning("Not enough power to start up. Check the cell.")]")
+		to_chat(user, "[icon2html(src, user)][span_warning("ERROR: Insufficient voltage, charge or replace power pack")]")
 		return FALSE
 	power = MECH_POWER_TRANSITION
 	update_hud()
-	to_chat(occupants, "[icon2html(src, occupants)][span_notice("Powering up...")]")
 	playsound(src, 'sound/machines/terminal_on.ogg', 50, TRUE)
 	if(!do_after(user, power_up_time, NONE, src, BUSY_ICON_GENERIC) || power != MECH_POWER_TRANSITION || !has_power_to_start())
 		if(power == MECH_POWER_TRANSITION)
 			power = MECH_POWER_OFF
-		to_chat(occupants, "[icon2html(src, occupants)][span_warning("Power-up aborted.")]")
+		to_chat(occupants, "[icon2html(src, occupants)][span_warning("ERROR: Unknown error")]")
 		update_hud()
 		return FALSE
 	power = MECH_POWER_ON
 	update_all_pilot_vision()
 	if(!internal_damage)
 		SEND_SOUND(occupants, sound('sound/mecha/nominal.ogg', volume = 50))
-	to_chat(occupants, "[icon2html(src, occupants)][span_notice("All systems nominal.")]")
 	log_message("Powered up by [key_name(user)].", LOG_MECHA)
 	// Batons in armed hands light up again.
 	for(var/obj/item/mecha_parts/mecha_equipment/stun_baton/baton in flat_equipment)
@@ -88,7 +86,7 @@
 	// The hardpoint clamps are held shut electrically: no power, no lock.
 	if(hardpoints_locked)
 		hardpoints_locked = FALSE
-		to_chat(occupants, "[icon2html(src, occupants)][span_warning("Hardpoint clamps released.")]")
+		to_chat(occupants, "[icon2html(src, occupants)][span_warning("Hardpoint locks released")]")
 	update_all_pilot_vision()
 	if(reason)
 		to_chat(occupants, "[icon2html(src, occupants)][span_danger(reason)]")
@@ -99,7 +97,7 @@
 /obj/vehicle/sealed/mecha/modular/vehicle_move(mob/living/user, direction, forcerotate = FALSE)
 	if(power != MECH_POWER_ON)
 		if(!TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_MESSAGE))
-			to_chat(occupants, "[icon2html(src, occupants)][span_warning("Power is off.")]")
+			to_chat(occupants, "[icon2html(src, occupants)][span_warning("ERROR: Insufficient voltage, check power supply")]")
 			TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 		return FALSE
 	return ..()
@@ -107,7 +105,7 @@
 /obj/vehicle/sealed/mecha/modular/can_use_hands(mob/living/user)
 	if(power != MECH_POWER_ON)
 		if(user && !TIMER_COOLDOWN_RUNNING(src, COOLDOWN_MECHA_MESSAGE))
-			to_chat(user, "[icon2html(src, user)][span_warning("Power is off.")]")
+			to_chat(user, "[icon2html(src, user)][span_warning("ERROR: Insufficient voltage, check power supply")]")
 			TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MESSAGE, 2 SECONDS)
 		return FALSE
 	return ..()
@@ -181,7 +179,7 @@
 // A locked hatch keeps the pilot in. Forced exits (destruction, death) ignore it.
 /obj/vehicle/sealed/mecha/modular/resisted_against(mob/living/user)
 	if(hatch_locked)
-		to_chat(user, span_warning("The [body?.hatch_descriptor || "hatch"] is locked. Unlock it first."))
+		to_chat(user, span_warning("The [body?.hatch_descriptor || "hatch"] is locked."))
 		return FALSE
 	return ..()
 

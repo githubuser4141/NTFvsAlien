@@ -15,13 +15,20 @@
  *   how firmly it stands (tracks best, then quadlegs, then ordinary legs; hopping on one leg or with
  *   none at all is poor).
  *
- * Two modes, switched from the hardpoint button:
+ * Three modes, switched from the hardpoint button:
  * - Tow: the line's length is fixed. Walk away and it tightens; the load is hauled along behind if
  *   the legs can pull it, otherwise the exosuit can't take the step. Hauling slows the exosuit down.
  * - Winch: the motor reels in a tile of line every MECH_TOW_REEL_DELAY (it needs power), pulling
  *   with MECH_TOW_WINCH_FORCE. A load lighter than the exosuit's footing is reeled in; a load that's
  *   heavier drags the exosuit towards it instead, and unless its legs are braced for it (quadlegs,
  *   tracks) it's likely to be yanked off its feet.
+ * - Slack (free spool): the drum lets line out as the ends move apart, up to MECH_TOW_HOOK_RANGE.
+ *   Walk off to put distance in, then switch to winch to reel the load in from there.
+ *
+ * The line shows its strain: grey when slack, warming to red as it nears breaking. A snapped line
+ * whips across anyone standing along it as well as throwing fragments. People dragged along are
+ * knocked off their feet, unless they're big. Anyone can cut the line with wirecutters by working
+ * on whatever's hooked (MECH_TOW_CUT_TIME).
  *
  * Something hooked that walks away pulls too: with more force than the exosuit's footing it drags
  * the exosuit along, otherwise the line holds it back. A hooked person can work the hook loose
@@ -56,6 +63,8 @@
 	var/haul_after_step = FALSE
 	/// Someone hooked is working the hook loose.
 	var/unhooking = FALSE
+	/// Someone is cutting the line.
+	var/cutting = FALSE
 	COOLDOWN_DECLARE(reel_cooldown)
 	COOLDOWN_DECLARE(strain_message_cooldown)
 
@@ -139,6 +148,7 @@
 	RegisterSignal(thing, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_load_pre_move))
 	RegisterSignal(thing, COMSIG_MOVABLE_MOVED, PROC_REF(on_end_moved))
 	RegisterSignal(thing, COMSIG_QDELETING, PROC_REF(on_load_deleted))
+	RegisterSignal(thing, COMSIG_ATOM_ATTACKBY, PROC_REF(on_load_attacked))
 	if(isliving(thing))
 		RegisterSignal(thing, COMSIG_LIVING_DO_RESIST, PROC_REF(on_load_resist))
 		to_chat(thing, span_userdanger("A heavy hook from [mech] catches on you! Resist to work it loose."))
@@ -154,7 +164,7 @@
 		return
 	var/atom/movable/old_hooked = hooked
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
-	UnregisterSignal(old_hooked, list(COMSIG_MOVABLE_PRE_MOVE, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING, COMSIG_LIVING_DO_RESIST))
+	UnregisterSignal(old_hooked, list(COMSIG_MOVABLE_PRE_MOVE, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING, COMSIG_LIVING_DO_RESIST, COMSIG_ATOM_ATTACKBY))
 	if(mech)
 		UnregisterSignal(mech, list(COMSIG_MOVABLE_PRE_MOVE, COMSIG_MOVABLE_MOVED))
 	hooked = null
@@ -209,6 +219,26 @@
 		return
 	release("[victim] works [get_mech() || "the exosuit"]'s towing hook loose!")
 
+/// Wirecutters on whatever's hooked cut the line.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/on_load_attacked(atom/source, obj/item/tool, mob/living/user, params)
+	SIGNAL_HANDLER
+	if(!iswirecutter(tool))
+		return
+	INVOKE_ASYNC(src, PROC_REF(cut_line), user, tool)
+	return COMPONENT_NO_AFTERATTACK
+
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/cut_line(mob/living/user, obj/item/tool)
+	if(!hooked || cutting)
+		return
+	var/atom/movable/was_hooked = hooked
+	user.visible_message(span_warning("[user] starts cutting through the towline on [was_hooked]!"), span_notice("You start cutting through the steel cable..."))
+	cutting = TRUE
+	var/cut = tool.use_tool(was_hooked, user, MECH_TOW_CUT_TIME, volume = 50)
+	cutting = FALSE
+	if(!cut || hooked != was_hooked)
+		return
+	release("[user] cuts through [get_mech() || "the exosuit"]'s towline!")
+
 /*
  * Forces. All in move_resist units: an ordinary person or crate is 1000.
  */
@@ -222,6 +252,12 @@
 		return other.get_tow_footing()
 	if(isvehicle(thing))
 		return MECH_TOW_VEHICLE_LOAD
+	if(istype(thing, /obj/structure/mecha_wreckage))
+		// A dead machine dragging on its side: as heavy as what's left in it.
+		var/mass = 0
+		for(var/obj/item/mech_part/part in thing)
+			mass += part.max_damage * MECH_TOW_MASS_PER_HEALTH * 1.5
+		return mass || MECH_TOW_WRECK_LOAD
 	if(isitem(thing))
 		var/obj/item/item = thing
 		// A small thing drags easily, a bulky one less so.
@@ -282,6 +318,8 @@
 	hauled_this_step = FALSE
 	if(hauling || !hooked || !isturf(new_loc) || get_dist(new_loc, hooked) <= line_length)
 		return
+	if(pay_out(get_dist(new_loc, hooked)))
+		return
 	var/load = get_tow_load(hooked)
 	var/pull = mech.get_tow_pull()
 	var/tension = min(load, pull)
@@ -308,6 +346,8 @@
 	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
 	if(hauling || !mech || !isturf(new_loc) || get_dist(new_loc, mech) <= line_length)
 		return
+	if(pay_out(get_dist(new_loc, mech)))
+		return
 	var/footing = mech.get_tow_footing()
 	var/tension = min(load.move_force, footing)
 	last_tension = tension
@@ -329,6 +369,7 @@
 	if(QDELETED(towline))
 		release("[mech]'s towline comes loose!")
 		return PROCESS_KILL
+	update_line_look()
 	if(mode != MECH_TOW_MODE_WINCH || !COOLDOWN_FINISHED(src, reel_cooldown))
 		return
 	COOLDOWN_START(src, reel_cooldown, MECH_TOW_REEL_DELAY)
@@ -369,12 +410,32 @@
 	strain_message("[mech]'s winch whines and stalls against the taut towline.")
 	return FALSE
 
+/// Free spool: lets out line to `wanted` tiles if there's that much on the drum. Returns TRUE if it did.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/pay_out(wanted)
+	if(mode != MECH_TOW_MODE_SLACK || wanted > MECH_TOW_HOOK_RANGE)
+		return FALSE
+	line_length = max(line_length, wanted)
+	last_tension = 0
+	update_line_look()
+	return TRUE
+
+/// Colours the line by its strain: grey when slack, warming to red near its breaking point.
+/obj/item/mecha_parts/mecha_equipment/towing_winch/proc/update_line_look()
+	var/obj/vehicle/sealed/mecha/modular/mech = get_mech()
+	if(!towline?.visuals || !mech || !hooked)
+		return
+	if(get_dist(mech, hooked) < line_length)
+		last_tension = 0
+	var/strain = clamp(last_tension / MECH_TOW_LINE_STRENGTH, 0, 1)
+	towline.visuals.color = strain ? rgb(170 + 85 * strain, 170 - 120 * strain, 170 - 140 * strain) : "#9a9a9a"
+
 /// Records `tension` on the line and snaps it if that's too much. Returns TRUE if it held.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/check_strain(tension)
 	last_tension = tension
 	if(tension > MECH_TOW_LINE_STRENGTH)
 		snap()
 		return FALSE
+	update_line_look()
 	return TRUE
 
 /// Moves `end` (the load) to `destination` on the line's account. Returns TRUE if it got there.
@@ -385,7 +446,11 @@
 	var/moved = end.Move(destination, get_dir(end, destination)) && end.loc == destination
 	hauling = FALSE
 	if(moved && isliving(end))
-		to_chat(end, span_warning("You're dragged along by the towline!"))
+		var/mob/living/dragged = end
+		to_chat(dragged, span_warning("You're dragged along by the towline!"))
+		// Yanked off your feet and hauled along the floor, unless you're big enough to stay up.
+		if(dragged.mob_size < MOB_SIZE_BIG)
+			dragged.Knockdown(1 SECONDS)
 	return moved
 
 /// The exosuit is dragged a step to `destination` by its own line. Unless its legs are braced for it,
@@ -425,7 +490,16 @@
 	var/turf/hook_end = get_turf(hooked)
 	mech.visible_message(span_userdanger("[mech]'s towline snaps with a deafening crack!"), blind_message = span_hear("You hear a cable snap like a gunshot!"))
 	mech.log_message("Towline snapped at [last_tension] tension.", LOG_MECHA)
+	var/list/line_turfs = get_line(mech_end, hook_end)
 	release(silent = TRUE)
+	// The freed line whips across everyone standing along it.
+	for(var/turf/along as anything in line_turfs)
+		for(var/mob/living/victim in along)
+			if(victim.loc == mech)
+				continue
+			victim.apply_damage(MECH_TOW_WHIPLASH_DAMAGE, BRUTE, pick(BODY_ZONE_CHEST, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG), updating_health = TRUE)
+			victim.Knockdown(2 SECONDS)
+			to_chat(victim, span_userdanger("The snapped towline whips across you!"))
 	playsound(mech_end, 'sound/effects/snap.ogg', 80, TRUE)
 	playsound(hook_end, 'sound/effects/snap.ogg', 80, TRUE)
 	for(var/turf/end as anything in list(mech_end, hook_end))
@@ -451,6 +525,7 @@
 	var/list/choices = list()
 	choices[mode == MECH_TOW_MODE_TOW ? "tow (set)" : "tow"] = MECH_TOW_MODE_TOW
 	choices[mode == MECH_TOW_MODE_WINCH ? "winch (set)" : "winch"] = MECH_TOW_MODE_WINCH
+	choices[mode == MECH_TOW_MODE_SLACK ? "slack (set)" : "slack"] = MECH_TOW_MODE_SLACK
 	if(hooked)
 		choices["let go"] = "release"
 	var/picked = modular_mech_pick(user, mech, choices)
@@ -472,7 +547,7 @@
 	return TRUE
 
 /obj/item/mecha_parts/mecha_equipment/towing_winch/get_hud_state_text()
-	return uppertext(mode)
+	return hooked ? "[uppertext(mode)] [line_length]" : uppertext(mode)
 
 /// With the hook on, how near the line is to its breaking strain.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/get_hud_status_value()

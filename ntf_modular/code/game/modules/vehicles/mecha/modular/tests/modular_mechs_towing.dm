@@ -145,4 +145,55 @@
 	loose.anchored = TRUE
 	TEST_ASSERT_EQUAL(get_tow_load(loose), INFINITY, "A bolted-down crate can be dragged")
 
+/// Free spool, people knocked down by being dragged, a snapped line whipping anyone along it, and wrecks
+/// weighing what's in them.
+/datum/unit_test/modular_mech_towing_extras
+
+/datum/unit_test/modular_mech_towing_extras/Run()
+	var/turf/corner = run_loc_floor_bottom_left
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate_towing_mech(/obj/vehicle/sealed/mecha/modular/premade/combat, locate(corner.x + 1, corner.y, corner.z))
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/winch = mech.hardpoints[HARDPOINT_BACK]
+
+	// Slack: walking away lets line out instead of hauling.
+	var/obj/structure/closet/crate/crate = allocate(/obj/structure/closet/crate, locate(corner.x, corner.y, corner.z))
+	winch.hook(crate)
+	winch.set_mode(MECH_TOW_MODE_SLACK)
+	var/turf/away = locate(corner.x + 3, corner.y, corner.z)
+	TEST_ASSERT(mech.Move(locate(corner.x + 2, corner.y, corner.z), EAST) && mech.Move(away, EAST), "The exosuit couldn't walk away on a slack line")
+	TEST_ASSERT_EQUAL(winch.line_length, 3, "Free spool didn't let out line")
+	TEST_ASSERT_EQUAL(crate.x, corner.x, "The crate was hauled on a slack line")
+	// Then winching takes it back in from there.
+	winch.set_mode(MECH_TOW_MODE_WINCH)
+	modular_mech_test_reel(winch)
+	TEST_ASSERT_EQUAL(crate.x, corner.x + 1, "Winching in after paying out didn't pull the crate")
+	TEST_ASSERT_EQUAL(winch.get_hud_state_text(), "WINCH 2", "The HUD doesn't show the mode and line out")
+	winch.release(silent = TRUE)
+
+	// A person dragged in is knocked off their feet.
+	var/mob/living/carbon/human/victim = allocate_pilot(locate(corner.x, corner.y + 1, corner.z))
+	winch.hook(victim)
+	modular_mech_test_reel(winch)
+	modular_mech_test_reel(winch)
+	TEST_ASSERT(victim.x > corner.x, "A hooked person wasn't reeled in")
+	TEST_ASSERT(victim.IsKnockdown(), "A person dragged by the towline stayed on their feet")
+	winch.release(silent = TRUE)
+
+	// Wrecks drag as heavy as what's left in them.
+	var/obj/structure/mecha_wreckage/modular/wreck = allocate(/obj/structure/mecha_wreckage/modular)
+	allocate(/obj/item/mech_part/chassis/heavy, wreck)
+	var/obj/structure/closet/crate/loose = allocate(/obj/structure/closet/crate)
+	TEST_ASSERT(get_tow_load(wreck) > get_tow_load(loose), "A heavy wreck drags no harder than a crate")
+
+	// A line that snaps whips across anyone standing along it.
+	var/obj/vehicle/sealed/mecha/modular/premade/heavy_weapons/heavy = allocate_towing_mech(/obj/vehicle/sealed/mecha/modular/premade/heavy_weapons, locate(corner.x, corner.y + 3, corner.z))
+	var/obj/item/mecha_parts/mecha_equipment/towing_winch/heavy_winch = heavy.hardpoints[HARDPOINT_BACK]
+	var/obj/structure/closet/crate/bolted = allocate(/obj/structure/closet/crate, locate(corner.x + 4, corner.y + 3, corner.z))
+	bolted.anchored = TRUE
+	var/mob/living/carbon/human/bystander = allocate_pilot(locate(corner.x + 2, corner.y + 3, corner.z))
+	heavy_winch.hook(bolted)
+	heavy_winch.set_mode(MECH_TOW_MODE_WINCH)
+	modular_mech_test_reel(heavy_winch)
+	TEST_ASSERT_NULL(heavy_winch.hooked, "The line didn't snap")
+	TEST_ASSERT(bystander.getBruteLoss() > 0, "The snapped line missed someone standing along it")
+
 #endif

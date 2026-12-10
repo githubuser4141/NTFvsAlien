@@ -771,7 +771,7 @@
 
 	// Damage diagram and power readout.
 	var/atom/movable/screen/modular_mech/health/health = mech.hud_health
-	TEST_ASSERT_EQUAL(length(health.overlays), 4, "Damage diagram doesn't show four parts")
+	TEST_ASSERT_EQUAL(length(health.overlays), 6, "Damage diagram doesn't show a head, body, two arms and two legs")
 	TEST_ASSERT(findtext(mech.hud_power.maptext, "PWR"), "Power readout is blank")
 
 	// Removing the arms removes the hand buttons.

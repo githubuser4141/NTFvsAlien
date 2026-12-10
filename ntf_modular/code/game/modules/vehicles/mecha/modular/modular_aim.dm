@@ -73,10 +73,10 @@
 			else
 				fire_fixed_weapon(user)
 		return
-	// Clicking the exosuit itself from inside works the hatch: click opens or closes, alt-click
-	// locks or unlocks.
+	// Clicking the exosuit itself from inside works the hatch: left-click opens or closes it,
+	// right-click (or alt-click) locks or unlocks it.
 	if(target == src && !LAZYACCESS(modifiers, SHIFT_CLICK) && !LAZYACCESS(modifiers, MIDDLE_CLICK) && !isAI(user))
-		if(LAZYACCESS(modifiers, ALT_CLICK))
+		if(LAZYACCESS(modifiers, ALT_CLICK) || LAZYACCESS(modifiers, RIGHT_CLICK))
 			INVOKE_ASYNC(src, PROC_REF(set_hatch_lock), !hatch_locked, user)
 		else
 			INVOKE_ASYNC(src, PROC_REF(set_hatch), !hatch_closed, user)

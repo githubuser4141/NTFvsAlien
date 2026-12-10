@@ -26,6 +26,7 @@
 	side_knockdown_chance = 15
 	back_knockdown_chance = 35
 	getup_multiplier = 1.5
+	trip_multiplier = 0.75
 	starting_modules = list(
 		POWER_ARMOR_HEAD = /obj/item/power_armor_module/head/light,
 		POWER_ARMOR_TORSO = /obj/item/power_armor_module/torso/light,
@@ -91,6 +92,8 @@
 	side_knockdown_chance = 5
 	back_knockdown_chance = 20
 	getup_multiplier = 2
+	trip_multiplier = 1.25
+	light_range = 6
 	starting_modules = list(
 		POWER_ARMOR_HEAD = /obj/item/power_armor_module/head/heavy,
 		POWER_ARMOR_TORSO = /obj/item/power_armor_module/torso/heavy,

@@ -140,7 +140,8 @@
 		direction = hit_dir
 	else if(ismob(usr) && usr != wearer && get_dist(usr, wearer) <= 8)
 		attacker = usr
-	if(attacker || kind || direction)
+	// The frame tripping over its own feet isn't something stability control can catch.
+	if(!falling && (attacker || kind || direction))
 		if(!knockdown_lands(attacker, kind, direction))
 			to_chat(wearer, span_notice("[src]'s gyros catch you and keep you upright."))
 			playsound(wearer, 'sound/mecha/hydraulic.ogg', 20, TRUE)
@@ -173,6 +174,7 @@
 	head?.take_integrity_damage(10 / severity)
 	wearer.overlay_fullscreen("power_armor_emp", /atom/movable/screen/fullscreen/flash/noise)
 	wearer.drop_all_held_items()
+	force_light_off()
 	wearer.visible_message(span_danger("[wearer]'s [name] sparks and seizes up!"), span_userdanger("The EMP scrambles [src]! The visor fills with static and your servos lock up."))
 	playsound(wearer, 'sound/machines/warning-buzzer.ogg', 40, FALSE)
 	update_effects()

@@ -246,6 +246,11 @@
 	if(owner.close_hud_menu(user))
 		return
 	var/obj/item/mecha_parts/mecha_equipment/equip = owner.hardpoints[hardpoint]
+	// Right-click on equipment with a second control of its own (the spotlight's mode).
+	if(LAZYACCESS(modifiers, RIGHT_CLICK) && equip?.has_hud_alt_control())
+		if(owner.can_use_equipment(user, equip))
+			INVOKE_ASYNC(src, PROC_REF(alt_toggle_equipment), equip, user)
+		return
 	// Right-click, or any click on plain on/off equipment: the equipment's own control.
 	if(LAZYACCESS(modifiers, RIGHT_CLICK) || equip?.hud_instant_toggle())
 		if(equip?.can_hud_toggle() && owner.can_use_equipment(user, equip))
@@ -322,7 +327,7 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 		state = "AIM [owner.get_aim_text(hardpoint)]"
 	else if(is_hand_hardpoint(hardpoint))
 		state = armed ? "ARMED" : "SAFE"
-	set_label("[tag][state ? " <span style='color:[armed || state == "ON" || state == "UP" ? "#66ff66" : "#ffcc66"]'>[state]</span>" : ""]<br>[short_name]", owner.can_use_equipment(null, equip) ? "#ffffff" : "#ff6666")
+	set_label("[tag][state ? " <span style='color:[armed || (state in list("ON", "UP", "FLOOD", "SPOT")) ? "#66ff66" : "#ffcc66"]'>[state]</span>" : ""]<br>[short_name]", owner.can_use_equipment(null, equip) ? "#ffffff" : "#ff6666")
 	// Status bar: ammo, charge, drill head wear, or integrity, depending on the equipment.
 	var/value = equip.get_hud_status_value()
 	if(isnull(value))
@@ -345,6 +350,11 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 		segment.pixel_y = MECH_HUD_BAR_DROP
 		segment.color = i > 5 ? "#00ff00" : (i > 1 ? "#ffff00" : "#ff0000")
 		add_overlay(segment)
+
+/// Runs the equipment's right-click HUD control, then redraws.
+/atom/movable/screen/modular_mech/hardpoint/proc/alt_toggle_equipment(obj/item/mecha_parts/mecha_equipment/equip, mob/user)
+	equip.hud_alt_toggle(user)
+	owner?.update_hud()
 
 /// Runs the equipment's HUD control (it may open a menu and wait), then redraws.
 /atom/movable/screen/modular_mech/hardpoint/proc/toggle_equipment(obj/item/mecha_parts/mecha_equipment/equip, mob/user)
@@ -500,38 +510,49 @@ GLOBAL_LIST_INIT(modular_mech_hardpoint_tags, list(
 
 /atom/movable/screen/modular_mech/health/update()
 	cut_overlays()
-	// Arms and legs show the worse of the two sides; a missing side counts as wrecked.
-	var/list/part_states = list(
-		"dam_head" = owner.head ? owner.head.damage_state : null,
-		"dam_arms" = get_limb_state(owner.left_arm, owner.right_arm),
-		"dam_legs" = get_limb_state(owner.left_leg, owner.right_leg),
-		"dam_body" = owner.body ? owner.body.damage_state : null,
-	)
-	for(var/state in part_states)
-		var/damage_state = part_states[state]
-		var/mutable_appearance/overlay = mutable_appearance(icon, state)
-		if(!damage_state)
-			overlay.color = "#444444"
-		else
-			switch(damage_state)
-				if(MECH_PART_UNDAMAGED)
-					overlay.color = "#00ff00"
-				if(MECH_PART_DAMAGED)
-					overlay.color = "#ffff00"
-				if(MECH_PART_DAMAGED_BAD)
-					overlay.color = "#ff8800"
-				else
-					overlay.color = "#ff0000"
-		add_overlay(overlay)
+	// Each arm and leg is shown on its own side. The diagram faces the viewer, like a person's health
+	// doll: the exosuit's left side is on the right. A pair (quadlegs, tracks) colours both sides.
+	add_overlay(get_part_overlay(icon(icon, "dam_head"), owner.head))
+	add_overlay(get_part_overlay(icon(icon, "dam_body"), owner.body))
+	add_overlay(get_part_overlay(get_doll_half("dam_arms", MECH_SIDE_LEFT), owner.left_arm))
+	add_overlay(get_part_overlay(get_doll_half("dam_arms", MECH_SIDE_RIGHT), owner.right_arm))
+	add_overlay(get_part_overlay(get_doll_half("dam_legs", MECH_SIDE_LEFT), owner.left_leg))
+	add_overlay(get_part_overlay(get_doll_half("dam_legs", MECH_SIDE_RIGHT), owner.right_leg))
 	set_label("FRAME [round(100 * owner.obj_integrity / owner.max_integrity)]%")
 
-/// MECH_PART_* state for a pair of sides on the diagram, or null if neither side has anything.
-/atom/movable/screen/modular_mech/health/proc/get_limb_state(obj/item/mech_part/left, obj/item/mech_part/right)
-	if(!left && !right)
-		return null
-	if(!left || !right)
-		return MECH_PART_WRECKED
-	return max(left.damage_state, right.damage_state)
+/// `doll_icon` coloured for `part`'s damage, or dark grey if there's no part there.
+/atom/movable/screen/modular_mech/health/proc/get_part_overlay(icon/doll_icon, obj/item/mech_part/part)
+	var/mutable_appearance/overlay = mutable_appearance(doll_icon)
+	if(!part)
+		overlay.color = "#444444"
+		return overlay
+	switch(part.damage_state)
+		if(MECH_PART_UNDAMAGED)
+			overlay.color = "#00ff00"
+		if(MECH_PART_DAMAGED)
+			overlay.color = "#ffff00"
+		if(MECH_PART_DAMAGED_BAD)
+			overlay.color = "#ff8800"
+		else
+			overlay.color = "#ff0000"
+	return overlay
+
+GLOBAL_LIST_EMPTY(modular_mech_doll_halves)
+
+/// One side's half of a symmetric doll state (the arms or the legs), cut down the middle. The
+/// exosuit's left is the viewer's right.
+/atom/movable/screen/modular_mech/health/proc/get_doll_half(state, side)
+	var/key = "[state]-[side]"
+	var/icon/half = GLOB.modular_mech_doll_halves[key]
+	if(half)
+		return half
+	half = icon(icon, state)
+	if(side == MECH_SIDE_LEFT)
+		half.DrawBox(null, 1, 1, 16, 32)
+	else
+		half.DrawBox(null, 17, 1, 32, 32)
+	GLOB.modular_mech_doll_halves[key] = half
+	return half
 
 /atom/movable/screen/modular_mech/health/Click(location, control, params)
 	if(owner && (usr in owner.occupants))

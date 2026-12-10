@@ -166,6 +166,26 @@
 	contains = list(/obj/item/mecha_parts/mecha_equipment/towing_winch)
 	cost = 15
 
+/datum/supply_packs/modular_exosuit/gravity_catapult
+	name = "Exosuit Gravitational Catapult"
+	contains = list(/obj/item/mecha_parts/mecha_equipment/gravity_catapult)
+	cost = 30
+
+/datum/supply_packs/modular_exosuit/rotary_plasma_cutter
+	name = "Exosuit Rotary Plasma Cutter"
+	contains = list(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/rotary)
+	cost = 25
+
+/datum/supply_packs/modular_exosuit/combat/machete
+	name = "Exosuit Machete"
+	contains = list(/obj/item/mecha_parts/mecha_equipment/mech_machete)
+	cost = 15
+
+/datum/supply_packs/modular_exosuit/combat/bulwark_shield
+	name = "Exosuit Bulwark Shield"
+	contains = list(/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark)
+	cost = 45
+
 /datum/supply_packs/modular_exosuit/spotlight
 	name = "Exosuit Spotlight"
 	contains = list(/obj/item/mecha_parts/mecha_equipment/spotlight)

@@ -53,7 +53,7 @@ GLOBAL_LIST_INIT(power_armor_alarm_cooldowns, list(
 		sound_alarm(WIRE_PA_HEALTH, wearer.stat == CONSCIOUS ? "WARNING: Wearer vitals critical." : "ALERT: Wearer unconscious. Medical attention required.")
 	if(world.time - last_wearer_move > POWER_ARMOR_IDLE_TIME)
 		sound_alarm(WIRE_PA_IDLE, "NOTICE: No wearer movement for [round((world.time - last_wearer_move) / (1 SECONDS))] seconds.")
-	if(wearer.lying_angle)
+	if(wearer.lying_angle && !drowning)
 		sound_alarm(WIRE_PA_POSTURE, "WARNING: Frame horizontal. Wearer down.")
 	var/list/damaged = list()
 	for(var/slot in POWER_ARMOR_SLOTS)

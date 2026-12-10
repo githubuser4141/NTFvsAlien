@@ -167,7 +167,8 @@
 /obj/item/mech_part/proc/get_damage_string()
 	switch(damage_state)
 		if(MECH_PART_UNDAMAGED)
-			return "undamaged"
+			// Still in its first damage band, but only "undamaged" if it really is.
+			return get_total_damage() ? "lightly damaged" : "undamaged"
 		if(MECH_PART_DAMAGED)
 			return "damaged"
 		if(MECH_PART_DAMAGED_BAD)
@@ -182,7 +183,7 @@
 
 /// Lines for diagnostics readouts.
 /obj/item/mech_part/proc/get_diagnostics()
-	return list("[capitalize(name)]: [get_integrity_percent()]% ([get_damage_string()])", " - Armour: [get_armor_summary()]")
+	return list("[capitalize(name)]: [get_integrity_percent()]% ([get_damage_string()])")
 
 /// Installs a sub-part from a user's hand. Returns TRUE on success.
 /obj/item/mech_part/proc/install_subpart(obj/item/thing, mob/user)

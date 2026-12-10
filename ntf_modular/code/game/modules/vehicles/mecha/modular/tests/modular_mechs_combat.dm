@@ -692,4 +692,164 @@
 	TEST_ASSERT(isturf(patient.loc), "A conscious patient couldn't climb out of the sleeper")
 	TEST_ASSERT_NULL(sleeper.patient, "The sleeper still thinks it holds a patient")
 
+/// The health doll shows each arm and leg on its own side, and a scratched part isn't "undamaged".
+/datum/unit_test/modular_mech_health_doll
+
+/datum/unit_test/modular_mech_health_doll/Run()
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
+	TEST_ASSERT_EQUAL(mech.left_arm.get_damage_string(), "undamaged", "A fresh arm isn't undamaged")
+	mech.left_arm.take_part_damage(mech.left_arm.max_damage * 0.1, BRUTE)
+	TEST_ASSERT_EQUAL(mech.left_arm.get_damage_string(), "lightly damaged", "A scratched arm still reads undamaged")
+	mech.left_arm.take_part_damage(mech.left_arm.max_damage * 0.3, BRUTE)
+	TEST_ASSERT_EQUAL(mech.left_arm.get_damage_string(), "damaged", "A 40% damaged arm doesn't read damaged")
+
+	var/atom/movable/screen/modular_mech/health/doll = new(null, mech)
+	var/atom/movable/screen/modular_mech/health/proto = doll
+	var/mutable_appearance/left_arm = proto.get_part_overlay(proto.get_doll_half("dam_arms", MECH_SIDE_LEFT), mech.left_arm)
+	var/mutable_appearance/right_arm = proto.get_part_overlay(proto.get_doll_half("dam_arms", MECH_SIDE_RIGHT), mech.right_arm)
+	TEST_ASSERT_NOTEQUAL(left_arm.color, right_arm.color, "A damaged left arm colours the right arm too")
+	TEST_ASSERT_EQUAL(right_arm.color, "#00ff00", "An undamaged right arm isn't green")
+	var/mutable_appearance/missing = proto.get_part_overlay(proto.get_doll_half("dam_legs", MECH_SIDE_LEFT), null)
+	TEST_ASSERT_EQUAL(missing.color, "#444444", "A missing leg isn't greyed out")
+	doll.update()
+	TEST_ASSERT_EQUAL(length(doll.overlays), 6, "The doll doesn't have a head, body, two arms and two legs")
+	qdel(doll)
+
+/// Spotlight and floodlight modes, the hatch from inside by left and right click, the exosuit keeping
+/// its facing as people get in and out, and pilots drawn in the right order.
+/datum/unit_test/modular_mech_lights_and_hatch
+
+/datum/unit_test/modular_mech_lights_and_hatch/Run()
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat)
+	mech.power = MECH_POWER_ON
+	var/obj/item/mecha_parts/mecha_equipment/spotlight/light = mech.hardpoints[HARDPOINT_HEAD]
+	TEST_ASSERT(istype(light), "The combat exosuit has no spotlight")
+
+	// Floodlight: the exosuit lights up all round.
+	light.hud_toggle(null)
+	TEST_ASSERT(light.lit && mech.light_on && (mech.mecha_flags & LIGHTS_ON), "The floodlight didn't light the exosuit")
+	TEST_ASSERT(!light.beam?.light_on, "Floodlight mode threw a beam")
+	// Spotlight: a beam thrown ahead instead, following the exosuit round.
+	TEST_ASSERT(light.has_hud_alt_control(), "Right-clicking the spotlight's button does nothing")
+	light.hud_alt_toggle(null)
+	TEST_ASSERT_EQUAL(light.mode, MECH_SPOTLIGHT_BEAM, "The spotlight didn't switch mode")
+	TEST_ASSERT(!mech.light_on, "Spotlight mode still lights all round")
+	TEST_ASSERT(mech.mecha_flags & LIGHTS_ON, "Spotlight mode doesn't count as the lights being on")
+	TEST_ASSERT(light.beam?.light_on, "Spotlight mode threw no beam")
+	mech.setDir(EAST)
+	TEST_ASSERT(light.beam.x > mech.x && light.beam.y == mech.y, "Facing east, the beam isn't ahead to the east")
+	mech.setDir(NORTH)
+	TEST_ASSERT(light.beam.y > mech.y && light.beam.x == mech.x, "Turning north, the beam didn't follow")
+	TEST_ASSERT_EQUAL(light.get_hud_state_text(), "SPOT", "The HUD doesn't show spotlight mode")
+	mech.power_down()
+	TEST_ASSERT(!light.lit && !light.beam?.light_on && !mech.light_on, "Powering down left a light on")
+
+	// Hatch from inside: left click opens and closes, right click locks and unlocks.
+	var/mob/living/carbon/human/pilot = allocate_pilot()
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot)
+	modular_mech_test_click(pilot, mech)
+	TEST_ASSERT(mech.hatch_closed, "Left-clicking the exosuit from inside didn't close the hatch")
+	modular_mech_test_click(pilot, mech, "right=1")
+	TEST_ASSERT(mech.hatch_locked, "Right-clicking the exosuit from inside didn't lock the hatch")
+	modular_mech_test_click(pilot, mech, "right=1")
+	TEST_ASSERT(!mech.hatch_locked, "Right-clicking again didn't unlock the hatch")
+	TEST_ASSERT(mech.hatch_closed, "Unlocking opened the hatch")
+
+	// Getting out leaves it facing the way it was, not south.
+	mech.setDir(EAST)
+	mech.mob_exit(pilot, TRUE)
+	TEST_ASSERT_EQUAL(mech.dir, EAST, "Getting out turned the exosuit round")
+	TEST_ASSERT_EQUAL(mech.dir_in, EAST, "Getting in would turn the exosuit round")
+
+	// A pilot's clothes are drawn straight after them, not sorted under the cage.
+	var/obj/vehicle/sealed/mecha/modular/premade/powerloader/loader = allocate(/obj/vehicle/sealed/mecha/modular/premade/powerloader)
+	var/mob/living/carbon/human/driver = allocate_pilot()
+	driver.equip_to_slot_or_del(new /obj/item/clothing/under/marine(driver), SLOT_W_UNIFORM)
+	driver.equip_to_slot_or_del(new /obj/item/clothing/gloves/marine(driver), SLOT_GLOVES)
+	driver.forceMove(loader)
+	loader.add_occupant(driver)
+	var/list/pilots = loader.get_pilot_overlays(FALSE)
+	TEST_ASSERT_EQUAL(length(pilots), 1, "The loader's pilot isn't drawn")
+	var/mutable_appearance/drawn = pilots[1]
+	TEST_ASSERT_EQUAL(length(drawn.overlays), length(driver.overlays), "The drawn pilot lost some of their clothes")
+	for(var/image/piece as anything in drawn.overlays)
+		if(piece.plane == FLOAT_PLANE)
+			TEST_ASSERT(piece.layer >= FLOAT_LAYER, "A piece of the pilot ([piece.icon_state]) would sort under the exosuit's parts")
+	loader.remove_occupant(driver)
+
+/// Equipment ported from Foundation: the gravitational catapult, the machete, the bulwark shield,
+/// the rotary plasma cutter, and the flash's and clamp's one-click controls.
+/datum/unit_test/modular_mech_foundation_equipment
+
+/datum/unit_test/modular_mech_foundation_equipment/Run()
+	var/turf/corner = run_loc_floor_bottom_left
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat, corner)
+	mech.power = MECH_POWER_ON
+	mech.setDir(EAST)
+	var/mob/living/carbon/human/pilot = allocate_pilot()
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot)
+	var/obj/item/mecha_parts/mecha_equipment/old_right = mech.hardpoints[HARDPOINT_RIGHT_HAND]
+	old_right?.detach(corner)
+
+	// Catapult, single target: lock on, then fling it.
+	var/obj/item/mecha_parts/mecha_equipment/gravity_catapult/catapult = new(corner)
+	TEST_ASSERT(mech.install_system(catapult, HARDPOINT_LEFT_HAND), "The catapult didn't mount in a hand")
+	var/obj/structure/closet/crate/crate = allocate(/obj/structure/closet/crate, locate(corner.x + 1, corner.y, corner.z))
+	catapult.action(pilot, crate)
+	TEST_ASSERT_EQUAL(catapult.locked, crate, "The catapult didn't lock onto a crate")
+	var/turf/start = crate.loc
+	catapult.action(pilot, locate(corner.x + 4, corner.y + 3, corner.z))
+	TEST_ASSERT_NULL(catapult.locked, "The catapult held on after throwing")
+	sleep(1 SECONDS)
+	TEST_ASSERT(crate.loc != start, "The catapult didn't throw the crate")
+	// Out of the way of the next throw.
+	qdel(crate)
+	// Area: everything loose around the spot is shoved away from it.
+	TIMER_COOLDOWN_END(mech, COOLDOWN_MECHA_EQUIPMENT(catapult.cooldown_key))
+	catapult.hud_toggle(null)
+	TEST_ASSERT_EQUAL(catapult.mode, MECH_CATAPULT_AREA, "The catapult didn't switch to area mode")
+	var/turf/centre = locate(corner.x + 2, corner.y + 2, corner.z)
+	var/obj/structure/closet/crate/near = allocate(/obj/structure/closet/crate, locate(corner.x + 3, corner.y + 2, corner.z))
+	var/old_dist = get_dist(near, centre)
+	TEST_ASSERT(catapult.action(pilot, centre), "The area throw didn't go off")
+	sleep(1 SECONDS)
+	TEST_ASSERT(get_dist(near, centre) > old_dist, "The area throw didn't push the crate away")
+	catapult.detach(corner)
+
+	// Machete: hacks at whoever's next to the exosuit.
+	var/obj/item/mecha_parts/mecha_equipment/mech_machete/machete = new(corner)
+	TEST_ASSERT(mech.install_system(machete, HARDPOINT_RIGHT_HAND), "The machete didn't mount in a hand")
+	var/mob/living/carbon/human/victim = allocate_pilot(locate(corner.x + 1, corner.y, corner.z))
+	machete.action(pilot, victim)
+	TEST_ASSERT(victim.getBruteLoss() > 0, "The machete didn't hurt anyone")
+	TEST_ASSERT(machete.can_hud_toggle(), "The machete has no sweep")
+
+	// Bulwark: always up, power or not, and it slows the exosuit.
+	var/delay_before = mech.move_delay
+	var/obj/item/mecha_parts/mecha_equipment/ballistic_shield/bulwark/bulwark = new(corner)
+	TEST_ASSERT(mech.install_system(bulwark, HARDPOINT_LEFT_HAND), "The bulwark didn't mount in a hand")
+	TEST_ASSERT(mech.move_delay > delay_before, "The bulwark doesn't slow the exosuit")
+	mech.power_down()
+	TEST_ASSERT(bulwark.raised && bulwark.covers(EAST), "The bulwark dropped when the power went")
+	mech.power = MECH_POWER_ON
+
+	// Rotary plasma cutter: full auto.
+	var/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/rotary/rotary = allocate(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/rotary)
+	TEST_ASSERT_EQUAL(rotary.fire_mode, GUN_FIREMODE_AUTOMATIC, "The rotary plasma cutter isn't full auto")
+
+	// Clamp: its button sets down what it's carrying, in front.
+	bulwark.detach(corner)
+	machete.detach(corner)
+	var/obj/item/mecha_parts/mecha_equipment/modular_clamp/clamp = new(corner)
+	TEST_ASSERT(mech.install_system(clamp, HARDPOINT_LEFT_HAND), "The clamp didn't mount")
+	var/obj/structure/closet/crate/cargo = allocate(/obj/structure/closet/crate)
+	cargo.forceMove(clamp)
+	clamp.carrying = cargo
+	clamp.hud_toggle(pilot)
+	TEST_ASSERT_NULL(clamp.carrying, "The clamp's button didn't set its load down")
+	TEST_ASSERT(isturf(cargo.loc), "The clamp's load didn't land on the floor")
+	mech.remove_occupant(pilot)
+
 #endif

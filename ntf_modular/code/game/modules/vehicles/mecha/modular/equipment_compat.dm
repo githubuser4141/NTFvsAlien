@@ -57,6 +57,14 @@
 /obj/item/mecha_parts/mecha_equipment/proc/hud_toggle(mob/user)
 	return
 
+/// TRUE if right-clicking this equipment's hardpoint button does something of its own (hud_alt_toggle()).
+/obj/item/mecha_parts/mecha_equipment/proc/has_hud_alt_control()
+	return FALSE
+
+/// The right-click control on the modular HUD's hardpoint button (spotlight mode, for one).
+/obj/item/mecha_parts/mecha_equipment/proc/hud_alt_toggle(mob/user)
+	return
+
 /// Name of what hud_toggle() does, for menus.
 /obj/item/mecha_parts/mecha_equipment/proc/get_hud_control_label()
 	return "toggle"

@@ -180,6 +180,12 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		layer_image = get_part_image(head)
 		if(layer_image)
 			. += layer_image
+	// A roll cage's lowered bar goes behind its pilot rather than over them (see pilot_over_hatch).
+	var/bar_behind_pilot = hatch_closed && body.pilot_over_hatch && !body.is_wrecked()
+	if(bar_behind_pilot)
+		layer_image = get_part_image(body, "_overlay")
+		if(layer_image)
+			. += layer_image
 	. += get_pilot_overlays(hatch_closed)
 	for(var/obj/item/mech_part/legs/leg as anything in get_leg_parts())
 		layer_image = get_part_image(leg)
@@ -187,7 +193,7 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 			. += layer_image
 	// A wrecked chassis has no canopy or cage left to draw.
 	if(!body.is_wrecked())
-		layer_image = get_part_image(body, hatch_closed ? "_overlay" : "_overlay_open")
+		layer_image = get_part_image(body, (hatch_closed && !bar_behind_pilot) ? "_overlay" : "_overlay_open")
 		if(layer_image)
 			. += layer_image
 	for(var/obj/item/mech_part/arms/arm as anything in get_arm_parts())
@@ -219,9 +225,41 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 		pilot_image.pixel_x = offsets[1]
 		pilot_image.pixel_y = offsets[2]
 		pilot_image.transform = null
+		flatten_pilot_layers(pilot_image)
 		if(has_mask)
 			pilot_image.filters = filter(type = "alpha", icon = icon(body.on_mech_icon, mask_state, dir), x = 8 - offsets[1], y = 8 - offsets[2])
 		. += pilot_image
+
+/**
+ * A person's clothes and body are overlays with layers below their own (-29, -17...), meant to
+ * sort among themselves. Copied into the exosuit, those would sort below the exosuit's own parts
+ * unless the copy is drawn as one group, and the cage or canopy would hide everything but what
+ * sticks out past it (the gloves). Re-layer them in the same order at the pilot's own layer, so
+ * they're drawn straight after the pilot and before the next part, however they're grouped.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/flatten_pilot_layers(mutable_appearance/pilot_image)
+	var/list/layered = list()
+	for(var/overlay in pilot_image.overlays)
+		var/mutable_appearance/copy = new(overlay)
+		layered += copy
+	// Stable sort by layer, lowest first: that's the order they're meant to be drawn in.
+	for(var/i in 2 to length(layered))
+		var/mutable_appearance/moving = layered[i]
+		var/j = i - 1
+		while(j >= 1)
+			var/mutable_appearance/before = layered[j]
+			if(before.layer <= moving.layer)
+				break
+			layered[j + 1] = before
+			j--
+		layered[j + 1] = moving
+	pilot_image.overlays.Cut()
+	for(var/mutable_appearance/copy as anything in layered)
+		// Only the ones drawn with the pilot. Anything on a plane of its own (the emissive blocker)
+		// keeps its plane and layer.
+		if(copy.plane == FLOAT_PLANE && copy.layer < 0)
+			copy.layer = FLOAT_LAYER
+		pilot_image.overlays += copy
 
 /// Overlays for mounted equipment. Filled in by the hardpoint system.
 /obj/vehicle/sealed/mecha/modular/proc/get_equipment_overlays(behind = FALSE)
@@ -230,6 +268,9 @@ GLOBAL_LIST_EMPTY(modular_mech_half_icon_cache)
 /obj/vehicle/sealed/mecha/modular/setDir(newdir)
 	var/old_dir = dir
 	. = ..()
+	// NTF mechs turn to face dir_in (south) whenever someone gets in or out. Modular exosuits stay
+	// facing the way they are.
+	dir_in = dir
 	// Pilots and the energy shield bubble are drawn differently depending on facing.
 	if(dir != old_dir)
 		update_appearance(UPDATE_OVERLAYS)

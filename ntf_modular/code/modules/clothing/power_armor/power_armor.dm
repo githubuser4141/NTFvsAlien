@@ -8,7 +8,8 @@
  * - Climb in: double-click the frame, or drag yourself onto it (POWER_ARMOR_SEAL_TIME). Your suit,
  *   head and back slots must be free and all four modules fitted.
  * - Climb out: the "Exit power armor" button. Someone else can crowbar out a wearer who is down.
- * - Power: a cell, fitted by clicking the suit with it (worn or not) and taken out with Alt-click.
+ * - Power: a cell, fitted by clicking the suit with it (worn or not) and taken out with Alt-click
+ *   (or from the attachment menu when holding the frame).
  *   Unpowered, the frame is a slow dead weight with no stability control or alarms.
  * - Maintenance (frame off and on the floor or in hand): screwdriver opens the alarm wiring panel,
  *   crowbar pulls a module out, nanopaste repairs a module in place.
@@ -43,7 +44,99 @@
 	slowdown = 0 // Done with a movespeed modifier instead, so it can change.
 	item_flags = SYNTH_RESTRICTED|IMPEDE_JETPACK
 	resistance_flags = UNACIDABLE
-	actions_types = list(/datum/action/item_action/power_armor_exit)
+	actions_types = list(/datum/action/item_action/power_armor_exit, /datum/action/item_action/toggle/suit_toggle/light/power_armor)
+	// Shoulder lamp. Needs power; see power_armor_modular.dm.
+	light_range = 5
+	// Jaeger-style attachments (power_armor_modular.dm). Plates add to the suit's own armor, which
+	// covers every limb the suit does, on top of the power armor modules' per-limb armor.
+	attachments_by_slot = list(
+		ATTACHMENT_SLOT_CHESTPLATE,
+		ATTACHMENT_SLOT_SHOULDER,
+		ATTACHMENT_SLOT_KNEE,
+		ATTACHMENT_SLOT_MODULE,
+		ATTACHMENT_SLOT_STORAGE,
+		ATTACHMENT_SLOT_BADGE,
+	)
+	attachments_allowed = list(
+		/obj/item/armor_module/armor/chest/marine,
+		/obj/item/armor_module/armor/legs/marine,
+		/obj/item/armor_module/armor/arms/marine,
+		/obj/item/armor_module/armor/chest/marine/skirmisher,
+		/obj/item/armor_module/armor/legs/marine/skirmisher,
+		/obj/item/armor_module/armor/arms/marine/skirmisher,
+		/obj/item/armor_module/armor/chest/marine/skirmisher/scout,
+		/obj/item/armor_module/armor/legs/marine/scout,
+		/obj/item/armor_module/armor/arms/marine/scout,
+		/obj/item/armor_module/armor/chest/marine/skirmisher/trooper,
+		/obj/item/armor_module/armor/legs/marine/trooper,
+		/obj/item/armor_module/armor/arms/marine/trooper,
+		/obj/item/armor_module/armor/chest/marine/assault,
+		/obj/item/armor_module/armor/legs/marine/assault,
+		/obj/item/armor_module/armor/arms/marine/assault,
+		/obj/item/armor_module/armor/chest/marine/eva,
+		/obj/item/armor_module/armor/legs/marine/eva,
+		/obj/item/armor_module/armor/arms/marine/eva,
+		/obj/item/armor_module/armor/chest/marine/assault/eod,
+		/obj/item/armor_module/armor/legs/marine/eod,
+		/obj/item/armor_module/armor/arms/marine/eod,
+		/obj/item/armor_module/armor/chest/marine/helljumper,
+		/obj/item/armor_module/armor/legs/marine/helljumper,
+		/obj/item/armor_module/armor/arms/marine/helljumper,
+		/obj/item/armor_module/armor/chest/marine/ranger,
+		/obj/item/armor_module/armor/legs/marine/ranger,
+		/obj/item/armor_module/armor/arms/marine/ranger,
+		/obj/item/armor_module/armor/chest/marine/kabuto,
+		/obj/item/armor_module/armor/legs/marine/kabuto,
+		/obj/item/armor_module/armor/arms/marine/kabuto,
+		/obj/item/armor_module/armor/chest/marine/hotaru,
+		/obj/item/armor_module/armor/legs/marine/hotaru,
+		/obj/item/armor_module/armor/arms/marine/hotaru,
+		/obj/item/armor_module/armor/chest/marine/dashe,
+		/obj/item/armor_module/armor/arms/marine/dashe,
+		/obj/item/armor_module/armor/legs/marine/dashe,
+		/obj/item/armor_module/armor/chest/marine/mjolnir,
+		/obj/item/armor_module/armor/legs/marine/mjolnir,
+		/obj/item/armor_module/armor/arms/marine/mjolnir,
+		/obj/item/armor_module/armor/chest/marine/invis,
+		/obj/item/armor_module/armor/chest/marine/skirmisher/invis,
+		/obj/item/armor_module/armor/chest/marine/assault/invis,
+
+		/obj/item/armor_module/module/better_shoulder_lamp,
+		/obj/item/armor_module/module/valkyrie_autodoc,
+		/obj/item/armor_module/module/fire_proof,
+		/obj/item/armor_module/module/tyr_extra_armor,
+		/obj/item/armor_module/module/tyr_extra_armor/mark1,
+		/obj/item/armor_module/module/mimir_environment_protection,
+		/obj/item/armor_module/module/mimir_environment_protection/mark1,
+		/obj/item/armor_module/module/hlin_explosive_armor,
+		/obj/item/armor_module/module/ballistic_armor,
+		/obj/item/armor_module/module/chemsystem,
+		/obj/item/armor_module/module/knight,
+		/obj/item/armor_module/module/eshield,
+		/obj/item/armor_module/module/eshield/overclocked,
+		/obj/item/armor_module/module/eshield/absorbant/energy,
+		/obj/item/armor_module/module/eshield/absorbant/ballistic,
+		/obj/item/armor_module/module/mirage,
+		/obj/item/armor_module/module/armorlock,
+		/obj/item/armor_module/module/eshield/som,
+		/obj/item/armor_module/module/valkyrie_autodoc/som,
+		/obj/item/armor_module/module/fire_proof/som,
+		/obj/item/armor_module/module/tyr_extra_armor/som,
+		/obj/item/armor_module/module/knight/som,
+		/obj/item/armor_module/module/mimir_environment_protection/som,
+
+		/obj/item/armor_module/storage/general,
+		/obj/item/armor_module/storage/ammo_mag,
+		/obj/item/armor_module/storage/engineering,
+		/obj/item/armor_module/storage/medical,
+		/obj/item/armor_module/storage/general/som,
+		/obj/item/armor_module/storage/engineering/som,
+		/obj/item/armor_module/storage/medical/som,
+		/obj/item/armor_module/storage/injector,
+		/obj/item/armor_module/storage/grenade,
+		/obj/item/armor_module/storage/integrated,
+		/obj/item/armor_module/armor/badge,
+	)
 	allowed = list(
 		/obj/item/weapon/gun,
 		/obj/item/instrument,
@@ -155,7 +248,7 @@
 	if(panel_open)
 		. += span_notice("Its alarm wiring panel is open.")
 	if(!wearer)
-		. += span_notice("Double-click it or drag yourself onto it to climb in. Screwdriver: wiring panel. Crowbar: pull a module. Nanopaste: repair in place. Alt-click: take out the cell.")
+		. += span_notice("Double-click it or drag yourself onto it to climb in. Screwdriver: wiring panel. Crowbar: pull a power armor module. Nanopaste: repair in place. Click it with a jaeger module to fit it to the frame or helmet. Alt-click while holding it: remove attachments or the cell. Alt-click on the floor: take out the cell.")
 
 /obj/item/clothing/suit/power_armor/mob_can_equip(mob/user, slot, warning = TRUE, override_nodrop = FALSE, bitslot = FALSE)
 	var/real_slot = bitslot ? slotbit2slotdefine(slot) : slot
@@ -171,6 +264,9 @@
 /obj/item/clothing/suit/power_armor/ui_action_click(mob/user, datum/action/item_action/action)
 	if(istype(action, /datum/action/item_action/power_armor_exit))
 		INVOKE_ASYNC(src, PROC_REF(try_exit), user)
+		return TRUE
+	if(istype(action, /datum/action/item_action/toggle/suit_toggle/light))
+		toggle_light(user)
 		return TRUE
 	return ..()
 
@@ -295,11 +391,13 @@
 		module.remove_armor()
 	for(var/obj/item/part in list(src, helmet, backpack))
 		REMOVE_TRAIT(part, TRAIT_NODROP, POWER_ARMOR_TRAIT)
+	force_light_off()
 	user.remove_movespeed_modifier(MOVESPEED_ID_POWER_ARMOR)
 	user.clear_fullscreen("power_armor_emp", 0)
 	user.clear_fullscreen("power_armor_sensors", 0)
 	wearer = null
 	hit_source = null
+	drowning = FALSE
 
 /obj/item/clothing/suit/power_armor/proc/try_exit(mob/living/carbon/human/user)
 	if(user != wearer || user.do_actions)
@@ -386,9 +484,12 @@
 	// A damaged torso leaks power.
 	var/drain_mult = torso ? (2 - torso.integrity_fraction()) : 2
 	use_power(idle_drain * drain_mult * seconds_per_tick)
+	if(light_on)
+		use_power(light_drain * seconds_per_tick)
 	check_power_state()
 	hud_doll?.refresh()
 	process_module_effects(seconds_per_tick)
+	check_drowning()
 	check_alarms()
 
 /obj/item/clothing/suit/power_armor/proc/check_power_state()
@@ -403,6 +504,8 @@
 		else
 			to_chat(wearer, span_danger("[src] loses power! The servos lock up and every step is a struggle."))
 			playsound(wearer, 'sound/mecha/lowpower.ogg', 40, FALSE)
+	if(!powered)
+		force_light_off()
 	update_effects()
 
 /obj/item/clothing/suit/power_armor/proc/on_wearer_moved(datum/source, atom/old_loc, movement_dir, forced, list/old_locs)
@@ -412,10 +515,12 @@
 	last_wearer_move = world.time
 	use_power(step_drain)
 	step_noise()
+	check_footing(old_loc)
 
 /obj/item/clothing/suit/power_armor/proc/on_lying_changed(datum/source, new_angle)
 	SIGNAL_HANDLER
 	if(new_angle)
+		INVOKE_ASYNC(src, PROC_REF(check_drowning))
 		INVOKE_ASYNC(src, PROC_REF(check_alarms))
 
 // Maintenance.
@@ -443,6 +548,9 @@
 	if(istype(I, /obj/item/stack/nanopaste))
 		nanopaste_repair(I, user)
 		return TRUE
+	if(istype(I, /obj/item/armor_module))
+		INVOKE_ASYNC(src, PROC_REF(fit_attachment), I, user)
+		return TRUE
 	return ..()
 
 /obj/item/clothing/suit/power_armor/attack_hand(mob/living/user)
@@ -456,13 +564,11 @@
 		return ..()
 	if(wearer && wearer != user)
 		return ..()
-	if(!cell)
-		balloon_alert(user, "no cell")
+	// Held frame: the attachment menu (which also offers the cell). Worn or on the floor: the cell.
+	if(!wearer && loc == user)
+		INVOKE_ASYNC(src, PROC_REF(strip_attachments), user)
 		return TRUE
-	user.put_in_hands(cell)
-	to_chat(user, span_notice("You pull [cell] out of [src]."))
-	cell = null
-	check_power_state()
+	eject_cell(user)
 	return TRUE
 
 /obj/item/clothing/suit/power_armor/proc/insert_cell(obj/item/cell/new_cell, mob/user)
@@ -590,6 +696,29 @@
 	inv_hide_flags = HIDEALLHAIR|HIDEEARS
 	resistance_flags = UNACIDABLE
 	anti_hug = 1
+	// Jaeger helmet attachments. Fitted through the frame, since the helmet lives inside it.
+	attachments_by_slot = list(
+		ATTACHMENT_SLOT_VISOR,
+		ATTACHMENT_SLOT_STORAGE,
+		ATTACHMENT_SLOT_HEAD_MODULE,
+		ATTACHMENT_SLOT_BADGE,
+	)
+	attachments_allowed = list(
+		/obj/item/armor_module/module/tyr_head,
+		/obj/item/armor_module/module/fire_proof_helmet,
+		/obj/item/armor_module/module/hod_head,
+		/obj/item/armor_module/module/mimir_environment_protection/mimir_helmet,
+		/obj/item/armor_module/module/mimir_environment_protection/mimir_helmet/mark1,
+		/obj/item/armor_module/module/welding,
+		/obj/item/armor_module/module/welding/superior,
+		/obj/item/armor_module/module/binoculars,
+		/obj/item/armor_module/module/binoculars/artemis_mark_two,
+		/obj/item/armor_module/module/artemis,
+		/obj/item/armor_module/module/antenna,
+		/obj/item/armor_module/module/night_vision,
+		/obj/item/armor_module/storage/helmet,
+		/obj/item/armor_module/armor/badge,
+	)
 	var/obj/item/clothing/suit/power_armor/frame
 
 /obj/item/clothing/head/helmet/power_armor/Destroy()

@@ -359,6 +359,8 @@ GLOBAL_LIST_INIT(modular_mech_hotkey_actions, list(
 	set_light_color(get_spotlight_color())
 	set_light_power(spotlight_brightness / 100)
 	set_light_range(clamp(round(MECH_SPOTLIGHT_BASE_RANGE * sqrt(spotlight_brightness / 100)), 3, 12))
+	for(var/obj/item/mecha_parts/mecha_equipment/spotlight/light in flat_equipment)
+		light.update_beam()
 
 /// Asks for a new spotlight colour with the colour picker. Returns TRUE if it changed.
 /obj/vehicle/sealed/mecha/modular/proc/pick_spotlight_color(mob/living/user)
