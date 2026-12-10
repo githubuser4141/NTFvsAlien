@@ -170,26 +170,11 @@
 /// One blow at `target`, with the exosuit's weight behind it.
 /obj/item/mecha_parts/mecha_equipment/mech_machete/proc/hack(atom/target, mob/user)
 	playsound(chassis, 'sound/mecha/mechmove03.ogg', 35, TRUE)
-	if(!isliving(target))
-		// Things: as a punch, with the blade's force.
-		var/old_force = chassis.force
-		chassis.force = blade_force
-		target.mech_melee_attack(chassis, user)
-		chassis.force = old_force
+	var/obj/vehicle/sealed/mecha/modular/mech = chassis
+	if(!istype(mech))
 		return
-	// People: NTF's mech melee doesn't touch mobs, so the blade cuts through their armour itself.
-	var/mob/living/victim = target
-	var/zone = user?.zone_selected || BODY_ZONE_CHEST
-	chassis.do_attack_animation(victim, ATTACK_EFFECT_SMASH)
-	playsound(victim, 'sound/weapons/bladeslice.ogg', 50, TRUE)
-	victim.apply_damage(blade_force, BRUTE, zone, MELEE, TRUE, TRUE, TRUE, blade_penetration, user)
-	chassis.visible_message(span_danger("[chassis] hacks at [victim] with [src]!"))
-	log_combat(user, victim, "hacked", src)
-	// Damaging blows bowl over anyone smaller.
-	if(victim.mob_size < MOB_SIZE_BIG && victim.stat != DEAD)
-		var/turf/knocked = get_step(victim, get_dir(chassis, victim))
-		if(knocked && !knocked.density && !isspaceturf(knocked))
-			victim.throw_at(knocked, 1, 2, user)
+	// A sharp, heavy blow: through armour, and it bowls over anyone short of a big xeno.
+	mech.land_blow(target, user, blade_force, blade_penetration, TRUE, MOB_SIZE_XENO, 'sound/weapons/bladeslice.ogg', "hacks at")
 
 /obj/item/mecha_parts/mecha_equipment/mech_machete/can_hud_toggle()
 	return TRUE

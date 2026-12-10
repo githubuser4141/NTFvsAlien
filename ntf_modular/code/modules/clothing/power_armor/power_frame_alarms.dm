@@ -1,8 +1,9 @@
 /*
- * Power armor alarms: spoken out loud by the suit, so everyone nearby hears them.
+ * Frame alarms: spoken out loud by the suit, so everyone nearby hears them.
  *
- * They only look in the suit's own backpack. Each one has a wire in the suit's wiring panel:
- * cut it to silence that alarm, pulse it to test it. Unpowered suits are silent.
+ * The supply alarms watch the backpack mounted on the wearer's back (one level of pouches deep).
+ * Each alarm has a wire in the suit's wiring panel: cut it to silence that alarm, pulse it to test
+ * it. Unpowered frames are silent.
  */
 
 /// Seconds between repeats of each alarm.
@@ -16,30 +17,31 @@ GLOBAL_LIST_INIT(power_armor_alarm_cooldowns, list(
 	WIRE_PA_DIAGNOSTICS = 25 SECONDS,
 ))
 
-/obj/item/clothing/suit/power_armor/proc/alarm_enabled(alarm)
-	return !wires.is_cut(alarm)
+/datum/power_frame/proc/alarm_enabled(alarm)
+	return !suit.wires.is_cut(alarm)
 
 /// Sounds `alarm` with `message` unless it's cut, unpowered or on cooldown. Returns TRUE if it sounded.
-/obj/item/clothing/suit/power_armor/proc/sound_alarm(alarm, message, force = FALSE)
+/datum/power_frame/proc/sound_alarm(alarm, message, force = FALSE)
 	if(!alarm_enabled(alarm) || !is_powered())
 		return FALSE
 	if(!force && world.time < alarm_cooldowns[alarm])
 		return FALSE
 	alarm_cooldowns[alarm] = world.time + (GLOB.power_armor_alarm_cooldowns[alarm] || 30 SECONDS)
 	last_alarm = message
-	var/atom/speaker = wearer || src
-	playsound(speaker, 'sound/machines/triple_beep.ogg', 40, FALSE, 3)
+	playsound(wearer || suit, 'sound/machines/triple_beep.ogg', 40, FALSE, 3)
 	if(is_emped())
 		message = stars(message, 40)
-	say(message)
+	suit.say(message)
 	return TRUE
 
-/obj/item/clothing/suit/power_armor/proc/check_alarms()
+/datum/power_frame/proc/check_alarms()
 	if(!wearer || !is_powered())
 		return
 	var/list/stock = count_backpack_stock()
-	if(stock["empty"])
-		sound_alarm(WIRE_PA_AMMO, "WARNING: Storage rack empty. No ammunition or medical supplies carried.")
+	if(!stock["mounted"])
+		sound_alarm(WIRE_PA_AMMO, "WARNING: No storage mounted. No ammunition or medical supplies carried.")
+	else if(stock["empty"])
+		sound_alarm(WIRE_PA_AMMO, "WARNING: Storage empty. No ammunition or medical supplies carried.")
 	else
 		if(stock["ammo"] < POWER_ARMOR_LOW_AMMO)
 			sound_alarm(WIRE_PA_AMMO, stock["ammo"] ? "WARNING: Ammunition reserves low." : "WARNING: Ammunition reserves depleted.")
@@ -56,20 +58,22 @@ GLOBAL_LIST_INIT(power_armor_alarm_cooldowns, list(
 	if(wearer.lying_angle && !drowning)
 		sound_alarm(WIRE_PA_POSTURE, "WARNING: Frame horizontal. Wearer down.")
 	var/list/damaged = list()
-	for(var/slot in POWER_ARMOR_SLOTS)
-		var/obj/item/power_armor_module/module = modules[slot]
-		if(module?.is_broken())
-			damaged += "[slot] module failure"
-		else if(module?.is_damaged())
-			damaged += "[slot] module integrity [round(module.integrity_fraction() * 100)] percent"
+	for(var/name in POWER_ARMOR_SECTIONS)
+		var/datum/power_section/section = sections[name]
+		if(section.is_broken())
+			damaged += "[name] plating failure"
+		else if(section.is_damaged())
+			damaged += "[name] plating integrity [round(section.integrity_fraction() * 100)] percent"
 	if(length(damaged))
 		sound_alarm(WIRE_PA_DIAGNOSTICS, "DIAGNOSTICS: [capitalize(english_list(damaged))].")
 
-/// Counts loaded ammo and medical items in the backpack, one level of nested storage deep.
-/obj/item/clothing/suit/power_armor/proc/count_backpack_stock()
-	. = list("ammo" = 0, "meds" = 0, "empty" = TRUE)
-	if(!backpack)
+/// Counts loaded ammo and medical items in the wearer's backpack, one level of nested storage deep.
+/datum/power_frame/proc/count_backpack_stock()
+	. = list("ammo" = 0, "meds" = 0, "empty" = TRUE, "mounted" = FALSE)
+	var/obj/item/storage/backpack = wearer?.back
+	if(!istype(backpack))
 		return
+	.["mounted"] = TRUE
 	var/list/items = list()
 	for(var/obj/item/thing in backpack)
 		items += thing
@@ -90,11 +94,7 @@ GLOBAL_LIST_INIT(power_armor_alarm_cooldowns, list(
 		else if(istype(thing, /obj/item/reagent_containers/hypospray) || istype(thing, /obj/item/reagent_containers/pill) || istype(thing, /obj/item/stack/medical))
 			.["meds"]++
 
-/datum/wires/power_armor
-	holder_type = /obj/item/clothing/suit/power_armor
-	proper_name = "Power armor alarms"
-
-/datum/wires/power_armor/New(atom/holder)
+/datum/wires/power_frame/New(atom/holder)
 	wires = list(
 		WIRE_PA_AMMO,
 		WIRE_PA_MEDS,
@@ -107,19 +107,19 @@ GLOBAL_LIST_INIT(power_armor_alarm_cooldowns, list(
 	add_duds(2)
 	return ..()
 
-/datum/wires/power_armor/interactable(mob/user)
-	var/obj/item/clothing/suit/power_armor/suit = holder
-	return suit.panel_open && !suit.wearer
+/datum/wires/power_frame/interactable(mob/user)
+	var/obj/item/clothing/suit/modular/suit = holder
+	return suit.power?.panel_open && !suit.power.wearer
 
-/datum/wires/power_armor/get_status()
-	var/obj/item/clothing/suit/power_armor/suit = holder
+/datum/wires/power_frame/get_status()
+	var/obj/item/clothing/suit/modular/suit = holder
 	. = list()
-	. += "The status display reads: [suit.is_powered() ? "POWERED" : "NO POWER"]."
+	. += "The status display reads: [suit.power?.is_powered() ? "POWERED" : "NO POWER"]."
 
-/datum/wires/power_armor/on_pulse(wire, user)
-	var/obj/item/clothing/suit/power_armor/suit = holder
-	if(!suit.is_powered())
+/datum/wires/power_frame/on_pulse(wire, user)
+	var/obj/item/clothing/suit/modular/suit = holder
+	if(!suit.power?.is_powered())
 		return
-	suit.last_alarm = "TEST: [wire]."
+	suit.power.last_alarm = "TEST: [wire]."
 	playsound(suit, 'sound/machines/triple_beep.ogg', 40, FALSE, 3)
 	suit.say("TEST: [wire].")

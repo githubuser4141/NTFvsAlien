@@ -1,28 +1,23 @@
-// Power armor (ntf_modular/code/modules/clothing/power_armor/).
+// Power armor: the powered frame systems on NTF's exoskeletons (ntf_modular/code/modules/clothing/power_armor/).
 
-/// Seconds it takes to climb into or out of a power armor frame.
+/// Time it takes to put on or take off a powered exoskeleton.
 #define POWER_ARMOR_SEAL_TIME 3 SECONDS
-/// Seconds it takes someone else to crowbar a downed wearer out.
-#define POWER_ARMOR_PRY_TIME 6 SECONDS
 
-/// Trait source for the suit, helmet and backpack being locked on while sealed.
-#define POWER_ARMOR_TRAIT "power_armor"
-/// Movespeed modifier id for the suit's weight, servos, leg damage and EMPs.
+/// Movespeed modifier id for the frame's power, damage and EMP penalties.
 #define MOVESPEED_ID_POWER_ARMOR "power_armor"
 
-// Module slots.
-#define POWER_ARMOR_HEAD "head"
+// Body sections. Each one takes its plating from a jaeger plate slot, or is built in (Jaeger Mk.II).
 #define POWER_ARMOR_TORSO "torso"
 #define POWER_ARMOR_ARMS "arms"
 #define POWER_ARMOR_LEGS "legs"
-#define POWER_ARMOR_SLOTS list(POWER_ARMOR_HEAD, POWER_ARMOR_TORSO, POWER_ARMOR_ARMS, POWER_ARMOR_LEGS)
+#define POWER_ARMOR_SECTIONS list(POWER_ARMOR_TORSO, POWER_ARMOR_ARMS, POWER_ARMOR_LEGS)
 
 // Where a knockdown came from, relative to the way the wearer faces.
 #define POWER_ARMOR_FROM_FRONT "front"
 #define POWER_ARMOR_FROM_SIDE "side"
 #define POWER_ARMOR_FROM_BACK "back"
 
-/// Below this share of its integrity a module starts misbehaving.
+/// Below this share of its integrity a section's plating starts misbehaving.
 #define POWER_ARMOR_MODULE_DAMAGED 0.5
 /// Below this share of charge the low power alarm sounds.
 #define POWER_ARMOR_LOW_POWER 0.2

@@ -852,4 +852,30 @@
 	TEST_ASSERT(isturf(cargo.loc), "The clamp's load didn't land on the floor")
 	mech.remove_occupant(pilot)
 
+/// Exosuit punches hurt people (NTF's own mech melee only hurts objects), through their armour, and
+/// knock them back.
+/datum/unit_test/modular_mech_punches_hurt
+
+/datum/unit_test/modular_mech_punches_hurt/Run()
+	var/turf/corner = run_loc_floor_bottom_left
+	var/obj/vehicle/sealed/mecha/modular/premade/combat/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/combat, corner)
+	var/mob/living/carbon/human/pilot = allocate_pilot()
+	pilot.forceMove(mech)
+	mech.add_occupant(pilot)
+	var/mob/living/carbon/human/victim = allocate_pilot(locate(corner.x + 1, corner.y, corner.z))
+	var/taken = mech.land_blow(victim, pilot, mech.left_arm.melee_damage)
+	TEST_ASSERT(victim.getBruteLoss() > 0, "A punch didn't hurt a person")
+	TEST_ASSERT(taken <= mech.left_arm.melee_damage, "A punch did more than the arm's damage")
+	sleep(0.5 SECONDS)
+	TEST_ASSERT_EQUAL(victim.x, corner.x + 2, "A punch didn't knock the person back")
+	// Armour soaks some of it.
+	var/mob/living/carbon/human/armoured = allocate_pilot(locate(corner.x, corner.y + 1, corner.z))
+	armoured.equip_to_slot_or_del(new /obj/item/clothing/suit/storage/marine(armoured), SLOT_WEAR_SUIT)
+	var/mob/living/carbon/human/bare = allocate_pilot(locate(corner.x + 1, corner.y + 1, corner.z))
+	pilot.zone_selected = BODY_ZONE_CHEST
+	mech.land_blow(armoured, pilot, 30)
+	mech.land_blow(bare, pilot, 30)
+	TEST_ASSERT(armoured.getBruteLoss() < bare.getBruteLoss(), "Armour didn't soften a punch ([armoured.getBruteLoss()] vs [bare.getBruteLoss()])")
+	mech.remove_occupant(pilot)
+
 #endif

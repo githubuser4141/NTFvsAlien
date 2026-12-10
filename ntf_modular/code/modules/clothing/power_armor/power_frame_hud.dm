@@ -1,13 +1,14 @@
 /*
- * Integrity doll on the wearer's HUD, under the health and stamina indicators. Head, torso, arms
- * and legs are coloured by module integrity, with the cell charge printed beneath. Click it for
- * a diagnostics readout.
+ * Integrity doll on the wearer's HUD, under the health and stamina indicators. Torso, arms and legs
+ * are coloured by their plating's integrity (grey for a bare frame), with the cell charge printed
+ * beneath. The head is the wearer's own helmet, so it's always grey. Click it for a diagnostics
+ * readout.
  *
  * It's part of the wearer's HUD info display (like the health indicator), so it survives the HUD
  * being rebuilt (F12, reviving, relogging) and hides with the rest of the HUD in F12's no-HUD mode.
  */
 /atom/movable/screen/power_armor_doll
-	name = "power armor integrity"
+	name = "exoskeleton integrity"
 	icon = 'ntf_modular/icons/obj/power_armor/power_armor_hud.dmi'
 	icon_state = "frame"
 	screen_loc = "EAST-1:28,CENTER-3:11"
@@ -15,9 +16,9 @@
 	maptext_height = 16
 	maptext_x = -32 // Right-aligned with the doll, so the text doesn't run off the edge of the screen.
 	maptext_y = -12
-	var/obj/item/clothing/suit/power_armor/frame
+	var/datum/power_frame/frame
 
-/atom/movable/screen/power_armor_doll/Initialize(mapload, datum/hud/hud_owner, obj/item/clothing/suit/power_armor/new_frame)
+/atom/movable/screen/power_armor_doll/Initialize(mapload, datum/hud/hud_owner, datum/power_frame/new_frame)
 	. = ..()
 	frame = new_frame
 
@@ -25,10 +26,10 @@
 	frame = null
 	return ..()
 
-/// Colour for a module at `fraction` integrity; null fraction means the module is missing.
+/// Colour for a section at `fraction` integrity; null for no plating.
 /atom/movable/screen/power_armor_doll/proc/integrity_color(fraction)
 	if(isnull(fraction))
-		return "#444444"
+		return "#5a5a5a"
 	if(fraction <= 0)
 		return "#660000"
 	if(fraction < 0.25)
@@ -44,13 +45,16 @@
 	if(!frame)
 		return
 	var/dim = !frame.is_powered() || frame.is_emped()
-	for(var/slot in POWER_ARMOR_SLOTS)
-		var/obj/item/power_armor_module/module = frame.modules[slot]
-		var/mutable_appearance/part = mutable_appearance(icon, slot)
-		part.color = integrity_color(module?.integrity_fraction())
+	var/list/colours = list("head" = integrity_color(null))
+	for(var/name in POWER_ARMOR_SECTIONS)
+		var/datum/power_section/section = frame.sections[name]
+		colours[name] = integrity_color(section.has_plating() ? section.integrity_fraction() : null)
+	for(var/part in colours)
+		var/mutable_appearance/overlay = mutable_appearance(icon, part)
+		overlay.color = colours[part]
 		if(dim)
-			part.alpha = 110
-		. += part
+			overlay.alpha = 110
+		. += overlay
 
 /atom/movable/screen/power_armor_doll/proc/refresh()
 	if(!frame)
@@ -74,25 +78,25 @@
 /atom/movable/screen/power_armor_doll/Click(location, control, params)
 	if(!frame || usr != frame.wearer)
 		return
-	to_chat(usr, boxed_message("<b>[frame] diagnostics</b>\n[jointext(frame.get_diagnostics(), "\n")]"))
+	to_chat(usr, boxed_message("<b>[frame.suit] diagnostics</b>\n[jointext(frame.get_diagnostics(), "\n")]"))
 
-/obj/item/clothing/suit/power_armor/proc/get_diagnostics()
+/datum/power_frame/proc/get_diagnostics()
 	. = list()
 	. += cell ? "Power: [round(cell.percent())]%[is_powered() ? "" : " (DEAD)"]" : "Power: NO CELL"
 	if(is_emped())
 		. += span_warning("EMP interference: [round((emp_until - world.time) / (1 SECONDS))] seconds")
-	for(var/slot in POWER_ARMOR_SLOTS)
-		var/obj/item/power_armor_module/module = modules[slot]
-		if(!module)
-			. += span_warning("[capitalize(slot)]: MISSING")
-		else if(module.is_broken())
-			. += span_danger("[capitalize(slot)]: WRECKED")
+	for(var/name in POWER_ARMOR_SECTIONS)
+		var/datum/power_section/section = sections[name]
+		if(!section.has_plating())
+			. += "[capitalize(name)]: bare frame"
+		else if(section.is_broken())
+			. += span_danger("[capitalize(name)]: WRECKED")
 		else
-			var/line = "[capitalize(slot)]: [round(module.integrity_fraction() * 100)]%"
-			. += module.is_damaged() ? span_warning(line) : line
+			var/line = "[capitalize(name)]: [round(section.integrity_fraction() * 100)]%"
+			. += section.is_damaged() ? span_warning(line) : line
 
 /// Puts the doll on the wearer's HUD. Also runs on login, in case the mob got a new HUD.
-/obj/item/clothing/suit/power_armor/proc/show_hud(datum/source)
+/datum/power_frame/proc/show_hud(datum/source)
 	SIGNAL_HANDLER
 	if(!wearer)
 		return
@@ -111,7 +115,7 @@
 			return
 	wearer.client?.screen |= hud_doll
 
-/obj/item/clothing/suit/power_armor/proc/hide_hud(mob/user)
+/datum/power_frame/proc/hide_hud(mob/user)
 	if(hud_doll)
 		if(hud_doll.hud)
 			hud_doll.hud.infodisplay -= hud_doll

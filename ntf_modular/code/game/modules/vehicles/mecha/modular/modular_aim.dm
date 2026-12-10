@@ -179,13 +179,33 @@
 		return FALSE
 	if(!use_power(melee_energy_drain))
 		return FALSE
-	var/old_force = force
-	force = arm.melee_damage
-	target.mech_melee_attack(src, pilot)
-	force = old_force
+	land_blow(target, pilot, arm.melee_damage, knockback_size = MOB_SIZE_HUMAN)
 	TIMER_COOLDOWN_START(src, COOLDOWN_MECHA_MELEE_ATTACK, max(2, round(arm.get_action_delay() / 2)))
 	note_punch(hand)
 	return TRUE
+
+/**
+ * One blow from the exosuit at `target`, for `damage`. Things take it as NTF's mech melee, which only
+ * hurts objects; people take it here instead, through their melee armour, and anyone of
+ * `knockback_size` or smaller is knocked back a tile. Returns the damage people took, or null.
+ */
+/obj/vehicle/sealed/mecha/modular/proc/land_blow(atom/target, mob/living/pilot, damage, penetration = 0, sharp = FALSE, knockback_size = MOB_SIZE_HUMAN, hit_sound = 'sound/weapons/punch4.ogg', verb = "punches")
+	if(!isliving(target))
+		var/old_force = force
+		force = damage
+		target.mech_melee_attack(src, pilot)
+		force = old_force
+		return
+	var/mob/living/victim = target
+	do_attack_animation(victim, ATTACK_EFFECT_SMASH)
+	playsound(victim, hit_sound, 50, TRUE)
+	. = victim.apply_damage(damage, BRUTE, pilot?.zone_selected || BODY_ZONE_CHEST, MELEE, sharp, sharp, TRUE, penetration, pilot)
+	visible_message(span_danger("[src] [verb] [victim]!"))
+	log_combat(pilot, victim, verb, src)
+	if(victim.stat != DEAD && victim.mob_size <= knockback_size)
+		var/turf/knocked = get_step(victim, get_dir(src, victim))
+		if(knocked && !knocked.density && !isspaceturf(knocked))
+			victim.throw_at(knocked, 1, 2, pilot)
 
 /// Wind-up check: the arm still works, the pilot's still at the controls and the target's in reach.
 /obj/vehicle/sealed/mecha/modular/proc/can_finish_punch(mob/living/pilot, atom/target, obj/item/mech_part/arms/arm)
