@@ -75,6 +75,7 @@
 	var/datum/action/ability/activable/xeno/reaper/flesh_harvest/harvest = reaper.actions_by_path[/datum/action/ability/activable/xeno/reaper/flesh_harvest]
 	TEST_ASSERT(harvest, "No Flesh Harvest")
 	var/mob/living/carbon/human/corpse = allocate(/mob/living/carbon/human, get_step(run_loc_floor_bottom_left, EAST))
+	corpse.mind = new /datum/mind("reaper_harvest_test")
 	TEST_ASSERT(!harvest.reaper_can_harvest(corpse, TRUE), "Harvested a living human")
 	corpse.death()
 	TEST_ASSERT(!harvest.reaper_can_harvest(corpse, TRUE), "Harvested a revivable corpse")
