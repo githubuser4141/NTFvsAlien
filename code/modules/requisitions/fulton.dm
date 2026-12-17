@@ -146,7 +146,7 @@
 	baloon.icon_state = initial(baloon.icon_state)
 	active = FALSE
 
-/obj/item/fulton_extraction_pack/proc/crate_fuckening(var/atom/movable/spirited_away)
+/obj/item/fulton_extraction_pack/proc/crate_fuckening(atom/movable/spirited_away)
 	if(istype(spirited_away, /obj/structure/closet/crate))
 		var/obj/structure/closet/crate/scrate = spirited_away
 		if(!scrate.welded)

@@ -293,7 +293,7 @@
 		mode.rearm_timer = addtimer(CALLBACK(src, PROC_REF(recharge_weapon), mode, user), mode.solmode_rearm_duration, TIMER_STOPPABLE)
 	COOLDOWN_START(src, bino_cooldown_timer, (bino_cooldown * mode.bino_cooldown_mult))
 
-/datum/component/fire_support/extended/proc/recharge_weapon(var/datum/fire_support/weapontype, mob/living/carbon/human/user)
+/datum/component/fire_support/extended/proc/recharge_weapon(datum/fire_support/weapontype, mob/living/carbon/human/user)
 	var/obj/item/binoculars/fire_support/binoculars = parent
 	playsound(binoculars.loc, 'sound/effects/radiostatic.ogg', 50, TRUE)
 	weapontype.enable_firesupport(initial(weapontype.uses) - weapontype.uses)
