@@ -3594,7 +3594,6 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/obj/machinery/power/apc,
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/hallways/aft_hallway{
 	name = "HQ Northwest Hallways"
@@ -5843,7 +5842,6 @@
 /turf/open/floor/plating/ground/snow/layer2,
 /area/desert_dam/exterior/valley/valley_wilderness)
 "hLo" = (
-/obj/machinery/power/apc,
 /obj/structure/cable,
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/groundhq/ntf/hallways/aft_hallway{
@@ -6085,9 +6083,6 @@
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/living/bridgebunks)
 "iai" = (
-/obj/machinery/power/apc{
-	dir = 4
-	},
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/hallways/aft_hallway{
@@ -7038,7 +7033,6 @@
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "jiG" = (
 /obj/structure/table/reinforced,
-/obj/structure/table/reinforced,
 /obj/machinery/faxmachine/warden,
 /obj/machinery/light{
 	dir = 1
@@ -7402,7 +7396,6 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/squads/req)
 "jEH" = (
-/obj/structure/table/reinforced,
 /obj/structure/table/reinforced,
 /obj/machinery/computer/med_data/laptop,
 /turf/open/floor/mainship/sterile/dark,
@@ -15636,7 +15629,6 @@
 /turf/open/floor/wood,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "uPD" = (
-/obj/machinery/power/apc,
 /obj/structure/cable,
 /obj/structure/table/reinforced,
 /obj/item/healthanalyzer,

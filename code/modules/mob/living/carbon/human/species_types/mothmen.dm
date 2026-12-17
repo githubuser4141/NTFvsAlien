@@ -27,6 +27,9 @@
 	Mothmen are generally solitary creatures that prefer to avoid confrontation.<br /><br />"
 
 
+/datum/species/moth/mothellian
+	name = "Mothellian"
+
 /datum/species/moth/handle_fire(mob/living/carbon/human/H)
 	if(H.moth_wings != "Burnt Off" && H.bodytemperature >= 400 && H.amount_burning() > 0)
 		to_chat(H, span_danger("Your precious wings burn to a crisp!"))

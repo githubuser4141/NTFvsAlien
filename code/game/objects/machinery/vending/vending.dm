@@ -945,7 +945,9 @@
 	. = ..()
 	if(machine_stat & (NOPOWER|BROKEN))
 		return
-	. += emissive_appearance(icon, "[icon_state]_emissive", src)
+	var/emissive_state = "[icon_state]_emissive"
+	if(emissive_state in icon_states(icon))
+		. += emissive_appearance(icon, emissive_state, src)
 
 //Oh no we're malfunctioning!  Dump out some product and break.
 /obj/machinery/vending/proc/malfunction()

@@ -846,7 +846,7 @@
 	icon_state = "valerian_extmag"
 	bonus_overlay = "valerian_extmag"
 	aim_speed_mod = 0.06
-	wield_delay_mod = 0.06 SECONDS
+	wield_delay_mod = 0
 
 //large mag
 /obj/item/ammo_magazine/rifle/valerian/lrg
@@ -856,7 +856,7 @@
 	icon_state = "valerian_lrgmag"
 	bonus_overlay = "valerian_lrgmag"
 	aim_speed_mod = 0.15
-	wield_delay_mod = 0.15 SECONDS
+	wield_delay_mod = 0
 
 //standard match mag
 /obj/item/ammo_magazine/rifle/valerian/spp
@@ -877,7 +877,7 @@
 	icon_state = "valerian_sppextmag"
 	bonus_overlay = "valerian_sppextmag"
 	aim_speed_mod = 0.06
-	wield_delay_mod = 0.06 SECONDS
+	wield_delay_mod = 0
 
 //large match mag
 /obj/item/ammo_magazine/rifle/valerian/spp/lrg
@@ -887,7 +887,7 @@
 	icon_state = "valerian_spplrgmag"
 	bonus_overlay = "valerian_spplrgmag"
 	aim_speed_mod = 0.15
-	wield_delay_mod = 0.15 SECONDS
+	wield_delay_mod = 0
 
 //standard incendiary mag
 /obj/item/ammo_magazine/rifle/valerian/pz
@@ -908,7 +908,7 @@
 	icon_state = "valerian_pzextmag"
 	bonus_overlay = "valerian_pzextmag"
 	aim_speed_mod = 0.06
-	wield_delay_mod = 0.06 SECONDS
+	wield_delay_mod = 0
 
 //large incendiary mag
 /obj/item/ammo_magazine/rifle/valerian/pz/lrg
@@ -918,7 +918,7 @@
 	icon_state = "valerian_pzlrgmag"
 	bonus_overlay = "valerian_pzlrgmag"
 	aim_speed_mod = 0.15
-	wield_delay_mod = 0.15 SECONDS
+	wield_delay_mod = 0
 
 //MPA Rifle
 

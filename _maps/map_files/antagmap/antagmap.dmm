@@ -194,7 +194,6 @@
 	},
 /area/antag_ship/som/bridge)
 "alB" = (
-/obj/machinery/power/apc,
 /obj/structure/cable,
 /turf/open/floor/iron/dark,
 /area/antag_ship/vsd/hall)
@@ -1731,7 +1730,6 @@
 /turf/open/floor/mainship/mono,
 /area/antag_ship/som/engi)
 "cdo" = (
-/obj/structure/table/wood/fancy,
 /obj/structure/table/wood/fancy,
 /obj/item/ashtray/bronze,
 /obj/structure/transmitter/cm_net/desk{
@@ -3341,9 +3339,6 @@
 "enH" = (
 /obj/structure/cable,
 /obj/structure/bed/chair/dropship/passenger{
-	dir = 4
-	},
-/obj/machinery/power/apc{
 	dir = 4
 	},
 /turf/open/floor/prison/blackfloor,
@@ -6246,7 +6241,6 @@
 /area/antag_ship/som/office/staff)
 "irX" = (
 /obj/structure/table/wood/fancy,
-/obj/structure/table/wood/fancy,
 /obj/item/ashtray/bronze,
 /obj/structure/transmitter/cm_net/desk{
 	phone_category = "CM Command";
@@ -6319,9 +6313,6 @@
 	dir = 8
 	},
 /obj/structure/cable,
-/obj/machinery/power/apc{
-	dir = 8
-	},
 /turf/open/floor/prison/darkpurple{
 	dir = 4
 	},
@@ -12802,7 +12793,6 @@
 /area/antag_ship/som/hangar)
 "qRB" = (
 /obj/structure/table/urban/shiny_brown,
-/obj/structure/table/urban/shiny_brown,
 /turf/open/floor/purpthree{
 	dir = 10
 	},
@@ -17113,6 +17103,7 @@
 /area/antag_ship/som/medbay/morgue)
 "wMH" = (
 /obj/structure/cable,
+/obj/machinery/power/apc,
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
 	dir = 1
 	},
@@ -17568,9 +17559,6 @@
 /area/antag_ship/pmc_ntf/starboard/medbay)
 "xmr" = (
 /obj/structure/cable,
-/obj/machinery/power/apc{
-	dir = 8
-	},
 /turf/open/floor/iron/dark/small,
 /area/antag_ship/vsd/hall)
 "xmV" = (

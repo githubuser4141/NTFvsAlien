@@ -53,6 +53,8 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 	ignore += typesof(/atom/movable/screen)
 	///created by owning tank with necessary arg
 	ignore += typesof(/atom/movable/vis_obj/turret_overlay)
+	///map-only teleporter linker effect; must be placed with its teleporter kit
+	ignore += typesof(/obj/effect/remote_teleporter_linker)
 	// Can't spawn openspace above nothing, it'll get pissy at me
 	ignore += typesof(/turf/open/openspace)
 	//runtimes if not paired with a landmark

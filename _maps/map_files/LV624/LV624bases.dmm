@@ -13201,7 +13201,6 @@
 /area/lv624/lazarus/quartstorage/outdoors)
 "lBb" = (
 /obj/structure/table/reinforced/prison,
-/obj/structure/table/reinforced/prison,
 /turf/open/floor/plating/ground/desertdam/asphalt/twoside{
 	dir = 4
 	},

@@ -212,4 +212,4 @@
 		embryo.hive_target_bonus = TRUE
 	return TRUE
 
-/mob/living/carbon/xenomorrph/relaymove()
+/mob/living/carbon/xenomorph/relaymove()

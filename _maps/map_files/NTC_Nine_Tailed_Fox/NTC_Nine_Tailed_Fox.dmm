@@ -1259,6 +1259,10 @@
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
+"baUnp" = (
+/obj/structure/cable,
+/turf/open/floor/plating/plating_catwalk,
+/area/mainship/hull/upper_hull)
 "bba" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
@@ -10811,7 +10815,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/power/apc/mainship,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/upper_hull)
 "iLS" = (
@@ -14346,7 +14349,6 @@
 	},
 /area/mainship/groundhq/ntf/hallways/gardens)
 "ltZ" = (
-/obj/machinery/power/apc,
 /obj/structure/cable,
 /obj/structure/table/mainship/nometal,
 /obj/structure/transmitter/desk/rotary,
@@ -16905,7 +16907,6 @@
 	base_lighting_alpha = 0
 	})
 "nBn" = (
-/obj/machinery/power/apc/mainship,
 /obj/structure/cable,
 /obj/machinery/light{
 	dir = 1
@@ -26298,7 +26299,6 @@
 /turf/open/floor/wood/variable/mosaic,
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "vcT" = (
-/obj/machinery/power/apc/mainship,
 /obj/structure/cable,
 /turf/open/floor/mainship/mono,
 /area/mainship/hallways/port_umbilical{
@@ -27140,9 +27140,6 @@
 	},
 /area/mainship/squads/req)
 "vQG" = (
-/obj/machinery/power/apc/mainship{
-	dir = 8
-	},
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/hull/lower_hull)
@@ -27392,7 +27389,6 @@
 "wfX" = (
 /obj/structure/table/mainship/nometal,
 /obj/item/storage/syringe_case/regular,
-/obj/machinery/power/apc/mainship,
 /obj/structure/cable,
 /obj/structure/transmitter/desk{
 	pixel_x = 6;
@@ -57318,7 +57314,7 @@ iSM
 wnb
 iSM
 aBp
-baU
+baUnp
 dLO
 vbk
 sTS

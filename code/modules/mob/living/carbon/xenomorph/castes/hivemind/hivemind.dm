@@ -377,7 +377,8 @@
 
 /mob/living/carbon/xenomorph/hivemind/update_wounds()
 	if(status_flags & INCORPOREAL)
-		wound_overlay.icon_state = "none"
+		if(wound_overlay)
+			wound_overlay.icon_state = "none"
 		return
 	return ..()
 

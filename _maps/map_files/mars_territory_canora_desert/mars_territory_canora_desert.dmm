@@ -2548,9 +2548,6 @@
 	},
 /area/canora_desert/surface/underground/cave)
 "kP" = (
-/obj/machinery/power/apc/mainship/hardened{
-	dir = 8
-	},
 /obj/structure/cable,
 /turf/open/floor/engine/atmosdark,
 /area/canora_desert/surface/building/som_prison)
@@ -11679,7 +11676,6 @@
 /obj/machinery/computer/camera_advanced/overwatch/military/som/yankee{
 	req_access = list(204)
 	},
-/obj/structure/table/reinforced,
 /obj/structure/table/reinforced,
 /turf/open/floor/mainship/office,
 /area/canora_desert/surface/building/command)
