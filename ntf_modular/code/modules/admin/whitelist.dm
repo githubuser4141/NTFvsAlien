@@ -38,20 +38,20 @@ GLOBAL_LIST_EMPTY(whitelist)
 	for(var/entry in GLOB.whitelist)
 		out << "[entry]\n"
 
+// Accepts a ckey string as well as a mob or client; IsBanned needs this before a client exists.
 /proc/check_whitelist(target)
 	if(!target)
 		return FALSE
 
 	var/targetkey
-	if(ismob(target))
+	if(istext(target))
+		targetkey = ckey(target)
+	else if(ismob(target))
 		var/mob/player = target
 		targetkey = player.ckey
-	if(isclient(target))
+	else if(isclient(target))
 		var/client/player_client = target
 		targetkey = player_client.ckey
-	if(isobserver(target))
-		var/mob/dead/observer/player_observer = target
-		targetkey = player_observer.ckey
 	if(!targetkey)
 		return FALSE
 
@@ -205,20 +205,11 @@ GLOBAL_LIST_EMPTY(whitelist)
 	if(!target_ckey)
 		return new /datum/tgs_message_content("Usage: whitelist <ckey>")
 
-	if(whitelist_file_has(target_ckey))
-		if(GLOB.whitelist)
-			GLOB.whitelist |= target_ckey
+	if(target_ckey in reload_whitelist())
 		return new /datum/tgs_message_content("`[target_ckey]` is already whitelisted.")
 
-	// Make sure the new entry starts on a line of its own (the file may not end with a newline).
-	var/existing = file2text(WHITELISTFILE)
-	var/prefix = (length(existing) && copytext(existing, -1) != "\n") ? "\n" : ""
-	if(!text2file("[prefix][target_ckey]", WHITELISTFILE))
+	if(!whitelist_add_ckey(target_ckey))
 		return new /datum/tgs_message_content("Error: couldn't write to the whitelist file.")
-
-	if(!GLOB.whitelist)
-		GLOB.whitelist = list()
-	GLOB.whitelist |= target_ckey
 
 	log_admin("[sender.friendly_name] added [target_ckey] to the whitelist via chat command.")
 	message_admins("[sender.friendly_name] added [target_ckey] to the whitelist via chat command.")
@@ -235,30 +226,21 @@ GLOBAL_LIST_EMPTY(whitelist)
 	if(!target_ckey)
 		return new /datum/tgs_message_content("Usage: unwhitelist <ckey>")
 
-	if(!whitelist_file_has(target_ckey))
-		if(GLOB.whitelist)
-			GLOB.whitelist -= target_ckey
+	if(!(target_ckey in reload_whitelist()))
 		return new /datum/tgs_message_content("`[target_ckey]` isn't on the whitelist.")
 
 	// Keep every other line (comments and blank lines included) exactly as it was.
 	var/list/kept = list()
 	for(var/line in splittext(file2text(WHITELISTFILE), "\n"))
-		if(!findtextEx(line, "#", 1, 2) && ckey(line) == target_ckey)
+		var/comment_pos = findtext(line, "#")
+		var/entry_text = comment_pos ? copytext(line, 1, comment_pos) : line
+		if(ckey(trim(entry_text)) == target_ckey)
 			continue
 		kept += line
 
-	// Write to a temporary file first, so a failed write can't lose the whole list.
-	var/temp_file = "[WHITELISTFILE].tmp"
-	fdel(temp_file)
-	if(!text2file(jointext(kept, "\n"), temp_file) || !fcopy(temp_file, WHITELISTFILE))
-		fdel(temp_file)
+	if(!rewrite_text_file(WHITELISTFILE, kept))
 		return new /datum/tgs_message_content("Error: couldn't write to the whitelist file. Nothing was changed.")
-	fdel(temp_file)
-
-	if(GLOB.whitelist)
-		GLOB.whitelist -= target_ckey
-		if(!length(GLOB.whitelist))
-			GLOB.whitelist = null // What load_whitelist() leaves for an empty list.
+	reload_whitelist()
 
 	log_admin("[sender.friendly_name] removed [target_ckey] from the whitelist via chat command.")
 	message_admins("[sender.friendly_name] removed [target_ckey] from the whitelist via chat command.")
@@ -272,14 +254,11 @@ GLOBAL_LIST_EMPTY(whitelist)
 
 /datum/tgs_chat_command/validated/checkwhitelist/Validated_Run(datum/tgs_chat_user/sender, params)
 	var/target_ckey = ckey(params)
+	var/list/entries = reload_whitelist()
 	if(!target_ckey)
-		var/count = 0
-		for(var/line in file2list(WHITELISTFILE))
-			if(line && !findtextEx(line, "#", 1, 2) && ckey(line))
-				count++
-		return new /datum/tgs_message_content("[count] ckey(s) on the whitelist.[whitelist_off_note()]\nUsage: checkwhitelist <ckey>")
+		return new /datum/tgs_message_content("[length(entries)] ckey(s) on the whitelist.[whitelist_off_note()]\nUsage: checkwhitelist <ckey>")
 
-	var/listed = whitelist_file_has(target_ckey)
+	var/listed = (target_ckey in entries)
 	var/admin = GLOB.admin_datums[target_ckey] || GLOB.deadmins[target_ckey]
 	var/list/reply = list()
 	reply += "`[target_ckey]` is [listed ? "**on** the whitelist" : "**not** on the whitelist"][admin ? ", and is an admin" : ""]."
@@ -287,7 +266,7 @@ GLOBAL_LIST_EMPTY(whitelist)
 	var/verdict
 	if(!CONFIG_GET(flag/usewhitelist))
 		verdict = "can connect (the whitelist is off)"
-	else if(check_whitelist(target_ckey))
+	else if(listed)
 		verdict = "can connect"
 	else if(admin && !CONFIG_GET(flag/whitelist_admins))
 		verdict = "can connect (admins bypass the whitelist)"
@@ -298,8 +277,6 @@ GLOBAL_LIST_EMPTY(whitelist)
 	reply += "They [verdict]."
 	if(GLOB.directory[target_ckey])
 		reply += "They're connected right now."
-	if(listed && CONFIG_GET(flag/usewhitelist) && !check_whitelist(target_ckey))
-		reply += "Their line in whitelist.txt hasn't been loaded yet: use Reload Whitelist in game, or `whitelist [target_ckey]`."
 	return new /datum/tgs_message_content(jointext(reply, "\n"))
 
 
@@ -309,13 +286,7 @@ GLOBAL_LIST_EMPTY(whitelist)
 	required_rights = R_ADMIN
 
 /datum/tgs_chat_command/validated/listwhitelist/Validated_Run(datum/tgs_chat_user/sender, params)
-	var/list/listed = list()
-	for(var/line in file2list(WHITELISTFILE))
-		if(!line || findtextEx(line, "#", 1, 2))
-			continue
-		var/entry = ckey(line)
-		if(entry)
-			listed |= entry
+	var/list/listed = reload_whitelist().Copy()
 	if(!length(listed))
 		return new /datum/tgs_message_content("The whitelist is empty ([WHITELISTFILE]).[whitelist_off_note()]")
 
@@ -354,9 +325,10 @@ GLOBAL_LIST_EMPTY(whitelist)
 	if(!CONFIG_GET(flag/usewhitelist))
 		reply += "USEWHITELIST is off in config.txt, so nobody is being checked at the moment."
 	else if(CONFIG_GET(flag/whitelist_admins))
+		var/list/entries = reload_whitelist()
 		var/list/locked_out = list()
 		for(var/admin_ckey in GLOB.admin_datums | GLOB.deadmins)
-			if(!check_whitelist(admin_ckey))
+			if(!(admin_ckey in entries))
 				locked_out += admin_ckey
 		if(length(locked_out))
 			reply += "These admins aren't on the whitelist and will be refused: [jointext(locked_out, ", ")]"
@@ -476,15 +448,16 @@ GLOBAL_LIST_EMPTY(whitelist)
 
 /// Adds a ckey to whitelist.txt and the loaded list. Returns TRUE if it was added, FALSE if it was already there or the write failed.
 /proc/whitelist_add_ckey(target_ckey)
-	if(whitelist_file_has(target_ckey))
+	target_ckey = ckey(target_ckey)
+	if(!target_ckey || (target_ckey in reload_whitelist()))
 		return FALSE
+
+	// Make sure the new entry starts on a line of its own (the file may not end with a newline).
 	var/existing = file2text(WHITELISTFILE)
 	var/prefix = (length(existing) && copytext(existing, -1) != "\n") ? "\n" : ""
 	if(!text2file("[prefix][target_ckey]", WHITELISTFILE))
 		return FALSE
-	if(!GLOB.whitelist)
-		GLOB.whitelist = list()
-	GLOB.whitelist |= target_ckey
+	reload_whitelist()
 	return TRUE
 
 /// Replaces a text file's contents with these lines. Writes a temporary file first, so a failed write can't lose the file.
@@ -496,15 +469,6 @@ GLOBAL_LIST_EMPTY(whitelist)
 		return FALSE
 	fdel(temp_file)
 	return TRUE
-
-/// Whether config/whitelist.txt lists this ckey. Reads the file rather than GLOB.whitelist, which is only loaded when USEWHITELIST is on.
-/proc/whitelist_file_has(target_ckey)
-	for(var/line in file2list(WHITELISTFILE))
-		if(!line || findtextEx(line, "#", 1, 2))
-			continue
-		if(ckey(line) == target_ckey)
-			return TRUE
-	return FALSE
 
 /// A warning to add to a reply when the whitelist file is being edited but isn't in use.
 /proc/whitelist_off_note()
