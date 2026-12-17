@@ -9,6 +9,9 @@
 	///Whether the icon created for this limb is LEFT, RIGHT or 0. Currently utilised for legs and feet
 	var/icon_position = 0
 	var/damage_state = "00"
+	var/last_icon_brute = 0
+	var/last_icon_burn = 0
+	var/last_icon_destroyed = FALSE
 	///brute damage this limb has taken as a part
 	var/brute_dam = 0
 	///burn damage this limb has taken as a part
@@ -198,7 +201,7 @@
 		if(splint_health <= 0)
 			remove_limb_flags(LIMB_SPLINTED)
 			to_chat(owner, span_userdanger("The splint on your [display_name] comes apart!"))
-			playsound(owner, 'sound/items/splint_break.ogg', 100, sound_range = 1, falloff = 5)
+			playsound(owner, 'sound/items/splint_break.ogg', 100, FALSE, ADJACENT_SOUND_RANGE, 5)
 		else
 			splint_health = max(splint_health - (brute + burn), 0)
 
@@ -305,6 +308,9 @@
  */
 /datum/limb/proc/rejuvenate(updating_health = FALSE, updating_icon = FALSE)
 	damage_state = "00"
+	last_icon_brute = 0
+	last_icon_burn = 0
+	last_icon_destroyed = FALSE
 	remove_limb_flags(LIMB_BROKEN | LIMB_BLEEDING | LIMB_SPLINTED | LIMB_STABILIZED | LIMB_AMPUTATED | LIMB_DESTROYED | LIMB_NECROTIZED | LIMB_REPAIRED)
 	brute_dam = 0
 	burn_dam = 0
@@ -416,7 +422,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		germ_level = 0
 		return
 
-	if(owner.bodytemperature >= 170 && !HAS_TRAIT(owner, TRAIT_STASIS))	//cryo stops germs from moving and doing their bad stuffs
+	if(owner.bodytemperature >= UPPER_CRYO_TEMP && !HAS_TRAIT(owner, TRAIT_STASIS))	//cryo stops germs from moving and doing their bad stuffs
 		//** Syncing germ levels with external wounds
 		handle_germ_sync()
 
@@ -520,7 +526,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 	if(burn_dam < 0.1)
 		burn_dam = 0
 
-	if(owner.bodytemperature >= 170 && !HAS_TRAIT(owner, TRAIT_STASIS))
+	if(owner.bodytemperature >= UPPER_CRYO_TEMP && !HAS_TRAIT(owner, TRAIT_STASIS))
 		for(var/datum/wound/W in wounds)
 			W.process()
 
@@ -599,6 +605,12 @@ Note that amputating the affected organ does in fact remove the infection from t
 // new damage icon system
 // adjusted to set damage_state to brute/burn code only (without r_name0 as before)
 /datum/limb/proc/update_icon()
+	var/is_destroyed = (limb_status & LIMB_DESTROYED) ? TRUE : FALSE
+	if(brute_dam == last_icon_brute && burn_dam == last_icon_burn && is_destroyed == last_icon_destroyed)
+		return 0
+	last_icon_brute = brute_dam
+	last_icon_burn = burn_dam
+	last_icon_destroyed = is_destroyed
 	var/n_is = damage_state_text()
 	if (n_is != damage_state)
 		damage_state = n_is
@@ -611,27 +623,34 @@ Note that amputating the affected organ does in fact remove the infection from t
 	if(limb_status & LIMB_DESTROYED)
 		return "00"
 
+	var/static/list/damage_state_strings = list(
+		"00", "01", "02", "03",
+		"10", "11", "12", "13",
+		"20", "21", "22", "23",
+		"30", "31", "32", "33",
+	)
 	var/tburn = 0
 	var/tbrute = 0
+	var/low_thresh = max_damage * 0.125
+	var/high_thresh = max_damage * 0.375
 
-	if(burn_dam ==0)
-		tburn =0
-	else if (burn_dam < (max_damage * 0.25 / 2))
-		tburn = 1
-	else if (burn_dam < (max_damage * 0.75 / 2))
-		tburn = 2
-	else
-		tburn = 3
+	if(burn_dam > 0)
+		if(burn_dam < low_thresh)
+			tburn = 1
+		else if(burn_dam < high_thresh)
+			tburn = 2
+		else
+			tburn = 3
 
-	if (brute_dam == 0)
-		tbrute = 0
-	else if (brute_dam < (max_damage * 0.25 / 2))
-		tbrute = 1
-	else if (brute_dam < (max_damage * 0.75 / 2))
-		tbrute = 2
-	else
-		tbrute = 3
-	return "[tbrute][tburn]"
+	if(brute_dam > 0)
+		if(brute_dam < low_thresh)
+			tbrute = 1
+		else if(brute_dam < high_thresh)
+			tbrute = 2
+		else
+			tbrute = 3
+
+	return damage_state_strings[(tbrute * 4) + tburn + 1]
 
 /****************************************************
 			DISMEMBERMENT
@@ -849,7 +868,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		span_warning("You hear a sickening crack!"),
 	)
 	var/soundeffect = pick('sound/effects/bone_break1.ogg','sound/effects/bone_break2.ogg','sound/effects/bone_break3.ogg','sound/effects/bone_break4.ogg','sound/effects/bone_break5.ogg','sound/effects/bone_break6.ogg','sound/effects/bone_break7.ogg')
-	playsound(owner,soundeffect, 45, 1)
+	playsound(owner,soundeffect, 45, TRUE, SHORT_SOUND_RANGE)
 	if(!(owner.species?.species_flags & NO_PAIN))
 		owner.emote("scream")
 

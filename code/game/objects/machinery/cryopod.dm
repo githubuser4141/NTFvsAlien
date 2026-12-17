@@ -356,7 +356,7 @@
 		log_game("Freeing 1 [job.title] slot due to [logdetails(src)] being cryoed.")
 		job.free_job_positions(1)
 	*/
-	if(job in SSjob.active_joinable_occupations && issynth(src)) //synths get early return on undefib
+	if((job in SSjob.active_joinable_occupations) && issynth(src)) //synths get early return on undefib
 		log_game("Freeing 1 [job.title] slot due to [logdetails(src)] being cryoed.")
 		job.free_job_positions(1)
 
@@ -528,10 +528,10 @@
 	if(xeno_attacker.handcuffed)
 		return
 	visible_message(span_warning("[xeno_attacker] begins to pry the [src]'s cover!"), 3)
-	playsound(src,'sound/effects/metal_creaking.ogg', 25, 1)
+	playsound(src,'sound/effects/metal_creaking.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 	if(!do_after(xeno_attacker, 2 SECONDS))
 		return
-	playsound(loc, 'sound/effects/metal_creaking.ogg', 25, 1)
+	playsound(loc, 'sound/effects/metal_creaking.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 	go_out()
 
 #undef STATE_GUN

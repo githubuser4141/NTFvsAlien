@@ -104,6 +104,8 @@
 	var/use_sound = SFX_RUSTLE
 	///Has it been opened before?
 	var/opened = FALSE
+	///Whether HUD layout needs recalculating before next display
+	var/hud_dirty = TRUE
 	///list of mobs currently seeing the storage's contents
 	var/list/content_watchers = list()
 	///How long does it take to put items into or out of this, in ticks
@@ -316,7 +318,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 				return
 	if(!can_be_inserted(attacking_item, user))
 		if(user.s_active != src) //this would close the open storage otherwise
-			open(user)
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 		return FALSE
 	INVOKE_ASYNC(src, PROC_REF(handle_item_insertion), attacking_item, FALSE, user)
 	return COMPONENT_NO_AFTERATTACK
@@ -336,7 +338,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			item_to_attack = parent.contents[length(parent.contents)]
 			INVOKE_ASYNC(item_to_attack, TYPE_PROC_REF(/atom/movable, attack_hand), user)
 			return COMPONENT_NO_ATTACK_HAND
-		else if(open(user))
+		else if(can_open(user))
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 			return COMPONENT_NO_ATTACK_HAND
 	for(var/mob/M AS in content_watchers)
 		close(M)
@@ -372,8 +375,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	//todo: Else where in this datum it just checks ishuman, but it should really just check for dextrous
 	if(isliving(user) && !user.dextrous) //bad xeno.
 		return
-	if(parent.Adjacent(user))
-		open(user)
+	if(parent.Adjacent(user) && can_open(user))
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 
 /**
  * Called when you ctrl + left click on parent
@@ -385,8 +388,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		INVOKE_ASYNC(src, PROC_REF(attempt_draw_object), user, TRUE)
 
 /datum/storage/proc/on_attack_ghost(datum/source, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
-	open(user)
+	SIGNAL_HANDLER
+	if(!can_open(user))
+		return
+	INVOKE_ASYNC(src, PROC_REF(open), user)
 
 ///Signal handler for when you click drag parent to something (usually ourselves or an inventory slot)
 /datum/storage/proc/on_mousedrop_onto(datum/source, obj/over_object as obj, mob/user)
@@ -394,8 +399,11 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(!ishuman(user))
 		return COMPONENT_NO_MOUSEDROP
 
-	if(over_object == user && parent.Adjacent(user)) // this must come before the screen objects only block
-		open(user)
+	if(user.lying_angle)
+		return COMPONENT_NO_MOUSEDROP
+
+	if(over_object == user && parent.Adjacent(user) && can_open(user)) // this must come before the screen objects only block
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 		return COMPONENT_NO_MOUSEDROP
 
 	if(!istype(over_object, /atom/movable/screen))
@@ -411,7 +419,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(user.restrained() || user.stat)
 		return COMPONENT_NO_MOUSEDROP
 
-	put_storage_in_hand(source, over_object, user)
+	INVOKE_ASYNC(src, PROC_REF(put_storage_in_hand), source, over_object, user)
 	return COMPONENT_NO_MOUSEDROP
 
 ///Wrapper that puts the storage into our chosen hand
@@ -476,6 +484,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///Shows our inventory to user, we become s_active and user is added to our content_watchers
 /datum/storage/proc/show_to(mob/user)
+	if(!opened || hud_dirty)
+		orient2hud()
+		opened = TRUE
 	if(user.s_active != src)
 		for(var/obj/item/item in parent)
 			if(item.on_found(user))
@@ -501,14 +512,13 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///Hides our inventory from user, sets s_active to null and removes user from content_watchers
 /datum/storage/proc/hide_from(mob/user)
-	if(!user.client)
-		return
-	user.client.screen -= src.boxes
-	user.client.screen -= storage_start
-	user.client.screen -= storage_continue
-	user.client.screen -= storage_end
-	user.client.screen -= src.closer
-	user.client.screen -= parent.contents
+	if(user.client)
+		user.client.screen -= src.boxes
+		user.client.screen -= storage_start
+		user.client.screen -= storage_continue
+		user.client.screen -= storage_end
+		user.client.screen -= src.closer
+		user.client.screen -= parent.contents
 	if(user.s_active == src)
 		user.s_active = null
 	content_watchers -= user
@@ -523,9 +533,13 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		lookers |= content_watcher_mob
 	return lookers
 
+///Any special behavior checks to see if we can open
+/datum/storage/proc/can_open(mob/user)
+	return TRUE
+
 ///Opens our storage, closes the storage if we are s_active
 /datum/storage/proc/open(mob/user)
-	if(!opened)
+	if(!opened || hud_dirty)
 		orient2hud()
 		opened = TRUE
 	if(use_sound && user.stat != DEAD)
@@ -536,8 +550,19 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		return TRUE
 	if(user.s_active) //We can only have 1 active storage at once
 		user.s_active.close(user)
+	orient2hud()
+	opened = TRUE
 	show_to(user)
 	return TRUE
+
+/datum/storage/proc/refresh_views()
+	var/list/lookers = can_see_content()
+	if(!length(lookers))
+		hud_dirty = TRUE
+		return
+	orient2hud()
+	for(var/mob/looker AS in lookers)
+		show_to(looker)
 
 ///Closes our storage
 /datum/storage/proc/close(mob/user)
@@ -608,10 +633,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	var/startpoint = 0
 	var/endpoint = 1
+	var/list/new_overlays = list()
 
-	// TODO: this is very inefficient. we should instead be adding 3 overlays offset with pixel_x to
-	// the item and remove the click border code.
-	// the matrix spam is prolly why this is one of our highest overtiming procs...
 	for(var/obj/item/object in parent.contents)
 		startpoint = endpoint + 1
 		endpoint += storage_width * object.w_class / max_storage_space
@@ -629,17 +652,20 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		stored_start.transform = M_start
 		stored_continue.transform = M_continue
 		stored_end.transform = M_end
-		storage_start.overlays += src.stored_start
-		storage_start.overlays += src.stored_continue
-		storage_start.overlays += src.stored_end
+		new_overlays += src.stored_start
+		new_overlays += src.stored_continue
+		new_overlays += src.stored_end
 
 		object.screen_loc = "4:[round((startpoint+endpoint)/2)+2],2:16"
 		SET_PLANE_IMPLICIT(object, ABOVE_HUD_PLANE)
 
+	if(length(new_overlays))
+		storage_start.overlays = new_overlays
 	closer.screen_loc = "4:[storage_width+19],2:16"
 
 ///This proc determines the size of the inventory to be displayed. Please touch it only if you know what you're doing.
 /datum/storage/proc/orient2hud()
+	hud_dirty = FALSE
 	var/adjusted_contents = length(parent.contents)
 
 	if(storage_slots == null)
@@ -761,7 +787,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(user && item.loc == user)
 		if(!user.transferItemToLoc(item, parent))
 			return FALSE
-	else
+	else if(item.loc != parent)
 		item.forceMove(parent)
 	SEND_SIGNAL(parent, COMSIG_ITEM_STORED, item)
 	RegisterSignal(item, COMSIG_MOVABLE_MOVED, PROC_REF(item_removed_from_storage))
@@ -776,9 +802,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			user.client?.screen -= item
 		if(!prevent_warning)
 			insertion_message(item, user)
-	orient2hud()
-	for(var/mob/M in can_see_content())
-		show_to(M)
+	refresh_views()
 	if(storage_slots)
 		item.mouse_opacity = 2 //not having to click the item's tiny sprite to take it out of the storage.
 	parent.update_icon()
@@ -811,6 +835,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(!bypass_delay && !handle_access_delay(item, user))
 		return FALSE
 
+	if(item == holstered_item)
+		holstered_item = null
+
 	for(var/mob/M AS in can_see_content())
 		if(!M.client)
 			continue
@@ -833,11 +860,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	else if(move_item)
 		item.moveToNullspace()
 
-	orient2hud()
-
-	for(var/i in can_see_content())
-		var/mob/M = i
-		show_to(M)
+	refresh_views()
 
 	for(var/limited_type in storage_type_limits_max)
 		if(istype(item, limited_type))

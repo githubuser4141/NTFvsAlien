@@ -11680,7 +11680,6 @@
 	req_access = list(204)
 	},
 /obj/structure/table/reinforced,
-/obj/structure/table/reinforced,
 /turf/open/floor/mainship/office,
 /area/canora_desert/surface/building/command)
 "ZU" = (

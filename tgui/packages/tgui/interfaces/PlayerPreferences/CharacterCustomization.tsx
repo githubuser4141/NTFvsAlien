@@ -780,7 +780,11 @@ export const CharacterCustomization = (props) => {
               action={'species'}
               extra={
                 !usesClassicHumanBody
-                  ? colorSwatchButton(data.body_color, 'bodycolor', 'Body color')
+                  ? colorSwatchButton(
+                      data.body_color,
+                      'bodycolor',
+                      'Body color',
+                    )
                   : null
               }
             />
@@ -828,7 +832,9 @@ export const CharacterCustomization = (props) => {
                 value={'synthetic_body_base'}
                 action={'synthetic_body_base'}
                 fallback={'Human'}
-                tooltip={'Body base used by the Synthetic and Early Synthetic appearance paths.'}
+                tooltip={
+                  'Body base used by the Synthetic and Early Synthetic appearance paths.'
+                }
               />
             ) : null}
             {showSyntheticJobBody ? (
@@ -863,14 +869,18 @@ export const CharacterCustomization = (props) => {
                   value={'supersoldier_body_base'}
                   action={'supersoldier_body_base'}
                   fallback={'Human'}
-                  tooltip={'Body sprite base used by custom prototype supersoldier appearances.'}
+                  tooltip={
+                    'Body sprite base used by custom prototype supersoldier appearances.'
+                  }
                 />
                 <SelectFieldPreference
                   label={'Supersoldier head'}
                   value={'supersoldier_head_base'}
                   action={'supersoldier_head_base'}
                   fallback={'Human'}
-                  tooltip={'Head sprite base used by custom prototype supersoldier appearances.'}
+                  tooltip={
+                    'Head sprite base used by custom prototype supersoldier appearances.'
+                  }
                 />
               </>
             ) : null}

@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Box, Button, LabeledList, Section, Stack, TextArea } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  LabeledList,
+  Section,
+  Stack,
+  TextArea,
+} from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
 import { SelectFieldPreference, TextFieldPreference } from './FieldPreferences';

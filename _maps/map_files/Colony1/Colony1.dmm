@@ -6659,7 +6659,7 @@
 	})
 "iJW" = (
 /obj/machinery/camera/autoname{
-	dir = 4sssss
+	dir = 4
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)
@@ -7038,7 +7038,6 @@
 /area/mainship/groundhq/ntf/living/grunt_rnr)
 "jiG" = (
 /obj/structure/table/reinforced,
-/obj/structure/table/reinforced,
 /obj/machinery/faxmachine/warden,
 /obj/machinery/light{
 	dir = 1
@@ -7402,7 +7401,6 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/mainship/squads/req)
 "jEH" = (
-/obj/structure/table/reinforced,
 /obj/structure/table/reinforced,
 /obj/machinery/computer/med_data/laptop,
 /turf/open/floor/mainship/sterile/dark,
@@ -17503,7 +17501,6 @@
 "wYD" = (
 /obj/machinery/door/window/secure/brig/cell_1{
 	dir = 8;
-	req_access = S
 	},
 /turf/open/floor/mainship/red/full,
 /area/mainship/groundhq/ntf/shipboard/brig_cells)

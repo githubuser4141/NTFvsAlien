@@ -135,6 +135,7 @@ directive is properly returned.
 	orbiters = null // The component is attached to us normaly and will be deleted elsewhere
 
 	LAZYCLEARLIST(overlays)
+	managed_overlays = null
 
 	QDEL_NULL(light)
 
@@ -143,8 +144,8 @@ directive is properly returned.
 
 	if(alternate_appearances)
 		for(var/K in alternate_appearances)
-			var/datum/atom_hud/alternate_appearance/AA = alternate_appearances[K]
-			AA.remove_from_hud(src)
+			var/datum/atom_hud/alternate_appearance/AA = LAZYACCESS(alternate_appearances, K)
+			AA?.remove_from_hud(src)
 
 	return ..()
 
@@ -242,7 +243,7 @@ directive is properly returned.
 /atom/proc/is_drainable()
 	return reagents && CHECK_BITFIELD(reagents.reagent_flags, DRAINABLE)
 
-
+/// Called if something moved within range of any [/datum/proximity_monitor] that attached to us.
 /atom/proc/HasProximity(atom/movable/AM)
 	return
 
@@ -507,12 +508,12 @@ directive is properly returned.
 			QUEUE_SMOOTH(src)
 			QUEUE_SMOOTH_NEIGHBORS(src)
 
+	// STARTUP_SORT_FIX: no sortTim() here. SET_BITFLAG_LIST ORs the values together, so their order doesn't matter,
+	// and sorting these lists on every smoothing atom cost ~20 s of startup CPU.
 	if(length(smoothing_groups))
-		sortTim(smoothing_groups) //In case it's not properly ordered, let's avoid duplicate entries with the same values.
 		SET_BITFLAG_LIST(smoothing_groups)
 	if(length(canSmoothWith))
-		sortTim(canSmoothWith)
-		if(canSmoothWith[length(canSmoothWith)] > MAX_S_TURF) //If the last element is higher than the maximum turf-only value, then it must scan turf contents for smoothing targets.
+		if(max(canSmoothWith) > MAX_S_TURF) //If the highest value is above the maximum turf-only value, then it must scan turf contents for smoothing targets.
 			smoothing_flags |= SMOOTH_OBJ
 		SET_BITFLAG_LIST(canSmoothWith)
 
@@ -729,45 +730,6 @@ directive is properly returned.
 	SHOULD_CALL_PARENT(TRUE)
 	SEND_SIGNAL(src, ATOM_RECALCULATE_STORAGE_SPACE)
 	return //Nothing to see here.
-
-// Tool-specific behavior procs. To be overridden in subtypes.
-/atom/proc/crowbar_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/multitool_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/multitool_check_buffer(user, obj/item/I, silent = FALSE)
-	if(!istype(I, /obj/item/tool/multitool))
-		if(user && !silent)
-			to_chat(user, span_warning("[I] has no data buffer!"))
-		return FALSE
-	return TRUE
-
-
-/atom/proc/screwdriver_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/wrench_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/wirecutter_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/welder_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/analyzer_act(mob/living/user, obj/item/I)
-	return FALSE
-
-/atom/proc/fulton_act(mob/living/user, obj/item/I)
-	if(!isturf(loc))
-		return FALSE //Storage screens, worn containers, anything we want to be able to interact otherwise.
-	to_chat(user, span_warning("Cannot extract [src]."))
-	return TRUE
-
-/atom/proc/plasmacutter_act(mob/living/user, obj/item/I)
-	return FALSE
 
 ///This proc is called on atoms when they are loaded into a shuttle
 /atom/proc/connect_to_shuttle(obj/docking_port/mobile/port, obj/docking_port/stationary/dock, idnum, override=FALSE)
@@ -1011,7 +973,7 @@ directive is properly returned.
 ///What happens when with atom is melted by acid
 /atom/proc/do_acid_melt()
 	visible_message(span_xenodanger("[src] collapses under its own weight into a puddle of goop and undigested debris!"))
-	playsound(src, SFX_ACID_HIT, 25)
+	playsound(src, SFX_ACID_HIT, 25, FALSE, MEDIUM_SOUND_RANGE)
 
 /// Sets an alpha source before updating our alpha.
 /atom/proc/set_alpha_source(source, desired_alpha)

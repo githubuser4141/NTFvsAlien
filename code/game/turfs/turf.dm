@@ -73,8 +73,8 @@
 
 	/// We do NOT use the shortcut here, because this is faster
 	if(SSmapping.max_plane_offset)
-		if(!SSmapping.plane_offset_blacklist["[plane]"])
-			plane = plane - (PLANE_RANGE * SSmapping.z_level_to_plane_offset[z])
+		if(!SSmapping.plane_offset_blacklist[plane])
+			plane -= PLANE_RANGE * SSmapping.z_level_to_plane_offset[z]
 
 		var/turf/T = GET_TURF_ABOVE(src)
 		if(T)
@@ -118,12 +118,12 @@
 	else if (!istype(hard_armor, /datum/armor))
 		stack_trace("Invalid type [hard_armor.type] found in .hard_armor during /turf Initialize()")
 
+	// STARTUP_SORT_FIX: no sortTim() here. SET_BITFLAG_LIST ORs the values together, so their order doesn't matter,
+	// and sorting these lists on every smoothing atom cost ~20 s of startup CPU.
 	if (length(smoothing_groups))
-		sortTim(smoothing_groups) //In case it's not properly ordered, let's avoid duplicate entries with the same values.
 		SET_BITFLAG_LIST(smoothing_groups)
 	if (length(canSmoothWith))
-		sortTim(canSmoothWith)
-		if(canSmoothWith[length(canSmoothWith)] > MAX_S_TURF) //If the last element is higher than the maximum turf-only value, then it must scan turf contents for smoothing targets.
+		if(max(canSmoothWith) > MAX_S_TURF) //If the highest value is above the maximum turf-only value, then it must scan turf contents for smoothing targets.
 			smoothing_flags |= SMOOTH_OBJ
 		SET_BITFLAG_LIST(canSmoothWith)
 	if (smoothing_flags & (SMOOTH_CORNERS|SMOOTH_BITMASK))
@@ -964,6 +964,10 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 /turf/proc/visibilityChanged()
 	for(var/datum/cameranet/net AS in list(GLOB.cameranet, GLOB.som_cameranet))
 		net.updateVisibility(src)
+
+/turf/proc/camera_opacity_changed()
+	for(var/datum/cameranet/net AS in list(GLOB.cameranet, GLOB.som_cameranet))
+		net.opacity_changed(src)
 
 
 /turf/AllowDrop()

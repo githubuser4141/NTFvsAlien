@@ -168,9 +168,6 @@
 	///The current standing icon
 	var/icon/stand_icon
 
-	///Used for determining if we need to process all limbs or just some or even none.
-	var/last_dam = -1
-
 	///This human's flavor text. Shows up when they're examined.
 	var/flavor_text = ""
 	///This human's custom medical record. Fluff.
@@ -195,6 +192,11 @@
 
 	///A list of our limb datums
 	var/list/limbs = list()
+	///Associative lookup of limb datums by limb.name for O(1) get_limb()
+	var/list/limbs_by_name = list()
+	///Defers UpdateDamageIcon() during multi-limb damage loops like take_overall_damage()
+	var/defer_damage_icon_update = FALSE
+	var/damage_icon_dirty = FALSE
 	///A list of internal organs by name ["organ name"] = /datum/internal_organ
 	var/list/internal_organs_by_name = list()
 	///How much dirt the mob's accumulated. Harmless by itself, but can trigger issues with open wounds or surgery.

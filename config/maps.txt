@@ -14,7 +14,6 @@ endmap
 
 map lv624
 	minplayers 1
-	default
 endmap
 
 map lv624bases
@@ -38,7 +37,8 @@ map vapor_processing
 endmap
 
 map icy_caves
-        minplayers 1
+	minplayers 0
+	default
 endmap
 
 map research_outpost
@@ -146,4 +146,7 @@ endmap
 
 map gleichseitig_16_flashpoints_winter
 	minplayers 1
+endmap
+map sector_alpha
+	minplayers 0
 endmap

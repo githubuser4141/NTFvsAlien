@@ -10,6 +10,8 @@
 	idle_power_usage = 50
 	active_power_usage = 3000
 	COOLDOWN_DECLARE(selling_cooldown)
+	/// Timer that returns the pad to idle power after a sale
+	var/reset_power_timer
 
 /obj/machinery/exportpad/attackby(obj/item/I, mob/user, params)
 	. = ..()
@@ -38,7 +40,7 @@
 
 	if (!powered())
 		to_chat(user, span_warning("A red light flashes on the [src]. It seems it doesn't have enough power."))
-		playsound(loc,'sound/machines/buzz-two.ogg', 25, FALSE)
+		playsound(loc,'sound/machines/buzz-two.ogg', 25, FALSE, MEDIUM_SOUND_RANGE)
 		return
 
 	if(!COOLDOWN_FINISHED(src, selling_cooldown))
@@ -110,19 +112,30 @@
 	playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)
 	COOLDOWN_START(src, selling_cooldown, 30 SECONDS)
 	use_power = ACTIVE_POWER_USE//takes a lot more power while cooling down
-	addtimer(VARSET_CALLBACK(src, use_power, IDLE_POWER_USE), 30 SECONDS)
+	if(reset_power_timer)
+		deltimer(reset_power_timer)
+	reset_power_timer = addtimer(CALLBACK(src, PROC_REF(finish_export_cycle)), 30 SECONDS, TIMER_STOPPABLE)
+
+/obj/machinery/exportpad/proc/finish_export_cycle()
+	reset_power_timer = null
+	use_power = IDLE_POWER_USE
+
+/obj/machinery/exportpad/Destroy()
+	if(reset_power_timer)
+		deltimer(reset_power_timer)
+		reset_power_timer = null
+	return ..()
 
 
-/obj/machinery/exportpad/wrench_act(mob/living/user, obj/item/I)
+/obj/machinery/exportpad/wrench_act(mob/user, obj/item/tool)
 	anchored = !anchored
+	tool.play_tool_sound(src)
 	if(anchored)
 		to_chat(user, "You bolt the [src] to the ground, activating it.")
-		playsound(loc, 'sound/items/ratchet.ogg', 25, TRUE)
 		icon_state = "broadcaster"
 		var/minimapflag = GLOB.faction_to_minimap_flag[user.faction] || MINIMAP_FLAG_MARINE
 		SSminimaps.add_marker(src, minimapflag, image('icons/UI_icons/map_blips.dmi', null, "asrs", MINIMAP_BLIPS_LAYER))
 	else
 		to_chat(user, "You unbolt the [src] from the ground, deactivating it.")
-		playsound(loc, 'sound/items/ratchet.ogg', 25, TRUE)
 		icon_state = "broadcaster_off"
 		SSminimaps.remove_marker(src)

@@ -425,7 +425,7 @@
 
 /obj/item/armor_module/module/eshield/on_attach(obj/item/attaching_to, mob/user)
 	. = ..()
-	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(handle_equip))
+	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(handle_equip), override = TRUE)
 	RegisterSignal(parent, COMSIG_ITEM_UNEQUIPPED, PROC_REF(handle_unequip))
 	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(parent_examine))
 
@@ -462,6 +462,7 @@
 ///Handles starting the shield when the parent is equiped to the correct slot.
 /obj/item/armor_module/module/eshield/proc/handle_equip(datum/source, mob/equipper, slot)
 	SIGNAL_HANDLER
+	handle_actions(source, equipper, slot)
 	if(slot != SLOT_WEAR_SUIT || !isliving(equipper))
 		return
 	if(!recharge_timer)

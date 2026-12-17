@@ -53,6 +53,8 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 	ignore += typesof(/atom/movable/screen)
 	///created by owning tank with necessary arg
 	ignore += typesof(/atom/movable/vis_obj/turret_overlay)
+	///map-only teleporter linker effect; must be placed with its teleporter kit
+	ignore += typesof(/obj/effect/remote_teleporter_linker)
 	// Can't spawn openspace above nothing, it'll get pissy at me
 	ignore += typesof(/turf/open/openspace)
 	//runtimes if not paired with a landmark
@@ -78,10 +80,9 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 				original_baseturf_count = length(original_baseturfs)
 		else
 			var/atom/creation = new type_path(spawn_at)
-			if(QDELETED(creation))
-				continue
-			//Go all in
-			qdel(creation, force = TRUE)
+			if(!QDELETED(creation))
+				//Go all in
+				qdel(creation, force = TRUE)
 			//This will hold a ref to the last thing we process unless we set it to null
 			//Yes byond is fucking sinful
 			creation = null
@@ -90,7 +91,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 		var/list/to_del = spawn_at.contents - cached_contents
 		if(length(to_del))
 			for(var/atom/to_kill in to_del)
-				qdel(to_kill)
+				qdel(to_kill, force = TRUE)
 
 	GLOB.running_create_and_destroy = FALSE
 	//Hell code, we're bound to have ended the round somehow so let's stop if from ending while we work

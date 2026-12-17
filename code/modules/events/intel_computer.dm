@@ -20,29 +20,29 @@
 	weight *= 432
 
 /datum/round_event_control/intel_computer/proc/recalculate_weight(datum/controller/subsystem/processing/dcs/dcs, obj/machinery/computer/intel_computer/source_computer, obj/item/disk/intel_disk/new_disk)
-    if(istype(source_computer))
-        if(istype(new_disk))
-            active_computers.RemoveAll(source_computer)
-            active_disks |= new_disk
-            RegisterSignal(new_disk, COMSIG_DISK_EXPIRY, PROC_REF(remove_disk))
-            RegisterSignal(new_disk, COMSIG_QDELETING, PROC_REF(remove_disk))
-        else
-            active_computers |= source_computer
+	if(istype(source_computer))
+		if(istype(new_disk))
+			active_computers.RemoveAll(source_computer)
+			active_disks |= new_disk
+			RegisterSignal(new_disk, COMSIG_DISK_EXPIRY, PROC_REF(remove_disk))
+			RegisterSignal(new_disk, COMSIG_QDELETING, PROC_REF(remove_disk))
+		else
+			active_computers |= source_computer
 
-    // The drought logic that used to sit here has been removed.
-    // The proc now skips straight to adjusting weights based on active computers.
+	// The drought logic that used to sit here has been removed.
+	// The proc now skips straight to adjusting weights based on active computers.
 
-    switch(length(active_computers))
-        if(0)
-            weight = initial(weight)*432
-        if(1)
-            weight = initial(weight)*432
-        if(2)
-            weight = initial(weight)*12
-        if(3)
-            weight = initial(weight)*6
-        else
-            weight = initial(weight)
+	switch(length(active_computers))
+		if(0)
+			weight = initial(weight)*432
+		if(1)
+			weight = initial(weight)*432
+		if(2)
+			weight = initial(weight)*12
+		if(3)
+			weight = initial(weight)*6
+		else
+			weight = initial(weight)
 
 /datum/round_event_control/intel_computer/proc/remove_disk(obj/item/disk/intel_disk/disk_to_remove)
 	active_disks.RemoveAll(disk_to_remove)

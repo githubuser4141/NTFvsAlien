@@ -33,12 +33,15 @@
 
 /area/antag_ship/clf_base/real/medbay
 	name = "Cult of Evolution Clinic"
+	always_unpowered = TRUE
 
 /area/antag_ship/clf_base/caves/surface
 	name = "Church of Evolution Surface Caverns"
+	always_unpowered = TRUE
 
 /area/antag_ship/clf_base/caves/underground
 	name = "Church of Evolution Underground Caverns"
+	always_unpowered = TRUE
 
 /area/antag_ship/clf_base/facade/entryway
 	name = "Church of Evolution Entryway"

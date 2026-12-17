@@ -423,10 +423,26 @@ class ChatRenderer {
             outputProps[canon_name] = working_value;
           }
           const oldHtml = { __html: childNode.innerHTML };
+          const Element = TGUI_CHAT_COMPONENTS[targetName];
+          if (!Element) {
+            logger.error(
+              `Error: unknown chat component "${targetName}" in message`,
+              message,
+            );
+            childNode.removeAttribute('data-component');
+            continue;
+          }
+
           while (childNode.firstChild) {
             childNode.removeChild(childNode.firstChild);
           }
           const Element = TGUI_CHAT_COMPONENTS[targetName];
+          // CHAT_UNKNOWN_COMPONENT_FIX: an unknown component name (e.g. from chat history another server
+          // saved) would make React throw error #130 and kill the whole chat. Leave it as plain HTML.
+          if (!Element) {
+            childNode.innerHTML = oldHtml.__html;
+            continue;
+          }
 
           const reactRoot = createRoot(childNode);
 

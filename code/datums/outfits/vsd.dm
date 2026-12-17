@@ -474,6 +474,13 @@
 	suit_store = /obj/item/weapon/gun/rifle/type71/flamer
 	l_pocket = /obj/item/storage/pouch/general/large
 
+	webbing_contents = list(
+		/obj/item/stack/medical/heal_pack/gauze = 1,
+		/obj/item/stack/medical/heal_pack/ointment = 1,
+		/obj/item/reagent_containers/hypospray/autoinjector/russian_red = 1,
+		/obj/item/reagent_containers/hypospray/autoinjector/combat_advanced = 1,
+	)
+
 	backpack_contents = list(
 		/obj/item/reagent_containers/hypospray/autoinjector/combat_advanced = 1,
 		/obj/item/ammo_magazine/rifle/type71 = 4,
