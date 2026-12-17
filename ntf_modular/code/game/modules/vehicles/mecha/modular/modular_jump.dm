@@ -193,8 +193,12 @@
 		return
 	var/cleared = jump_cleared
 	jump_cleared = 0
+	if(cleared)
+		INVOKE_ASYNC(src, PROC_REF(on_clumsy_jump_landing), cleared, jump_potential)
+
+/obj/vehicle/sealed/mecha/modular/proc/on_clumsy_jump_landing(cleared, potential)
 	for(var/i in 1 to cleared)
-		if(try_topple(mech_jump_risk(jump_potential), "lands badly", MECH_FLIP_FRONT))
+		if(try_topple(mech_jump_risk(potential), "lands badly", MECH_FLIP_FRONT))
 			break
 
 /**
