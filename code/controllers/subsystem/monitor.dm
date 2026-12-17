@@ -67,10 +67,10 @@ SUBSYSTEM_DEF(monitor)
 
 	if(SSticker.mode?.round_type_flags & MODE_SILOS_SPAWN_MINIONS)
 		//Balance spawners output
-		for(var/silo in GLOB.xeno_resin_silos_by_hive[XENO_HIVE_NORMAL])
+		for(var/silo in (LAZYACCESS(GLOB.xeno_resin_silos_by_hive, XENO_HIVE_NORMAL) || list()))
 			SSspawning.spawnerdata[silo].required_increment = 2 * max(45 SECONDS, 3 MINUTES - SSmonitor.maximum_connected_players_count * SPAWN_RATE_PER_PLAYER) / SSspawning.wait
 			SSspawning.spawnerdata[silo].max_allowed_mobs = max(1, MAX_SPAWNABLE_MOB_PER_PLAYER * SSmonitor.maximum_connected_players_count * 0.5)
-		for(var/spawner in GLOB.xeno_spawners_by_hive[XENO_HIVE_NORMAL])
+		for(var/spawner in (LAZYACCESS(GLOB.xeno_spawners_by_hive, XENO_HIVE_NORMAL) || list()))
 			SSspawning.spawnerdata[spawner].required_increment = max(45 SECONDS, 3 MINUTES - SSmonitor.maximum_connected_players_count * SPAWN_RATE_PER_PLAYER) / SSspawning.wait
 			SSspawning.spawnerdata[spawner].max_allowed_mobs = max(2, MAX_SPAWNABLE_MOB_PER_PLAYER * SSmonitor.maximum_connected_players_count)
 
@@ -138,14 +138,14 @@ SUBSYSTEM_DEF(monitor)
 			. += PRIMO_XENO_BONUS_WEIGHT
 	. += SSpoints.xeno_strategic_points_by_hive[XENO_HIVE_NORMAL] * PSY_STRATEGIC_POINT_WEIGHT
 	. += SSpoints.xeno_tactical_points_by_hive[XENO_HIVE_NORMAL] * PSY_TACTICAL_POINT_WEIGHT
-	. += length(GLOB.xeno_resin_silos_by_hive[XENO_HIVE_NORMAL]) * RESIN_SILO_WEIGHT
+	. += length(LAZYACCESS(GLOB.xeno_resin_silos_by_hive, XENO_HIVE_NORMAL) || list()) * RESIN_SILO_WEIGHT
 	. += length(GLOB.hive_datums[XENO_HIVE_NORMAL].evotowers) * EVOLUTION_TOWER_WEIGHT
 	. += length(GLOB.hive_datums[XENO_HIVE_NORMAL].psychictowers) * PSYCHIC_RELAY_WEIGHT
 	. += length(GLOB.hive_datums[XENO_HIVE_NORMAL].pherotowers) * PHEROMONE_TOWER_WEIGHT
-	. += length(GLOB.xeno_spawners_by_hive[XENO_HIVE_NORMAL]) * SPAWNER_WEIGHT
-	. += length(GLOB.xeno_acid_pools_by_hive[XENO_HIVE_NORMAL]) * ACID_POOL_WEIGHT
-	. += length(GLOB.xeno_acid_jaws_by_hive[XENO_HIVE_NORMAL]) * ACID_JAWS_WEIGHT
-	for(var/obj/structure/xeno/xeno_turret/xeno_turret AS in GLOB.xeno_resin_turrets_by_hive[XENO_HIVE_NORMAL])
+	. += length(LAZYACCESS(GLOB.xeno_spawners_by_hive, XENO_HIVE_NORMAL) || list()) * SPAWNER_WEIGHT
+	. += length(LAZYACCESS(GLOB.xeno_acid_pools_by_hive, XENO_HIVE_NORMAL) || list()) * ACID_POOL_WEIGHT
+	. += length(LAZYACCESS(GLOB.xeno_acid_jaws_by_hive, XENO_HIVE_NORMAL) || list()) * ACID_JAWS_WEIGHT
+	for(var/obj/structure/xeno/xeno_turret/xeno_turret AS in (LAZYACCESS(GLOB.xeno_resin_turrets_by_hive, XENO_HIVE_NORMAL) || list()))
 		if(xeno_turret.type == /obj/structure/xeno/xeno_turret) // Strict because we want the base acid turret.
 			. += XENO_ACID_TURRET_WEIGHT
 			continue
@@ -193,14 +193,14 @@ SUBSYSTEM_DEF(monitor)
 			. -= PRIMO_XENO_BONUS_WEIGHT
 	. -= SSpoints.xeno_strategic_points_by_hive[XENO_HIVE_CORRUPTED] * PSY_STRATEGIC_POINT_WEIGHT
 	. -= SSpoints.xeno_tactical_points_by_hive[XENO_HIVE_CORRUPTED] * PSY_TACTICAL_POINT_WEIGHT
-	. -= length(GLOB.xeno_resin_silos_by_hive[XENO_HIVE_CORRUPTED]) * RESIN_SILO_WEIGHT
+	. -= length(LAZYACCESS(GLOB.xeno_resin_silos_by_hive, XENO_HIVE_CORRUPTED) || list()) * RESIN_SILO_WEIGHT
 	. -= length(GLOB.hive_datums[XENO_HIVE_CORRUPTED].evotowers) * EVOLUTION_TOWER_WEIGHT
 	. -= length(GLOB.hive_datums[XENO_HIVE_CORRUPTED].psychictowers) * PSYCHIC_RELAY_WEIGHT
 	. -= length(GLOB.hive_datums[XENO_HIVE_CORRUPTED].pherotowers) * PHEROMONE_TOWER_WEIGHT
-	. -= length(GLOB.xeno_spawners_by_hive[XENO_HIVE_CORRUPTED]) * SPAWNER_WEIGHT
-	. -= length(GLOB.xeno_acid_pools_by_hive[XENO_HIVE_CORRUPTED]) * ACID_POOL_WEIGHT
-	. -= length(GLOB.xeno_acid_jaws_by_hive[XENO_HIVE_CORRUPTED]) * ACID_JAWS_WEIGHT
-	for(var/obj/structure/xeno/xeno_turret/xeno_turret AS in GLOB.xeno_resin_turrets_by_hive[XENO_HIVE_CORRUPTED])
+	. -= length(LAZYACCESS(GLOB.xeno_spawners_by_hive, XENO_HIVE_CORRUPTED) || list()) * SPAWNER_WEIGHT
+	. -= length(LAZYACCESS(GLOB.xeno_acid_pools_by_hive, XENO_HIVE_CORRUPTED) || list()) * ACID_POOL_WEIGHT
+	. -= length(LAZYACCESS(GLOB.xeno_acid_jaws_by_hive, XENO_HIVE_CORRUPTED) || list()) * ACID_JAWS_WEIGHT
+	for(var/obj/structure/xeno/xeno_turret/xeno_turret AS in (LAZYACCESS(GLOB.xeno_resin_turrets_by_hive, XENO_HIVE_CORRUPTED) || list()))
 		if(xeno_turret.type == /obj/structure/xeno/xeno_turret) // Strict because we want the base acid turret.
 			. -= XENO_ACID_TURRET_WEIGHT
 			continue
@@ -266,7 +266,7 @@ SUBSYSTEM_DEF(monitor)
  */
 /datum/controller/subsystem/monitor/proc/balance_xeno_team()
 	var/datum/job/xenomorph/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
-	if(current_state >= STATE_BALANCED || length(GLOB.xeno_resin_silos_by_hive[XENO_HIVE_NORMAL]) == 0)
+	if(current_state >= STATE_BALANCED || length(LAZYACCESS(GLOB.xeno_resin_silos_by_hive, XENO_HIVE_NORMAL) || list()) == 0)
 		return 1
 	var/burrowed = xeno_job.total_positions - xeno_job.current_positions
 	var/datum/hive_status/normal/HN = GLOB.hive_datums[XENO_HIVE_NORMAL]

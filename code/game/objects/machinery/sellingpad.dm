@@ -10,6 +10,8 @@
 	idle_power_usage = 50
 	active_power_usage = 3000
 	COOLDOWN_DECLARE(selling_cooldown)
+	/// Timer that returns the pad to idle power after a sale
+	var/reset_power_timer
 
 /obj/machinery/exportpad/attackby(obj/item/I, mob/user, params)
 	. = ..()
@@ -110,7 +112,19 @@
 	playsound(loc,'sound/effects/phasein.ogg', 50, FALSE)
 	COOLDOWN_START(src, selling_cooldown, 30 SECONDS)
 	use_power = ACTIVE_POWER_USE//takes a lot more power while cooling down
-	addtimer(VARSET_CALLBACK(src, use_power, IDLE_POWER_USE), 30 SECONDS)
+	if(reset_power_timer)
+		deltimer(reset_power_timer)
+	reset_power_timer = addtimer(CALLBACK(src, PROC_REF(finish_export_cycle)), 30 SECONDS, TIMER_STOPPABLE)
+
+/obj/machinery/exportpad/proc/finish_export_cycle()
+	reset_power_timer = null
+	use_power = IDLE_POWER_USE
+
+/obj/machinery/exportpad/Destroy()
+	if(reset_power_timer)
+		deltimer(reset_power_timer)
+		reset_power_timer = null
+	return ..()
 
 
 /obj/machinery/exportpad/wrench_act(mob/user, obj/item/tool)

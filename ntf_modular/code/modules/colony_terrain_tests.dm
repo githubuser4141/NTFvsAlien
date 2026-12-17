@@ -11,6 +11,14 @@
 	focus = TRUE
 #endif
 
+/// A far-away temporary pad for the lightning test, so the shared test room is left intact.
+/datum/unit_test/colony_terrain/proc/make_lightning_pad()
+	var/turf/start = run_loc_floor_bottom_left
+	var/turf/pad = locate(min(start.x + 40, world.maxx - 4), min(start.y + 40, world.maxy - 4), start.z)
+	for(var/turf/spot in block(locate(pad.x - 1, pad.y - 1, pad.z), locate(pad.x + 1, pad.y + 1, pad.z)))
+		spot.ChangeTurf(/turf/open/floor/plating)
+	return pad
+
 /datum/unit_test/colony_terrain/Run()
 	var/turf/start = run_loc_floor_bottom_left
 	var/turf/side = locate(start.x + 1, start.y, start.z)
@@ -99,8 +107,10 @@
 		TEST_ASSERT(initial(colony_type.target_trait) == "weather_colony", "[colony_type] would run on maps that didn't ask for it")
 
 	// Lightning hurts whoever it hits.
+	var/turf/lightning_pad = make_lightning_pad()
+	walker.forceMove(lightning_pad)
 	var/burn_before = walker.getFireLoss()
-	weather.lightning_strike(start)
+	weather.lightning_strike(lightning_pad)
 	TEST_ASSERT(walker.getFireLoss() > burn_before, "lightning didn't burn the person it hit")
 	weather.thunder(FALSE)
 

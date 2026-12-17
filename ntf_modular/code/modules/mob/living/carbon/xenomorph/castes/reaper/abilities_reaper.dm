@@ -30,6 +30,7 @@
 	button.maptext_width = 32
 
 /datum/action/ability/activable/xeno/reaper/proc/get_reaper()
+	RETURN_TYPE(/mob/living/carbon/xenomorph/reaper)
 	var/mob/living/carbon/xenomorph/reaper/reaper = owner
 	return istype(reaper) ? reaper : null
 

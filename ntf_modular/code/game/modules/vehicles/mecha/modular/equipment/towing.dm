@@ -52,6 +52,7 @@
 
 /// The modular exosuit this is mounted on, or null.
 /obj/item/mecha_parts/mecha_equipment/towing_winch/proc/get_mech()
+	RETURN_TYPE(/obj/vehicle/sealed/mecha/modular)
 	var/obj/vehicle/sealed/mecha/modular/mech = chassis
 	return istype(mech) ? mech : null
 
@@ -209,7 +210,7 @@
 
 /// How hard `thing` is to drag along the floor. INFINITY for anything that won't move at all.
 /proc/get_tow_load(atom/movable/thing)
-	if(!thing || thing.anchored || thing.move_resist >= INFINITY)
+	if(!thing || thing.anchored || thing.get_move_resist() >= INFINITY)
 		return INFINITY
 	if(istype(thing, /obj/vehicle/sealed/mecha/modular))
 		var/obj/vehicle/sealed/mecha/modular/other = thing
@@ -225,11 +226,11 @@
 	if(isitem(thing))
 		var/obj/item/item = thing
 		// A small thing drags easily, a bulky one less so.
-		return thing.move_resist * item.w_class / WEIGHT_CLASS_NORMAL
+		return thing.get_move_resist() * item.w_class / WEIGHT_CLASS_NORMAL
 	if(isobj(thing) && thing.density)
 		// Crates, lockers, machines: heavy and grinding along the floor.
-		return thing.move_resist * 2
-	return thing.move_resist
+		return thing.get_move_resist() * 2
+	return thing.get_move_resist()
 
 /// The exosuit's mass: its parts (the heavier ones are the tougher ones) and its equipment.
 /obj/vehicle/sealed/mecha/modular/proc/get_tow_mass()

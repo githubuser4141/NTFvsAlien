@@ -20,6 +20,8 @@
 	var/mob/living/carbon/human/engineer
 	/// Bottom left of the dig field built east of the test room
 	var/turf/field
+	/// Wall turfs opened for the field, restored when the test finishes
+	var/list/east_wall_originals = list()
 
 /datum/unit_test/geo_survey_playthrough/proc/say(text)
 	log_test("GEO PLAYTHROUGH: [text]")
@@ -199,6 +201,9 @@
 /datum/unit_test/geo_survey_playthrough/proc/build_field(turf/room_corner)
 	var/turf/wall_gap = locate(room_corner.x + 5, room_corner.y, room_corner.z)
 	var/area/room_area = get_area(room_corner) // powered, breathable, gravity: outside the room is space
+	for(var/wall_y in room_corner.y to room_corner.y + 4)
+		var/turf/wall_turf = locate(room_corner.x + 5, wall_y, room_corner.z)
+		east_wall_originals[wall_turf] = list(wall_turf.type, islist(wall_turf.baseturfs) ? wall_turf.baseturfs.Copy() : wall_turf.baseturfs)
 	for(var/turf/spot in block(locate(room_corner.x + 5, room_corner.y - 1, room_corner.z), locate(min(room_corner.x + 26, world.maxx - 1), min(room_corner.y + 16, world.maxy - 1), room_corner.z)))
 		if(spot.x == room_corner.x + 5 && (spot.y < room_corner.y || spot.y > room_corner.y + 4))
 			continue // keep the wall above and below the gap
@@ -448,6 +453,10 @@
 			qdel(paper)
 	GLOB.geo_depleted_veins.Cut()
 	qdel(computer, TRUE)
+	for(var/turf/wall_turf in east_wall_originals)
+		var/list/original = east_wall_originals[wall_turf]
+		wall_turf.ChangeTurf(original[1], original[2])
+	east_wall_originals.Cut()
 	usr = null
 	say("Done. [length(problems)] problem(s).")
 	for(var/problem in problems)

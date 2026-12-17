@@ -11,10 +11,19 @@
 	focus = TRUE
 #endif
 
+/// A far-away temporary pad, so the blast tests don't damage the shared test room.
+/datum/unit_test/colony_disasters/proc/make_test_pad()
+	var/turf/start = run_loc_floor_bottom_left
+	var/turf/pad = locate(min(start.x + 40, world.maxx - 4), min(start.y + 40, world.maxy - 4), start.z)
+	for(var/turf/spot in block(locate(pad.x - 2, pad.y - 2, pad.z), locate(pad.x + 2, pad.y + 2, pad.z)))
+		spot.ChangeTurf(/turf/open/floor/plating)
+	return pad
+
 /datum/unit_test/colony_disasters/Run()
 	var/turf/start = run_loc_floor_bottom_left
 	var/area/test_area = get_area(start)
 	var/old_ceiling = test_area.ceiling
+	var/turf/blast_pad = make_test_pad()
 	test_area.ceiling = CEILING_NONE
 
 	// The normal event pool never picks a colony disaster; only their own timer (or an admin) does.
@@ -63,6 +72,7 @@
 	TEST_ASSERT(!drone.can_target(enemy), "a drone targeted a dead enemy")
 
 	// Shooting it down blows it up without runtimes.
+	drone.forceMove(blast_pad)
 	drone.take_damage(drone.max_integrity, BRUTE, BULLET)
 	TEST_ASSERT(QDELETED(drone), "the drone survived losing all its integrity")
 
@@ -73,7 +83,8 @@
 	// A shell going off: the shrapnel ammo exists and the blast hurts someone nearby.
 	TEST_ASSERT(GLOB.ammo_list[/datum/ammo/bullet/colony_artillery_shrapnel], "the shrapnel ammo isn't in the ammo list")
 	var/health_before = friend.health
-	colony_artillery_detonate(locate(start.x + 2, start.y + 2, start.z), 12)
+	friend.forceMove(get_step(blast_pad, WEST))
+	colony_artillery_detonate(blast_pad, 12)
 	sleep(3 SECONDS)
 	TEST_ASSERT(QDELETED(friend) || friend.health < health_before, "a shell landing next to someone didn't hurt them")
 

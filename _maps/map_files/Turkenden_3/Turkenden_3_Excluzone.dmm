@@ -13109,10 +13109,6 @@
 /obj/machinery/power/apc/drained,
 /turf/open/floor/urban_wood,
 /area/turkenden3excluzone/indoors/landing_zone_1/air_control_room)
-"qidnp" = (
-/obj/structure/cable,
-/turf/open/floor/urban_wood,
-/area/turkenden3excluzone/indoors/landing_zone_1/air_control_room)
 "qil" = (
 /obj/structure/bed/bedroll,
 /obj/item/bedsheet/brown,
@@ -66876,7 +66872,7 @@ vam
 vam
 vam
 qBt
-qidnp
+qid
 aWq
 hKI
 gST

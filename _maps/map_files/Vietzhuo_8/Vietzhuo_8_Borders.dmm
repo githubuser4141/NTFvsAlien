@@ -13161,6 +13161,9 @@
 /area/vietzhuo8/indoors/v8west/city/precinct/holdingcell)
 "mhH" = (
 /obj/structure/cable,
+/obj/machinery/power/apc/drained{
+	dir = 4
+	},
 /turf/open/floor/prison{
 	dir = 8
 	},
@@ -16994,6 +16997,9 @@
 	dir = 8
 	},
 /obj/structure/cable,
+/obj/machinery/power/apc/drained{
+	dir = 4
+	},
 /turf/open/floor/tile/bar,
 /area/vietzhuo8/indoors/v8west/city/hospital/operatingroom)
 "pNp" = (
@@ -19350,6 +19356,9 @@
 /area/vietzhuo8/indoors/v8west/city/embassy/pressroom)
 "rJf" = (
 /obj/structure/cable,
+/obj/machinery/power/apc/drained{
+	dir = 8
+	},
 /turf/open/floor/urban/carpet/carpetred,
 /area/vietzhuo8/indoors/v8west/city/border/security/central)
 "rJC" = (
@@ -24720,6 +24729,9 @@
 /area/vietzhuo8/indoors/v8ne/village/clinic)
 "wsS" = (
 /obj/structure/cable,
+/obj/machinery/power/apc/drained{
+	dir = 1
+	},
 /obj/machinery/light/mainship{
 	dir = 8
 	},

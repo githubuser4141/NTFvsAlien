@@ -2548,6 +2548,9 @@
 	},
 /area/canora_desert/surface/underground/cave)
 "kP" = (
+/obj/machinery/power/apc/mainship/hardened{
+	dir = 8
+	},
 /obj/structure/cable,
 /turf/open/floor/engine/atmosdark,
 /area/canora_desert/surface/building/som_prison)

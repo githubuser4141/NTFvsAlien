@@ -153,6 +153,7 @@
 
 /// The arm holding a hand hardpoint, or null.
 /obj/vehicle/sealed/mecha/modular/proc/get_arm_for_hand(hardpoint)
+	RETURN_TYPE(/obj/item/mech_part/arms)
 	switch(hardpoint)
 		if(HARDPOINT_LEFT_HAND)
 			return left_arm
