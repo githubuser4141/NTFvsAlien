@@ -53,6 +53,7 @@
 #define BALLISTIC_VEST_DESERT "ballistic_vest_desert"
 #define BALLISTIC_VEST_JUNGLE "ballistic_vest_jungle"
 #define BALLISTIC_VEST_SNOW "ballistic_vest_snow"
+#define USL_VARIANT "USL"
 
 // Each key AND value HAS to be unique.
 ///saved loadout key = icon_state, AGAIN DO NOT EDIT THE KEYS IT WILL BREAK LOADOUTS
@@ -103,4 +104,5 @@ GLOBAL_LIST_INIT(loadout_variant_keys, list(
 	BALLISTIC_VEST_DESERT = "desert",
 	BALLISTIC_VEST_SNOW = "snow",
 	OLD_VARIANT = "old",
+	USL_VARIANT = "USL",
 ))

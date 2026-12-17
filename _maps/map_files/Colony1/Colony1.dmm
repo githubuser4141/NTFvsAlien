@@ -6659,7 +6659,7 @@
 	})
 "iJW" = (
 /obj/machinery/camera/autoname{
-	dir = 4sssss
+	dir = 4
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)
@@ -17503,7 +17503,6 @@
 "wYD" = (
 /obj/machinery/door/window/secure/brig/cell_1{
 	dir = 8;
-	req_access = S
 	},
 /turf/open/floor/mainship/red/full,
 /area/mainship/groundhq/ntf/shipboard/brig_cells)

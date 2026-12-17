@@ -945,7 +945,7 @@
 	reload_sound = 'sound/weapons/guns/interact/t18_reload.ogg'
 	caliber = CALIBER_308 //codex
 	aim_slowdown = 0.35
-	wield_delay = 1.175 SECONDS
+	wield_delay = 1 SECONDS
 	force = 20
 	max_shells = 15 //codex
 	default_ammo_type = /obj/item/ammo_magazine/rifle/mpar

@@ -3207,7 +3207,7 @@
 	scatter = 1
 	movement_acc_penalty_mult = 3
 
-/obj/item/weapon/gun/rifle/icc_assaultcarbinecm
+/obj/item/weapon/gun/rifle/icc_assaultcarbine/cm
 	starting_attachment_types = list(/obj/item/attachable/gyro, /obj/item/attachable/compensator, /obj/item/attachable/magnetic_harness)
 
 /obj/item/weapon/gun/rifle/icc_assaultcarbine/export
@@ -3371,7 +3371,6 @@
 		slot_r_hand_str = 'icons/mob/inhands/guns/machineguns_right_64.dmi',
 	)
 	caliber = CALIBER_556X45 //codex
-	muzzleflash_iconstate = "muzzle_flash_medium"
 	max_shells = 200 //codex
 	wield_delay = 1.4 SECONDS
 	aim_slowdown = 0.95

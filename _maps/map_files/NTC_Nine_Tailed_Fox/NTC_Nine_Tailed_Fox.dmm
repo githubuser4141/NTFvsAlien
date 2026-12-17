@@ -155,7 +155,7 @@
 	},
 /obj/machinery/door/poddoor/shutters/mainship{
 	name = "\improper Entry Shutters";
-	id = cellcheckpoint
+	id = "cellcheckpoint"
 	},
 /obj/machinery/door/airlock/mainship/security/glass/cells{
 	name = "\improper Cell Checkpoint"
@@ -2363,7 +2363,7 @@
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/storage/box/monkeycubes,
 /obj/machinery/door_display/research_cell/cell/cell1{
-	id = containmentcell_1
+	id = "containmentcell_1"
 	},
 /obj/item/camera,
 /obj/item/tool/extinguisher,
@@ -15189,7 +15189,7 @@
 /area/mainship/squads/req)
 "lZU" = (
 /obj/machinery/door_control/mainship{
-	id = cellcheckpoint;
+	id = "cellcheckpoint";
 	name = "Cell Entry Shutters";
 	dir = 4
 	},

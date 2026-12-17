@@ -7583,7 +7583,7 @@
 	})
 "iJW" = (
 /obj/machinery/camera/autoname{
-	dir = 4sssss
+	dir = 4
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/groundhq/ntf/shipboard/brig)

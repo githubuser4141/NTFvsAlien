@@ -3527,7 +3527,7 @@
 /area/antag_ship/som/mess)
 "ewa" = (
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = clf_front_north
+	id = "clf_front_north"
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/east)
@@ -5313,7 +5313,7 @@
 	dir = 4
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = clf_front_south
+	id = "clf_front_south"
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
@@ -5702,7 +5702,7 @@
 /obj/effect/mapping_helpers/airlock_autoname,
 /obj/effect/mapping_helpers/airlock/free_access,
 /obj/machinery/holosign/surgery{
-	id = CoE
+	id = "CoE"
 	},
 /turf/open/floor/mainship/sterile,
 /area/antag_ship/clf_base/real/medbay)
@@ -6610,7 +6610,7 @@
 /obj/item/tool/wrench,
 /obj/item/paper{
 	name = "Factory Notice";
-	desc = Anoticedetailingthatduetoroomlayouts,theChurchisprovidedwithanexportpointforit'sfactory,shoulditneedit.;
+	desc = "Anoticedetailingthatduetoroomlayouts,theChurchisprovidedwithanexportpointforit'sfactory,shoulditneedit.";
 	info = "You'll notice that due to the 'big move' to the new location and the dimensions of the requisitions room that making a factory will be difficult. To remedy this, please utilize this bunkroom, the allocated space to make a factory, and this complementary export point."
 	},
 /obj/structure/rack,
@@ -9889,7 +9889,7 @@
 	dir = 4
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = clf_front_south
+	id = "clf_front_south"
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/canteen)
@@ -10992,7 +10992,7 @@
 	dir = 8
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = clf_front_north
+	id = "clf_front_north"
 	},
 /turf/open/floor/mainship/mono,
 /area/antag_ship/icc/hangar/east)
@@ -12735,7 +12735,7 @@
 	dir = 4
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = clf_front_north
+	id = "clf_front_north"
 	},
 /turf/open/floor/wood,
 /area/antag_ship/clf_base/facade/fakechapel)
@@ -13120,7 +13120,7 @@
 /area/antag_ship/icc/hangar/east)
 "rnZ" = (
 /obj/machinery/door_control{
-	id = clf_front_south;
+	id = "clf_front_south";
 	dir = 8
 	},
 /obj/effect/turf_decal/siding/wood{
@@ -13201,7 +13201,7 @@
 /area/antag_ship/som/requisition)
 "rvB" = (
 /obj/machinery/holosign_switch{
-	id = CoE;
+	id = "CoE";
 	pixel_x = 9;
 	pixel_y = 23;
 	layer = 4.2
@@ -18186,7 +18186,7 @@
 /area/antag_ship/som/office/commander)
 "yiO" = (
 /obj/machinery/door_control{
-	id = clf_front_north;
+	id = "clf_front_north";
 	dir = 8
 	},
 /obj/effect/turf_decal/siding/wood{

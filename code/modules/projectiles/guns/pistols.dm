@@ -101,6 +101,8 @@
 		/obj/item/attachable/buildasentry,
 		/obj/item/attachable/shoulder_mount,
 		/obj/item/attachable/scope/marine,
+		/obj/item/weapon/gun/shotgun/combat/masterkey,
+		/obj/item/weapon/gun/pistol/g22/tranq,
 	)
 
 	muzzleflash_iconstate = "muzzle_flash_laser"
@@ -968,6 +970,7 @@ It is a modified Beretta 93R, and can fire three round burst or single fire. Whe
 		/obj/item/attachable/flashlight,
 		/obj/item/attachable/gyro,
 		/obj/item/attachable/motiondetector/advanced/pocket,
+		/obj/item/attachable/motiondetector/advanced/sg,
 	)
 
 	gun_features_flags = GUN_AMMO_COUNTER|GUN_IFF|GUN_SMOKE_PARTICLES

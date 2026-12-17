@@ -31,7 +31,7 @@
 /datum/outfit/job/clf/standard/uzi/update_contents()
 	backpack_contents += list(
 		/obj/item/storage/box/m94 = 1,
-		/obj/item/ammo_magazine/smg/uzi/extended = 8,
+		/obj/item/ammo_magazine/smg/uzi/extended = 1,
 	)
 
 
@@ -42,7 +42,7 @@
 /datum/outfit/job/clf/standard/skorpion/update_contents()
 	backpack_contents += list(
 		/obj/item/ammo_magazine/handful/buckshot = 2,
-		/obj/item/ammo_magazine/smg/skorpion = 7,
+		/obj/item/ammo_magazine/smg/skorpion = 1,
 	)
 
 
@@ -87,8 +87,7 @@
 /datum/outfit/job/clf/standard/fanatic/update_contents()
 	backpack_contents += list(
 		/obj/item/ammo_magazine/handful/buckshot = 2,
-		/obj/item/explosive/grenade/phosphorus/upp = 1,
-		/obj/item/ammo_magazine/smg/skorpion = 5,
+		/obj/item/ammo_magazine/smg/skorpion = 1,
 	)
 
 
@@ -164,7 +163,7 @@
 
 /datum/outfit/job/clf/medic/uzi/update_contents()
 	backpack_contents += list(
-		/obj/item/ammo_magazine/smg/uzi/extended = 7,
+		/obj/item/ammo_magazine/smg/uzi/extended = 5,
 	)
 
 

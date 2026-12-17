@@ -22,7 +22,6 @@
  * -DGEO_SURVEY_TEST_FOCUS focuses this one.
  */
 /datum/unit_test/geo_survey_all
-	priority = TEST_DEL_WORLD
 #ifdef GEO_SURVEY_TEST_FOCUS
 	focus = TRUE
 #endif

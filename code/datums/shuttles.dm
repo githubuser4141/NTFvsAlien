@@ -242,10 +242,6 @@
 	shuttle_id = "supplykz"
 	name = "KN Supply Shuttle"
 
-/datum/map_template/shuttle/supplypmc
-	shuttle_id = "supplypmc"
-	name = "AC Supply Shuttle"
-
 /datum/map_template/shuttle/supply/colony
 	shuttle_id = "supplycolony"
 	name = "Colony Supply Shuttle"

@@ -13,7 +13,7 @@
 		if(gun.extra_delay * 10 % 5)
 			Fail("[gun] has a burst extra delay that is not a multiple of 0.5.")
 		if(gun.wield_delay * 10 % 5)
-			Fail("[gun] has a wield delay that is not a multiple of 0.5.")
+			Fail("[gun] ([gun.type]) has a wield delay that is not a multiple of 0.5 ([gun.wield_delay]).")
 		if(gun.wield_penalty * 10 % 5)
 			Fail("[gun] has a wield penalty that is not a multiple of 0.5.")
 		if(gun.aim_fire_delay * 10 % 5)

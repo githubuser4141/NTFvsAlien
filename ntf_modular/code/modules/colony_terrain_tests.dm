@@ -7,7 +7,6 @@
 #endif
 
 /datum/unit_test/colony_terrain
-	priority = TEST_DEL_WORLD
 #ifdef COLONY_TERRAIN_TEST_FOCUS
 	focus = TRUE
 #endif

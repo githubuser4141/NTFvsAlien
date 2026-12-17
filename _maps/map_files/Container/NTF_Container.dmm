@@ -196,7 +196,7 @@
 	},
 /obj/structure/curtain/open/black,
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd5;
+	id = "pd5";
 	name = "Private Dorm 5"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -354,7 +354,7 @@
 	name = "\improper Private Dorm"
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd2;
+	id = "pd2";
 	name = "Private Dorm 2"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -1102,7 +1102,7 @@
 "bhX" = (
 /obj/structure/table/mainship,
 /obj/machinery/door_control/old{
-	id = ceoffice;
+	id = "ceoffice";
 	name = "Privacy Shutters";
 	pixel_x = -17;
 	pixel_y = 4
@@ -1415,7 +1415,7 @@
 /area/mainship/command/cic)
 "buD" = (
 /obj/machinery/door_control{
-	id = exteriorairlock1;
+	id = "exteriorairlock1";
 	name = "Exterior Airlock Shutters"
 	},
 /turf/open/floor/mainship/floor,
@@ -2262,7 +2262,7 @@
 	name = "\improper Private Dorm"
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd1;
+	id = "pd1";
 	name = "Private Dorm 1"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -3242,7 +3242,7 @@
 	name = "\improper Private Dorm"
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd5;
+	id = "pd5";
 	name = "Private Dorm 5"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -3479,7 +3479,7 @@
 "dni" = (
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = ceoffice
+	id = "ceoffice"
 	},
 /turf/open/floor/plating,
 /area/mainship/groundhq/ntf/engineering/ce_room)
@@ -3784,7 +3784,7 @@
 	},
 /obj/structure/curtain/open/black,
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd3;
+	id = "pd3";
 	name = "Private Dorm 3"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -4373,7 +4373,7 @@
 /area/mainship/command/cic)
 "edF" = (
 /obj/machinery/door_control{
-	id = pd5
+	id = "pd5"
 	},
 /turf/open/floor/urban/wood,
 /area/mainship/hallways/ntf/dorm1)
@@ -4957,7 +4957,7 @@
 /obj/effect/urban/decal/dirt,
 /obj/machinery/door/poddoor/shutters/urban/secure_red_door{
 	name = "Vault Shutters";
-	id = containervault
+	id = "containervault"
 	},
 /turf/open/shuttle/escapepod,
 /area/mainship/nukeroom)
@@ -5237,7 +5237,7 @@
 /area/mainship/command/self_destruct)
 "eNw" = (
 /obj/machinery/door_control{
-	id = poolshutters
+	id = "poolshutters"
 	},
 /turf/open/floor/freezer,
 /area/mainship/living/grunt_rnr)
@@ -6171,7 +6171,7 @@
 	},
 /obj/structure/curtain/open/black,
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd2;
+	id = "pd2";
 	name = "Private Dorm 2"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -6289,7 +6289,7 @@
 	name = "\improper Private Dorm"
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd3;
+	id = "pd3";
 	name = "Private Dorm 3"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -7039,7 +7039,7 @@
 	},
 /obj/machinery/door_control{
 	name = "Triage Door Release";
-	id = meddoor;
+	id = "meddoor";
 	dir = 8
 	},
 /turf/open/floor/mainship/sterile/side{
@@ -7317,7 +7317,7 @@
 /area/mainship/living/pilotbunks)
 "gNt" = (
 /obj/machinery/door_control{
-	id = pd4
+	id = "pd4"
 	},
 /turf/open/floor/urban/wood,
 /area/mainship/hallways/ntf/dorm1)
@@ -7336,7 +7336,7 @@
 	pixel_y = 11
 	},
 /obj/machinery/door_control/old/cic{
-	id = containervault;
+	id = "containervault";
 	name = "Vault Shutters";
 	req_one_access = list(200,40);
 	pixel_y = -5
@@ -8606,7 +8606,7 @@
 /area/mainship/medical/lower_medical)
 "icn" = (
 /obj/machinery/door_control{
-	id = exteriorairlock3;
+	id = "exteriorairlock3";
 	dir = 8;
 	name = "Exterior Airlock Shutters"
 	},
@@ -8660,7 +8660,7 @@
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	name = "Private Dorm 4";
-	id = pd4
+	id = "pd4"
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/ntf/dorm1)
@@ -8892,7 +8892,7 @@
 	},
 /obj/machinery/door/poddoor/shutters/mainship{
 	name = "\improper Entry Shutters";
-	id = cellcheckpoint
+	id = "cellcheckpoint"
 	},
 /obj/machinery/door/airlock/mainship/security/glass/cells{
 	name = "\improper Cell Checkpoint"
@@ -9439,7 +9439,7 @@
 /obj/structure/cable,
 /obj/machinery/door_control{
 	name = "Triage Door Release";
-	id = meddoor;
+	id = "meddoor";
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
@@ -9842,7 +9842,7 @@
 /obj/machinery/door/poddoor/shutters/urban/secure_red_door{
 	name = "Exterior Airlock Shutters";
 	dir = 1;
-	id = exteriorairlock1
+	id = "exteriorairlock1"
 	},
 /obj/machinery/door/airlock/mainship/secure/free_access{
 	dir = 2;
@@ -10330,7 +10330,7 @@
 /area/mainship/living/mechpilotquarters)
 "jNN" = (
 /obj/machinery/door_control{
-	id = exteriorairlock4;
+	id = "exteriorairlock4";
 	dir = 8;
 	name = "Exterior Airlock Shutters"
 	},
@@ -11223,7 +11223,7 @@
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	dir = 1;
-	id = ceoffice
+	id = "ceoffice"
 	},
 /turf/open/floor/plating,
 /area/mainship/engineering/lower_engineering)
@@ -11770,7 +11770,7 @@
 /area/mainship/hallways/bow_hallway)
 "ldJ" = (
 /obj/machinery/door_control/mainship{
-	id = cellcheckpoint;
+	id = "cellcheckpoint";
 	name = "Cell Entry Shutters";
 	dir = 8
 	},
@@ -12304,7 +12304,7 @@
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	name = "Private Dorm 6";
-	id = pd6
+	id = "pd6"
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/ntf/dorm1)
@@ -12681,7 +12681,7 @@
 /obj/machinery/door/poddoor/shutters/urban/secure_red_door{
 	name = "Exterior Airlock Shutters";
 	dir = 1;
-	id = exteriorairlock2
+	id = "exteriorairlock2"
 	},
 /obj/machinery/door/airlock/mainship/secure/free_access{
 	dir = 2;
@@ -12745,7 +12745,7 @@
 "lQe" = (
 /obj/machinery/door/airlock/multi_tile/mainship/medidoor/medbay/free_access{
 	dir = 2;
-	id = meddoor;
+	id = "meddoor";
 	name = "\improper Triage Bay"
 	},
 /turf/open/floor/mainship/sterile/side,
@@ -13970,7 +13970,7 @@
 	},
 /obj/machinery/door/airlock/multi_tile/mainship/medidoor/medbay/free_access{
 	dir = 2;
-	id = meddoor;
+	id = "meddoor";
 	name = "\improper Triage Bay"
 	},
 /turf/open/floor/mainship/sterile/dark,
@@ -14568,7 +14568,7 @@
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	dir = 2;
-	id = poolshutters
+	id = "poolshutters"
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/living/grunt_rnr)
@@ -15657,7 +15657,7 @@
 /area/mainship/hallways/hangar)
 "oFX" = (
 /obj/machinery/door_control{
-	id = pd3
+	id = "pd3"
 	},
 /turf/open/floor/urban/wood,
 /area/mainship/hallways/ntf/dorm1)
@@ -15923,7 +15923,7 @@
 /obj/machinery/door/poddoor/shutters/urban/secure_red_door{
 	name = "Exterior Airlock Shutters";
 	dir = 1;
-	id = exteriorairlock4
+	id = "exteriorairlock4"
 	},
 /obj/machinery/door/airlock/mainship/secure/free_access{
 	dir = 2;
@@ -16894,7 +16894,7 @@
 /obj/structure/curtain/open/black,
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	name = "Private Dorm 4";
-	id = pd4
+	id = "pd4"
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/ntf/dorm1)
@@ -17540,7 +17540,7 @@
 /obj/structure/curtain/open/black,
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	name = "Private Dorm 6";
-	id = pd6
+	id = "pd6"
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/ntf/dorm1)
@@ -19690,7 +19690,7 @@
 /obj/machinery/door/poddoor/shutters/urban/secure_red_door{
 	name = "Exterior Airlock Shutters";
 	dir = 1;
-	id = exteriorairlock3
+	id = "exteriorairlock3"
 	},
 /obj/machinery/door/airlock/mainship/secure/free_access{
 	dir = 2;
@@ -19794,7 +19794,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/machinery/door/poddoor/shutters/mainship/open{
 	dir = 1;
-	id = ceoffice
+	id = "ceoffice"
 	},
 /turf/open/floor/mainship/mono,
 /area/mainship/engineering/lower_engineering)
@@ -19904,7 +19904,7 @@
 "sMX" = (
 /obj/machinery/door_control{
 	name = "Triage Door Release";
-	id = meddoor;
+	id = "meddoor";
 	dir = 4
 	},
 /turf/open/floor/mainship/sterile/dark,
@@ -20767,7 +20767,7 @@
 /area/mainship/living/bridgebunks)
 "tEF" = (
 /obj/machinery/door_control{
-	id = pd1
+	id = "pd1"
 	},
 /turf/open/floor/urban/wood,
 /area/mainship/hallways/ntf/dorm1)
@@ -21482,7 +21482,7 @@
 	},
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = ceoffice
+	id = "ceoffice"
 	},
 /turf/open/floor/plating,
 /area/mainship/groundhq/ntf/engineering/ce_room)
@@ -21556,7 +21556,7 @@
 	})
 "unU" = (
 /obj/machinery/door_control{
-	id = exteriorairlock2;
+	id = "exteriorairlock2";
 	dir = 1;
 	name = "Exterior Airlock Shutters"
 	},
@@ -22091,7 +22091,7 @@
 	},
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = ceoffice
+	id = "ceoffice"
 	},
 /turf/open/floor/plating,
 /area/mainship/groundhq/ntf/engineering/ce_room)
@@ -22870,7 +22870,7 @@
 	},
 /obj/structure/curtain/open/black,
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = pd1;
+	id = "pd1";
 	name = "Private Dorm 1"
 	},
 /turf/open/floor/mainship/stripesquare,
@@ -23831,7 +23831,7 @@
 /area/mainship/command/airoom)
 "wpN" = (
 /obj/machinery/door_control{
-	id = pd6
+	id = "pd6"
 	},
 /turf/open/floor/urban/wood,
 /area/mainship/hallways/ntf/dorm1)
@@ -24005,7 +24005,7 @@
 	name = "kevlar-weave infused bulletproof window"
 	},
 /obj/machinery/door/poddoor/shutters/mainship/open{
-	id = poolshutters
+	id = "poolshutters"
 	},
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/living/grunt_rnr)
@@ -24212,7 +24212,7 @@
 "wLa" = (
 /obj/machinery/door_control{
 	name = "Triage Door Release";
-	id = meddoor;
+	id = "meddoor";
 	dir = 8
 	},
 /turf/open/floor/mainship/sterile/dark,
@@ -24375,7 +24375,7 @@
 /area/mainship/living/grunt_rnr)
 "wRW" = (
 /obj/machinery/door_control{
-	id = pd2
+	id = "pd2"
 	},
 /turf/open/floor/urban/wood,
 /area/mainship/hallways/ntf/dorm1)
@@ -25678,7 +25678,7 @@
 /obj/structure/cable,
 /obj/machinery/door/poddoor/shutters/urban/secure_red_door{
 	name = "Vault Shutters";
-	id = containervault
+	id = "containervault"
 	},
 /turf/open/shuttle/escapepod,
 /area/mainship/nukeroom)
