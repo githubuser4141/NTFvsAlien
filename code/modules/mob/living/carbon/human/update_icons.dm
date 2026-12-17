@@ -74,31 +74,28 @@ There are several things that need to be remembered:
 	if(I)
 		//TODO THIS SHOULD USE THE API! or even better just make it based off of tg
 		to_add += I
-
 	if(!length(to_add))
 		return
 
-	if(get_mob_height() == HUMAN_HEIGHT_MEDIUM)
-		overlays += to_add
-		return
-
-	var/raw_applied = overlays_standing[cache_index]
-	var/string_form_index = num2text(cache_index)
-	var/offset_type = GLOB.layers_to_offset[string_form_index]
-	if(isnull(offset_type))
-		if(islist(raw_applied))
-			for(var/image/applied_appearance in raw_applied)
-				apply_height_filters(applied_appearance)
-		else if(isimage(raw_applied))
-			apply_height_filters(raw_applied)
-	else
-		if(islist(raw_applied))
-			for(var/image/applied_appearance in raw_applied)
-				apply_height_offsets(applied_appearance, offset_type)
-		else if(isimage(raw_applied))
-			apply_height_offsets(raw_applied, offset_type)
+	if(get_mob_height() != HUMAN_HEIGHT_MEDIUM)
+		var/raw_applied = overlays_standing[cache_index]
+		var/string_form_index = num2text(cache_index)
+		var/offset_type = GLOB.layers_to_offset[string_form_index]
+		if(isnull(offset_type))
+			if(islist(raw_applied))
+				for(var/image/applied_appearance in raw_applied)
+					apply_height_filters(applied_appearance)
+			else if(isimage(raw_applied))
+				apply_height_filters(raw_applied)
+		else
+			if(islist(raw_applied))
+				for(var/image/applied_appearance in raw_applied)
+					apply_height_offsets(applied_appearance, offset_type)
+			else if(isimage(raw_applied))
+				apply_height_offsets(raw_applied, offset_type)
 
 	overlays += to_add
+	SEND_SIGNAL(src, COMSIG_CARBON_APPLY_OVERLAY, cache_index, to_add)
 
 
 /**
@@ -260,8 +257,10 @@ There are several things that need to be remembered:
 	if(standing)
 		to_remove += standing
 		overlays_standing[cache_index] = null
-	if(length(to_remove))
-		overlays -= to_remove
+	if(!length(to_remove))
+		return
+	overlays -= to_remove
+	SEND_SIGNAL(src, COMSIG_CARBON_REMOVE_OVERLAY, cache_index, to_remove)
 
 /mob/living/carbon/human/apply_underlay(cache_index)
 	var/image/I = underlays_standing[cache_index]
@@ -516,7 +515,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 		if(eyes)
 			stand_icon.Blend(eyes, ICON_OVERLAY)
 			if(ntf_eye_emissive_enabled())
-				var/mutable_appearance/eye_glow = emissive_appearance(eyes, "", src, layer = -BODYPARTS_LAYER)
+				var/mutable_appearance/eye_glow = emissive_appearance(eyes, "", src, layer = -BODYPARTS_LAYER, reset_transform = FALSE)
 				eye_glow.dir = dir
 				overlays_standing[EYE_EMISSIVE_LAYER] = eye_glow
 				apply_overlay(EYE_EMISSIVE_LAYER)
@@ -634,9 +633,10 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	apply_overlay(HAIR_LAYER)
 
 	if(ntf_hair_emissive_enabled())
-		var/mutable_appearance/hair_glow = emissive_appearance(hair_final.icon, hair_final.icon_state, src, layer = hair_final.layer, appearance_flags = hair_final.appearance_flags)
-		hair_glow.dir = dir
+		var/mutable_appearance/hair_glow = emissive_appearance(hair_final.icon, hair_final.icon_state, src, layer = hair_final.layer, appearance_flags = hair_final.appearance_flags, reset_transform = FALSE)
 		hair_glow.overlays = hair_final.overlays.Copy()
+		if(length(hair_final.filters))
+			hair_glow.filters = hair_final.filters.Copy()
 		overlays_standing[HAIR_EMISSIVE_LAYER] = hair_glow
 		apply_overlay(HAIR_EMISSIVE_LAYER)
 
@@ -672,6 +672,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	update_inv_undershirt()
 	update_inv_bra()
 	// NTF EDIT END
+	update_hair()
 
 /* --------------------------------------- */
 //vvvvvv UPDATE_INV PROCS vvvvvv
@@ -954,9 +955,11 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 
 /mob/living/carbon/human/update_fire()
 	remove_overlay(FIRE_LAYER)
-	if(!on_fire)
+	if(!is_on_fire())
 		return
-	overlays_standing[FIRE_LAYER] = mutable_appearance('icons/mob/OnFire.dmi', fire_stacks < 15 ? "Standing_weak" : "Standing_medium", -FIRE_LAYER)
+	if(amount_burning() <= 0)
+		return
+	overlays_standing[FIRE_LAYER] = mutable_appearance('icons/mob/OnFire.dmi', amount_burning() < 15 ? "Standing_weak" : "Standing_medium", -FIRE_LAYER)
 	apply_overlay(FIRE_LAYER)
 
 // NTF EDIT START

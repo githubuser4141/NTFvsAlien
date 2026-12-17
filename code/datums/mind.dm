@@ -55,11 +55,7 @@
 
 
 /datum/mind/Destroy(force, ...)
-	var/occurences = SSticker.minds.RemoveAll(src)
-	if(occurences > 1)
-		stack_trace("[logdetails(src)][REF(src)] found more than once in SSticker.minds while deleting!")
-	else if (occurences < 1 && !isnewplayer(current))
-		stack_trace("[logdetails(src)][REF(src)] not found in SSticker.minds while deleting!")
+	SSticker.minds -= src
 	current = null
 	return ..()
 
@@ -94,7 +90,8 @@
 
 	current = new_character								//associate ourself with our new body
 	new_character.mind = src							//and associate our new body with ourself
-	new_character.ckey_history += key		//record this ckey as having controlled this mob, ntf addition.
+	if(!(key in new_character.ckey_history)) //dont have duplicates
+		new_character.ckey_history += key		//record this ckey as having controlled this mob, ntf addition.
 
 	if(active || force_key_move)
 		new_character.key = key		//now transfer the key to link the client to our new body
