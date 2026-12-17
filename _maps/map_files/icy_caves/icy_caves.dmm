@@ -9740,7 +9740,7 @@
 	},
 /area/icy_caves/outpost/security)
 "UR" = (
-/obj/structure/largecrate/supply/medicine/medivend,
+/obj/structure/largecrate/supply/medicine/novamed,
 /turf/open/floor/tile/dark,
 /area/icy_caves/caves/northwestmonorail)
 "US" = (

@@ -43,6 +43,7 @@ class DMMParser:
     def __init__(self, reader: IO):
         self.dmm = DMM()
         self.reader = reader
+        self.pop_closed = False
 
     def parse(self):
         if "dmm2tgm" not in self.next_line():
@@ -95,6 +96,9 @@ class DMMParser:
             elif content_end == "{":
                 while (var_edit := self.parse_var_edit()) is not None:
                     content.var_edits[var_edit[0]] = var_edit[1]
+                if self.pop_closed:
+                    self.pop_closed = False
+                    break
             elif content_end == ",":
                 continue
 
@@ -105,6 +109,9 @@ class DMMParser:
     def parse_var_edit(self):
         line = self.next_line()
         if line == "\t},":
+            return None
+        if line == "\t})":
+            self.pop_closed = True
             return None
 
         var_edit_match = REGEX_VAR_EDIT.match(line)
