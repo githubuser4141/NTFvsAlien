@@ -90,15 +90,15 @@
 	welder.attack_self(mechanic)
 	mechanic.zone_selected = BODY_ZONE_R_ARM
 	TEST_ASSERT_EQUAL(mech.get_repair_target(mechanic, BRUTE), claws, "Welding aimed at an arm doesn't go to the claws")
-	var/claws_before = claws.brute_damage
+	var/claws_before = claws.get_total_damage()
 	mech.welder_act(mechanic, welder)
-	TEST_ASSERT(claws.brute_damage < claws_before, "Welding didn't repair the claws")
+	TEST_ASSERT(claws.get_total_damage() < claws_before, "Welding didn't repair the claws")
 	TEST_ASSERT(!claws.is_wrecked(), "Welded claws are still wrecked")
 	mechanic.zone_selected = BODY_ZONE_CHEST
 	TEST_ASSERT_EQUAL(mech.get_repair_target(mechanic, BRUTE), mech.body, "Welding aimed at the chest doesn't go to the chassis")
-	var/body_before = mech.body.brute_damage
+	var/body_before = mech.body.get_total_damage()
 	mech.welder_act(mechanic, welder)
-	TEST_ASSERT(mech.body.brute_damage < body_before, "Welding didn't repair the chassis")
+	TEST_ASSERT(mech.body.get_total_damage() < body_before, "Welding didn't repair the chassis")
 	mech.construction_state = MECHA_LOCKED
 
 	// A fresh crawler chassis comes with its claws when it's set up.

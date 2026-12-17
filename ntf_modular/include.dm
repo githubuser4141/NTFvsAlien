@@ -370,7 +370,6 @@
 #include "code\modules\reqs\supplypacks\operations_packs.dm"
 #include "code\modules\reqs\supplypacks\vehicles_packs.dm"
 #include "code\modules\reqs\supplypacks\weapons_packs.dm"
-
 #include "code\modules\research_fab_fixes\dropship_fabricator_fixes.dm"
 #include "code\modules\research_fab_fixes\factory_fixes.dm"
 #include "code\modules\research_fab_fixes\fluid_research_fixes.dm"

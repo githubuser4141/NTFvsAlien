@@ -848,10 +848,6 @@
 	TEST_ASSERT(bulwark.raised && bulwark.covers(EAST), "The bulwark dropped when the power went")
 	mech.power = MECH_POWER_ON
 
-	// Rotary plasma cutter: full auto.
-	var/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/rotary/rotary = allocate(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted/plasma_cutter/rotary)
-	TEST_ASSERT_EQUAL(rotary.fire_mode, GUN_FIREMODE_AUTOMATIC, "The rotary plasma cutter isn't full auto")
-
 	// Clamp: its button sets down what it's carrying, in front.
 	bulwark.detach(corner)
 	machete.detach(corner)

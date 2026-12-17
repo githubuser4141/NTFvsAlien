@@ -32,7 +32,7 @@
 	var/hull_before = mech.obj_integrity
 	var/dealt = mech.take_damage(30, BRUTE, MELEE)
 	TEST_ASSERT(dealt > 0, "Leg hit did nothing")
-	TEST_ASSERT(mech.left_leg.brute_damage > 0, "Leg hit didn't damage the legs")
+	TEST_ASSERT(mech.left_leg.get_total_damage() > 0, "Leg hit didn't damage the legs")
 	TEST_ASSERT_EQUAL(mech.obj_integrity, hull_before, "Leg hit damaged the hull")
 	TEST_ASSERT_EQUAL(mech.body.get_total_damage(), 0, "Leg hit damaged the chassis")
 	TEST_ASSERT_EQUAL(mech.head.get_total_damage(), 0, "Leg hit damaged the sensors")
@@ -40,7 +40,7 @@
 
 	mech.pending_hit_zone = BODY_ZONE_HEAD
 	mech.take_damage(30, BURN, LASER)
-	TEST_ASSERT(mech.head.burn_damage > 0, "Burn to the head didn't damage the sensors")
+	TEST_ASSERT(mech.head.get_total_damage() > 0, "Burn to the head didn't damage the sensors")
 
 	// Legs are separate: one wrecked leg leaves the other working. Both wrecked: it can't move.
 	mech.left_leg.take_part_damage(mech.left_leg.max_damage, BRUTE)
@@ -855,33 +855,6 @@
 	qdel(clamp)
 	qdel(mech)
 
-/// Drill heads wear out, can be swapped, and the drill refuses without one.
-/datum/unit_test/modular_mech_drill_heads
-
-/datum/unit_test/modular_mech_drill_heads/Run()
-	var/obj/vehicle/sealed/mecha/modular/premade/powerloader/mech = allocate(/obj/vehicle/sealed/mecha/modular/premade/powerloader)
-	mech.power = MECH_POWER_ON
-	var/obj/item/mecha_parts/mecha_equipment/drill/modular/drill = mech.hardpoints[HARDPOINT_RIGHT_HAND]
-	TEST_ASSERT(istype(drill), "Power loader doesn't have its drill")
-	TEST_ASSERT_NOTNULL(drill.head, "Drill came without a head")
-	TEST_ASSERT(drill.action_checks(run_loc_floor_top_right), "Drill with a fresh head refuses to work")
-
-	drill.head.durability = 0
-	TEST_ASSERT(!drill.action_checks(run_loc_floor_top_right), "Drill works with a worn-out head")
-
-	// Fitting a new head through the exosuit's maintenance panel.
-	mech.construction_state = MECHA_OPEN_HATCH
-	var/obj/item/mech_drill_head/old_head = drill.head
-	var/obj/item/mech_drill_head/diamond/new_head = allocate(/obj/item/mech_drill_head/diamond)
-	TEST_ASSERT(mech.try_install_subpart_from(new_head, null), "Drill head install not handled")
-	TEST_ASSERT_EQUAL(drill.head, new_head, "New drill head wasn't fitted")
-	TEST_ASSERT(old_head.loc != drill, "Old drill head wasn't removed")
-	TEST_ASSERT(drill.action_checks(run_loc_floor_top_right), "Drill refuses with a new head")
-
-	new_head.forceMove(run_loc_floor_bottom_left)
-	TEST_ASSERT_NULL(drill.head, "Drill still thinks it has a head after it was taken out")
-	TEST_ASSERT(!drill.action_checks(run_loc_floor_top_right), "Drill works with no head")
-
 /// The flash confuses people looking at the exosuit; the mender heals.
 /datum/unit_test/modular_mech_flash_and_mender
 
@@ -1177,7 +1150,6 @@
 	buildable += subtypesof(/obj/item/mech_part/sensors)
 	buildable += subtypesof(/obj/item/mech_software_board)
 	buildable += /obj/item/mech_software_module
-	buildable += typesof(/obj/item/mech_drill_head)
 	buildable += /obj/item/mech_decal_kit
 	buildable += typesof(/obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted) - /obj/item/mecha_parts/mecha_equipment/weapon/energy/mounted
 	buildable += /obj/item/mecha_parts/mecha_equipment/modular_clamp

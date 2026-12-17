@@ -109,7 +109,7 @@
 	TEST_ASSERT_EQUAL(sister.getBruteLoss(), brute - REAPER_BLOOM_HEAL, "The bloom didn't heal brute")
 	TEST_ASSERT_EQUAL(sister.getFireLoss(), burn - REAPER_BLOOM_HEAL, "The bloom didn't heal burn")
 	TEST_ASSERT(victim.getToxLoss() > victim_tox, "The bloom didn't hurt the human")
-	TEST_ASSERT(victim.slowdown > 0, "The bloom didn't slow the human")
+	TEST_ASSERT(victim.is_slowed(), "The bloom didn't slow the human")
 	qdel(bloom)
 
 	brute = sister.getBruteLoss()

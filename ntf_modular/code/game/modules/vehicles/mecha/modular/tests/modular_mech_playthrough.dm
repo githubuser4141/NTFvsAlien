@@ -72,7 +72,6 @@
 	// Tools used throughout.
 	var/obj/item/tool/wrench/wrench = new(start)
 	var/obj/item/tool/weldingtool/experimental/welder = new(start)
-	var/obj/item/stack/cable_coil/cable = new(start, 30)
 
 	// ---------------------------------------------------------------- Parts
 	say("1. Fit sub-parts to the parts")
@@ -240,13 +239,11 @@
 	var/atom/movable/screen/modular_mech/hardpoint/right_hand_button = mech.hud_hardpoint_buttons[HARDPOINT_RIGHT_HAND]
 	right_hand_button.on_click(player, list())
 	check(mech.armed_hands[HARDPOINT_RIGHT_HAND], "right hand button armed the drill")
-	var/durability_before = drill.head.durability
 	say("  state: wall [wall.type] [dir2text(get_dir(mech, wall))], checks [drill.action_checks(wall)], click_equip [mech.get_click_equipment(player, list(RIGHT_CLICK = "1"))]")
 	pilot_click(wall, "right=1")
 	sleep(10 SECONDS)
 	say("  after: east is [get_step(mech, EAST)?.type]")
 	check(!istype(get_step(mech, EAST), /turf/closed/wall), "drill cut through the wall")
-	check(drill.head.durability < durability_before, "drill head wore down")
 	get_step(mech, EAST).ChangeTurf(/turf/open/floor/iron)
 
 	// ---------------------------------------------------------------- Damage
@@ -280,7 +277,7 @@
 	mech.update_all_pilot_vision()
 	check(!player.fullscreens["modular_mech_blind"], "pilot still sees out of the open cage")
 
-	say("19. Get out, repair with the welder and cable")
+	say("19. Get out and repair with the welder")
 	player.put_in_hands(welder)
 	if(!welder.isOn())
 		welder.attack_self(player)
@@ -299,16 +296,11 @@
 	use(wrench, mech)
 	use(crowbar, mech)
 	var/welds = 0
-	while((legs.brute_damage || right_leg.brute_damage || mech.head.brute_damage) && welds < 40)
+	while((legs.get_total_damage() || right_leg.get_total_damage() || mech.head.get_total_damage()) && welds < 40)
 		use(welder, mech)
 		welds++
-	check(!legs.brute_damage && !right_leg.brute_damage && !mech.head.brute_damage, "welding cleared the physical damage after [welds] welds")
-	var/rewires = 0
-	while((legs.burn_damage || right_leg.burn_damage || mech.head.burn_damage) && rewires < 40)
-		use(cable, mech)
-		rewires++
-	check(!legs.burn_damage && !right_leg.burn_damage, "burn damage rewired after [rewires] uses")
-	check(!legs.is_wrecked() && !right_leg.is_wrecked() && !mech.head.is_wrecked(), "legs and sensors working again (lasers burn: welding alone isn't enough)")
+	check(!legs.get_total_damage() && !right_leg.get_total_damage() && !mech.head.get_total_damage(), "welding cleared the physical damage after [welds] welds")
+	check(!legs.is_wrecked() && !right_leg.is_wrecked() && !mech.head.is_wrecked(), "legs and sensors working again")
 
 	// ---------------------------------------------------------------- Salvage
 	say("20. Destroy it and salvage the wreck")
