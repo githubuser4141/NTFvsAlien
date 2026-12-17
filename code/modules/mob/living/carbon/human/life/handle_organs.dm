@@ -1,14 +1,15 @@
 //Takes care of organ & limb related updates, such as broken and missing limbs
 /mob/living/carbon/human/handle_organs()
 	. = ..()
+	//this has to still be handled in life due to how shock mod is reset each life tick()
+	var/datum/status_effect/stacking/drunkenness/current_drunkenness = is_drunk()
+	if(current_drunkenness)
+		reagent_shock_modifier += current_drunkenness.get_shock_modifier()
 
 	if(reagents && !CHECK_BITFIELD(species.species_flags, NO_CHEM_METABOLIZATION))
-		var/datum/internal_organ/liver/L
-		if(species?.has_organ["liver"])
-			L = get_organ_slot(ORGAN_SLOT_LIVER)
 		var/overdosable = CHECK_BITFIELD(species.species_flags, NO_OVERDOSE) ? FALSE : TRUE
 		if(!(status_flags & GODMODE)) //godmode doesn't work as intended anyway
-			reagents.metabolize(src, overdosable, L ? FALSE : TRUE)
+			reagents.metabolize(src, overdosable, !(!species?.has_organ[ORGAN_SLOT_LIVER] || get_organ_slot(ORGAN_SLOT_LIVER)))
 
 	if(species && !(species.species_flags & ROBOTIC_LIMBS)) //robotic units never go hungry: todo make this a trait
 		//Nutrition decrease
@@ -20,14 +21,10 @@
 	for(var/datum/internal_organ/I as anything in internal_organs)
 		I.process()
 
-	var/total_limb_dam = 0
 	var/damaged_limb_count = 0
 	for(var/datum/limb/E as anything in limbs)
-		total_limb_dam += E.brute_dam + E.burn_dam
 		if(!(E.limb_status & LIMB_ROBOT) && (E.brute_dam || E.burn_dam || E.surgery_open_stage != 0))
 			damaged_limb_count++
-
-	last_dam = total_limb_dam + getToxLoss()
 
 	var/multi_limb_regen_penalty = damaged_limb_count > 1 ? (1 / (damaged_limb_count ** 0.5)) : 1 //Per-limb regen decreases with multiple damaged limbs, but slower than linear
 	var/is_standing = !lying_angle

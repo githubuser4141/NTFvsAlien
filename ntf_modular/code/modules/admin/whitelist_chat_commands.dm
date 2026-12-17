@@ -11,8 +11,6 @@
 // (and the database up), the sender's Discord account must also be linked to a game admin with R_ADMIN.
 // Also: an admin getting past the whitelist is announced on every connection, not just their first of the round.
 
-#define WHITELISTFILE "[global.config.directory]/whitelist.txt"
-
 /// WHITELIST_ADMINS in config.txt: admins must be on the whitelist to connect, like everyone else. Off by default.
 /datum/config_entry/flag/whitelist_admins
 	default = FALSE

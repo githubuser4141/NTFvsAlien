@@ -169,7 +169,7 @@
 	var/zone = ran_zone()
 	victim.apply_damage(REAPER_RAPTURE_BRUTE, BRUTE, zone, MELEE, TRUE, FALSE, FALSE, 0, xeno_owner)
 	victim.apply_damage(REAPER_RAPTURE_CLONE, CLONE, zone, 0, FALSE, FALSE, TRUE, 0, xeno_owner)
-	victim.add_slowdown(REAPER_RAPTURE_SLOWDOWN)
+	victim.adjust_slowdown(REAPER_RAPTURE_SLOWDOWN)
 	var/mob/living/carbon/xenomorph/reaper/reaper = get_reaper()
 	if(reaper?.reaper_can_feed_on(victim))
 		reaper.add_flesh(REAPER_RAPTURE_GAIN)
