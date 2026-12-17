@@ -129,7 +129,11 @@ export const MobInteraction = (_props: any) => {
             <Section title={isTargetSelf ? 'Self Interaction' : targetName}>
               <Stack vertical>
                 <Stack.Item>
-                  <ProgressBar value={arousal} maxValue={maxArousal} color="pink">
+                  <ProgressBar
+                    value={arousal}
+                    maxValue={maxArousal}
+                    color="pink"
+                  >
                     <Icon name="heart" /> Your Arousal
                   </ProgressBar>
                 </Stack.Item>
@@ -222,13 +226,22 @@ export const MobInteraction = (_props: any) => {
           </Stack.Item>
           <Stack.Item>
             <Tabs fluid textAlign="center">
-              <Tabs.Tab selected={tabIndex === 0} onClick={() => setTabIndex(0)}>
+              <Tabs.Tab
+                selected={tabIndex === 0}
+                onClick={() => setTabIndex(0)}
+              >
                 Interactions
               </Tabs.Tab>
-              <Tabs.Tab selected={tabIndex === 1} onClick={() => setTabIndex(1)}>
+              <Tabs.Tab
+                selected={tabIndex === 1}
+                onClick={() => setTabIndex(1)}
+              >
                 Visibility
               </Tabs.Tab>
-              <Tabs.Tab selected={tabIndex === 2} onClick={() => setTabIndex(2)}>
+              <Tabs.Tab
+                selected={tabIndex === 2}
+                onClick={() => setTabIndex(2)}
+              >
                 Genital Options
               </Tabs.Tab>
             </Tabs>
@@ -285,7 +298,9 @@ export const MobInteraction = (_props: any) => {
                   ))}
                   {!isTargetAdjacent && filteredActions.length === 0 && (
                     <Stack.Item>
-                      <Box color="label">Move closer to see nearby interactions.</Box>
+                      <Box color="label">
+                        Move closer to see nearby interactions.
+                      </Box>
                     </Stack.Item>
                   )}
                 </Stack>
@@ -308,9 +323,7 @@ export const MobInteraction = (_props: any) => {
                                     : 'lock'
                                 }
                                 color={
-                                  genital.alwaysAccessible
-                                    ? 'good'
-                                    : 'default'
+                                  genital.alwaysAccessible ? 'good' : 'default'
                                 }
                                 tooltip={
                                   genital.alwaysAccessible
@@ -498,13 +511,19 @@ const ControlPair = (props: {
   return (
     <Stack align="center">
       <Stack.Item>
-        <Button icon="chevron-left" onClick={() => act(`${props.action}_down`)} />
+        <Button
+          icon="chevron-left"
+          onClick={() => act(`${props.action}_down`)}
+        />
       </Stack.Item>
       <Stack.Item grow textAlign="center">
         {props.label}: {props.value}
       </Stack.Item>
       <Stack.Item>
-        <Button icon="chevron-right" onClick={() => act(`${props.action}_up`)} />
+        <Button
+          icon="chevron-right"
+          onClick={() => act(`${props.action}_up`)}
+        />
       </Stack.Item>
     </Stack>
   );

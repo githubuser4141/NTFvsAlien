@@ -34,7 +34,8 @@ export const Exports = (props) => {
               {exp.amount} x {exp.points} supply points ({exp.total})
             </Table.Cell>
             <Table.Cell>
-              {exp.amount} x {exp.dropshippoints} dropship points ({exp.dropshiptotal})
+              {exp.amount} x {exp.dropshippoints} dropship points (
+              {exp.dropshiptotal})
             </Table.Cell>
           </Table.Row>
         ))}
