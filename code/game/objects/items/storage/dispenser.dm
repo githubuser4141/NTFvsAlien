@@ -89,6 +89,16 @@
 	var/obj/item/storage/internal_bag = get_internal_item()
 	internal_bag?.attack_hand(user)
 
+/obj/machinery/deployable/dispenser/attack_hand_alternate(mob/living/user)
+	if(try_pick_up(user))
+		return
+	return ..()
+
+/obj/machinery/deployable/dispenser/examine(mob/user)
+	. = ..()
+	if(active)
+		. += span_notice("Drag it onto yourself, or right-click it, to pack it back up.")
+
 /obj/machinery/deployable/dispenser/attackby(obj/item/I, mob/user, params)
 	var/obj/item/internal_bag = get_internal_item()
 	if(internal_bag?.attackby(I, user, params))
@@ -99,10 +109,13 @@
 	if(!ishuman(usr))
 		return
 	var/mob/living/carbon/human/user = usr //this is us
-	if(over_object != user || !Adjacent(user))
+	if(over_object != user)
 		return
-	if(!active)
-		return
+	try_pick_up(user)
+
+/obj/machinery/deployable/dispenser/proc/try_pick_up(mob/living/carbon/human/user)
+	if(!ishuman(user) || !Adjacent(user) || !active)
+		return FALSE
 	active = FALSE
 	balloon_alert_to_viewers("undeploying...")
 	for(var/turf/turfs AS in RANGE_TURFS(2, src))
@@ -115,6 +128,7 @@
 	flick("dispenser_undeploy", src)
 	playsound(src, 'sound/machines/dispenser/dispenser_undeploy.ogg', 25)
 	addtimer(CALLBACK(src, PROC_REF(disassemble), user), 4 SECONDS)
+	return TRUE
 
 /obj/machinery/deployable/dispenser/disassemble(mob/user)
 	var/obj/item/storage/internal_bag = get_internal_item()
