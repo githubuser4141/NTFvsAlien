@@ -660,7 +660,11 @@
 			behind_tertiary.color = sanitize_character_recolor(tail_color_tertiary)
 			add_tail_layer(behind_layers, behind_tertiary, 3)
 
-	if(dir == NORTH)
+	// South-facing characters are what the character creator preview shows by
+	// default. Several tail sprite sets have no south frame (or only a tiny one
+	// hidden behind the body), so draw the tail over the body from the front the
+	// same way we do when facing north.
+	if(dir == NORTH || dir == SOUTH)
 		behind_layers += front_layers
 		apply_accessory_image_layer(behind_layers, ACCESSORY_TAIL_NORTH_LAYER)
 		overlays_standing[LIZARD_TAIL_LAYER] = behind_layers
@@ -669,11 +673,11 @@
 		apply_accessory_image_layer(behind_layers, visual_overlay_draw_layer(BODY_OVERLAY_LAYER_BEHIND))
 		behind_layers += front_layers
 
-	if(dir != NORTH && length(behind_layers))
+	if(dir != NORTH && dir != SOUTH && length(behind_layers))
 		underlays_standing[LIZARD_TAIL_BEHIND_LAYER] = behind_layers
-	if(dir == NORTH)
+	if(dir == NORTH || dir == SOUTH)
 		apply_overlay(LIZARD_TAIL_LAYER)
-	if(dir != NORTH && length(behind_layers))
+	if(dir != NORTH && dir != SOUTH && length(behind_layers))
 		apply_underlay(LIZARD_TAIL_BEHIND_LAYER)
 
 /mob/living/carbon/human/setDir(newdir)
