@@ -337,4 +337,3 @@
 #include "modules\underwear\underwear\shirts.dm"
 #include "modules\underwear\underwear\socks.dm"
 #include "modules\underwear\underwear\underwear.dm"
-#include "zz_nsfw_bridge.dm"
