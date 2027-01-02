@@ -105,6 +105,8 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\slap_breasts.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\slap_pussy.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\spanking.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\foot_actions.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\nipple_play.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\anal_ride_sex.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\anal_sex.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\throat_sex.dm"
@@ -223,7 +225,9 @@
 #ifdef UNIT_TESTS
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\body_adapter_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\facehugger_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\horny_expansion_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\layer_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\port_extra_actions_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\prefs_kinks_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\rivermist_port_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\scene_tests.dm"

@@ -363,7 +363,8 @@ described above.
 - New actions ported to the old `/datum/sex_action` API live under
   `code/datums/sexcon/sex_actions/ported/`: Make out, Lick/Nibble/Rub ears,
   Spank butt, Breast/Pussy/Ball slapping (partner and self), Clit rubbing
-  (partner/self), Play with labia (partner/self), and Worship their tip.
+  (partner/self), Play with labia (partner/self), Worship their tip, Foot-rub
+  pussy, Foot-grind pussy, Ride feet, and self/partner nipple rubbing.
 - NPC-only actions used by the horny AI live under
   `code/datums/sexcon/sex_actions/npc/` and are hidden from the player menu.
 
@@ -405,7 +406,8 @@ described above.
 ### Horny (lewd) AI
 
 - `code/datums/horny_ai/` implements a consent-aware controller for existing
-  NTF hostile animals: space bears, space carp, and goats (all subtypes inherit).
+  NTF hostile animals: space bears, space carp, and goats, with per-subtype
+  profiles for Hudson, snow and Russian bears, megacarps and cayenne carps.
 - Target selection requires a living, cliented human who enabled both the
   attacker's gender tag (Horny AI Preferences) and its family (Wild Beasts or
   Aquatic), is not in combat intent, and is not claimed by another hunter.
@@ -414,9 +416,18 @@ described above.
   nonmatching players protected by "Out-of-scope horny mobs disarm" are spared
   (nonlethal handling is a safe no-attack guard rather than a full subdue
   system). Harm intent is never spared, so fighting back always works.
+- Hunting is tick-based and non-blocking: the animal may circle, pounce and
+  bear the target down, knock weapons out of their hands, spend a short prep
+  step stripping clothing, call same-family pack members (who shadow and take
+  over if the leader sates or aborts), and enrage, flee or abort when hurt.
+  All steps remain consent-gated and fall back to base hostile AI.
 - The AI approaches, telegraphs, starts an NPC action through the target's
   sexcon, stops on target/host damage, death, range/z loss, consent revocation,
   or combat intent, and releases its claim on deletion.
+- Remaining AI gaps: the reference's grab/restraint ladder, knots, silk/web,
+  spawn/oviposition acts, portal/scene-pattern targeting and its other mob
+  families have no NTF equivalents; pack supporters shadow rather than
+  co-acting because NTF's sexcon controller is single-actor.
 
 ### Erotic leeches
 

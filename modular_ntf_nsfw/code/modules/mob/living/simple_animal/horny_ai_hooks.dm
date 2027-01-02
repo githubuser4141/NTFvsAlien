@@ -83,8 +83,11 @@
 	return ..()
 
 // --- Enabled families ----------------------------------------------------------------------------
-// Type-level vars are inherited by every variant (Hudson/snow/russian bears,
-// megacarp/cayenne carp, and any goat subtype).
+// Type-level vars are inherited by every variant. NTF's only hostile simple
+// animals are bears, carp and goats (plus their subtypes), so those are the
+// families enabled here. The bear and carp subtypes get their own variants
+// below; a subtype that does not set horny_profile_type falls back to the
+// family root profile.
 
 /mob/living/simple_animal/hostile/bear
 	horny_ai_enabled = TRUE
@@ -95,6 +98,15 @@
 	. = ..()
 	ensure_horny_gender()
 
+/mob/living/simple_animal/hostile/bear/Hudson
+	horny_profile_type = /datum/horny_family_profile/beasts/bear/hudson
+
+/mob/living/simple_animal/hostile/bear/snow
+	horny_profile_type = /datum/horny_family_profile/beasts/bear/snow
+
+/mob/living/simple_animal/hostile/bear/russian
+	horny_profile_type = /datum/horny_family_profile/beasts/bear/russian
+
 /mob/living/simple_animal/hostile/carp
 	horny_ai_enabled = TRUE
 	horny_family_flag = HORNY_MOB_TYPE_AQUATIC
@@ -103,6 +115,12 @@
 /mob/living/simple_animal/hostile/carp/Initialize(mapload)
 	. = ..()
 	ensure_horny_gender()
+
+/mob/living/simple_animal/hostile/carp/megacarp
+	horny_profile_type = /datum/horny_family_profile/aquatic/carp/megacarp
+
+/mob/living/simple_animal/hostile/carp/cayenne
+	horny_profile_type = /datum/horny_family_profile/aquatic/carp/cayenne
 
 /mob/living/simple_animal/hostile/retaliate/goat
 	horny_ai_enabled = TRUE
