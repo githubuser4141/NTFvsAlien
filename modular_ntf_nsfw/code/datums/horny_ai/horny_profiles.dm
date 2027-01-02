@@ -102,6 +102,8 @@ GLOBAL_LIST_EMPTY(horny_ai_profiles_by_flag)
 	if(target.sexcon_has_breasts(FALSE) && target.has_erp_pref(/datum/erp_preference/boolean/allow_forced_lactation))
 		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_breast/suck, 1)
 		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_breast/squeeze, 1)
+	if(ishuman(target) && nsfw_has_lappable_fluid(target))
+		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_spider_lap, 2)
 	// Always-available fallback so a scene can still start if nothing else fits.
 	add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_body_rub, 2)
 

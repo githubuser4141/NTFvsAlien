@@ -124,6 +124,7 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_organ.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_body.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\zone_access.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\npc\npc_spider_lap.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_storage.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\_base.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\stuff.dm"
@@ -255,6 +256,7 @@
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\feather_tickling_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\custom_actions_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\self_oral_head_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\spider_lap_tests.dm"
 #endif
 
 #endif
