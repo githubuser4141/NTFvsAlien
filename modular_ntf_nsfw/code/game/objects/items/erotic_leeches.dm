@@ -520,6 +520,23 @@
 	else
 		user.visible_message(span_notice("[user] squeezes [src]."), span_notice("I squeeze [src]. It will now extract blood."))
 
+/// Spawner subtype matching the reference's wild leech: rolls a leech for the
+/// turf/human and immediately replaces itself.
+/obj/item/natural/worms/leech/wild/Initialize(mapload, standard_lore = FALSE)
+	. = ..()
+	spawn_wild_leech(loc)
+	return INITIALIZE_HINT_QDEL
+
+/// Reference flavour leech: silent, drains nothing, but still counts as a
+/// leech for collection/medical purposes.
+/obj/item/natural/worms/leech/propaganda
+	name = "accursed leech"
+	desc = "A leech like none other."
+	icon_state = "leech"
+	consistent = TRUE
+	blood_sucking = 0
+	toxin_healing = 0
+
 // ---------------------------------------------------------------------------
 // Erotic leeches
 // ---------------------------------------------------------------------------

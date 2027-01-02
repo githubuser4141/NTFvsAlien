@@ -120,6 +120,14 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_organ.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_body.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\zone_access.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_storage.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\_base.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\stuff.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\empty.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\expel_fluids.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\toy_actions.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\collect_fluids.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\kink_effects.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sexcon_helpers.dm"
 #include "..\modular_ntf_nsfw\code\datums\skills_erp.dm"
 #include "..\modular_ntf_nsfw\code\datums\skills_helpers.dm"
@@ -227,10 +235,12 @@
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\facehugger_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\horny_expansion_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\layer_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\leech_extra_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\port_extra_actions_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\prefs_kinks_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\rivermist_port_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\scene_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\storage_tests.dm"
 #endif
 
 #endif

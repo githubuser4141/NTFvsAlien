@@ -437,6 +437,8 @@
 	if(!action_target?.sexcon)
 		return
 	var/datum/sex_action/action = SEX_ACTION(current_action)
+	if(action)
+		action.apply_kink_effects(user)
 	var/healing_amount = (action?.can_heal(user, target, action_target)) ? rand(1, 3) : 0
 	action_target.sexcon.receive_sex_action(arousal_amt, pain_amt, giving, force, speed, healing_amount, user, orgasm_amt)
 

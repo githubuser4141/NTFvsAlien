@@ -342,6 +342,10 @@ described above.
     private notes; per-character kinks are stored inside `erp_preferences`,
     persist with the normal savefile, and are exposed through
     `mob.has_kink()`/the kink metadata lookups used by actions.
+  - **Onomatopoeia** and **Visual Effects** drive feedback on sex, masturbation,
+    toy and NPC actions ("Plap!" and heart balloons, throttled once per second
+    per controller). NTF has no heart temp-visual asset, so Visual Effects uses
+    the existing balloon feedback rather than a sprite.
 - Legacy `sex_pref_flags` and HUD icons still work unchanged. The reference
   edit-lock (lobby/grace/chapel) is not required on NTF; preferences can be
   changed at any time and are saved with the normal preferences savefile.
@@ -403,6 +407,25 @@ described above.
   access consistently. The adapter does not add surgical organ removal,
   transplanting, or bodypart damage.
 
+### Body storage and toy actions
+
+- `code/datums/sexcon/body/nsfw_storage.dm` adds simplified per-hole item
+  storage on top of the body adapter for the vagina, anus and cleavage:
+  outer/inner/deep layers, count and bulk caps that scale with organ size,
+  fit checks based on NTF `w_class` plus reagent volume, forbidden-item checks
+  (weapons/ammo/explosives), nullspace storage ownership, cleanup on item
+  deletion, and drop-to-turf on owner death/deletion or body cleanup. Stored
+  fluids and wetness mirror the organ adapter and can be drained/expelled.
+- Actions under `code/datums/sexcon/sex_actions/ported/storage/` cover:
+  Stuff/Empty/Deep-empty pussy and ass, Stuff/Empty cleavage, Drain pussy/ass
+  (40% of held fluid into a refillable container/bucket/floor), Toy-fuck
+  pussy/ass (self), Toy pussy/ass (other), and self Collect fluids. Toy actions
+  accept any held item of normal weight or smaller and can spill reagent
+  containers at speed-dependent odds.
+- Simplifications: no gape/stretch/grip/slip rolls, no action for the outer
+  layer, deep-empty pushes to the floor and costs stamina, and Collect fluids
+  is self-only (the existing Forcibly milk actions cover partner collection).
+
 ### Horny (lewd) AI
 
 - `code/datums/horny_ai/` implements a consent-aware controller for existing
@@ -433,9 +456,9 @@ described above.
 
 - `code/game/objects/items/erotic_leeches.dm`,
   `code/modules/mob/living/carbon/human/leech_attachment.dm`, and
-  `code/modules/reagents/chemistry/leech_reagents.dm` port the plain/parasite
-  leeches and six erotic variants: rose/basic, velvet, aphrodisiac, milky,
-  burrowing, and condom.
+  `code/modules/reagents/chemistry/leech_reagents.dm` port the plain, parasite,
+  wild-spawner and accursed leeches plus six erotic variants: rose/basic,
+  velvet, aphrodisiac, milky, burrowing, and condom.
 - Leeches are placed by clicking an exposed chest/groin spot on a human, select
   a free slot, and attach after a delay. Erotic leeches require the target's
   **Horny Leeches** preference; milky requires Forced Lactation; burrowing egg
@@ -447,6 +470,14 @@ described above.
   can be removed with the IC **Remove Attached Leeches** verb, and detach when
   the host dies, revokes consent, loses exposure/anatomy, or the leech fills
   (velvet leeches do not auto-detach from fullness).
+- Deeper behaviours are adapted from the reference: leeches drain available
+  host fluids/milk into themselves; the condom leech intercepts climax-fluid
+  signals instead of ticking; burrowing leeches can retain eggs in the host,
+  and those eggs hatch inside (or drop out if consent/death intervenes);
+  aphrodisiac and milky leeches top up/consume their reagents; the wild
+  spawner rolls erotic variants only for hosts who enabled Horny Leeches.
+  Reference organ-level migration and body-storage layers are represented by
+  direct intimate-slot placement on NTF's anatomy.
 - Leech variants are available from the **Medical** supply group
   (`/datum/supply_packs/medical/leech_*`) and from the NSFW test crate. The test
   crate also has **Deploy Horny Test Mobs** for bears, carp, and goats.
@@ -457,11 +488,11 @@ NTF's limb/internal-organ model is not replaced with Vanderlin's
 filling-organ/body-storage system. The leech and fluid code is adapted to NTF's
 existing human anatomy and reagent holder, and the preference
 `allow_reach_under_armor` is wired into `sexcon_part_exposed()`. This keeps the
-port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes and a
-lightweight body/organ adapter are covered without touching surgery;
-reference-only systems still not covered include item/body storage, sex locks,
-custom actions, remote context, full pregnancy/oviposition organs and real
-transplantable genital organs.
+port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes, a
+lightweight body/organ adapter and simplified item/fluid storage are covered
+without touching surgery; reference-only systems still not covered include sex
+locks, custom actions, remote context, full pregnancy/oviposition organs and
+real transplantable genital organs.
 
 ### Follow-up bug fixes
 
