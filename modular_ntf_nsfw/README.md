@@ -496,9 +496,26 @@ existing human anatomy and reagent holder, and the preference
 `allow_reach_under_armor` is wired into `sexcon_part_exposed()`. This keeps the
 port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes, a
 lightweight body/organ adapter and simplified item/fluid storage are covered
-without touching surgery; reference-only systems still not covered include sex
-locks, custom actions, remote context, full pregnancy/oviposition organs and
-real transplantable genital organs.
+without touching surgery.
+
+### Remaining reference-only systems
+
+These Rivermist features are deliberately not ported because NTF has no
+equivalent base system, asset or mob, or because they are cosmetic editor
+features beyond the module's scope:
+
+- The custom-action editor/runtime, remote contexts (mage hand, dullahan heads),
+  the stress/aftermath/notes/save-manager stack, and sex locks.
+- Bellyriding harnesses, held-mob actions, self-oral/dullahan head actions,
+  feather tickling, torn-stocking actions, knotting, spider-lap, oviposition
+  NPC acts, and full pregnancy/oviposition organ systems.
+- Real surgical organ slots, transplantable genital organs, and the other
+  reference mob families (trolls, fae, elementals, lamias, etc.) that do not
+  exist in NTF. The expanded horny-mob preference flags are stored for
+  future/other content, while the AI currently uses Wild Beasts and Aquatic.
+- The base build with `NTF_NSFW` off still has the 30 pre-existing adult-type
+  references in `som_vending.dm`; the module-on build has 0 errors and the
+  base-off error count is unchanged by this work.
 
 ### Follow-up bug fixes
 
@@ -533,17 +550,37 @@ real transplantable genital organs.
 
 ### Tests
 
-`code/modules/unit_tests/rivermist_port_tests.dm`,
-`facehugger_tests.dm` and `layer_tests.dm` are compiled only in `UNIT_TESTS`
-builds. They cover the ERP preference round-trip/cache, sexcon orgasm/clench
-mechanics, leech attachment/variants, horny AI consent and action registration,
-normal/latching facehugger behavior, hugger mappings and the medihugger crate,
-and underwear/genital overlay refresh and direction handling. While developing,
-temporarily set `focus = TRUE` on one test (or your own) and run the normal CI
-test flow; the committed state leaves all `focus = FALSE`. The current NTF tree
-has pre-existing unrelated issues in full CI (vendor references to adult types
-when `NTF_NSFW` is off, and unrelated mech/power-armor test compile errors), so
-validate with the module enabled.
+Module tests live under `code/modules/unit_tests/` and compile only in
+`UNIT_TESTS` builds: `rivermist_port_tests.dm`, `prefs_kinks_tests.dm`,
+`scene_tests.dm`, `body_adapter_tests.dm`, `storage_tests.dm`,
+`horny_expansion_tests.dm`, `port_extra_actions_tests.dm`,
+`npc_extra_tests.dm`, `leech_extra_tests.dm`, `facehugger_tests.dm` and
+`layer_tests.dm`. They cover the ERP preference round-trip/cache and full
+reference preference set, kink storage/UI/helpers, scene patterns and
+supersession, body/organ mirroring and fluids, storage layers/actions/cleanup,
+horny AI profiles/consent/claims/pack support and act choices, foot/nipple/NPC
+actions, leech subtypes, sexcon orgasm/clench mechanics, leech attachment and
+variants, normal/latching facehugger behavior, hugger mappings and the
+medihugger crate, and underwear/genital overlay refresh and direction handling.
+
+Verified state for this branch:
+
+- Normal module-on compile: 0 errors, 4 warnings (3 compile-option warnings and
+  the pre-existing `aphro_data.dm` unused variable).
+- Module TGUI build: success (`node modular_ntf_nsfw/tgui/build.cjs`).
+- All 31 module unit tests run together under `-DCBT -DCIBUILDING`: PASS. The
+  test log also records two pre-existing base helmet `update_overlays` runtimes
+  at map init and teardown `get_reagent_amount` runtimes from test-body cleanup;
+  none involve the adult module code.
+- Base-off compile: same 30 pre-existing `som_vending.dm` adult-type errors as
+  before this work; no new errors in the module hooks or the rest of the base.
+
+While developing, temporarily set `focus = TRUE` on one test (or your own) and
+run the normal CI test flow; the committed state leaves all `focus = FALSE`. The
+current NTF tree has pre-existing unrelated issues in full CI (vendor references
+to adult types when `NTF_NSFW` is off, and unrelated mech/power-armor test
+compile errors), so use the module-enabled test build and trim those unrelated
+test includes as needed.
 
 ## Quick verification checklist
 
