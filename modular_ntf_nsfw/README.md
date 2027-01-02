@@ -544,6 +544,12 @@ without touching surgery.
   heads, mage-hand remote actions, non-NTF mob families, bellyriding harness
   bondage, knot status effects and full oviposition pregnancy organs) were
   deliberately left out rather than half-ported or forced in.
+- Kink/stress audit: the reference actions only consume Onomatopoeia and
+  Visual Effects, and both are wired (NTF has no heart temp-visual asset, so
+  Visual Effects uses balloon feedback). Public Risk's reference process hook
+  is not enabled by reference flags; stress/aftermath events depend on a
+  stress system NTF does not have, so those hooks are intentionally not
+  invented here.
 - New typepaths are namespaced (`nsfw_custom_*`, `nsfw_*`, ported action
   subtypes) and were checked against base/NTF definitions; no base typepaths
   were repurposed. Custom action refs use `custom:<id>` and never enter
@@ -555,14 +561,14 @@ without touching surgery.
 ### Remaining reference-only systems
 
 These Rivermist features are deliberately not ported because NTF has no
-equivalent base system, asset or mob, or because they are cosmetic editor
-features beyond the module's scope:
+equivalent base system, asset or mob, or because porting them would conflict
+with NTF's existing systems:
 
 - Remote contexts (mage hand, dullahan heads), the stress/aftermath/notes/
   save-manager stack, and sex locks.
 - Bellyriding harnesses, held-mob actions, self-oral/dullahan head actions,
-  knotting, spider-lap, oviposition NPC acts, and full pregnancy/oviposition
-  organ systems.
+  reference knot status effects, spider-lap, oviposition NPC acts, and full
+  pregnancy/oviposition organ systems.
 - Real surgical organ slots, transplantable genital organs, and the other
   reference mob families (trolls, fae, elementals, lamias, etc.) that do not
   exist in NTF. The expanded horny-mob preference flags are stored for
