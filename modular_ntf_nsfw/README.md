@@ -386,6 +386,22 @@ described above.
   lets the user select another participant. Scene membership is optional and
   pruned once the window closes or the controller idles.
 
+### Body and organ adapter
+
+- `code/datums/sexcon/body/` provides a lightweight, lazy `/datum/nsfw_body` per
+  human, with one `/datum/nsfw_organ` for each genital/orifice slot (penis,
+  testicles, vagina, womb, anus, breasts, nipples, belly, butt). It mirrors
+  NTF's existing human genital vars, sizes, states and exposure instead of
+  replacing NTF's organ/surgery system.
+- Organs carry adapter-only fluid volumes and wetness, production rates,
+  capacity, pregnancy/egg fields and penis/belly metadata for later systems.
+  Fluids use reagent type paths (cum, girlcum, human milk) rather than a real
+  per-organ reagent holder.
+- Zone helpers map the slot tokens to NTF clothing/underwear/armor exposure,
+  including `allow_reach_under_armor`, so later actions and storage can check
+  access consistently. The adapter does not add surgical organ removal,
+  transplanting, or bodypart damage.
+
 ### Horny (lewd) AI
 
 - `code/datums/horny_ai/` implements a consent-aware controller for existing
@@ -430,10 +446,10 @@ NTF's limb/internal-organ model is not replaced with Vanderlin's
 filling-organ/body-storage system. The leech and fluid code is adapted to NTF's
 existing human anatomy and reagent holder, and the preference
 `allow_reach_under_armor` is wired into `sexcon_part_exposed()`. This keeps the
-port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes and (in
-progress) a lightweight body/storage adapter are covered without touching
-surgery; reference-only systems still not covered include sex locks, custom
-actions, remote context, full pregnancy/oviposition organs and real
+port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes and a
+lightweight body/organ adapter are covered without touching surgery;
+reference-only systems still not covered include item/body storage, sex locks,
+custom actions, remote context, full pregnancy/oviposition organs and real
 transplantable genital organs.
 
 ### Follow-up bug fixes
