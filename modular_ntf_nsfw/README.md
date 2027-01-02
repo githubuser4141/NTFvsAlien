@@ -367,6 +367,25 @@ described above.
 - NPC-only actions used by the horny AI live under
   `code/datums/sexcon/sex_actions/npc/` and are hidden from the player menu.
 
+### Multi-participant scenes
+
+- `code/datums/sexcon/scene/` adds a module-only scene layer on top of NTF's
+  existing action singletons and controller loop (the old action API is kept;
+  the reference's incompatible `/datum/sex_action` base is not imported).
+- Controllers lazily join a shared `/datum/sex_scene` for their current
+  user/target pair, register a runtime action wrapper with role/slot metadata,
+  and leave on stop/cleanup. Self-actions and failed merges continue standalone.
+- The pattern engine recognises **Airtight**, **Double Penetration** and
+  **Spitroast** from the current actions. Maximal patterns supersede their
+  subsets, existing actors keep their roles over late joiners, and removing a
+  participant falls back to the next valid pattern or splits the scene.
+- Active patterns apply focus/participant pleasure and climax multipliers and
+  announce pattern start/end/climax through `COMSIG_SEX_SCENE_*`. NTF has no
+  stress system, so pattern stress events are not applied.
+- The Mob Interaction window shows scene participants and active patterns and
+  lets the user select another participant. Scene membership is optional and
+  pruned once the window closes or the controller idles.
+
 ### Horny (lewd) AI
 
 - `code/datums/horny_ai/` implements a consent-aware controller for existing
@@ -411,9 +430,11 @@ NTF's limb/internal-organ model is not replaced with Vanderlin's
 filling-organ/body-storage system. The leech and fluid code is adapted to NTF's
 existing human anatomy and reagent holder, and the preference
 `allow_reach_under_armor` is wired into `sexcon_part_exposed()`. This keeps the
-port modular and avoids rewriting TGMC surgery/anatomy; reference-only systems
-that the port does not cover include multi-participant scene coordination, sex
-locks/kinks/custom actions, and full pregnancy/body-storage organs.
+port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes and (in
+progress) a lightweight body/storage adapter are covered without touching
+surgery; reference-only systems still not covered include sex locks, custom
+actions, remote context, full pregnancy/oviposition organs and real
+transplantable genital organs.
 
 ### Follow-up bug fixes
 

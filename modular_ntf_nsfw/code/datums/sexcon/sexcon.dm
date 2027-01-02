@@ -56,12 +56,17 @@
 	user = owner
 
 /datum/sex_controller/Destroy()
+	// Leave the shared scene before the owner goes away; NTF controllers are
+	// never qdelled by the scene layer, only detached from it.
+	leave_sex_scene(FALSE)
 	user = null
 	set_target(null)
 	. = ..()
 
 /datum/sex_controller/proc/on_target_destroy()
 	target = null
+	if(ui_selected_participant && QDELETED(ui_selected_participant))
+		ui_selected_participant = null
 
 
 /proc/do_thrust_animate(atom/movable/user, atom/movable/target, pixels = 4, time = 2.7)
@@ -334,6 +339,9 @@
 			GLOB.round_statistics.monkey_orgasms++
 		else
 			GLOB.round_statistics.human_orgasms++
+	// Scene climax hook: dispatch once to scene/participants and present any
+	// active multi-action pattern this climax belongs to.
+	handle_scene_climax()
 
 /datum/sex_controller/proc/after_intimate_climax()
 	// cum_into() runs this before after_ejaculation(); clearing here too keeps
@@ -454,6 +462,16 @@
 	pain_amt *= get_speed_pain_multiplier(applied_speed)
 	// Aroused bodies take penetration/impact better than cold ones.
 	pain_amt *= get_readiness_pain_multiplier()
+	// Scene pattern multipliers: the focus and other participants of a
+	// recognized arrangement receive the pattern's final pleasure multiplier.
+	// Applied before clench so a brace still soaks the boosted amount.
+	var/datum/sex_scene_action/active_scene_action = blame_mob?.sexcon?.scene_action
+	if(active_scene_action?.scene)
+		var/scene_pleasure_multiplier = active_scene_action.scene.get_pleasure_multiplier(active_scene_action, user)
+		if(scene_pleasure_multiplier != 1)
+			arousal_amt *= scene_pleasure_multiplier
+			if(!isnull(orgasm_amt))
+				orgasm_amt *= scene_pleasure_multiplier
 	// Legacy actions had no explicit orgasm amount; use their pleasure input as
 	// the basis, before a clench reduces it.
 	var/pre_clench_arousal_amt = arousal_amt
@@ -884,6 +902,9 @@
 	handle_passive_ejaculation(user)
 	update_proximity_ui()
 	update_live_ui()
+	// Scenes expire when no action or open UI keeps a controller attached.
+	if(scene && !QDELETED(scene))
+		scene.prune_idle_controllers()
 
 /// Recently stimulated, aroused bodies keep building toward a climax on their own.
 /datum/sex_controller/proc/handle_orgasm_progress_buildup(dt)
@@ -944,6 +965,9 @@
 	adjust_arousal(-dt * rate)
 
 /datum/sex_controller/proc/show_ui()
+	// Opening the interaction panel joins the shared scene so participants and
+	// active patterns are visible before the first action starts.
+	ensure_scene_membership()
 	ui_interact(user)
 
 /datum/sex_controller/ui_interact(mob/user, datum/tgui/ui)
@@ -990,6 +1014,10 @@
 		"genitals" = get_genital_panel_data(),
 		"genitalControls" = get_genital_control_data(),
 		"cockStorageVisible" = sexcon_cock_storage_visible(),
+		// Stage 1 scene layer: participants and active patterns for this UI.
+		"sceneDisplayName" = get_scene_display_name(),
+		"sceneParticipants" = get_scene_participants_ui_data(),
+		"scenePatterns" = get_scene_patterns_ui_data(),
 	)
 	for(var/action_type in GLOB.sex_actions)
 		var/datum/sex_action/action = SEX_ACTION(action_type)
@@ -1076,6 +1104,11 @@
 			return TRUE
 		if("genital_reset")
 			reset_genital_panel_data()
+			return TRUE
+		if("select_participant")
+			var/mob/living/selected_participant = find_scene_participant(params["participant_ref"])
+			if(selected_participant)
+				select_scene_participant(selected_participant)
 			return TRUE
 
 /datum/sex_controller/proc/sexcon_cock_storage_visible()
@@ -1412,6 +1445,10 @@
 	desire_stop = FALSE
 	cycle_interrupted = FALSE
 	current_action = null
+	// Unregister the runtime scene action only after the NTF action finished,
+	// and prune idle scene membership now that this actor owns no action.
+	if(scene_action)
+		stop_scene_action()
 
 /datum/sex_controller/proc/try_start_action(action_type)
 	if(action_type == current_action)
@@ -1424,11 +1461,18 @@
 		return
 	if(!can_perform_action(action_type))
 		return
+	// Join/create the shared scene after validation. If no scene can form
+	// (self play, participant cap, ...), the action still runs standalone and
+	// pre-port behaviour is preserved.
+	ensure_scene_membership()
 	// Set vars
 	desire_stop = FALSE
 	cycle_interrupted = FALSE
 	current_action = action_type
 	var/datum/sex_action/action = SEX_ACTION(current_action)
+	// Register the runtime wrapper so the pattern engine sees this action, and
+	// receive_sex_action can apply focus/participant pleasure multipliers.
+	start_scene_action(action)
 	if(iscarbon(target) && iscarbon(user))
 		log_combat(user, target, "Started sex action: [action.name]")
 		SEND_SIGNAL(target, COMSIG_STARTED_SEX_UPON, user)
@@ -1512,6 +1556,11 @@
 	if(new_target)
 		RegisterSignal(new_target, COMSIG_QDELETING, PROC_REF(on_target_destroy))
 	target = new_target
+	ui_selected_participant = new_target
+	// Selecting someone already in the shared scene keeps them linked to the
+	// scene graph; selecting a new pair joins lazily in try_start_action/show_ui.
+	if(new_target && new_target != user && scene && !QDELETED(scene) && (new_target in scene.participants))
+		linked_participants |= new_target
 
 /datum/sex_controller/proc/get_speed_multiplier()
 	switch(speed)

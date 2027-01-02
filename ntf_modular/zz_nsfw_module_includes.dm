@@ -14,6 +14,7 @@
 #include "..\modular_ntf_nsfw\code\_DEFINES\erp_preferences.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\kinks.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\sexcon_rivermist.dm"
+#include "..\modular_ntf_nsfw\code\_DEFINES\scene_defines.dm"
 
 #include "..\modular_ntf_nsfw\code\controllers\subsystem\atoms.dm"
 #include "..\modular_ntf_nsfw\code\datums\actions\species_actions\xenohybrid_actions.dm"
@@ -110,6 +111,9 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\vaginal_sex.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\splurt_adapted\simple_interactions.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sexcon.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\scene\sex_scene.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\scene\scene_action_metadata.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\scene\scene_controller_hooks.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sexcon_helpers.dm"
 #include "..\modular_ntf_nsfw\code\datums\skills_erp.dm"
 #include "..\modular_ntf_nsfw\code\datums\skills_helpers.dm"
@@ -217,6 +221,7 @@
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\layer_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\prefs_kinks_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\rivermist_port_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\scene_tests.dm"
 #endif
 
 #endif

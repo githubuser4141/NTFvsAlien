@@ -47,6 +47,25 @@ type GenitalControl = {
   aroused: number;
 };
 
+type SceneParticipant = {
+  ref: string;
+  name: string;
+  isUser: boolean;
+  isTarget: boolean;
+  isSelected: boolean;
+  hasPattern: boolean;
+};
+
+type ScenePattern = {
+  id: string;
+  name: string;
+  focusName?: string | null;
+  focusRef?: string | null;
+  isFocus: boolean;
+  participants: string[];
+  counterparts: string[];
+};
+
 type MobInteractionData = {
   targetName: string;
   isTargetSelf: boolean;
@@ -74,6 +93,9 @@ type MobInteractionData = {
   genitals: GenitalField[];
   genitalControls: GenitalControl[];
   cockStorageVisible: boolean;
+  sceneDisplayName?: string | null;
+  sceneParticipants: SceneParticipant[];
+  scenePatterns: ScenePattern[];
 };
 
 const GENITAL_VISIBILITY_NEVER = 'never';
@@ -113,6 +135,9 @@ export const MobInteraction = (_props: any) => {
     genitals = [],
     genitalControls = [],
     cockStorageVisible,
+    sceneDisplayName,
+    sceneParticipants = [],
+    scenePatterns = [],
   } = data;
   const [tabIndex, setTabIndex] = useState(0);
   const [searchText, setSearchText] = useState('');
@@ -138,7 +163,7 @@ export const MobInteraction = (_props: any) => {
   );
 
   return (
-    <Window width={520} height={660} title="Mob Interaction">
+    <Window width={520} height={740} title="Mob Interaction">
       <Window.Content>
         <Stack vertical fill>
           <Stack.Item>
@@ -219,6 +244,70 @@ export const MobInteraction = (_props: any) => {
               </Stack>
             </Section>
           </Stack.Item>
+          {(sceneParticipants.length > 0 || scenePatterns.length > 0) && (
+            <Stack.Item>
+              <Section
+                title={
+                  sceneDisplayName ? `Scene: ${sceneDisplayName}` : 'Scene'
+                }
+              >
+                <Stack vertical>
+                  {sceneParticipants.length > 0 && (
+                    <Stack.Item>
+                      <Stack vertical>
+                        {sceneParticipants.map((participant) => (
+                          <Stack.Item key={participant.ref}>
+                            <Button
+                              fluid
+                              selected={participant.isTarget}
+                              icon={
+                                participant.isUser
+                                  ? 'user'
+                                  : participant.hasPattern
+                                    ? 'heart'
+                                    : 'user-friends'
+                              }
+                              tooltip={
+                                participant.isTarget
+                                  ? 'Currently selected target'
+                                  : 'Select as target'
+                              }
+                              onClick={() =>
+                                act('select_participant', {
+                                  participant_ref: participant.ref,
+                                })
+                              }
+                            >
+                              {participant.name}
+                              {participant.isUser ? ' (you)' : ''}
+                            </Button>
+                          </Stack.Item>
+                        ))}
+                      </Stack>
+                    </Stack.Item>
+                  )}
+                  {scenePatterns.map((patternEntry) => (
+                    <Stack.Item
+                      key={`${patternEntry.id}:${
+                        patternEntry.focusRef || patternEntry.focusName || ''
+                      }`}
+                    >
+                      <Box>
+                        <Icon name="fire" />{' '}
+                        <b>{patternEntry.name}</b>
+                        {patternEntry.focusName
+                          ? ` — focus: ${patternEntry.focusName}`
+                          : ''}
+                        {patternEntry.participants.length > 0
+                          ? ` (${patternEntry.participants.join(', ')})`
+                          : ''}
+                      </Box>
+                    </Stack.Item>
+                  ))}
+                </Stack>
+              </Section>
+            </Stack.Item>
+          )}
           <Stack.Item>
             <Section>
               <Stack vertical>
