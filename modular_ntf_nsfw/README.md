@@ -224,7 +224,11 @@ restores adult behaviour with same-type var blocks, same-type proc overrides,
 `..()` calls, direct parent-type proc calls where a full replacement is needed,
 and module-side runtime list initialization. Apart from the compile-time bridge
 `ntf_modular/zz_nsfw_bridge.dm`, which wires in the module (the module include is
-only active through that bridge), base code does not call module procs.
+only active through that bridge), base code does not call adult module logic.
+The one structural exception is `code/modules/mob/living/carbon/xenomorph/embryo.dm`,
+which splits its existing growth-symptom and birth messages into three empty
+`show_symptoms`/`show_burst_start`/`show_burst` hook procs so the module can
+supply preference-aware text without putting adult strings in the base.
 
 Neutral radio/faction names (`Pranksters`) and the shared "erp" job-icon key
 remain in the base so the optional ERP event can use the ordinary radio and
@@ -309,9 +313,10 @@ This branch ports the adult mechanics, consent preferences, horny AI, and erotic
 leech system from
 [`sheetofseaweed/Rivermist-Hollow-Vanderlin`](https://github.com/sheetofseaweed/Rivermist-Hollow-Vanderlin)
 (main at `f29ba79da11595a6ba9e73cf514e9630f71dcffb`) onto NTF's existing sexcon
-and hostile-animal AI. Everything added by this port lives inside
-`modular_ntf_nsfw/`; the only file outside the module that changed is the
-existing bridge include list, `ntf_modular/zz_nsfw_module_includes.dm`.
+and hostile-animal AI. Adult content and logic live inside `modular_ntf_nsfw/`;
+outside the module, this branch touches only the existing bridge include list
+(`ntf_modular/zz_nsfw_module_includes.dm`) and the small `embryo.dm` hook split
+described above.
 
 ### Preferences
 
@@ -423,10 +428,11 @@ locks/kinks/custom actions, and full pregnancy/body-storage organs.
   - Oviposition carriers get the right-click latching-egg toggle and matching
     action icon; the carrier hugger selector uses the adult action sheet for
     tricordrazine and aphrotoxin huggers.
-- **Known remaining gap**: pref-aware adult symptom/birth text (the reference
-  PR #632 `embryo.dm` hooks) is not restored because a clean fix requires base
-  `embryo.dm` hooks; the module stays self-contained. The base build with
-  `NTF_NSFW` off also has pre-existing adult-type references in
+- **Adult symptom/birth text**: pref-aware host text is restored through the
+  `show_symptoms`/`show_burst_start`/`show_burst` hooks in base `embryo.dm` and
+  the module override in `code/modules/mob/living/carbon/xenomorph/embryo.dm`.
+  The base keeps its original non-adult text when the module is off. The base
+  build with `NTF_NSFW` off still has pre-existing adult-type references in
   `som_vending.dm` that are unrelated to this branch.
 
 ### Tests

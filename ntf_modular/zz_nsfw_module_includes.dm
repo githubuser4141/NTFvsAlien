@@ -167,6 +167,7 @@
 #include "..\modular_ntf_nsfw\code\modules\mob\living\carbon\xenomorph\castes\defiler\defiler_particles.dm"
 #include "..\modular_ntf_nsfw\code\modules\mob\living\carbon\xenomorph\castes\facehugger\spawner_lists.dm"
 #include "..\modular_ntf_nsfw\code\modules\mob\living\carbon\xenomorph\castes\facehugger\xeno_facehugger.dm"
+#include "..\modular_ntf_nsfw\code\modules\mob\living\carbon\xenomorph\embryo.dm"
 #include "..\modular_ntf_nsfw\code\modules\mob\living\carbon\xenomorph\castes\panther\panther_abilities.dm"
 #include "..\modular_ntf_nsfw\code\modules\mob\living\carbon\xenomorph\castes\spitter\spitter_abilities.dm"
 #include "..\modular_ntf_nsfw\code\modules\mob\living\carbon\xenomorph\facehuggers.dm"
