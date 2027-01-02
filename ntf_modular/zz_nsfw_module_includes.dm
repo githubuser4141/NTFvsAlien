@@ -108,6 +108,7 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\spanking.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\foot_actions.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\nipple_play.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\tear_stockings.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\anal_ride_sex.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\anal_sex.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\throat_sex.dm"
@@ -243,6 +244,7 @@
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\rivermist_port_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\scene_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\storage_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\tear_stockings_tests.dm"
 #endif
 
 #endif
