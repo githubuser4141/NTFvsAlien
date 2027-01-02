@@ -95,6 +95,13 @@ GLOBAL_LIST_EMPTY(horny_ai_profiles_by_flag)
 			add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_handjob, 1)
 	if(hunter_has_vagina && target_has_penis)
 		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_vaginal_ride_sex, 3)
+	if(hunter_has_vagina)
+		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_facesitting, 2)
+	if(target_has_penis && hunter.sexcon_has_ass(FALSE))
+		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_anal_ride_sex, 2)
+	if(target.sexcon_has_breasts(FALSE) && target.has_erp_pref(/datum/erp_preference/boolean/allow_forced_lactation))
+		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_breast/suck, 1)
+		add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_breast/squeeze, 1)
 	// Always-available fallback so a scene can still start if nothing else fits.
 	add_weighted_horny_ai_action(choices, /datum/sex_action/npc/npc_body_rub, 2)
 

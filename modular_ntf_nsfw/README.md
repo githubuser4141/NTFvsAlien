@@ -371,6 +371,10 @@ described above.
   pussy, Foot-grind pussy, Ride feet, and self/partner nipple rubbing.
 - NPC-only actions used by the horny AI live under
   `code/datums/sexcon/sex_actions/npc/` and are hidden from the player menu.
+  Beyond the original six acts, the AI can now pick NPC facesitting, anal
+  riding, and Suck/Squeeze breasts (the latter gated on target breasts plus
+  the Forced Lactation preference; NTF has no per-organ milk reagent, so they
+  are flavour/arousal acts, and Milk-into-container is omitted).
 
 ### Multi-participant scenes
 
@@ -450,7 +454,9 @@ described above.
 - Remaining AI gaps: the reference's grab/restraint ladder, knots, silk/web,
   spawn/oviposition acts, portal/scene-pattern targeting and its other mob
   families have no NTF equivalents; pack supporters shadow rather than
-  co-acting because NTF's sexcon controller is single-actor.
+  co-acting because NTF's sexcon controller is single-actor. Anal riding,
+  facesitting and breast acts are in the act pool; knot, spider-lap and
+  oviposition acts are not.
 
 ### Erotic leeches
 

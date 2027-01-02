@@ -254,6 +254,20 @@
 	scene_target_role = SEX_SCENE_ROLE_GIVER
 	scene_target_slot = SEX_SCENE_SLOT_MOUTH
 
+/datum/sex_action/npc/npc_facesitting
+	scene_interaction = SEX_SCENE_INTERACTION_ORAL
+	scene_user_role = SEX_SCENE_ROLE_RECEIVER
+	scene_user_slot = SEX_SCENE_SLOT_VAGINA
+	scene_target_role = SEX_SCENE_ROLE_GIVER
+	scene_target_slot = SEX_SCENE_SLOT_MOUTH
+
+/datum/sex_action/npc/npc_anal_ride_sex
+	scene_interaction = SEX_SCENE_INTERACTION_PENETRATION
+	scene_user_role = SEX_SCENE_ROLE_RECEIVER
+	scene_user_slot = SEX_SCENE_SLOT_ANUS
+	scene_target_role = SEX_SCENE_ROLE_GIVER
+	scene_target_slot = SEX_SCENE_SLOT_PENIS
+
 // ---- Legacy simple_interaction penetration/mouth actions -------------------
 
 /datum/sex_action/simple_interaction/mount_vagina
