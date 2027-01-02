@@ -16,6 +16,12 @@
 #define SEXCON_GENITAL_VISIBILITY_CLOTHED "clothed"
 #define SEXCON_GENITAL_VISIBILITY_ALWAYS "always"
 
+/// TGUI action names for the Adult Preferences area. These must match the
+/// actions sent by modular_ntf_nsfw/tgui/interfaces/SexPrefs.tsx and handled by
+/// /datum/preferences/handle_erp_preference_ui_action().
+#define SEXPREF_ACTION_TOGGLE_ERP_PREFERENCE "toggleErpPreference"
+#define SEXPREF_ACTION_TOGGLE_ERP_FLAG "toggleErpFlag"
+
 GLOBAL_LIST_INIT(sex_actions, build_sex_actions())
 
 /// Returns whether a type is an abstract type.

@@ -74,6 +74,15 @@
 		/obj/item/storage/box/mlrs_rockets/aphro,
 		/obj/item/research_resource/humancum,
 		/obj/item/research_resource/xenocum,
+		// Medicinal and erotic leeches
+		/obj/item/natural/worms/leech,
+		/obj/item/natural/worms/leech/parasite,
+		/obj/item/natural/worms/leech/erotic/basic,
+		/obj/item/natural/worms/leech/erotic/velvet,
+		/obj/item/natural/worms/leech/erotic/aphrodisiac,
+		/obj/item/natural/worms/leech/erotic/milky,
+		/obj/item/natural/worms/leech/erotic/burrowing,
+		/obj/item/natural/worms/leech/erotic/condom,
 		// Facehugger items
 		/obj/item/clothing/mask/facehugger,
 		/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin,
@@ -116,6 +125,14 @@
 		/obj/structure/bed/bdsm_bed,
 		/obj/structure/bed/chair/x_stand,
 		/obj/structure/stripper_pole,
+	)
+	/// Hostile animals that carry the consent-aware horny AI.
+	var/list/test_horny_mob_types = list(
+		/mob/living/simple_animal/hostile/bear,
+		/mob/living/simple_animal/hostile/bear/Hudson,
+		/mob/living/simple_animal/hostile/carp,
+		/mob/living/simple_animal/hostile/carp/megacarp,
+		/mob/living/simple_animal/hostile/retaliate/goat,
 	)
 
 /obj/structure/closet/crate/nsfw_test/PopulateContents()
@@ -193,3 +210,14 @@
 		to_chat(usr, span_notice("Deployed test structures around [src]."))
 	else
 		to_chat(usr, span_warning("There is not enough open space around [src] to deploy the test structures."))
+
+/obj/structure/closet/crate/nsfw_test/verb/deploy_horny_mobs()
+	set name = "Deploy Horny Test Mobs"
+	set category = "Admin"
+	set src in view(1)
+	if(!admin_check())
+		return
+	if(deploy_test_atoms(test_horny_mob_types, 4))
+		to_chat(usr, span_notice("Deployed horny test mobs around [src]. Enable Horny AI preferences on your character before testing."))
+	else
+		to_chat(usr, span_warning("There is not enough open space around [src] to deploy the horny test mobs."))

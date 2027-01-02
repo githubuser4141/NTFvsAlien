@@ -36,6 +36,9 @@
 	var/require_target_testicles = FALSE
 	var/require_user_tail = FALSE
 	var/require_target_tail = FALSE
+	/// Butt requirement used by the ported spanking action (NTF humans have human.ass / human.ass_size).
+	var/require_target_ass = FALSE
+	var/require_target_ass_exposed = TRUE
 	/// Whether the matching required anatomy must also be visible/usable through clothing.
 	var/require_user_penis_exposed = TRUE
 	var/require_target_penis_exposed = TRUE
@@ -69,6 +72,8 @@
 	if(require_user_tail && !user.sexcon_has_tail())
 		return FALSE
 	if(require_target_tail && !target.sexcon_has_tail())
+		return FALSE
+	if(require_target_ass && !target.sexcon_has_ass(require_target_ass_exposed))
 		return FALSE
 	return TRUE
 
@@ -140,6 +145,21 @@
 		var/mob/living/carbon/human/human = src
 		return (human.tail && human.tail != "None") || human.has_taur_body()
 	return isxeno(src)
+
+/mob/living/proc/sexcon_has_ass(require_exposed = FALSE)
+	if(ishuman(src))
+		var/mob/living/carbon/human/human = src
+		if(!(human.ass || human.ass_size > 0))
+			return FALSE
+		return !require_exposed || human.sexcon_part_exposed("ass")
+	return TRUE
+
+/// Visible non-human ears chosen in the character creator count as sensitive for the ported ear play.
+/mob/living/proc/sexcon_has_sensitive_ears()
+	if(ishuman(src))
+		var/mob/living/carbon/human/human = src
+		return human.ears && human.ears != "None"
+	return FALSE
 
 /datum/sex_action/vaginal_sex
 	require_user_penis = TRUE
@@ -271,3 +291,50 @@
 
 /datum/sex_action/force_eye_sex
 	require_target_penis = TRUE
+
+// ---- Helpers shared by the Rivermist-ported actions ------------------------
+// Source: .rivermist-ref/modular_rmh/modular/sex_sounds/sex_sounds.dm.
+// Reference clips are not shipped by NTF, so these reuse the module's existing
+// sounds plus base-game sounds that are always available.
+
+/// Slap/spank clip for the ported impact actions, chosen from the acting
+/// controller's force setting. Callers should pass `user.sexcon.force`; the
+/// mid default keeps no-argument calls working. Actions are singletons in
+/// GLOB.sex_actions, so they deliberately hold no force state of their own.
+/datum/sex_action/proc/sexcon_get_slap_sound(kind = "spank", applied_force = SEX_FORCE_MID)
+	switch(kind)
+		if("spank")
+			if(applied_force >= SEX_FORCE_HIGH)
+				return 'sound/weapons/banjoslap.ogg'
+			return 'sound/misc/clap.ogg'
+		if("clap")
+			return 'sound/misc/clap.ogg'
+		if("balls")
+			if(applied_force >= SEX_FORCE_HIGH)
+				return 'sound/weapons/banjoslap.ogg'
+			return 'sound/weapons/tap.ogg'
+	return 'sound/misc/clap.ogg'
+
+/// Rubbing/fingering clip for the ported touch actions.
+/datum/sex_action/proc/sexcon_get_rub_sound(kind = "finger")
+	switch(kind)
+		if("fap")
+			return 'modular_ntf_nsfw/sound/misc/mat/fap.ogg'
+		if("skin")
+			return pick('sound/effects/rustle1.ogg', 'sound/effects/rustle2.ogg')
+	return 'modular_ntf_nsfw/sound/misc/mat/fingering.ogg'
+
+/// Plays one already-selected clip at the target atom.
+/datum/sex_action/proc/sexcon_play_sound(mob/living/at, asset, vol = 30)
+	if(!at || !asset)
+		return
+	playsound(at, asset, vol, TRUE, -2, ignore_walls = FALSE)
+
+/// Plays a mouth/contact clip for the ported actions from assets NTF already ships.
+/datum/sex_action/proc/sexcon_play_mouth_sound(mob/living/at, kind = "kiss", vol = 25)
+	if(!at)
+		return
+	if(kind == "kiss")
+		playsound(at, pick('sound/effects/rustle1.ogg', 'sound/effects/rustle2.ogg'), vol, TRUE, -2, ignore_walls = FALSE)
+		return
+	at.make_sucking_noise()

@@ -294,7 +294,12 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 	var/obj/item/clothing/worn_suit
 	if(wear_suit && istype(wear_suit, /obj/item/clothing))
 		worn_suit = wear_suit
-	return genital_clothing_allows(def, w_uniform, worn_suit) && genital_underwear_allows(def, src)
+	var/clothing_allows = genital_clothing_allows(def, w_uniform, worn_suit)
+	// Rivermist ERP preference: reaching under armor ignores only the outer suit
+	// layer; the uniform and underwear still have to allow access.
+	if(!clothing_allows && worn_suit && get_erp_pref(/datum/erp_preference/boolean/allow_reach_under_armor))
+		clothing_allows = genital_clothing_allows(def, w_uniform, null)
+	return clothing_allows && genital_underwear_allows(def, src)
 
 /proc/genital_static_suffix(datum/genital_visual/def, mob/living/carbon/human/owner)
 	if(def.state_var && owner?.vars[def.state_var] == COCK_STATE_ERECT)

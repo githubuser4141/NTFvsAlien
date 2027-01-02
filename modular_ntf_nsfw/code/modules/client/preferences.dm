@@ -115,13 +115,17 @@
 	READ_FILE(S["sex_pref_flags"], sex_pref_flags)
 	READ_FILE(S["sex_pref_role_hud_icon"], sex_pref_role_hud_icon)
 	READ_FILE(S["sex_pref_freeuse_hud_icon"], sex_pref_freeuse_hud_icon)
+	READ_FILE(S["erp_preferences"], erp_preferences)
 	sanitize_adult_preferences()
+	sanitize_erp_preferences()
 
 /datum/preferences/save_preferences()
 	. = ..()
 	if(!. || !path)
 		return
 	sanitize_adult_preferences()
+	ensure_erp_preferences()
+	sanitize_erp_preferences()
 	var/savefile/S = new /savefile(path)
 	if(!S)
 		return
@@ -129,6 +133,7 @@
 	WRITE_FILE(S["sex_pref_flags"], sex_pref_flags)
 	WRITE_FILE(S["sex_pref_role_hud_icon"], sex_pref_role_hud_icon)
 	WRITE_FILE(S["sex_pref_freeuse_hud_icon"], sex_pref_freeuse_hud_icon)
+	WRITE_FILE(S["erp_preferences"], erp_preferences)
 
 /datum/preferences/load_character(slot)
 	. = ..()

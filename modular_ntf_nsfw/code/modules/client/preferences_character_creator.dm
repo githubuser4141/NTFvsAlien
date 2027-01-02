@@ -206,7 +206,7 @@
 
 /datum/preferences/handle_character_creator_accessory_action(action, mob/user, list/params = list())
 
-	if(action in list("togglePreference", "setRoleHudIcon", "setFreeuseHudIcon"))
+	if(action in list("togglePreference", "setRoleHudIcon", "setFreeuseHudIcon", SEXPREF_ACTION_TOGGLE_ERP_PREFERENCE, SEXPREF_ACTION_TOGGLE_ERP_FLAG))
 		return handle_sex_preferences_ui_action(user, action, params)
 	if(action == "nsfwprofile_pic")
 		var/new_record = params["nsfwprofilePic"]
@@ -515,7 +515,7 @@
 	. = ..()
 	if(!.)
 		return
-	var/list/sex_preferences_data = sex_preferences_ui_data()
+	var/list/sex_preferences_data = sex_preferences_ui_data(user)
 	for(var/key in sex_preferences_data)
 		.[key] = sex_preferences_data[key]
 	.["genitalia_ass_color"] = genitalia_ass_color

@@ -1,4 +1,4 @@
-/datum/preferences/proc/sex_preferences_ui_data()
+/datum/preferences/proc/sex_preferences_ui_data(mob/user = null)
 	var/list/preferences = list()
 	for(var/list/option as anything in get_sex_preferences_ui_options())
 		preferences += list(list(
@@ -14,6 +14,7 @@
 		"FreeusehudIcon" = sex_pref_freeuse_hud_icon ? sex_pref_freeuse_hud_icon : "None",
 		"RolehudIconOptions" = list("None", "bottom", "top", "switch"),
 		"FreeusehudIconOptions" = list("None", "freeuse"),
+		"erpGroups" = get_erp_preferences_ui_data(user),
 	)
 
 /datum/preferences/proc/get_sex_preferences_ui_options()
@@ -31,11 +32,15 @@
 	)
 
 /datum/preferences/proc/handle_sex_preferences_ui_action(mob/user, action, list/params)
-	if(user?.client != parent)
+	if(!user || !parent || user.client != parent)
 		return FALSE
 
 	var/old_sex_pref_flags = sex_pref_flags
-	var/old_hud_icon = sex_pref_role_hud_icon
+	var/old_role_hud_icon = sex_pref_role_hud_icon
+	var/old_freeuse_hud_icon = sex_pref_freeuse_hud_icon
+	var/list/old_erp_preferences = islist(erp_preferences) ? deepCopyList(erp_preferences) : null
+	var/old_erp_preferences_revision = erp_preferences_revision
+	var/erp_action = FALSE
 	switch(action)
 		if("togglePreference")
 			var/selected_flag
@@ -61,12 +66,24 @@
 				return FALSE
 			sex_pref_freeuse_hud_icon = icon_state
 			user.update_sex_pref_freeuse_hud_icon()
+		if(SEXPREF_ACTION_TOGGLE_ERP_PREFERENCE, SEXPREF_ACTION_TOGGLE_ERP_FLAG)
+			erp_action = TRUE
+			if(!handle_erp_preference_ui_action(user, action, params))
+				return FALSE
 		else
 			return FALSE
 
 	if(!save_preferences())
 		sex_pref_flags = old_sex_pref_flags
-		sex_pref_role_hud_icon = old_hud_icon
+		sex_pref_role_hud_icon = old_role_hud_icon
+		sex_pref_freeuse_hud_icon = old_freeuse_hud_icon
 		user.update_sex_pref_role_hud_icon()
+		user.update_sex_pref_freeuse_hud_icon()
+		if(erp_action)
+			erp_preferences = old_erp_preferences
+			erp_preferences_revision = old_erp_preferences_revision
+			if(isliving(user))
+				var/mob/living/living_user = user
+				living_user.invalidate_erp_preference_cache()
 		to_chat(user, span_warning("Your sex preferences could not be saved."))
 	return TRUE

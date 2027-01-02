@@ -12,6 +12,9 @@
 		return
 	if(!user.sexcon || !sexcon)
 		return
+	if(!src.client && src.is_disconnected_player_erp_body() && !src.allows_player_erp_while_disconnected())
+		balloon_alert(user, "They don't allow ERP while away.")
+		return
 	if(user.incapacitated(TRUE))
 		return
 	if(dropping != src)

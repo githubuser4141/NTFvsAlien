@@ -30,6 +30,28 @@
 	var/msg_signature = ""
 	var/last_msg_signature = 0
 
+	// ---- Orgasm progress / edging / clench (Rivermist port) ----
+	/// Progress toward the next orgasm; a climax is possible at ORGASM_PROGRESS_CLIMAX.
+	var/orgasm_progress = 0
+	/// Accumulated edging charge; slows orgasm-progress decay and is shown in the UI.
+	var/edging_charge = 0
+	/// Last world.time orgasm progress rose, used for decay and passive build-up.
+	var/last_orgasm_prog_increase_time = 0
+	/// Last world.time this mob clenched against an incoming action.
+	var/last_clench_time = 0
+	/// World.time until which an active clench reduces incoming stimulation.
+	var/clench_active_until = 0
+	/// Last clench roll outcome (CLENCH_RESULT_*); kept for UI/debugging.
+	var/last_clench_result = CLENCH_RESULT_NONE
+	/// Mob currently acting on us; set by receive_sex_action so do_resist() can clench.
+	var/incoming_attacker = null
+	/// World.time until which do_resist() treats the last received action as incoming.
+	var/incoming_attack_until = 0
+	/// Set by a successful clench interrupt so the action loop skips one cycle.
+	var/cycle_interrupted = FALSE
+	/// Throttles live MobInteraction UI refreshes while actions are running.
+	var/last_ui_refresh_time = 0
+
 /datum/sex_controller/New(mob/living/owner)
 	user = owner
 
@@ -295,12 +317,16 @@
 
 /datum/sex_controller/proc/after_ejaculation()
 	set_arousal(40)
+	// A climax always clears the build-up and edging, and stamps the time first
+	// so nothing re-entrant in the emote/sound chain can fire a second one.
+	set_orgasm_progress(0)
+	set_edging(0)
+	last_ejaculation_time = world.time
 	var/aphrotoxin_amount =  user.reagents.get_reagent_amount(/datum/reagent/toxin/xeno_aphrotoxin)
 	if(aphrotoxin_amount)
 		user.reagents.remove_reagent(/datum/reagent/toxin/xeno_aphrotoxin, (aphrotoxin_amount * 0.4) + 10)
 	user.emote("sexmoanhvy")
 	playsound(user, 'modular_ntf_nsfw/sound/misc/mat/end.ogg', 100, FALSE, 7, ignore_walls = FALSE)
-	last_ejaculation_time = world.time
 	if(isxeno(user))
 		GLOB.round_statistics.xeno_orgasms++
 	if(ishuman(user))
@@ -310,6 +336,10 @@
 			GLOB.round_statistics.human_orgasms++
 
 /datum/sex_controller/proc/after_intimate_climax()
+	// cum_into() runs this before after_ejaculation(); clearing here too keeps
+	// intimate climaxes safe even if an action calls only this hook.
+	set_orgasm_progress(0)
+	set_edging(0)
 	if(user == target)
 		return
 
@@ -392,18 +422,48 @@
 		action_target.emote("gasp")
 	return TRUE
 
-/datum/sex_controller/proc/perform_sex_action(mob/living/action_target, arousal_amt, pain_amt, giving)
+/// `orgasm_amt` is optional: pass null (the default) to derive orgasm progress
+/// from `arousal_amt` for legacy actions, or an explicit amount (0 allowed) for
+/// ported actions that want reference-style pacing.
+/datum/sex_controller/proc/perform_sex_action(mob/living/action_target, arousal_amt, pain_amt, giving, orgasm_amt = null)
+	if(!action_target?.sexcon)
+		return
 	var/datum/sex_action/action = SEX_ACTION(current_action)
 	var/healing_amount = (action?.can_heal(user, target, action_target)) ? rand(1, 3) : 0
-	action_target.sexcon.receive_sex_action(arousal_amt, pain_amt, giving, force, speed, healing_amount, user)
+	action_target.sexcon.receive_sex_action(arousal_amt, pain_amt, giving, force, speed, healing_amount, user, orgasm_amt)
 
-/datum/sex_controller/proc/receive_sex_action(arousal_amt, pain_amt, giving, applied_force, applied_speed, healing_amount, mob/living/blame_mob)
+/datum/sex_controller/proc/receive_sex_action(arousal_amt, pain_amt, giving, applied_force, applied_speed, healing_amount, mob/living/blame_mob, orgasm_amt = null)
+	// Remember who is acting on us so do_resist() can answer with a manual clench.
+	var/attacker_valid = blame_mob && blame_mob != user && !QDELETED(blame_mob)
+	// A brace only covers the attacker it was raised against; another attacker breaks it.
+	var/clenching = is_clenching_against(blame_mob)
+	if(attacker_valid)
+		if(clench_active_until > world.time && incoming_attacker && incoming_attacker != blame_mob)
+			clench_active_until = 0
+			clenching = FALSE
+		incoming_attacker = blame_mob
+		incoming_attack_until = world.time + CLENCH_INCOMING_WINDOW
+
+	// Combat-mode auto-clench: brace before this act lands so it is muffled too.
+	if(attacker_valid && !clenching && should_auto_clench_against(blame_mob))
+		if(perform_clench(blame_mob, applied_force, FALSE) != CLENCH_RESULT_FAIL)
+			clenching = TRUE
+
 	arousal_amt *= get_force_pleasure_multiplier(applied_force, giving)
 	pain_amt *= get_force_pain_multiplier(applied_force)
 	pain_amt *= get_speed_pain_multiplier(applied_speed)
+	// Aroused bodies take penetration/impact better than cold ones.
+	pain_amt *= get_readiness_pain_multiplier()
+	// Legacy actions had no explicit orgasm amount; use their pleasure input as
+	// the basis, before a clench reduces it.
+	var/pre_clench_arousal_amt = arousal_amt
+	// Clenching soaks part of the incoming pleasure, pain and climax pressure.
+	if(clenching)
+		arousal_amt *= CLENCH_PLEASURE_MULT
+		pain_amt *= CLENCH_PAIN_MULT
 
 	var/blame_mob_sexskill = 0
-	if(blame_mob.skills)
+	if(istype(blame_mob) && blame_mob.skills)
 		blame_mob_sexskill = blame_mob.skills.sex
 
 	SEND_SIGNAL(user, COMSIG_RECEIVED_SEX, blame_mob)
@@ -444,12 +504,200 @@
 						else
 							user.adjust_blood_volume(-healing_amount/2)
 
+	// Edging builds off pleasure when the body is already warmed up.
+	if(arousal > EDGING_AROUSAL_THRESHOLD && arousal_amt > 0)
+		adjust_edging(arousal_amt / EDGING_GAIN_DIVISOR)
+
 	adjust_arousal(arousal_amt+blame_mob_sexskill)
+
+	// Orgasm pressure: explicit amounts from ported actions, otherwise derived
+	// from the pleasure this act delivered. A clench also muffles climax pressure.
+	var/orgasm_to_add = isnull(orgasm_amt) ? (pre_clench_arousal_amt * ORGASM_PROGRESS_AROUSAL_RATIO) : orgasm_amt
+	if(orgasm_to_add > 0)
+		if(clenching)
+			orgasm_to_add *= CLENCH_ORGASM_MULT
+		orgasm_to_add *= clamp(arousal / ORGASM_PROGRESS_AROUSAL_SCALE_DIVISOR, ORGASM_PROGRESS_AROUSAL_SCALE_MIN, ORGASM_PROGRESS_AROUSAL_SCALE_MAX)
+	adjust_orgasm_progress(orgasm_to_add)
+
 	if((!(user.mind)) || (user.client?.prefs.sex_pref_flags & SEXPREF_ROUGH_SEX))
 		damage_from_pain(pain_amt)
 	try_do_moan(arousal_amt, pain_amt, applied_force, giving)
 	if((!(user.mind)) || (user.client?.prefs.sex_pref_flags & SEXPREF_ROUGH_SEX))
 		try_do_pain_effect(pain_amt, giving)
+
+// ---- Orgasm progress / edging / clench helpers -----------------------------
+// Adapted from .rivermist-ref/code/datums/components/arousal.dm and
+// .rivermist-ref/code/datums/sex/counterplay/*.dm.
+
+/// Scales pain from the receiver's own arousal: a warmed-up body takes the act better.
+/datum/sex_controller/proc/get_readiness_pain_multiplier()
+	if(arousal < SEXCON_PAIN_READINESS_WARMING_THRESHOLD)
+		return SEXCON_PAIN_READINESS_UNAROUSED
+	if(arousal < SEXCON_PAIN_READINESS_READY_THRESHOLD)
+		return SEXCON_PAIN_READINESS_WARMING
+	if(arousal < SEXCON_PAIN_READINESS_LOST_THRESHOLD)
+		return SEXCON_PAIN_READINESS_READY
+	return SEXCON_PAIN_READINESS_LOST
+
+/// Sets orgasm progress, stamping the build-up/decay clock when it rises.
+/datum/sex_controller/proc/set_orgasm_progress(amount)
+	if(amount > orgasm_progress)
+		last_orgasm_prog_increase_time = world.time
+	orgasm_progress = clamp(amount, 0, ORGASM_PROGRESS_MAX)
+	return orgasm_progress
+
+/datum/sex_controller/proc/adjust_orgasm_progress(amount)
+	return set_orgasm_progress(orgasm_progress + amount)
+
+/// Sets edging charge; clamped to the UI maximum.
+/datum/sex_controller/proc/set_edging(amount)
+	edging_charge = clamp(amount, 0, EDGING_MAX)
+	return edging_charge
+
+/datum/sex_controller/proc/adjust_edging(amount)
+	return set_edging(edging_charge + amount)
+
+/// TRUE when orgasm progress reached the climax threshold and the mob can climax.
+/// The post-climax guard keeps one action cycle from firing a second climax.
+/datum/sex_controller/proc/check_orgasm_climax()
+	if(just_ejaculated())
+		return FALSE
+	if(orgasm_progress < ORGASM_PROGRESS_CLIMAX)
+		return FALSE
+	if(!can_ejaculate())
+		return FALSE
+	return TRUE
+
+/// TRUE while a clench is actively muffling incoming acts from this attacker.
+/datum/sex_controller/proc/is_clenching_against(mob/living/attacker)
+	if(clench_active_until <= world.time)
+		return FALSE
+	if(!attacker || attacker == user)
+		return FALSE
+	if(incoming_attacker && incoming_attacker != attacker)
+		return FALSE
+	return TRUE
+
+/datum/sex_controller/proc/is_clench_active()
+	return clench_active_until > world.time
+
+/// Whether this mob is able to clench against the given attacker right now.
+/datum/sex_controller/proc/can_clench(mob/living/attacker)
+	if(!user || QDELETED(user) || user.stat != CONSCIOUS)
+		return FALSE
+	if(!attacker || attacker == user || QDELETED(attacker))
+		return FALSE
+	if(last_clench_time + CLENCH_COOLDOWN > world.time)
+		return FALSE
+	if(user.getStaminaLoss() >= CLENCH_STAMINA_MAX)
+		return FALSE
+	return TRUE
+
+/// Force and fatigue shift how likely a clench is to throw the attacker off.
+/datum/sex_controller/proc/get_clench_break_chance(applied_force = SEX_FORCE_MID)
+	var/chance = CLENCH_BREAK_CHANCE
+	switch(applied_force)
+		if(SEX_FORCE_LOW)
+			chance += CLENCH_FORCE_BONUS_LOW
+		if(SEX_FORCE_HIGH)
+			chance += CLENCH_FORCE_BONUS_HIGH
+		if(SEX_FORCE_EXTREME)
+			chance += CLENCH_FORCE_BONUS_EXTREME
+	chance -= user.getStaminaLoss() * CLENCH_FATIGUE_PENALTY
+	return clamp(chance, CLENCH_BREAK_CHANCE_MIN, CLENCH_BREAK_CHANCE_MAX)
+
+/// Whether a combat-mode mob with the auto-clench preference should brace now.
+/datum/sex_controller/proc/should_auto_clench_against(mob/living/attacker)
+	if(!attacker || attacker == user)
+		return FALSE
+	if(user.a_intent != INTENT_HARM)
+		return FALSE
+	if(user.get_erp_pref(/datum/erp_preference/boolean/auto_clench) != TRUE)
+		return FALSE
+	return can_clench(attacker)
+
+/// Rolls and applies one clench attempt. Stamina and cooldown are always spent
+/// once the attempt starts, even if the attacker keeps their rhythm.
+/datum/sex_controller/proc/perform_clench(mob/living/attacker, applied_force = SEX_FORCE_MID, announce = TRUE)
+	if(!can_clench(attacker))
+		return CLENCH_RESULT_FAIL
+
+	var/chance = get_clench_break_chance(applied_force)
+	var/roll = rand(1, 100)
+	var/result
+	if(roll > chance)
+		result = CLENCH_RESULT_FAIL
+	else if(roll <= chance * CLENCH_CRIT_FRACTION)
+		result = CLENCH_RESULT_STOP
+	else
+		result = CLENCH_RESULT_INTERRUPT
+
+	last_clench_time = world.time
+	last_clench_result = result
+	user.adjustStaminaLoss(CLENCH_STAMINA_COST)
+
+	if(result == CLENCH_RESULT_FAIL)
+		if(announce)
+			to_chat(user, span_warning("I brace myself, but [attacker] does not falter."))
+			to_chat(attacker, span_warning("[user] tenses against me, but I hold my rhythm."))
+		return result
+
+	clench_active_until = world.time + CLENCH_MITIGATION_DURATION
+	incoming_attacker = attacker
+	if(attacker.sexcon && attacker.stat != DEAD)
+		attacker.sexcon.adjust_arousal(CLENCH_AROUSAL_BONUS)
+		if(result == CLENCH_RESULT_STOP)
+			attacker.sexcon.try_stop_current_action()
+		else
+			attacker.sexcon.cycle_interrupted = TRUE
+
+	switch(result)
+		if(CLENCH_RESULT_STOP)
+			user.visible_message(
+				span_warning("[user] clenches hard, and [attacker] loses [attacker.p_their()] rhythm entirely!"),
+				span_notice("I clench down and force [attacker] off me!")
+			)
+			to_chat(attacker, span_warning("[user] clenches and I lose it completely!"))
+		if(CLENCH_RESULT_INTERRUPT)
+			user.visible_message(
+				span_warning("[user] clenches against [attacker]."),
+				span_notice("I clench and throw [attacker] off [attacker.p_their()] stride.")
+			)
+			to_chat(attacker, span_warning("[user] clenches and knocks me out of rhythm!"))
+	return result
+
+/// Manual clench attempt from Resist, valid only while an act is incoming.
+/datum/sex_controller/proc/try_manual_clench()
+	if(!user || QDELETED(user) || incoming_attack_until < world.time)
+		return CLENCH_RESULT_NONE
+	var/mob/living/attacker = incoming_attacker
+	if(!attacker || attacker == user || QDELETED(attacker))
+		return CLENCH_RESULT_NONE
+	if(!can_clench(attacker))
+		if(last_clench_time + CLENCH_COOLDOWN > world.time)
+			to_chat(user, span_warning("I cannot bring myself to tense up again yet."))
+		else if(user.getStaminaLoss() >= CLENCH_STAMINA_MAX)
+			to_chat(user, span_warning("I am too exhausted to clench."))
+		else if(user.stat != CONSCIOUS)
+			to_chat(user, span_warning("I cannot focus enough to clench."))
+		return CLENCH_RESULT_FAIL
+	var/applied_force = attacker.sexcon ? attacker.sexcon.force : SEX_FORCE_MID
+	return perform_clench(attacker, applied_force, TRUE)
+
+/// External erotic stimulation (leeches, toys, reagents) that is not a mob act.
+/// Adds arousal and orgasm progress; normal passive handling triggers the climax.
+/datum/sex_controller/proc/stimulate_from_leech(amount, orgasm_amt = 0)
+	if(!user || QDELETED(user) || user.stat == DEAD)
+		return FALSE
+	if(arousal > EDGING_AROUSAL_THRESHOLD && amount > 0)
+		adjust_edging(amount / EDGING_GAIN_DIVISOR)
+	if(amount)
+		adjust_arousal(amount)
+	if(!isnull(orgasm_amt) && orgasm_amt > 0)
+		var/orgasm_add = orgasm_amt
+		orgasm_add *= clamp(arousal / ORGASM_PROGRESS_AROUSAL_SCALE_DIVISOR, ORGASM_PROGRESS_AROUSAL_SCALE_MIN, ORGASM_PROGRESS_AROUSAL_SCALE_MAX)
+		adjust_orgasm_progress(orgasm_add)
+	return TRUE
 
 /datum/sex_controller/proc/damage_from_pain(pain_amt)
 	if(pain_amt < PAIN_MINIMUM_FOR_DAMAGE)
@@ -519,45 +767,56 @@
 		var/pain_msg = pick(list("It hurts a little...", "It stings...", "I'm aching..."))
 		to_chat(user, span_warning(pain_msg))
 
+/// Active climax check used by partnered actions: either the legacy arousal
+/// threshold or the new orgasm-progress threshold can fire it.
 /datum/sex_controller/proc/check_active_ejaculation()
-	if(arousal < ACTIVE_EJAC_THRESHOLD)
+	if(just_ejaculated())
 		return FALSE
-	if(!can_ejaculate())
-		return FALSE
-	return TRUE
+	if(arousal >= ACTIVE_EJAC_THRESHOLD)
+		return can_ejaculate()
+	return check_orgasm_climax()
 
 /datum/sex_controller/proc/can_ejaculate()
 	return TRUE
 
 /datum/sex_controller/proc/handle_passive_ejaculation(mob/blame_mob)
-	if(arousal < PASSIVE_EJAC_THRESHOLD)
-		return
+	if(just_ejaculated())
+		return FALSE
+	if(arousal < PASSIVE_EJAC_THRESHOLD && !check_orgasm_climax())
+		return FALSE
 	if(!can_ejaculate())
 		return FALSE
 	ejaculate(blame_mob)
+	return TRUE
 
 /datum/sex_controller/proc/handle_container_ejaculation(mob/blame_mob)
-	if(arousal < PASSIVE_EJAC_THRESHOLD)
-		return
+	if(just_ejaculated())
+		return FALSE
+	if(arousal < PASSIVE_EJAC_THRESHOLD && !check_orgasm_climax())
+		return FALSE
 	if(!can_ejaculate())
 		return FALSE
 	ejaculate_container(user.get_active_held_item(), blame_mob)
+	return TRUE
 
 /datum/sex_controller/proc/handle_container_milk(mob/blame_mob)
 	if(arousal < PASSIVE_EJAC_THRESHOLD)
-		return
+		return FALSE
 	milk_container(user.get_active_held_item(), blame_mob)
 
 /datum/sex_controller/proc/handle_cock_milking(mob/living/carbon/human/milker)
-	if(arousal < ACTIVE_EJAC_THRESHOLD)
-		return
+	if(just_ejaculated())
+		return FALSE
+	if(arousal < ACTIVE_EJAC_THRESHOLD && !check_orgasm_climax())
+		return FALSE
 	if(!can_ejaculate())
 		return FALSE
 	ejaculate_container(milker.get_active_held_item(), milker)
+	return TRUE
 
 /datum/sex_controller/proc/handle_breast_milking(mob/living/carbon/human/milker)
 	if(arousal < ACTIVE_EJAC_THRESHOLD)
-		return
+		return FALSE
 	milk_container(milker.get_active_held_item(), milker)
 
 /datum/sex_controller/proc/can_use_penis()
@@ -620,8 +879,38 @@
 
 /datum/sex_controller/proc/process_sexcon(dt)
 	handle_arousal_unhorny(dt)
+	handle_orgasm_progress_buildup(dt)
+	handle_orgasm_progress_decay(dt)
 	handle_passive_ejaculation(user)
 	update_proximity_ui()
+	update_live_ui()
+
+/// Recently stimulated, aroused bodies keep building toward a climax on their own.
+/datum/sex_controller/proc/handle_orgasm_progress_buildup(dt)
+	if(!user || QDELETED(user) || user.stat == DEAD)
+		return
+	if(last_orgasm_prog_increase_time + ORGASM_PROGRESS_PASSIVE_WINDOW < world.time)
+		return
+	if(orgasm_progress > ORGASM_PROGRESS_PASSIVE_THRESHOLD)
+		return
+	if(arousal < ORGASM_PROGRESS_PASSIVE_AROUSAL)
+		return
+	var/arousal_factor = clamp(arousal / ORGASM_PROGRESS_PASSIVE_AROUSAL_DIVISOR, 1, 2)
+	adjust_orgasm_progress(dt * ORGASM_PROGRESS_PASSIVE_RATE * arousal_factor)
+
+/// Once nothing has fed orgasm progress for a while it cools; edging slows the fall.
+/datum/sex_controller/proc/handle_orgasm_progress_decay(dt)
+	if(last_orgasm_prog_increase_time + ORGASM_PROGRESS_DECAY_DELAY >= world.time)
+		return
+	if(orgasm_progress > 0)
+		var/decay_multiplier = 1
+		if(edging_charge >= ORGASM_PROGRESS_DECAY_EDGED_HIGH)
+			decay_multiplier = ORGASM_PROGRESS_DECAY_EDGED_HIGH_MULT
+		else if(edging_charge >= ORGASM_PROGRESS_DECAY_EDGED_LOW)
+			decay_multiplier = ORGASM_PROGRESS_DECAY_EDGED_LOW_MULT
+		adjust_orgasm_progress(-dt * ORGASM_PROGRESS_DECAY_RATE * decay_multiplier)
+	if(edging_charge > 0)
+		adjust_edging(-dt * EDGING_DECAY_RATE)
 
 /datum/sex_controller/proc/update_proximity_ui()
 	if(!target)
@@ -630,6 +919,13 @@
 	if(last_ui_target_adjacent == target_adjacent)
 		return
 	last_ui_target_adjacent = target_adjacent
+	SStgui.update_uis(src)
+
+/// Pushes fresh arousal/orgasm/clench numbers to any open Mob Interaction UI.
+/datum/sex_controller/proc/update_live_ui()
+	if(last_ui_refresh_time + 1 SECONDS > world.time)
+		return
+	last_ui_refresh_time = world.time
 	SStgui.update_uis(src)
 
 /datum/sex_controller/proc/handle_arousal_unhorny(dt)
@@ -664,12 +960,23 @@
 	if(current_action)
 		var/datum/sex_action/action = SEX_ACTION(current_action)
 		current_action_name = action?.name
+	var/auto_clench_armed = (user.a_intent == INTENT_HARM) && (user.get_erp_pref(/datum/erp_preference/boolean/auto_clench) == TRUE)
 	var/list/data = list(
 		"targetName" = target ? target.name : "No target",
 		"isTargetSelf" = target == user,
 		"arousal" = arousal,
 		"targetArousal" = target?.sexcon?.arousal || 0,
 		"maxArousal" = MAX_AROUSAL,
+		// The bar fills at the climax threshold; ORGASM_PROGRESS_MAX is only the
+		// internal overshoot cap, so exposing it would make a full bar unreachable.
+		"orgasmProgress" = orgasm_progress,
+		"targetOrgasmProgress" = target?.sexcon?.orgasm_progress || 0,
+		"maxOrgasmProgress" = ORGASM_PROGRESS_CLIMAX,
+		"edgingCharge" = edging_charge,
+		"targetEdgingCharge" = target?.sexcon?.edging_charge || 0,
+		"maxEdging" = EDGING_MAX,
+		"clenchActive" = is_clench_active(),
+		"autoClench" = auto_clench_armed,
 		"speed" = get_speed_plaintext(),
 		"force" = get_force_plaintext(),
 		"drainStyle" = get_drain_style_plaintext(),
@@ -1103,6 +1410,7 @@
 	var/datum/sex_action/action = SEX_ACTION(current_action)
 	action.on_finish(user, target)
 	desire_stop = FALSE
+	cycle_interrupted = FALSE
 	current_action = null
 
 /datum/sex_controller/proc/try_start_action(action_type)
@@ -1118,6 +1426,7 @@
 		return
 	// Set vars
 	desire_stop = FALSE
+	cycle_interrupted = FALSE
 	current_action = action_type
 	var/datum/sex_action/action = SEX_ACTION(current_action)
 	if(iscarbon(target) && iscarbon(user))
@@ -1148,9 +1457,16 @@
 			break
 		if(desire_stop)
 			break
+		// A clench against the actor while they were winding up costs them this cycle.
+		if(cycle_interrupted)
+			cycle_interrupted = FALSE
+			continue
 		action.on_perform(user, target)
 		// It could want to finish afterwards the performed action
 		if(action.is_finished(user, target))
+			break
+		// A stop (including a hard clench) takes effect as soon as this act lands.
+		if(desire_stop)
 			break
 		if(!action.continous)
 			break

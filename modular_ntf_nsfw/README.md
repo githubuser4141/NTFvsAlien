@@ -298,6 +298,113 @@ asset or base-cache details, not hidden adult definitions in the base.
   module's `config.dm`, DM sources, TGUI bundle, and the NTF bridge plus its
   include list are the only things needed for the adult variant.
 
+## Rivermist ERP port
+
+This branch ports the adult mechanics, consent preferences, horny AI, and erotic
+leech system from
+[`sheetofseaweed/Rivermist-Hollow-Vanderlin`](https://github.com/sheetofseaweed/Rivermist-Hollow-Vanderlin)
+(main at `f29ba79da11595a6ba9e73cf514e9630f71dcffb`) onto NTF's existing sexcon
+and hostile-animal AI. Everything added by this port lives inside
+`modular_ntf_nsfw/`; the only file outside the module that changed is the
+existing bridge include list, `ntf_modular/zz_nsfw_module_includes.dm`.
+
+### Preferences
+
+- The ERP preference framework from the reference (`/datum/erp_preference`,
+  boolean and bitflag preferences, cached mob helpers, savefile persistence) is
+  ported into `code/datums/sex_preferences/`, `code/modules/client/erp_preferences.dm`,
+  and `code/modules/mob/living/erp_preferences.dm`.
+- The **Sex Preferences** window and the PlayerPreferences "Sex Preferences" tab
+  show an Adult Preferences area with controls for:
+  - General: Horny Leeches, Forced Lactation, Allow ERP While Disconnected,
+    Auto-Clench In Combat Mode, Reach Under My Armor.
+  - Mobs: Allow mob oviposition, Hatchlings may hatch inside me, Allow mob
+    breeding, Out-of-scope horny mobs disarm, Horny AI Preferences (allow
+    male/female mobs), and Horny Mob Types (Wild Beasts / Aquatic).
+- Legacy `sex_pref_flags` and HUD icons still work unchanged. The reference
+  edit-lock (lobby/grace/chapel) is not required on NTF; preferences can be
+  changed at any time and are saved with the normal preferences savefile.
+
+### Sexcon mechanics
+
+- Orgasm progress, edging, and clench/counterplay were adapted from the
+  reference arousal component and counterplay code:
+  - Climax can trigger from orgasm progress (`100`) as well as the legacy arousal
+    thresholds, while still honouring the legacy action checks and cooldowns.
+  - `Auto-Clench In Combat Mode` makes a target in NTF's combat intent
+    (`a_intent == INTENT_HARM`) resist incoming acts, spending stamina and
+    possibly interrupting the actor. `Resist` also performs a manual clench
+    when an act is incoming. A clench muffles pleasure, pain, and climax
+    pressure and can throw the actor out of rhythm.
+  - Arousal changes pain readiness and builds edging; the Mob Interaction window
+    now shows Your/Their Climax, Edging, and clench status bars.
+  - Leeches and other external stimulation use `stimulate_from_leech()`.
+- New actions ported to the old `/datum/sex_action` API live under
+  `code/datums/sexcon/sex_actions/ported/`: Make out, Lick/Nibble/Rub ears,
+  Spank butt, Breast/Pussy/Ball slapping (partner and self), Clit rubbing
+  (partner/self), Play with labia (partner/self), and Worship their tip.
+- NPC-only actions used by the horny AI live under
+  `code/datums/sexcon/sex_actions/npc/` and are hidden from the player menu.
+
+### Horny (lewd) AI
+
+- `code/datums/horny_ai/` implements a consent-aware controller for existing
+  NTF hostile animals: space bears, space carp, and goats (all subtypes inherit).
+- Target selection requires a living, cliented human who enabled both the
+  attacker's gender tag (Horny AI Preferences) and its family (Wild Beasts or
+  Aquatic), is not in combat intent, and is not claimed by another hunter.
+- When no valid target exists the normal hostile AI runs unchanged. While a
+  target is consenting/engaged or recently sated, the animal does not maul them;
+  nonmatching players protected by "Out-of-scope horny mobs disarm" are spared
+  (nonlethal handling is a safe no-attack guard rather than a full subdue
+  system). Harm intent is never spared, so fighting back always works.
+- The AI approaches, telegraphs, starts an NPC action through the target's
+  sexcon, stops on target/host damage, death, range/z loss, consent revocation,
+  or combat intent, and releases its claim on deletion.
+
+### Erotic leeches
+
+- `code/game/objects/items/erotic_leeches.dm`,
+  `code/modules/mob/living/carbon/human/leech_attachment.dm`, and
+  `code/modules/reagents/chemistry/leech_reagents.dm` port the plain/parasite
+  leeches and six erotic variants: rose/basic, velvet, aphrodisiac, milky,
+  burrowing, and condom.
+- Leeches are placed by clicking an exposed chest/groin spot on a human, select
+  a free slot, and attach after a delay. Erotic leeches require the target's
+  **Horny Leeches** preference; milky requires Forced Lactation; burrowing egg
+  laying requires oviposition and breeding, and `allow_inside_hatching` decides
+  whether the egg is kept in the host or laid on the floor. The aphrodisiac
+  variant uses the ported mild reagent and honours the legacy Aphrodisiacs
+  preference.
+- Attached leeches tick every 10 seconds, stimulate the host through sexcon,
+  can be removed with the IC **Remove Attached Leeches** verb, and detach when
+  the host dies, revokes consent, loses exposure/anatomy, or the leech fills
+  (velvet leeches do not auto-detach from fullness).
+- Leech variants are available from the **Medical** supply group
+  (`/datum/supply_packs/medical/leech_*`) and from the NSFW test crate. The test
+  crate also has **Deploy Horny Test Mobs** for bears, carp, and goats.
+
+### Organ system note
+
+NTF's limb/internal-organ model is not replaced with Vanderlin's
+filling-organ/body-storage system. The leech and fluid code is adapted to NTF's
+existing human anatomy and reagent holder, and the preference
+`allow_reach_under_armor` is wired into `sexcon_part_exposed()`. This keeps the
+port modular and avoids rewriting TGMC surgery/anatomy; reference-only systems
+that the port does not cover include multi-participant scene coordination, sex
+locks/kinks/custom actions, and full pregnancy/body-storage organs.
+
+### Tests
+
+`code/modules/unit_tests/rivermist_port_tests.dm` is compiled only in
+`UNIT_TESTS` builds and covers the ERP preference round-trip/cache, sexcon
+orgasm/clench mechanics, leech attachment/variants, and horny AI consent and
+action registration. While developing, temporarily set `focus = TRUE` on one
+test (or your own) and run the normal CI test flow; the committed state leaves
+all `focus = FALSE`. The current NTF tree has pre-existing unrelated issues in
+full CI (vendor references to adult types when `NTF_NSFW` is off, and unrelated
+mech/power-armor test compile errors), so validate with the module enabled.
+
 ## Quick verification checklist
 
 From the repository root:

@@ -44,6 +44,9 @@
 /mob/living/proc/erptime(mob/living/user, mob/living/target)
 	if(!istype(target))
 		return
+	if(!target.client && target.is_disconnected_player_erp_body() && !target.allows_player_erp_while_disconnected())
+		to_chat(user, span_warning("[target] is away and does not allow ERP while disconnected."))
+		return
 	if(!istype(target.sexcon))
 		to_chat(user, span_warning("Unsuitable target."))
 		return

@@ -53,6 +53,14 @@ type MobInteractionData = {
   arousal: number;
   targetArousal: number;
   maxArousal: number;
+  orgasmProgress: number;
+  targetOrgasmProgress: number;
+  maxOrgasmProgress: number;
+  edgingCharge: number;
+  targetEdgingCharge: number;
+  maxEdging: number;
+  clenchActive: boolean;
+  autoClench: boolean;
   speed: string;
   force: string;
   drainStyle: string;
@@ -84,6 +92,14 @@ export const MobInteraction = (_props: any) => {
     arousal,
     targetArousal,
     maxArousal,
+    orgasmProgress = 0,
+    targetOrgasmProgress = 0,
+    maxOrgasmProgress = 100,
+    edgingCharge = 0,
+    targetEdgingCharge = 0,
+    maxEdging = 90,
+    clenchActive = false,
+    autoClench = false,
     speed,
     force,
     drainStyle,
@@ -142,6 +158,62 @@ export const MobInteraction = (_props: any) => {
                     >
                       <Icon name="heart" /> Their Arousal
                     </ProgressBar>
+                  </Stack.Item>
+                )}
+                <Stack.Item>
+                  <ProgressBar
+                    value={orgasmProgress}
+                    maxValue={maxOrgasmProgress || 100}
+                    color="pink"
+                  >
+                    <Icon name="heart-circle-bolt" /> Your Climax
+                  </ProgressBar>
+                </Stack.Item>
+                {!isTargetSelf && (
+                  <Stack.Item>
+                    <ProgressBar
+                      value={targetOrgasmProgress}
+                      maxValue={maxOrgasmProgress || 100}
+                      color="purple"
+                    >
+                      <Icon name="heart-circle-bolt" /> Their Climax
+                    </ProgressBar>
+                  </Stack.Item>
+                )}
+                {edgingCharge > 0 && (
+                  <Stack.Item>
+                    <ProgressBar
+                      value={edgingCharge}
+                      maxValue={maxEdging || 90}
+                      color="orange"
+                    >
+                      <Icon name="heartbeat" /> Your Edging
+                    </ProgressBar>
+                  </Stack.Item>
+                )}
+                {!isTargetSelf && targetEdgingCharge > 0 && (
+                  <Stack.Item>
+                    <ProgressBar
+                      value={targetEdgingCharge}
+                      maxValue={maxEdging || 90}
+                      color="orange"
+                    >
+                      <Icon name="heartbeat" /> Their Edging
+                    </ProgressBar>
+                  </Stack.Item>
+                )}
+                {(clenchActive || autoClench) && (
+                  <Stack.Item>
+                    <Box
+                      color={clenchActive ? 'red' : 'label'}
+                      bold={clenchActive}
+                      italic={!clenchActive}
+                    >
+                      <Icon name="shield-alt" />{' '}
+                      {clenchActive
+                        ? 'Clenching: incoming acts are muffled'
+                        : 'Auto-clench armed (combat mode)'}
+                    </Box>
                   </Stack.Item>
                 )}
               </Stack>
