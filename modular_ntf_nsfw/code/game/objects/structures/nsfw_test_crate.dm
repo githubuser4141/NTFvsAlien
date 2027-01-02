@@ -83,6 +83,8 @@
 		/obj/item/natural/worms/leech/erotic/milky,
 		/obj/item/natural/worms/leech/erotic/burrowing,
 		/obj/item/natural/worms/leech/erotic/condom,
+		// Normal play items
+		/obj/item/feather,
 		// Facehugger items
 		/obj/item/clothing/mask/facehugger,
 		/obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin,

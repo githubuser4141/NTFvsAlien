@@ -109,6 +109,7 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\foot_actions.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\nipple_play.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\tear_stockings.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\feather_tickling.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\anal_ride_sex.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\anal_sex.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\sex\throat_sex.dm"
@@ -142,6 +143,7 @@
 #include "..\modular_ntf_nsfw\code\game\objects\effects\map_spawner_targets.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\items\base_item_compat.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\items\erotic_leeches.dm"
+#include "..\modular_ntf_nsfw\code\game\objects\items\feather.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\items\erp_gear.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\items\explosives\grenades\aphrotoxin_grenade.dm"
 #include "..\modular_ntf_nsfw\code\game\objects\items\explosives\grenades\bednade.dm"
@@ -226,6 +228,7 @@
 #include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\clothing_packs.dm"
 #include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\cryo_supplypacks.dm"
 #include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\leech_packs.dm"
+#include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\feather_pack.dm"
 #include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\medihugger_packs.dm"
 #include "..\modular_ntf_nsfw\code\modules\research_fab_fixes\fluid_research_fixes.dm"
 #include "..\modular_ntf_nsfw\code\modules\rnd\rnd_experiment_compat.dm"
@@ -245,6 +248,7 @@
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\scene_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\storage_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\tear_stockings_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\feather_tickling_tests.dm"
 #endif
 
 #endif

@@ -368,8 +368,11 @@ described above.
   `code/datums/sexcon/sex_actions/ported/`: Make out, Lick/Nibble/Rub ears,
   Spank butt, Breast/Pussy/Ball slapping (partner and self), Clit rubbing
   (partner/self), Play with labia (partner/self), Worship their tip, Foot-rub
-  pussy, Foot-grind pussy, Ride feet, self/partner nipple rubbing, and Tear
-  stockings (swaps worn NTF socks for their ripped variants).
+  pussy, Foot-grind pussy, Ride feet, self/partner nipple rubbing, Tear
+  stockings (swaps worn NTF socks for their ripped variants), and Feather
+  tickle (uses a normal feather item on the zone selected with the target
+  selector; a Feather Bundle is available from the Supplies cargo group and
+  the test crate).
 - NPC-only actions used by the horny AI live under
   `code/datums/sexcon/sex_actions/npc/` and are hidden from the player menu.
   Beyond the original six acts, the AI can now pick NPC facesitting, anal
@@ -508,8 +511,8 @@ features beyond the module's scope:
 - The custom-action editor/runtime, remote contexts (mage hand, dullahan heads),
   the stress/aftermath/notes/save-manager stack, and sex locks.
 - Bellyriding harnesses, held-mob actions, self-oral/dullahan head actions,
-  feather tickling (NTF has no feather item asset), knotting, spider-lap,
-  oviposition NPC acts, and full pregnancy/oviposition organ systems.
+  knotting, spider-lap, oviposition NPC acts, and full pregnancy/oviposition
+  organ systems.
 - Real surgical organ slots, transplantable genital organs, and the other
   reference mob families (trolls, fae, elementals, lamias, etc.) that do not
   exist in NTF. The expanded horny-mob preference flags are stored for
