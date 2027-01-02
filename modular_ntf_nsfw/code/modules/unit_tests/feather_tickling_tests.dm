@@ -46,6 +46,71 @@
 	if(action.area_name(target, BODY_ZONE_PRECISE_GROIN) != "cunt and inner thighs")
 		return Fail("Unexpected groin area wording: [action.area_name(target, BODY_ZONE_PRECISE_GROIN)]")
 
+	// Limb/head clothing now blocks the feather instead of being ignored.
+	actor.zone_selected = BODY_ZONE_HEAD
+	if(!action.shows_on_menu(actor, target) || !action.can_perform(actor, target))
+		return Fail("Feather tickle rejected a bare head.")
+	var/obj/item/clothing/head/helmet/helmet = allocate(/obj/item/clothing/head/helmet)
+	target.equip_to_slot(helmet, SLOT_HEAD)
+	if(action.shows_on_menu(actor, target) || action.can_perform(actor, target))
+		return Fail("Feather tickle ignored headgear on the head zone.")
+	target.dropItemToGround(helmet)
+	if(!action.can_perform(actor, target))
+		return Fail("Removing headgear did not restore head tickling.")
+
+	actor.zone_selected = BODY_ZONE_PRECISE_MOUTH
+	if(!action.can_perform(actor, target))
+		return Fail("Feather tickle rejected bare lips.")
+	var/obj/item/clothing/mask/breath/mask = allocate(/obj/item/clothing/mask/breath)
+	target.equip_to_slot(mask, SLOT_WEAR_MASK)
+	if(action.shows_on_menu(actor, target) || action.can_perform(actor, target))
+		return Fail("Feather tickle ignored a COVERMOUTH mask on the mouth zone.")
+	target.dropItemToGround(mask)
+	if(!action.can_perform(actor, target))
+		return Fail("Removing the mask did not restore mouth tickling.")
+
+	var/obj/item/clothing/under/color/grey/uniform = allocate(/obj/item/clothing/under/color/grey)
+	target.equip_to_slot(uniform, SLOT_W_UNIFORM)
+
+	actor.zone_selected = BODY_ZONE_L_ARM
+	if(action.shows_on_menu(actor, target) || action.can_perform(actor, target))
+		return Fail("Feather tickle ignored a standard uniform on the arm zone.")
+	actor.zone_selected = BODY_ZONE_L_LEG
+	if(action.shows_on_menu(actor, target) || action.can_perform(actor, target))
+		return Fail("Feather tickle ignored a standard uniform on the leg zone.")
+	target.dropItemToGround(uniform)
+	if(!action.can_perform(actor, target))
+		return Fail("Removing the uniform did not restore limb tickling.")
+
+	// A revealing harness (CHEST|GROIN inventory flags) leaves limbs exposed.
+	var/obj/item/clothing/under/lewd/gear_harness/harness = allocate(/obj/item/clothing/under/lewd/gear_harness)
+	target.equip_to_slot(harness, SLOT_W_UNIFORM)
+	if(!action.can_perform(actor, target))
+		return Fail("A revealing gear harness blocked limb tickling.")
+	target.dropItemToGround(harness)
+
+	actor.zone_selected = BODY_ZONE_PRECISE_L_HAND
+	if(!action.can_perform(actor, target))
+		return Fail("Feather tickle rejected a bare hand.")
+	var/obj/item/clothing/gloves/insulated/gloves = allocate(/obj/item/clothing/gloves/insulated)
+	target.equip_to_slot(gloves, SLOT_GLOVES)
+	if(action.shows_on_menu(actor, target) || action.can_perform(actor, target))
+		return Fail("Feather tickle ignored gloves on the hand zone.")
+	target.dropItemToGround(gloves)
+	if(!action.can_perform(actor, target))
+		return Fail("Removing gloves did not restore hand tickling.")
+
+	actor.zone_selected = BODY_ZONE_PRECISE_L_FOOT
+	if(!action.can_perform(actor, target))
+		return Fail("Feather tickle rejected a bare foot.")
+	var/obj/item/clothing/shoes/black/shoes = allocate(/obj/item/clothing/shoes/black)
+	target.equip_to_slot(shoes, SLOT_SHOES)
+	if(action.shows_on_menu(actor, target) || action.can_perform(actor, target))
+		return Fail("Feather tickle ignored shoes on the foot zone.")
+	target.dropItemToGround(shoes)
+	if(!action.can_perform(actor, target))
+		return Fail("Removing shoes did not restore foot tickling.")
+
 	// Unsupported zones and missing feathers hide the action.
 	actor.zone_selected = "back"
 	if(action.shows_on_menu(actor, target) || action.can_perform(actor, target))

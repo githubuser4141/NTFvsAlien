@@ -97,6 +97,10 @@
 	var/mob/living/carbon/human/human = get_owner()
 	if(!human)
 		return FALSE
+	// The anus has its own presence/exposure model rather than inheriting the
+	// butt clothing rule implicitly.
+	if(resolve_nsfw_slot(slot) == NSFW_SLOT_ANUS)
+		return human.sexcon_has_anus(TRUE)
 	var/style = get_nsfw_exposure_style(slot)
 	if(!style)
 		return FALSE

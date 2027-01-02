@@ -130,15 +130,16 @@
 /datum/sex_action/nsfw_custom/proc/can_use_custom_parts(mob/living/carbon/user, mob/living/carbon/target)
 	if(!user || !target)
 		return FALSE
-	if(!can_use_custom_part(user, target, required_user_part, TRUE))
+	var/datum/sex_controller/ignore_controller = user.sexcon
+	if(!can_use_custom_part(user, target, required_user_part, TRUE, ignore_controller))
 		return FALSE
-	if(!can_use_custom_part(target, user, required_target_part, FALSE))
+	if(!can_use_custom_part(target, user, required_target_part, FALSE, ignore_controller))
 		return FALSE
 	if(requires_free_hands && !owner_has_free_hand(user))
 		return FALSE
 	return TRUE
 
-/datum/sex_action/nsfw_custom/proc/can_use_custom_part(mob/living/owner, mob/living/counterpart, part, acting_side)
+/datum/sex_action/nsfw_custom/proc/can_use_custom_part(mob/living/owner, mob/living/counterpart, part, acting_side, datum/sex_controller/ignore_controller = null)
 	if(!owner || owner.stat == DEAD)
 		return FALSE
 	part = nsfw_custom_sanitize_part(part)
@@ -146,16 +147,17 @@
 		if(NSFW_CUSTOM_PART_NONE)
 			return TRUE
 		if(NSFW_CUSTOM_PART_MOUTH)
-			// NTF has no mouth-zone accessibility or gag/lock model for old
-			// actions; any living participant's mouth is usable.
-			return TRUE
+			// The module mouth-lock layer occupies/gags mouths; ignore gags
+			// raised by the action's own controller so its loop keeps running.
+			return owner.nsfw_mouth_is_free(counterpart, FALSE, ignore_controller)
 		if(NSFW_CUSTOM_PART_PENIS)
 			return owner.sexcon_has_penis(TRUE)
 		if(NSFW_CUSTOM_PART_VAGINA)
 			return owner.sexcon_has_vagina(TRUE)
 		if(NSFW_CUSTOM_PART_ANUS)
-			// NTF has no separate anus exposure variable; require a butt.
-			return owner.sexcon_has_ass(FALSE)
+			// Module anus model: auto follows the butt, but the anus can be
+			// exposed/hidden independently via the cycle verb.
+			return owner.sexcon_has_anus(TRUE)
 		if(NSFW_CUSTOM_PART_BREASTS)
 			return owner.sexcon_has_breasts(TRUE)
 		if(NSFW_CUSTOM_PART_TESTICLES)
@@ -167,13 +169,13 @@
 		if(NSFW_CUSTOM_PART_FEET, NSFW_CUSTOM_PART_THIGHS, NSFW_CUSTOM_PART_BODY)
 			return TRUE
 		if(NSFW_CUSTOM_PART_ANY_GENITALS)
-			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_PENIS, acting_side))
+			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_PENIS, acting_side, ignore_controller))
 				return TRUE
-			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_VAGINA, acting_side))
+			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_VAGINA, acting_side, ignore_controller))
 				return TRUE
-			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_ANUS, acting_side))
+			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_ANUS, acting_side, ignore_controller))
 				return TRUE
-			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_TESTICLES, acting_side))
+			if(can_use_custom_part(owner, counterpart, NSFW_CUSTOM_PART_TESTICLES, acting_side, ignore_controller))
 				return TRUE
 			return FALSE
 	return FALSE
@@ -314,6 +316,85 @@
 	if((required_user_part in list(NSFW_CUSTOM_PART_PENIS, NSFW_CUSTOM_PART_THIGHS, NSFW_CUSTOM_PART_BODY)) || (required_target_part in list(NSFW_CUSTOM_PART_MOUTH, NSFW_CUSTOM_PART_VAGINA, NSFW_CUSTOM_PART_ANUS, NSFW_CUSTOM_PART_ANY_GENITALS)))
 		do_thrust_animate(user, target)
 
+// --- Climax presentation and fluid routing --------------------------------------------------------
+
+/// Mirrors the reference custom action climax contract: a custom active/passive
+/// message and one of SELF/ONTO/INTO/ORAL decide where the climax goes. NTF's
+/// generic ejaculate() only knows "make a mess" / "cum into", so this wires the
+/// custom message + location into the same drain/after_ejaculation bookkeeping.
+/datum/sex_controller/proc/nsfw_would_passively_ejaculate()
+	if(just_ejaculated())
+		return FALSE
+	if(arousal < PASSIVE_EJAC_THRESHOLD && !check_orgasm_climax())
+		return FALSE
+	return can_ejaculate()
+
+/datum/sex_action/nsfw_custom/proc/build_default_custom_climax_message(mob/living/climaxer, mob/living/partner, location)
+	var/mob/living/other = (partner && partner != climaxer) ? partner : null
+	switch(location)
+		if(NSFW_CUSTOM_CLIMAX_LOCATION_INTO)
+			return other ? "[climaxer] empties inside [other]!" : "[climaxer] finishes!"
+		if(NSFW_CUSTOM_CLIMAX_LOCATION_ORAL)
+			return other ? "[climaxer] spills into [other]'s mouth!" : "[climaxer] finishes!"
+		if(NSFW_CUSTOM_CLIMAX_LOCATION_ONTO)
+			return other ? "[climaxer] spills all over [other]!" : "[climaxer] makes a mess!"
+		if(NSFW_CUSTOM_CLIMAX_LOCATION_SELF)
+			return "[climaxer] makes a mess!"
+	return "[climaxer] climaxes!"
+
+/// Shows the resolved custom climax message and routes fluids/drain/aftermath.
+/datum/sex_action/nsfw_custom/proc/handle_custom_climax(mob/living/climaxer, mob/living/partner, must_flip, mob/living/actor, mob/living/recipient)
+	if(!climaxer || !climaxer.sexcon)
+		return FALSE
+	var/location = must_flip ? passive_climax_location : active_climax_location
+	var/message = must_flip ? message_climax_passive : message_climax_active
+	location = nsfw_custom_sanitize_climax_location(location)
+	if(!location)
+		location = NSFW_CUSTOM_CLIMAX_LOCATION_ONTO
+	var/rendered
+	if(!isnull(message) && length("[message]"))
+		rendered = get_custom_message(message, actor || climaxer, recipient || partner, null)
+	if(!length(rendered) || rendered == "Someone acts.")
+		rendered = build_default_custom_climax_message(climaxer, partner, location)
+	climaxer.visible_message(span_lovebold(rendered))
+	route_custom_climax(climaxer, partner, location)
+	return TRUE
+
+/datum/sex_action/nsfw_custom/proc/route_custom_climax(mob/living/climaxer, mob/living/partner, location)
+	if(!climaxer || !climaxer.sexcon)
+		return
+	var/datum/sex_controller/climax_controller = climaxer.sexcon
+	switch(location)
+		if(NSFW_CUSTOM_CLIMAX_LOCATION_INTO)
+			climax_controller.cum_into(FALSE, partner)
+			return
+		if(NSFW_CUSTOM_CLIMAX_LOCATION_ORAL)
+			climax_controller.cum_into(TRUE, partner)
+			return
+	// ONTO and SELF have already shown the custom line, so mimic ejaculate()
+	// without its generic "[user] makes a mess!" message.
+	var/turf/drop_turf = get_turf(climaxer)
+	if(location == NSFW_CUSTOM_CLIMAX_LOCATION_ONTO && partner)
+		drop_turf = get_turf(partner) || drop_turf
+		if(partner.reagents)
+			if(climax_controller.can_use_testicles())
+				partner.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum, 10)
+			else
+				partner.reagents.add_reagent(/datum/reagent/consumable/nutriment/cum/girl, 10)
+	climax_controller.handle_ejaculation_drain(partner)
+	if(partner)
+		SEND_SIGNAL(climaxer, COMSIG_CAME_INTO_BY, partner)
+	if(drop_turf)
+		playsound(drop_turf, 'modular_ntf_nsfw/sound/misc/mat/endout.ogg', 50, TRUE, 7, ignore_walls = FALSE)
+		if(!isrobot(climaxer))
+			if(climaxer.gender == MALE)
+				new /obj/effect/decal/cleanable/blood/splatter/cum(drop_turf)
+			else
+				new /obj/effect/decal/cleanable/blood/splatter/girlcum(drop_turf)
+		else
+			new /obj/effect/decal/cleanable/blood/splatter/robotcum(drop_turf)
+	climax_controller.after_ejaculation()
+
 // --- Action callbacks ----------------------------------------------------------------------------
 
 /datum/sex_action/nsfw_custom/on_start(mob/living/carbon/user, mob/living/carbon/target)
@@ -340,10 +421,17 @@
 	// side, matching the reference custom-action contract.
 	if((target_arousal || target_pain || target_orgasm) && target.sexcon)
 		user.sexcon.perform_sex_action(target, target_arousal, target_pain, FALSE, target_orgasm)
-		target.sexcon.handle_passive_ejaculation(user)
+		if(target != user)
+			if(target.sexcon.nsfw_would_passively_ejaculate())
+				handle_custom_climax(target, user, TRUE, user, target)
+			else
+				target.sexcon.handle_passive_ejaculation(user)
 	if((user_arousal || user_pain || user_orgasm) && user.sexcon)
 		user.sexcon.perform_sex_action(user, user_arousal, user_pain, TRUE, user_orgasm)
-		user.sexcon.handle_passive_ejaculation(target)
+		if(user.sexcon.nsfw_would_passively_ejaculate())
+			handle_custom_climax(user, target, FALSE, user, target)
+		else
+			user.sexcon.handle_passive_ejaculation(target)
 
 /datum/sex_action/nsfw_custom/on_finish(mob/living/carbon/user, mob/living/carbon/target)
 	if(!user)

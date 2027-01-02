@@ -227,6 +227,15 @@ GLOBAL_LIST_INIT(erp_preference_types, build_erp_preference_types())
 	default_value = FALSE
 	category = "General"
 
+// Reference: modular_rmh/modular/aftermath/aftermath_prefs.dm. It only affects
+// the player who sets it, so it is editable at any time (the base pref already
+// returns null from get_edit_lock_reason() unless explicitly locked).
+/datum/erp_preference/boolean/come_undone
+	name = "Come Undone Easily"
+	description = "On: any climax of yours can bring on the harsh aftereffects (the Undoing), however tender the sex. Off: only a brutal or unrelenting pace, a partner in combat mode, and monsters bring them on"
+	default_value = FALSE
+	category = "General"
+
 // Mob preferences.
 
 /datum/erp_preference/boolean/allow_mob_oviposition

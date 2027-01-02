@@ -59,6 +59,12 @@
 	// Leave the shared scene before the owner goes away; NTF controllers are
 	// never qdelled by the scene layer, only detached from it.
 	leave_sex_scene(FALSE)
+	// Release action resource locks and mouth occupation before the controller goes away.
+	nsfw_release_action_locks(src)
+	nsfw_release_action_gags(src)
+	// Clear the stress/aftermath state owned by this controller (tracks remove
+	// their status effects; standalone aftereffects are cleared too).
+	QDEL_NULL(aftermath)
 	user = null
 	set_target(null)
 	. = ..()
@@ -321,6 +327,12 @@
 	return (rand(5, 10) + skill_bonus + production_bonus)
 
 /datum/sex_controller/proc/after_ejaculation()
+	// Aftermath/climax-quality hook runs before arousal and edging are reset so
+	// it can see the pre-climax edging, arousal and recent pain.
+	handle_climax_aftermath()
+	// A knotted penis finishing inside a hole ties the pair together (reference
+	// knot component parity; statuses/alerts live in knot/knot_system.dm).
+	nsfw_maybe_tie_knot_on_climax()
 	set_arousal(40)
 	// A climax always clears the build-up and edging, and stamps the time first
 	// so nothing re-entrant in the emote/sound chain can fire a second one.
@@ -474,9 +486,17 @@
 			arousal_amt *= scene_pleasure_multiplier
 			if(!isnull(orgasm_amt))
 				orgasm_amt *= scene_pleasure_multiplier
-	// Legacy actions had no explicit orgasm amount; use their pleasure input as
-	// the basis, before a clench reduces it.
-	var/pre_clench_arousal_amt = arousal_amt
+	// Aftereffects scale how much pleasure this body takes and how quickly it
+	// builds toward a climax. Tiredness slows climax build-up; undoing and
+	// overstimulation can heighten the pleasure itself. Reference:
+	// components/arousal.dm receive_sex_action().
+	var/aftermath_multiplier = get_aftermath_multiplier()
+	var/aftermath_orgasm_mult = min(aftermath_multiplier, 1)
+	var/pre_aftermath_arousal_amt = arousal_amt
+	if(aftermath_multiplier != 1)
+		arousal_amt *= aftermath_multiplier
+		if(!isnull(orgasm_amt))
+			orgasm_amt *= aftermath_orgasm_mult
 	// Clenching soaks part of the incoming pleasure, pain and climax pressure.
 	if(clenching)
 		arousal_amt *= CLENCH_PLEASURE_MULT
@@ -532,12 +552,23 @@
 
 	// Orgasm pressure: explicit amounts from ported actions, otherwise derived
 	// from the pleasure this act delivered. A clench also muffles climax pressure.
-	var/orgasm_to_add = isnull(orgasm_amt) ? (pre_clench_arousal_amt * ORGASM_PROGRESS_AROUSAL_RATIO) : orgasm_amt
+	// Deriving from the pre-aftermath value lets the returned orgasm mult apply
+	// once instead of compounding a tired body's arousal penalty twice.
+	var/orgasm_to_add
+	if(isnull(orgasm_amt))
+		orgasm_to_add = pre_aftermath_arousal_amt * ORGASM_PROGRESS_AROUSAL_RATIO * aftermath_orgasm_mult
+	else
+		orgasm_to_add = orgasm_amt
 	if(orgasm_to_add > 0)
 		if(clenching)
 			orgasm_to_add *= CLENCH_ORGASM_MULT
 		orgasm_to_add *= clamp(arousal / ORGASM_PROGRESS_AROUSAL_SCALE_DIVISOR, ORGASM_PROGRESS_AROUSAL_SCALE_MIN, ORGASM_PROGRESS_AROUSAL_SCALE_MAX)
 	adjust_orgasm_progress(orgasm_to_add)
+
+	// Remember recent pain for climax quality and rough-play ache feedback.
+	last_received_pain_amt = pain_amt
+	last_received_pain_time = world.time
+	user.nsfw_maybe_handle_loinache(pain_amt)
 
 	if((!(user.mind)) || (user.client?.prefs.sex_pref_flags & SEXPREF_ROUGH_SEX))
 		damage_from_pain(pain_amt)
@@ -898,6 +929,9 @@
 	return TRUE
 
 /datum/sex_controller/proc/process_sexcon(dt)
+	// Stress timers, aftermath decay and kink stress hooks (Public Risk) run
+	// before the normal arousal/orgasm pass.
+	handle_aftermath_cycle(dt)
 	handle_arousal_unhorny(dt)
 	handle_orgasm_progress_buildup(dt)
 	handle_orgasm_progress_decay(dt)
@@ -987,6 +1021,12 @@
 		var/datum/sex_action/action = resolve_action(current_action)
 		current_action_name = action?.name
 	var/auto_clench_armed = (user.a_intent == INTENT_HARM) && (user.get_erp_pref(/datum/erp_preference/boolean/auto_clench) == TRUE)
+	// Stress / aftermath summaries (Rivermist aftermath port). Own bars always
+	// show; target bars/stress are only exposed when a different target exists.
+	var/list/own_stress = user ? user.nsfw_get_stress_ui_data() : list("value" = 0, "tier" = "good", "label" = "Good", "tip" = "")
+	var/mob/living/target_mob = (target && target != user && !QDELETED(target)) ? target : null
+	var/list/target_stress = target_mob ? target_mob.nsfw_get_stress_ui_data() : null
+	var/list/target_aftermath_bars = (target_mob && target_mob.sexcon) ? target_mob.sexcon.get_aftermath_ui_data() : list()
 	var/list/data = list(
 		"targetName" = target ? target.name : "No target",
 		"isTargetSelf" = target == user,
@@ -1020,6 +1060,20 @@
 		"sceneDisplayName" = get_scene_display_name(),
 		"sceneParticipants" = get_scene_participants_ui_data(),
 		"scenePatterns" = get_scene_patterns_ui_data(),
+		// Stress / aftermath (task-19). Keep these keys compact and additive.
+		"aftermathBars" = get_aftermath_ui_data(),
+		"targetAftermathBars" = target_aftermath_bars,
+		"stress" = own_stress["value"],
+		"stressTier" = own_stress["tier"],
+		"stressLabel" = own_stress["label"],
+		"stressTip" = own_stress["tip"],
+		"targetStress" = target_stress ? target_stress["value"] : null,
+		"targetStressTier" = target_stress ? target_stress["tier"] : null,
+		"targetStressLabel" = target_stress ? target_stress["label"] : null,
+		"targetStressTip" = target_stress ? target_stress["tip"] : null,
+		"comeUndone" = user ? user.get_cached_come_undone() : FALSE,
+		// Partner notes (module-only replacement for the reference save manager).
+		"notes" = get_notes_ui_data(),
 	)
 	for(var/action_type in GLOB.sex_actions)
 		var/datum/sex_action/action = SEX_ACTION(action_type)
@@ -1027,16 +1081,17 @@
 			continue
 		var/action_enabled = can_perform_action(action_type)
 		var/action_available_if_near = action_enabled || can_perform_action(action_type, FALSE)
+		var/lock_reason = action_enabled ? (nsfw_get_action_lock_reason(action, user, target, src) || nsfw_mouth_block_reason(action, user, target, src)) : null
 		if(!action_enabled && current_action != action_type)
 			if(!action_available_if_near && (!show_unavailable_part_actions || !action.is_unavailable_due_to_parts(user, target)))
 				continue
 		data["actions"] += list(list(
 			"name" = action.name,
 			"ref" = "[action_type]",
-			"enabled" = action_enabled,
+			"enabled" = action_enabled && !lock_reason,
 			"active" = current_action == action_type,
 			"color" = action.menu_color,
-			"disabledReason" = action_available_if_near ? "Move closer" : null,
+			"disabledReason" = lock_reason ? lock_reason : (action_available_if_near ? "Move closer" : null),
 			"sortOrder" = action.menu_priority,
 		))
 	// Custom actions are appended from the acting user's saved list. They are
@@ -1053,16 +1108,17 @@
 		var/custom_action_ref = nsfw_custom_make_ref(custom_action_id)
 		var/custom_action_enabled = can_perform_action(custom_action_ref)
 		var/custom_action_available_if_near = custom_action_enabled || can_perform_action(custom_action_ref, FALSE)
+		var/custom_lock_reason = custom_action_enabled ? (nsfw_get_action_lock_reason(custom_action, user, target, src) || nsfw_mouth_block_reason(custom_action, user, target, src)) : null
 		if(!custom_action_enabled && current_action != custom_action_ref)
 			if(!custom_action_available_if_near && (!show_unavailable_part_actions || !custom_action.is_unavailable_due_to_parts(user, target)))
 				continue
 		data["actions"] += list(list(
 			"name" = custom_action.name,
 			"ref" = custom_action_ref,
-			"enabled" = custom_action_enabled,
+			"enabled" = custom_action_enabled && !custom_lock_reason,
 			"active" = current_action == custom_action_ref,
 			"color" = custom_action.menu_color,
-			"disabledReason" = custom_action_available_if_near ? "Move closer" : null,
+			"disabledReason" = custom_lock_reason ? custom_lock_reason : (custom_action_available_if_near ? "Move closer" : null),
 			"sortOrder" = custom_action.menu_priority,
 		))
 	return data
@@ -1137,6 +1193,12 @@
 			var/mob/living/selected_participant = find_scene_participant(params["participant_ref"])
 			if(selected_participant)
 				select_scene_participant(selected_participant)
+			return TRUE
+		if("toggle_come_undone")
+			toggle_come_undone()
+			return TRUE
+		if("note_add", "note_edit", "note_remove")
+			handle_note_ui_action(action, params)
 			return TRUE
 
 /datum/sex_controller/proc/sexcon_cock_storage_visible()
@@ -1471,6 +1533,9 @@
 	var/datum/sex_action/action = resolve_action(current_action)
 	if(action)
 		action.on_finish(user, target)
+	// Release the resources and mouth occupation this action held before clearing its ref.
+	nsfw_release_action_locks(src)
+	nsfw_release_action_gags(src)
 	desire_stop = FALSE
 	cycle_interrupted = FALSE
 	current_action = null
@@ -1495,6 +1560,15 @@
 		return
 	if(!can_perform_action(resolved_action_ref))
 		return
+	var/datum/sex_action/preflight_action = resolve_action(resolved_action_ref)
+	var/mouth_block = nsfw_mouth_block_reason(preflight_action, user, target, src)
+	if(mouth_block)
+		to_chat(user, span_warning("[mouth_block]."))
+		return
+	if(!nsfw_can_acquire_action_locks(preflight_action, user, target, src))
+		var/lock_reason = nsfw_get_action_lock_reason(preflight_action, user, target, src)
+		to_chat(user, span_warning("[lock_reason || "That part is already in use."]"))
+		return
 	// Join/create the shared scene after validation. If no scene can form
 	// (self play, participant cap, ...), the action still runs standalone and
 	// pre-port behaviour is preserved.
@@ -1509,6 +1583,10 @@
 		return
 	if(istype(action, /datum/sex_action/nsfw_custom))
 		custom_runtime_action = action
+	// Reserve the body slots/hands this action occupies for its whole runtime.
+	nsfw_acquire_action_locks(action, user, target, src)
+	// Occupy any mouths this action uses (oral acts/custom gag flags).
+	nsfw_apply_action_gags(action, user, target, src)
 	// Register the runtime wrapper so the pattern engine sees this action, and
 	// receive_sex_action can apply focus/participant pleasure multipliers.
 	start_scene_action(action)

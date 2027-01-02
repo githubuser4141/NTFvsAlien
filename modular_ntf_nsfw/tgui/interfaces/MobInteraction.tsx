@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Box,
   Button,
@@ -11,6 +11,7 @@ import {
   Section,
   Stack,
   Tabs,
+  TextArea,
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
@@ -66,6 +67,27 @@ type ScenePattern = {
   counterparts: string[];
 };
 
+type AftermathBar = {
+  name: string;
+  tip?: string | null;
+  pct: number;
+  harsh: boolean;
+};
+
+type PartnerNote = {
+  title: string;
+  content: string;
+  created: string;
+  lastModified: string;
+};
+
+type PartnerNotes = {
+  targetKey?: string | null;
+  canEdit: boolean;
+  yours: PartnerNote[];
+  theirs: PartnerNote[];
+};
+
 type MobInteractionData = {
   targetName: string;
   isTargetSelf: boolean;
@@ -96,6 +118,16 @@ type MobInteractionData = {
   sceneDisplayName?: string | null;
   sceneParticipants: SceneParticipant[];
   scenePatterns: ScenePattern[];
+  aftermathBars?: AftermathBar[];
+  targetAftermathBars?: AftermathBar[];
+  stress?: number;
+  stressLabel?: string | null;
+  stressTip?: string | null;
+  targetStress?: number | null;
+  targetStressLabel?: string | null;
+  targetStressTip?: string | null;
+  comeUndone?: boolean;
+  notes?: PartnerNotes;
 };
 
 const GENITAL_VISIBILITY_NEVER = 'never';
@@ -138,9 +170,46 @@ export const MobInteraction = (_props: any) => {
     sceneDisplayName,
     sceneParticipants = [],
     scenePatterns = [],
+    aftermathBars = [],
+    targetAftermathBars = [],
+    stress = 0,
+    stressLabel = 'Good',
+    stressTip = null,
+    targetStress = null,
+    targetStressLabel = null,
+    targetStressTip = null,
+    comeUndone = false,
+    notes = { canEdit: false, yours: [], theirs: [] },
   } = data;
   const [tabIndex, setTabIndex] = useState(0);
   const [searchText, setSearchText] = useState('');
+  const [noteTitle, setNoteTitle] = useState('');
+  const [noteContent, setNoteContent] = useState('');
+  const [editingNoteTitle, setEditingNoteTitle] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNoteTitle('');
+    setNoteContent('');
+    setEditingNoteTitle(null);
+  }, [targetName]);
+
+  const clearNoteDraft = () => {
+    setNoteTitle('');
+    setNoteContent('');
+    setEditingNoteTitle(null);
+  };
+
+  const saveNote = () => {
+    if (!noteTitle.trim() || !noteContent.trim()) {
+      return;
+    }
+    if (editingNoteTitle) {
+      act('note_edit', { title: editingNoteTitle, content: noteContent });
+    } else {
+      act('note_add', { title: noteTitle, content: noteContent });
+    }
+    clearNoteDraft();
+  };
 
   const filteredActions = actions
     .map((actionEntry, index) => ({ actionEntry, index }))
@@ -244,6 +313,173 @@ export const MobInteraction = (_props: any) => {
               </Stack>
             </Section>
           </Stack.Item>
+          <Stack.Item>
+            <Section title="Aftermath & Stress">
+              <Stack vertical>
+                <Stack.Item>
+                  <Box>
+                    <Icon name="brain" /> Stress: <b>{stressLabel}</b> (
+                    {stress})
+                    {stressTip ? (
+                      <Box italic color="label">
+                        {stressTip}
+                      </Box>
+                    ) : null}
+                  </Box>
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    fluid
+                    icon={comeUndone ? 'heart-broken' : 'heart'}
+                    selected={comeUndone}
+                    tooltip="On: any climax can bring on the harsh Undoing aftereffects, however tender the sex."
+                    onClick={() => act('toggle_come_undone')}
+                  >
+                    Come Undone Easily: {comeUndone ? 'On' : 'Off'}
+                  </Button>
+                </Stack.Item>
+                {aftermathBars.map((bar) => (
+                  <Stack.Item key={`own:${bar.name}`}>
+                    <ProgressBar
+                      value={bar.pct}
+                      maxValue={100}
+                      color={bar.harsh ? 'red' : 'orange'}
+                    >
+                      <Icon name={bar.harsh ? 'brain' : 'bed'} /> {bar.name}
+                    </ProgressBar>
+                  </Stack.Item>
+                ))}
+                {!isTargetSelf && targetStress !== null && (
+                  <Stack.Item>
+                    <Box>
+                      <Icon name="user" /> Their Stress:{' '}
+                      <b>{targetStressLabel}</b> ({targetStress})
+                      {targetStressTip ? (
+                        <Box italic color="label">
+                          {targetStressTip}
+                        </Box>
+                      ) : null}
+                    </Box>
+                  </Stack.Item>
+                )}
+                {!isTargetSelf &&
+                  targetAftermathBars.map((bar) => (
+                    <Stack.Item key={`target:${bar.name}`}>
+                      <ProgressBar
+                        value={bar.pct}
+                        maxValue={100}
+                        color={bar.harsh ? 'red' : 'orange'}
+                      >
+                        <Icon name={bar.harsh ? 'brain' : 'bed'} /> Their{' '}
+                        {bar.name}
+                      </ProgressBar>
+                    </Stack.Item>
+                  ))}
+              </Stack>
+            </Section>
+          </Stack.Item>
+          {!isTargetSelf && (
+            <Stack.Item>
+              <Section title="Partner Notes">
+                <Stack vertical>
+                  {notes.yours.length === 0 ? (
+                    <Box italic color="label">
+                      No notes about this partner yet.
+                    </Box>
+                  ) : (
+                    notes.yours.map((note) => (
+                      <Box
+                        key={note.title}
+                        p={1}
+                        backgroundColor="rgba(0, 0, 0, 0.2)"
+                      >
+                        <Stack>
+                          <Stack.Item grow>
+                            <Box bold>{note.title}</Box>
+                            <Box style={{ whiteSpace: 'pre-wrap' }}>
+                              {note.content}
+                            </Box>
+                          </Stack.Item>
+                          <Stack.Item>
+                            <Button
+                              icon="edit"
+                              tooltip="Edit note"
+                              onClick={() => {
+                                setEditingNoteTitle(note.title);
+                                setNoteTitle(note.title);
+                                setNoteContent(note.content);
+                              }}
+                            />
+                            <Button.Confirm
+                              icon="trash"
+                              color="bad"
+                              tooltip="Delete note"
+                              confirmContent="Delete this note?"
+                              onClick={() =>
+                                act('note_remove', { title: note.title })
+                              }
+                            />
+                          </Stack.Item>
+                        </Stack>
+                      </Box>
+                    ))
+                  )}
+                  {notes.canEdit && (
+                    <Box mt={1}>
+                      <Input
+                        fluid
+                        maxLength={128}
+                        placeholder="Note title"
+                        value={noteTitle}
+                        disabled={!!editingNoteTitle}
+                        onChange={(value) => setNoteTitle(value)}
+                      />
+                      <TextArea
+                        fluid
+                        mt={1}
+                        height="72px"
+                        maxLength={2000}
+                        placeholder="Note content"
+                        value={noteContent}
+                        onChange={(value) => setNoteContent(value)}
+                      />
+                      <Stack mt={1}>
+                        <Button
+                          icon="save"
+                          disabled={!noteTitle.trim() || !noteContent.trim()}
+                          onClick={saveNote}
+                        >
+                          {editingNoteTitle ? 'Save Changes' : 'Add Note'}
+                        </Button>
+                        {editingNoteTitle && (
+                          <Button icon="times" onClick={clearNoteDraft}>
+                            Cancel
+                          </Button>
+                        )}
+                      </Stack>
+                    </Box>
+                  )}
+                  {notes.theirs.length > 0 && (
+                    <Box mt={1}>
+                      <Box bold>Their self-notes</Box>
+                      {notes.theirs.map((note) => (
+                        <Box
+                          key={`their:${note.title}`}
+                          p={1}
+                          backgroundColor="rgba(0, 0, 0, 0.15)"
+                        >
+                          <Box bold>{note.title}</Box>
+                          <Box style={{ whiteSpace: 'pre-wrap' }}>
+                            {note.content}
+                          </Box>
+                        </Box>
+                      ))}
+                    </Box>
+                  )}
+                </Stack>
+              </Section>
+            </Stack.Item>
+          )}
           {(sceneParticipants.length > 0 || scenePatterns.length > 0) && (
             <Stack.Item>
               <Section

@@ -99,6 +99,13 @@
 		changed = TRUE
 	cleaned["custom_actions"] = cleaned_custom_actions
 
+	// Partner notes share the ERP load/save path under "partner_notes".
+	var/list/raw_partner_notes = erp_preferences["partner_notes"]
+	var/list/cleaned_partner_notes = nsfw_sanitize_partner_notes(raw_partner_notes)
+	if(!islist(raw_partner_notes) || length(raw_partner_notes) != length(cleaned_partner_notes))
+		changed = TRUE
+	cleaned["partner_notes"] = cleaned_partner_notes
+
 	if(length(erp_preferences) != length(cleaned))
 		changed = TRUE
 	erp_preferences = cleaned

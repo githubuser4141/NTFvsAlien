@@ -47,9 +47,22 @@
 	if(!istype(ripped_pantyhose, /obj/item/clothing/underwear/socks/pantyhose_ripped))
 		return Fail("Tearing pantyhose did not produce ripped pantyhose.")
 
-	var/obj/item/clothing/underwear/socks/plain = new(target)
-	target.w_socks = plain
-	if(nsfw_ripped_socks_type(plain))
-		return Fail("Plain short socks should not have a ripped mapping.")
+	// Plain ankle/short socks now map to the ripped knee-high stockings variant.
+	var/obj/item/clothing/underwear/socks/white_short/short_socks = new(target)
+	short_socks.color = "#DDDDFF"
+	target.w_socks = short_socks
+	if(nsfw_ripped_socks_type(short_socks) != /obj/item/clothing/underwear/socks/stockings_ripped)
+		return Fail("Plain short socks did not map to ripped stockings.")
+	var/obj/item/clothing/underwear/socks/ripped_short = nsfw_tear_target_stockings(target)
+	if(!istype(ripped_short, /obj/item/clothing/underwear/socks/stockings_ripped))
+		return Fail("Tearing plain short socks did not produce ripped stockings.")
+	if(lowertext(ripped_short.color) != "#ddddff")
+		return Fail("Tearing plain short socks did not carry the custom colour over (got [ripped_short.color]).")
+
+	// A type with no ripped variant is still rejected.
+	var/obj/item/clothing/underwear/socks/leggins/leggings = new(target)
+	target.w_socks = leggings
+	if(nsfw_ripped_socks_type(leggings))
+		return Fail("Leggings should not have a ripped mapping.")
 	if(nsfw_tear_target_stockings(target))
-		return Fail("Plain short socks were torn despite having no ripped variant.")
+		return Fail("Leggings were torn despite having no ripped variant.")

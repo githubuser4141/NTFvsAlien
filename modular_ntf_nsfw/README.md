@@ -369,16 +369,23 @@ described above.
   Spank butt, Breast/Pussy/Ball slapping (partner and self), Clit rubbing
   (partner/self), Play with labia (partner/self), Worship their tip, Foot-rub
   pussy, Foot-grind pussy, Ride feet, self/partner nipple rubbing, Tear
-  stockings (swaps worn NTF socks for their ripped variants), and Feather
-  tickle (uses a normal feather item on the zone selected with the target
-  selector; a Feather Bundle is available from the Supplies cargo group and
-  the test crate).
+  stockings (swaps worn NTF socks for their ripped variants, now including
+  plain ankle and short socks with colour carry-over; leggings/fishnets without
+  a ripped variant are still rejected), and Feather tickle (uses a normal
+  feather item on the zone selected with the target selector; a Feather Bundle
+  is available from the Supplies cargo group and the test crate). Feather
+  tickling now applies a conservative limb/head clothing model: ordinary
+  uniforms/suits cover arms/legs, revealing gear with CHEST|GROIN flags does
+  not, headgear covers the head, COVERMOUTH masks/headgear cover the mouth,
+  gloves cover hands and shoes cover feet.
 - NPC-only actions used by the horny AI live under
   `code/datums/sexcon/sex_actions/npc/` and are hidden from the player menu.
   Beyond the original six acts, the AI can now pick NPC facesitting, anal
   riding, and Suck/Squeeze breasts (the latter gated on target breasts plus
   the Forced Lactation preference; NTF has no per-organ milk reagent, so they
-  are flavour/arousal acts, and Milk-into-container is omitted).
+  are flavour/arousal acts, and Milk-into-container is omitted). The reference
+  **Lap** (spider-lap) is also in the NPC pool when the target has lappable
+  fluid/wetness, and Hidden **Squirm** is used for held occupants.
 
 ### Multi-participant scenes
 
@@ -393,8 +400,9 @@ described above.
   subsets, existing actors keep their roles over late joiners, and removing a
   participant falls back to the next valid pattern or splits the scene.
 - Active patterns apply focus/participant pleasure and climax multipliers and
-  announce pattern start/end/climax through `COMSIG_SEX_SCENE_*`. NTF has no
-  stress system, so pattern stress events are not applied.
+  announce pattern start/end/climax through `COMSIG_SEX_SCENE_*`. Airtight, DP
+  and spit-roast patterns also apply their focus/participant stress events when
+  a participant climaxes (see the stress section below).
 - The Mob Interaction window shows scene participants and active patterns and
   lets the user select another participant. Scene membership is optional and
   pruned once the window closes or the controller idles.
@@ -414,6 +422,11 @@ described above.
   including `allow_reach_under_armor`, so later actions and storage can check
   access consistently. The adapter does not add surgical organ removal,
   transplanting, or bodypart damage.
+- The anus has a module-only presence/exposure model (`body/anus_exposure.dm`):
+  auto mode follows the butt and its clothing as before, while the IC **Cycle
+  Anus Exposure** verb cycles auto → exposed → hidden. Exposed makes the anus
+  present even without a selected butt, so custom anus actions and body-adapter
+  fluid/storage checks no longer depend on butt existence alone.
 
 ### Body storage and toy actions
 
@@ -461,11 +474,23 @@ described above.
   set, only the owner can edit, and no arbitrary proc/asset paths are
   accepted. Custom actions contribute oral/penetration scene metadata when
   their parts match.
-- Limitations: custom climax messages and climax locations are stored and
-  editable but are not wired into NTF's climax presentation/fluid routing;
-  the gag flags are flavour-only (NTF has no mouth-lock system); the anus
-  part uses butt existence because NTF has no separate anus exposure model;
-  there is no text import/export UI.
+- Immediate-use behaviour: custom active/passive **climax messages and
+  locations** are wired when the action triggers a climax. Inside → `cum_into`
+  the partner, Oral → into the partner's mouth, On body → spill onto the
+  partner (with fluid/reagent/decal), On self → self decal; drain,
+  `after_ejaculation`, aftermath, scene-climax and knot hooks still run.
+- `gags_user`/`gags_target` now occupy the relevant mouth through the module
+  mouth-lock system (mouth slot/flag), applying a Gagged alert and `TRAIT_MUTE`;
+  mouth-using actions are blocked while another source occupies/COVERMOUTH-covers
+  the mouth. The anus part uses the separate anus presence/exposure model.
+- The **Custom Actions** tab now includes text **Import / Export**: export text
+  is a JSON block of this character's saved actions; import parses a wrapper or
+  bare action list, strips/normalizes every field, assigns fresh IDs, respects
+  the 32-action cap, and rolls back on save failure. Malformed/oversized text
+  is rejected before `json_decode`.
+- Remaining custom-action limits: actions live in `erp_preferences` (NTF has no
+  save manager), there is no per-slot migration UI, and custom actions still do
+  not create real surgical organs.
 
 ### Horny (lewd) AI
 
@@ -492,8 +517,12 @@ described above.
   spawn/oviposition acts, portal/scene-pattern targeting and its other mob
   families have no NTF equivalents; pack supporters shadow rather than
   co-acting because NTF's sexcon controller is single-actor. Anal riding,
-  facesitting and breast acts are in the act pool; knot, spider-lap and
-  oviposition acts are not.
+  facesitting and breast acts are in the act pool. The ported **Lap** action
+  (reference spider-lap) is added to the horny AI act pool whenever the target
+  has lappable fluid/wetness; NTF has no spider family mobs, so it is available
+  to existing horny animals rather than a new spider mob. Knot status effects
+  are ported for knotted actions/climaxes (see below); the reference's full AI
+  knot-tie behaviour and oviposition NPC acts are not driven by the AI.
 
 ### Erotic leeches
 
@@ -525,31 +554,141 @@ described above.
   (`/datum/supply_packs/medical/leech_*`) and from the NSFW test crate. The test
   crate also has **Deploy Horny Test Mobs** for bears, carp, and goats.
 
+### Stress, aftermath and kink stress
+
+- `code/datums/sexcon/stress/` ports a module-only stress system:
+  namespaced `/datum/nsfw_stress_event` events (climax quality, public thrill,
+  Airtight/DP/spit-roast focus/participant, afterglow, spent loins, worn out,
+  cum-brained, orgasm-broken, edging overstimulation, loin ache/good ache),
+  per-mob stress with timers/stacks, announcements, and four tier alerts.
+  The reference thresholds (very good ≤ −4 … very bad ≥ 5) are kept; NTF has
+  no Roguetown attributes/dicerolls/actionspeed/HUD stressies, so no stat or
+  HUD hook is invented.
+- **Kink stress**: Public Risk's `on_process()` is actually driven every ~2s
+  from `process_sexcon()` via the KINK_PROCESS kink hook, respecting enabled
+  state/intensity; it adds public_thrill and its arousal nudge when a
+  nonparticipant sees the sex or the area is outside. Scene patterns apply
+  their stress events at climax; climax quality is selected from partner,
+  edging/arousal, pattern, rough/gentle kinks and recent pain.
+- **Aftermath**: weariness (tender → spent loins → worn out) and undoing
+  (reeling → cum-brained → orgasm-broken) ladders track strain with rapid-repeat
+  bonuses, decay/rest (lying/sleeping) multipliers, aftercare easing, status
+  alerts/onset lines, arousal/act-line multipliers, rough marks
+  (bow-legged/aching hips/weak-kneed/raw nerves/cowed/ridden hard) and edging
+  overstimulation. The reference `come_undone` ERP preference is ported as
+  **Come Undone Easily** and can be toggled from the Mob Interaction panel.
+- Harsh climaxes come from extreme force/speed when setting the pace, combat
+  intent, hostile AI bodies, or the Come Undone preference. NTF lacks
+  stats/phobias/nymphomania/lovefiend/haze/weak-heart systems; those branches
+  are represented by the Rough Play predicate or skipped (documented above).
+- The Mob Interaction panel shows compact own/target Stress and aftermath bars;
+  all state expires through the normal controller tick and cleans up on
+  controller destruction/full heal. No base stress/HUD code is touched.
+
+### Partner notes, sex locks and mouth locks
+
+- **Partner notes** (`code/datums/sexcon/notes/partner_notes.dm`) replace the
+  reference `save_manager` with the character's existing
+  `erp_preferences["partner_notes"]` store (target ckey → title → content,
+  created/modified). Notes are plain text (React escapes them), length-bounded,
+  capped per target, and saved through the normal preferences path; the Mob
+  Interaction panel shows your notes about the target, add/edit/delete controls,
+  and the target's self-notes when their prefs are available. There is no
+  separate save manager; NTF's native prefs already provide per-character
+  persistence.
+- **Sex locks** (`code/datums/sexcon/locks/sex_locks.dm`) are a module-only
+  resource-claim registry. Starting an action reserves the body slots derived
+  from its scene metadata/requirements (penis/vagina/anus/mouth/breasts/
+  testicles/hands/feet as applicable), its hole token, and the active hand for
+  held/storage actions. Other controllers/actions cannot claim the same
+  host+slot; the menu shows a lock reason, and locks release on stop, action
+  failure, controller destruction or explicit cleanup. This is an action-level
+  lock (like the reference), not a base item-drop/equipment lock.
+- **Mouth locks/gags** (`code/datums/sexcon/gags/mouth_lock.dm`) add per-mob gag
+  sources, a Gagged alert and `TRAIT_MUTE`, plus `COVERMOUTH` mask/headwear
+  checks. Actions whose metadata uses a mouth — and custom actions with
+  `gags_user`/`gags_target` — occupy that mouth for their runtime. New actions
+  needing an already-gagged/covered mouth are blocked with a preflight reason;
+  the owning controller's own gags are ignored in loop checks.
+
+### Held mobs and bellyriding
+
+- **Held mobs** (`code/game/objects/items/nsfw_mob_holder.dm`,
+  `code/datums/sexcon/held_mob/`, `sex_actions/ported/held_mob/`): the IC
+  **Scoop Up Mob** verb picks up an adjacent, unrestrained living mob of equal
+  or smaller `mob_size` after a 2s wind-up; the holder carries them in a hand,
+  opens the ERP panel on `attack_self`, releases on drop/Destroy/death/resist/
+  movement, and never leaves the occupant in nullspace. **Held anal** and
+  **Held vaginal** use the active holder, NTF anatomy, size-mismatch pain and
+  normal climax/fluid bookkeeping; the held occupant gets **Squirm**/the **Squirm
+  in Grip** verb, stamina drain and a chance to break the carrier's rhythm.
+- **Bellyriding** (`code/datums/sexcon/bellyriding/`,
+  `sex_actions/ported/bellyriding/`): the existing gear harness attaches a
+  module component while worn in the uniform slot. A restrained (handcuffed)
+  victim of equal/smaller size can be buckled onto the wearer (after the
+  handcuff/size/consent-guard checks) via drag-drop or the harness interaction;
+  the victim is buckled, held in place and pulled along, and the wearer's steps
+  drive automatic Grind/Frot/Anal/Vaginal acts. **Bellyriding Grind/Frot/Anal/
+  Vaginal** are also selectable while linked; unbuckle, victim resist/death,
+  wearer death/cleanup and harness removal all detach and restore state.
+  NTF has no legcuffs, taur/lower-passenger transforms or shield redirects, so
+  the port uses handcuffs/restraint, simple offset visuals and normal buckling.
+
+### Self-oral, head-guided oral, knot status effects and spider lap
+
+- **Self-oral** (`sex_actions/ported/self_oral_head.dm`): Self-blowjob,
+  Self-cunnilingus, Self-rimjob and Self-suckle let a flexible character reach
+  their own anatomy; no severed head item is required.
+- **Head-guided oral**: Head blowjob, Head cunnilingus and Thigh-tuck head have
+  the actor hold/guide the partner's head to the actor's genitals; the partner
+  performs the oral act. These adapt the reference's dullahan held-head actions
+  without adding/removing bodyparts.
+- **Knot status effects** (`code/datums/sexcon/knot/knot_system.dm`): **Knot
+  Tied**, **Knotted** and **Knotted Stupid** statuses with the ported alert
+  icons, movement slowdown, drag/tug movement handling, release/work-free
+  verbs, and recipient resist. Knot actions/generic vaginal/anal climaxes with
+  a knotted penis tie the pair; extreme force or the Rough kink can apply
+  Knotted Stupid. The reference patron/nymphomania/STATKEY details are adapted
+  (no patrons/stats in NTF); statuses clean up on release, death, deletion or
+  controller cleanup.
+- **Spider lap** (`sex_actions/npc/npc_spider_lap.dm`) is a hidden NPC **Lap**
+  action: it picks the target's wettest lappable fluid store (vagina,
+  testicles or anus), laps up to 2 units, applies oral arousal and is added to
+  the horny AI pool when the target has lappable fluid. NTF has no spider
+  family mobs or honey-nest production, so no new spider mob or honey system
+  was added.
+
 ### Organ system note
 
 NTF's limb/internal-organ model is not replaced with Vanderlin's
 filling-organ/body-storage system. The leech and fluid code is adapted to NTF's
 existing human anatomy and reagent holder, and the preference
 `allow_reach_under_armor` is wired into `sexcon_part_exposed()`. This keeps the
-port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes, a
-lightweight body/organ adapter and simplified item/fluid storage are covered
-without touching surgery.
+port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes, stress/
+aftermath, a lightweight body/organ adapter (including a separate anus presence/
+exposure model), and simplified item/fluid storage are covered without touching
+surgery. Real surgical organ removal/transplanting and the full reference
+body-storage signal stack/gape-stretch-rolls remain unported architecture, not
+missing actions; see below.
 
 ### Normal-content and conflict notes
 
 - New content is normal adult roleplay content: the horny AI remains strictly
   consent-gated and nonlethal-sparing; custom actions are player-authored,
   length/clamp-limited, HTML-stripped, sound-whitelisted and owner-only.
-  Weird or fantasy reference systems that do not fit NTF (dullahan severed
-  heads, mage-hand remote actions, non-NTF mob families, bellyriding harness
-  bondage, knot status effects and full oviposition pregnancy organs) were
-  deliberately left out rather than half-ported or forced in.
+  Reference systems that need NTF-absent base architecture were adapted or
+  left out rather than forced in: dullahan severed heads became flexible self-
+  oral and partner head-guided actions; bellyriding uses handcuffs/restraint
+  and NTF buckling; knot status effects use NTF status effects/movespeed; stress
+  and aftermath use module-only stress/status tracks. Remote mage-hand contexts,
+  non-NTF mob families, full oviposition pregnancy organs, real surgical organ
+  slots and the full reference body-storage signal stack remain out (see
+  below).
 - Kink/stress audit: the reference actions only consume Onomatopoeia and
   Visual Effects, and both are wired (NTF has no heart temp-visual asset, so
-  Visual Effects uses balloon feedback). Public Risk's reference process hook
-  is not enabled by reference flags; stress/aftermath events depend on a
-  stress system NTF does not have, so those hooks are intentionally not
-  invented here.
+  Visual Effects uses balloon feedback). Public Risk's reference process hook is
+  now wired through the KINK_PROCESS controller hook and actually runs; stress,
+  aftermath and kink stress are module-only systems built for this port.
 - New typepaths are namespaced (`nsfw_custom_*`, `nsfw_*`, ported action
   subtypes) and were checked against base/NTF definitions; no base typepaths
   were repurposed. Custom action refs use `custom:<id>` and never enter
@@ -564,15 +703,31 @@ These Rivermist features are deliberately not ported because NTF has no
 equivalent base system, asset or mob, or because porting them would conflict
 with NTF's existing systems:
 
-- Remote contexts (mage hand, dullahan heads), the stress/aftermath/notes/
-  save-manager stack, and sex locks.
-- Bellyriding harnesses, held-mob actions, self-oral/dullahan head actions,
-  reference knot status effects, spider-lap, oviposition NPC acts, and full
-  pregnancy/oviposition organ systems.
-- Real surgical organ slots, transplantable genital organs, and the other
-  reference mob families (trolls, fae, elementals, lamias, etc.) that do not
-  exist in NTF. The expanded horny-mob preference flags are stored for
+- Remote contexts (mage hand and similar remote-action plumbing). The
+  reference's dullahan severed-head actions are covered by the adapted
+  self-oral/head-guided actions, not by adding bodypart severing.
+- Oviposition NPC acts and the full pregnancy/oviposition organ system
+  (including reference egg/laying interactions beyond the ported leech/egg
+  behavior). Spider-lap is in as the generic NPC **Lap** action; full
+  spider-family AI/knot-tie behavior is not.
+- Real surgical organ slots, transplantable genital organs, and the full
+  reference body-storage signal stack (surgical insertion/removal,
+  gape/stretch/grip/slip rolls, outer-layer actions). The body adapter and
+  layered storage are deliberate module-only mirror/simplifications: they
+  preserve NTF anatomy and avoid rewriting TGMC surgery. A separate anus
+  presence/exposure model was added so anus checks are no longer just butt
+  existence.
+- Other reference mob families (trolls, fae, elementals, lamias, etc.) that do
+  not exist in NTF. The expanded horny-mob preference flags are stored for
   future/other content, while the AI currently uses Wild Beasts and Aquatic.
+  NTF has no spider family, so **Lap** is offered to existing horny animals when
+  the target has lappable fluid instead of adding a new spider mob.
+- The reference `save_manager` is not ported: partner notes and custom actions
+  use NTF's native per-character `erp_preferences` load/save path. Reference
+  Roguetown systems that NTF lacks (STATKEY/effectedstats, dice rolls, action
+  speed, stress HUD, phobias, nymphomania/lovefiend, haze/weak-heart traits,
+  patrons) are not implemented; stress/aftermath/knot behavior is adapted to
+  NTF status effects/movespeed and Rough Play.
 - The base build with `NTF_NSFW` off still has the 30 pre-existing adult-type
   references in `som_vending.dm`; the module-on build has 0 errors and the
   base-off error count is unchanged by this work.
@@ -615,25 +770,40 @@ Module tests live under `code/modules/unit_tests/` and compile only in
 `scene_tests.dm`, `body_adapter_tests.dm`, `storage_tests.dm`,
 `horny_expansion_tests.dm`, `port_extra_actions_tests.dm`,
 `npc_extra_tests.dm`, `leech_extra_tests.dm`, `tear_stockings_tests.dm`,
-`feather_tickling_tests.dm`, `custom_actions_tests.dm`, `facehugger_tests.dm`
-and `layer_tests.dm`. They cover the ERP preference round-trip/cache and full
-reference preference set, kink storage/UI/helpers, scene patterns and
-supersession, body/organ mirroring and fluids, storage layers/actions/cleanup,
-horny AI profiles/consent/claims/pack support and act choices, foot/nipple/NPC
-actions, leech subtypes, sexcon orgasm/clench mechanics, leech attachment and
-variants, normal/latching facehugger behavior, hugger mappings and the
-medihugger crate, and underwear/genital overlay refresh and direction handling.
+`feather_tickling_tests.dm`, `custom_actions_tests.dm`, `facehugger_tests.dm`,
+`layer_tests.dm`, `stress_aftermath_tests.dm`, `held_bellyriding_tests.dm`,
+`knot_status_tests.dm`, `self_oral_head_tests.dm`, `spider_lap_tests.dm`,
+`partner_notes_tests.dm`, `sex_lock_tests.dm`,
+`custom_action_completion_tests.dm` and `anus_exposure_tests.dm`. They cover the
+ERP preference round-trip/cache and full reference preference set, kink
+storage/UI/helpers, scene patterns/supersession and pattern stress, body/organ
+mirroring and fluids (including the separate anus model), storage layers/actions/
+cleanup, horny AI profiles/consent/claims/pack support and act choices, Lap,
+foot/nipple/NPC actions, leech subtypes, sexcon orgasm/clench mechanics, leech
+attachment and variants, normal/latching facehugger behavior, hugger mappings
+and the medihugger crate, underwear/genital overlay refresh and direction
+handling, stress events/timers/tiers, Public Risk and climax quality, aftermath
+weariness/undoing/aftercare/come_undone, held-mob pickup/actions/Squirm,
+bellyriding harness/buckle/actions/cleanup, knot statuses/hook/escape,
+self-oral/head-guided oral, partner notes, sex locks, custom-action climax
+routing and import/export, mouth locks/gags, tear-stocking plain socks and
+feather limb/head clothing.
 
 Verified state for this branch:
 
 - Normal module-on compile: 0 errors, 4 warnings (3 compile-option warnings and
   the pre-existing `aphro_data.dm` unused variable).
-- Module TGUI build: success (`node modular_ntf_nsfw/tgui/build.cjs`).
-- All 36 module unit tests run together under `-DCBT -DCIBUILDING`: PASS
-  (including the custom-action data/editor/runtime tests and the tear/feather
-  action tests). The test log also records two pre-existing base helmet
-  `update_overlays` runtimes at map init and teardown `get_reagent_amount`
-  runtimes from test-body cleanup; none involve the adult module code.
+- Module TGUI build: success (`node modular_ntf_nsfw/tgui/build.cjs`), including
+  the Mob Interaction aftermath/stress/notes UI and the SexPrefs Custom Actions
+  import/export UI.
+- All 50 module unit tests run together under `-DCBT -DCIBUILDING`: PASS
+  (36 prior tests + 14 new tests for stress/aftermath/kink stress, held mobs,
+  bellyriding, knot statuses, self-oral/head oral, spider lap, partner notes,
+  sex locks, custom climax/import-export, mouth gags, anus exposure, and the
+  expanded tear/feather checks). The test log also records two pre-existing base
+  helmet `update_overlays` runtimes at map init and teardown
+  `get_reagent_amount` runtimes from test-body cleanup; none involve the adult
+  module code.
 - Base-off compile: same 30 pre-existing `som_vending.dm` adult-type errors as
   before this work; no new errors in the module hooks or the rest of the base.
 

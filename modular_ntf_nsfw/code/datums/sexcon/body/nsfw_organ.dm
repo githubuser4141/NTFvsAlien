@@ -207,7 +207,8 @@
 /// - penis/vagina/testicles/butt accept NTF's gender fallback.
 /// - breasts/nipples/testicles require a selected organ.
 /// - womb is paired with a present vagina (reference should_have_vagina_organ).
-/// - anus follows the butt because NTF has no separate anus toggle.
+/// - anus uses the module anus presence model (auto follows the butt unless
+///   independently toggled; see body/anus_exposure.dm).
 /// - belly is present when NTF would render it or a bump size was set.
 /datum/nsfw_organ/proc/read_presence(mob/living/carbon/human/human)
 	if(!human)
@@ -223,7 +224,9 @@
 			return human.sexcon_has_vagina(FALSE)
 		if(NSFW_SLOT_BREASTS, NSFW_SLOT_NIPPLES)
 			return human.sexcon_has_breasts(FALSE)
-		if(NSFW_SLOT_ANUS, NSFW_SLOT_BUTT)
+		if(NSFW_SLOT_ANUS)
+			return human.sexcon_has_anus(FALSE)
+		if(NSFW_SLOT_BUTT)
 			return human.sexcon_has_ass(FALSE)
 		if(NSFW_SLOT_BELLY)
 			return !!human.belly || (isnum(human.belly_size) && human.belly_size > 0)

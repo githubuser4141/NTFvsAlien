@@ -125,6 +125,7 @@ type CustomActionsPayload = {
   max_name_length?: number;
   max_message_length?: number;
   max_count?: number;
+  export_text?: string;
 };
 
 type SexPrefsData = {
@@ -155,6 +156,7 @@ const CUSTOM_RESET_ACTION = 'customActionReset';
 const CUSTOM_SET_FIELD_ACTION = 'customActionSetField';
 const CUSTOM_SAVE_ACTION = 'customActionSave';
 const CUSTOM_DELETE_ACTION = 'customActionDelete';
+const CUSTOM_IMPORT_ACTION = 'customActionImport';
 
 // Must match NSFW_CUSTOM_SCOPE_SELF in custom_actions.dm.
 const CUSTOM_SCOPE_SELF = 2;
@@ -668,13 +670,13 @@ const CustomActionEditorForm = ({
             label="Gags user"
             field="gags_user"
             checked={editor.gags_user}
-            tooltip="Flavour flag; NTF has no mouth-lock system, so gags do not block other actions."
+            tooltip="Occupies your mouth with the gag/mouth-lock system while this action runs."
           />
           <CustomToggleField
             label="Gags target"
             field="gags_target"
             checked={editor.gags_target}
-            tooltip="Flavour flag; NTF has no mouth-lock system, so gags do not block other actions."
+            tooltip="Occupies the target's mouth with the gag/mouth-lock system while this action runs."
           />
         </LabeledList>
       </Section>
@@ -800,8 +802,9 @@ const CustomActionEditorForm = ({
           />
         </LabeledList>
         <Box color="label" italic>
-          Climax messages and locations are saved for future use; NTF&apos;s
-          current climax presentation and fluid routing remain unchanged.
+          Custom climax lines and locations are used when this action triggers
+          a climax: On body, Inside, Oral, or On self route the message and
+          fluids accordingly.
         </Box>
       </Section>
       <Section title="Sound and Climax Location">
@@ -886,6 +889,8 @@ const CustomActionsTab = ({ payload }: CustomActionsTabProps) => {
   const maxCount = payload.max_count ?? 32;
   const maxNameLength = payload.max_name_length ?? 64;
   const maxMessageLength = payload.max_message_length ?? 400;
+  const exportText = payload.export_text ?? '';
+  const [importText, setImportText] = useState('');
 
   return (
     <>
@@ -923,6 +928,39 @@ const CustomActionsTab = ({ payload }: CustomActionsTabProps) => {
             ))}
           </Stack>
         )}
+      </Section>
+      <Section title="Import / Export">
+        <Box color="label" mb={1}>
+          Export this character&apos;s custom actions as text, or paste a
+          previously exported block below to import it. Imported actions receive
+          fresh IDs and are sanitized through the same rules as the editor.
+        </Box>
+        <TextArea
+          fluid
+          height="96px"
+          value={exportText}
+          readOnly
+          placeholder="No custom actions saved yet."
+        />
+        <Box color="label" mt={1} mb={1}>
+          Import from exported text:
+        </Box>
+        <TextArea
+          fluid
+          height="96px"
+          value={importText}
+          placeholder="Paste exported custom-action JSON here."
+          onChange={(value) => setImportText(value)}
+        />
+        <Box mt={1}>
+          <Button
+            icon="file-import"
+            disabled={!importText.trim()}
+            onClick={() => act(CUSTOM_IMPORT_ACTION, { text: importText })}
+          >
+            Import Actions
+          </Button>
+        </Box>
       </Section>
       <Section title="Saved Actions">
         {saved.length === 0 ? (

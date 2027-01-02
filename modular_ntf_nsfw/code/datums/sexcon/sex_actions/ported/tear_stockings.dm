@@ -12,6 +12,11 @@
 	switch(socks.icon_state)
 		if("white_thigh", "thin_thigh", "black_thigh")
 			return /obj/item/clothing/underwear/socks/thigh_high_ripped
+		// Ankle/crew-length plain socks and short socks use the ripped knee-high
+		// stockings variant; colour is carried over below so black/white pairs
+		// keep their tone (and greyscale pairs keep their custom colour).
+		if("white_norm", "white_short", "black_norm", "black_short")
+			return /obj/item/clothing/underwear/socks/stockings_ripped
 		if("white_knee", "thin_knee", "black_knee")
 			return /obj/item/clothing/underwear/socks/stockings_ripped
 		if("pantyhose")
@@ -40,6 +45,11 @@
 	var/ripped_type = nsfw_ripped_socks_type(old_socks)
 	var/obj/item/clothing/underwear/socks/ripped_socks = new ripped_type(target)
 	ripped_socks.color = old_socks.color
+	// Plain black ankle/short socks are not greyscale items; carry their tone
+	// onto the greyscale ripped variant instead of leaving it default white.
+	if(isnull(ripped_socks.color) && (old_socks.icon_state in list("black", "black_norm", "black_short", "black_knee", "black_thigh")))
+		ripped_socks.color = "#222222"
+	ripped_socks.update_greyscale()
 	target.w_socks = ripped_socks
 	target.update_inv_socks()
 	qdel(old_socks)

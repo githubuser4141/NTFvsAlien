@@ -18,6 +18,7 @@
 #define NSFW_CUSTOM_UI_SET_FIELD "customActionSetField"
 #define NSFW_CUSTOM_UI_SAVE "customActionSave"
 #define NSFW_CUSTOM_UI_DELETE "customActionDelete"
+#define NSFW_CUSTOM_UI_IMPORT "customActionImport"
 
 /datum/preferences
 	/// "template" or "custom" while the custom action editor holds a draft.
@@ -37,6 +38,7 @@
 		NSFW_CUSTOM_UI_SET_FIELD,
 		NSFW_CUSTOM_UI_SAVE,
 		NSFW_CUSTOM_UI_DELETE,
+		NSFW_CUSTOM_UI_IMPORT,
 	)
 
 /// Whether [action] belongs to the custom-action editor rather than legacy
@@ -170,8 +172,144 @@
 		"max_name_length" = NSFW_CUSTOM_ACTION_NAME_MAX_LENGTH,
 		"max_message_length" = NSFW_CUSTOM_ACTION_MESSAGE_MAX_LENGTH,
 		"max_count" = NSFW_CUSTOM_ACTION_MAX_COUNT,
+		"export_text" = get_custom_actions_export_text(),
 	)
 	return payload
+
+
+/// Coarse structural JSON check so obviously invalid pasted text is rejected
+/// before BYOND's json_decode can emit a runtime. (json_decode has no catch in
+/// DM; this catches missing wrappers, unbalanced brackets, and unterminated
+/// strings without pretending to be a full parser.)
+/proc/nsfw_custom_json_looks_valid(text)
+	var/trimmed = trim(text)
+	if(!length(trimmed))
+		return FALSE
+	var/first = copytext(trimmed, 1, 2)
+	var/last = copytext(trimmed, length(trimmed), length(trimmed) + 1)
+	if(!((first == "{" && last == "}") || (first == "\[" && last == "\]")))
+		return FALSE
+	var/in_string = FALSE
+	var/escaped = FALSE
+	var/braces = 0
+	var/brackets = 0
+	for(var/i in 1 to length(trimmed))
+		var/ch = copytext(trimmed, i, i + 1)
+		if(in_string)
+			if(escaped)
+				escaped = FALSE
+			else if(ch == "\\")
+				escaped = TRUE
+			else if(ch == "\"")
+				in_string = FALSE
+			continue
+		if(ch == "\"")
+			in_string = TRUE
+		else if(ch == "{")
+			braces++
+		else if(ch == "}")
+			braces--
+			if(braces < 0)
+				return FALSE
+		else if(ch == "\[")
+			brackets++
+		else if(ch == "\]")
+			brackets--
+			if(brackets < 0)
+				return FALSE
+	return !in_string && braces == 0 && brackets == 0
+
+/// Text export payload for the Custom Actions tab. The exported JSON contains
+/// every saved action's normalized save dictionary; import assigns fresh IDs so
+/// sharing text between characters never overwrites an existing action.
+/datum/preferences/proc/get_custom_actions_export_text()
+	var/list/actions_out = list()
+	var/list/saved = get_saved_custom_action_data()
+	for(var/action_id in saved)
+		var/datum/nsfw_custom_action_data/action_data = saved[action_id]
+		if(action_data)
+			actions_out += list(action_data.export_to_save())
+	return json_encode(list(
+		"format" = "ntf_custom_actions",
+		"version" = 1,
+		"actions" = actions_out,
+	))
+
+/// Imports action dictionaries from a JSON text blob. Accepts the export
+/// wrapper ({"actions": [...]}) or a bare list of action dictionaries. Each
+/// imported action gets a fresh ID, is normalized through the same sanitizers
+/// as the editor, and respects the per-character action cap.
+/datum/preferences/proc/import_custom_actions(text, mob/user = null)
+	if(!istext(text) || !length(trim(text)))
+		if(user)
+			to_chat(user, span_warning("Paste some exported custom-action text first."))
+		return FALSE
+	if(length(text) > 200000)
+		if(user)
+			to_chat(user, span_warning("That custom-action text is too large to import."))
+		return FALSE
+	if(!nsfw_custom_json_looks_valid(text))
+		if(user)
+			to_chat(user, span_warning("That text is not valid custom-action JSON."))
+		return FALSE
+	var/decoded = json_decode(text)
+	if(!islist(decoded))
+		if(user)
+			to_chat(user, span_warning("That text is not valid custom-action JSON."))
+		return FALSE
+	var/list/raw_actions
+	if(islist(decoded["actions"]))
+		raw_actions = decoded["actions"]
+	else
+		raw_actions = decoded
+
+	var/list/saved = get_saved_custom_action_data()
+	var/imported = 0
+	var/skipped_limit = 0
+	var/skipped_invalid = 0
+	for(var/raw_entry in raw_actions)
+		var/list/raw_action = null
+		if(islist(raw_entry))
+			raw_action = raw_entry
+		else if(islist(raw_actions[raw_entry]))
+			raw_action = raw_actions[raw_entry]
+		if(!islist(raw_action))
+			skipped_invalid++
+			continue
+		var/raw_name = raw_action["name"]
+		if(!istext(raw_name) || !length(trim(raw_name)))
+			skipped_invalid++
+			continue
+		if(length(saved) >= NSFW_CUSTOM_ACTION_MAX_COUNT)
+			skipped_limit++
+			continue
+		var/datum/nsfw_custom_action_data/action_data = new
+		if(!action_data.import_from_save(raw_action))
+			skipped_invalid++
+			continue
+		action_data.id = nsfw_custom_generate_id()
+		while(saved[action_data.id])
+			action_data.id = nsfw_custom_generate_id()
+		action_data.created = world.realtime
+		action_data.last_modified = world.realtime
+		action_data.normalize()
+		saved[action_data.id] = action_data
+		imported++
+
+	if(imported > 0)
+		set_saved_custom_action_data(saved)
+	if(user)
+		if(imported > 0)
+			var/extra = ""
+			if(skipped_limit)
+				extra += " [skipped_limit] skipped at the action cap."
+			if(skipped_invalid)
+				extra += " [skipped_invalid] invalid entries skipped."
+			var/plural = (imported == 1) ? "" : "s"
+			to_chat(user, span_notice("Imported [imported] custom action[plural]. [extra]"))
+		else
+			to_chat(user, span_warning("No custom actions could be imported from that text."))
+	return imported > 0
 
 // --- Draft lifecycle -----------------------------------------------------------------------------
 
@@ -354,4 +492,6 @@
 			return save_custom_action_draft(user)
 		if(NSFW_CUSTOM_UI_DELETE)
 			return delete_custom_action(safe_params["action"], user)
+		if(NSFW_CUSTOM_UI_IMPORT)
+			return import_custom_actions(safe_params["text"], user)
 	return FALSE

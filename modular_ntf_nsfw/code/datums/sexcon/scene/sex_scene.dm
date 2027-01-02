@@ -83,6 +83,11 @@
 	/// Final pleasure multipliers applied while this pattern is active.
 	var/focus_pleasure_multiplier = 1
 	var/participant_pleasure_multiplier = 1
+	/// Stress event applied to the pattern's focus when they climax (Rivermist
+	/// port; see code/datums/sexcon/stress/stress_events.dm).
+	var/focus_climax_stress_event
+	/// Stress event applied to the other participants when they climax.
+	var/participant_climax_stress_event
 
 /datum/sex_scene_pattern/New()
 	requirements = list()
@@ -155,6 +160,21 @@
 	effect.arousal_amt *= pleasure_multiplier
 	effect.orgasm_amt *= pleasure_multiplier
 
+/// Stress event for this pattern at the moment the given participant climaxes.
+/// Reference: code/datums/sex/sex_scene.dm:138-146.
+/datum/sex_scene_pattern/proc/get_climax_stress_event(datum/sex_scene_pattern_match/pattern_match, mob/living/climaxer)
+	if(!pattern_match || !climaxer || !(climaxer in pattern_match.participants))
+		return null
+	return climaxer == pattern_match.focus ? focus_climax_stress_event : participant_climax_stress_event
+
+/// Applies this pattern's focus/participant stress event to the climaxer.
+/datum/sex_scene_pattern/proc/apply_climax_stress(datum/sex_scene_pattern_match/pattern_match, mob/living/climaxer)
+	if(!climaxer || QDELETED(climaxer))
+		return
+	var/stress_event = get_climax_stress_event(pattern_match, climaxer)
+	if(stress_event)
+		climaxer.nsfw_add_stress(stress_event)
+
 /datum/sex_scene_pattern/airtight
 	pattern_id = SEX_SCENE_PATTERN_AIRTIGHT
 	display_name = "Airtight"
@@ -162,6 +182,8 @@
 	ai_desirability = 8
 	focus_pleasure_multiplier = 2
 	participant_pleasure_multiplier = 1.1
+	focus_climax_stress_event = /datum/nsfw_stress_event/sex_scene_airtight/focus
+	participant_climax_stress_event = /datum/nsfw_stress_event/sex_scene_airtight/participant
 
 /datum/sex_scene_pattern/airtight/New()
 	. = ..()
@@ -205,6 +227,8 @@
 	ai_desirability = 6
 	focus_pleasure_multiplier = 1.2
 	participant_pleasure_multiplier = 1.05
+	focus_climax_stress_event = /datum/nsfw_stress_event/sex_scene_double_penetration/focus
+	participant_climax_stress_event = /datum/nsfw_stress_event/sex_scene_double_penetration/participant
 
 /datum/sex_scene_pattern/double_penetration/New()
 	. = ..()
@@ -243,6 +267,8 @@
 	ai_desirability = 4
 	focus_pleasure_multiplier = 1.15
 	participant_pleasure_multiplier = 1.05
+	focus_climax_stress_event = /datum/nsfw_stress_event/sex_scene_spitroast/focus
+	participant_climax_stress_event = /datum/nsfw_stress_event/sex_scene_spitroast/participant
 
 /datum/sex_scene_pattern/spitroast/New()
 	. = ..()
@@ -972,6 +998,9 @@
 		var/message = pattern_match.pattern?.get_climax_message(pattern_match, climaxer)
 		if(message)
 			climaxer.visible_message(span_love(message))
+		// Reference parity: the focus and other participants get different
+		// climax stress events from each active pattern they belong to.
+		pattern_match.pattern?.apply_climax_stress(pattern_match, climaxer)
 		handled = TRUE
 	return handled
 

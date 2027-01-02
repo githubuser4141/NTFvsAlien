@@ -31,6 +31,44 @@
 		BODY_ZONE_PRECISE_R_FOOT,
 	)
 
+/// Conservative limb/head clothing model for feather tickling. NTF clothing
+/// does not expose general body-part coverage flags, so:
+///   * visible/revealing under/suit pieces (CHEST|GROIN inventory flags, such as
+///     the gear harness) do not cover arms/legs;
+///   * ordinary uniforms/suits cover arms and legs;
+///   * headgear covers the head, COVERMOUTH head/mask items cover mouth/head;
+///   * gloves/shoes cover hands/feet.
+/// This keeps clothing from being ignored on limbs/head without touching base
+/// clothing or the existing genital/chest adapter exposure model.
+/proc/nsfw_clothing_covers_limbs(obj/item/clothing/worn)
+	if(!worn)
+		return FALSE
+	if(worn.inventory_flags & (CHEST|GROIN))
+		return FALSE
+	return TRUE
+
+/proc/nsfw_zone_clothing_blocks(mob/living/carbon/user, mob/living/carbon/human/target, zone)
+	if(!ishuman(target))
+		return TRUE
+	switch(zone)
+		if(BODY_ZONE_HEAD)
+			return !isnull(target.head) || (target.wear_mask && (target.wear_mask.inventory_flags & COVERMOUTH))
+		if(BODY_ZONE_PRECISE_MOUTH)
+			if(target.wear_mask && (target.wear_mask.inventory_flags & COVERMOUTH))
+				return TRUE
+			if(target.head && (target.head.inventory_flags & COVERMOUTH))
+				return TRUE
+			return FALSE
+		if(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
+			return nsfw_clothing_covers_limbs(target.w_uniform) || nsfw_clothing_covers_limbs(target.wear_suit)
+		if(BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_HAND)
+			return !isnull(target.gloves)
+		if(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+			return nsfw_clothing_covers_limbs(target.w_uniform) || nsfw_clothing_covers_limbs(target.wear_suit)
+		if(BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT)
+			return !isnull(target.shoes)
+	return FALSE
+
 /datum/sex_action/feather_tickling/proc/zone_accessible(mob/living/carbon/user, mob/living/carbon/target, zone)
 	if(!ishuman(target))
 		return FALSE
@@ -43,7 +81,8 @@
 			return !human_target.w_uniform && !human_target.wear_suit
 		if(BODY_ZONE_PRECISE_GROIN)
 			return nsfw_can_access_zone(user, human_target, NSFW_ZONE_GROIN)
-	// NTF has no per-zone clothing accessor for limbs/head; allow the tickle.
+	if(nsfw_zone_clothing_blocks(user, human_target, zone))
+		return FALSE
 	return TRUE
 
 /datum/sex_action/feather_tickling/proc/area_name(mob/living/carbon/target, zone)
