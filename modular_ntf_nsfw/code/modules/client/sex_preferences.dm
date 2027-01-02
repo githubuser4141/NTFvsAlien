@@ -15,6 +15,7 @@
 		"RolehudIconOptions" = list("None", "bottom", "top", "switch"),
 		"FreeusehudIconOptions" = list("None", "freeuse"),
 		"erpGroups" = get_erp_preferences_ui_data(user),
+		"kinkCategories" = get_kink_preferences_ui_data(),
 	)
 
 /datum/preferences/proc/get_sex_preferences_ui_options()
@@ -69,6 +70,10 @@
 		if(SEXPREF_ACTION_TOGGLE_ERP_PREFERENCE, SEXPREF_ACTION_TOGGLE_ERP_FLAG)
 			erp_action = TRUE
 			if(!handle_erp_preference_ui_action(user, action, params))
+				return FALSE
+		if(SEXPREF_ACTION_TOGGLE_KINK, SEXPREF_ACTION_SET_KINK_INTENSITY, SEXPREF_ACTION_SET_KINK_NOTES)
+			erp_action = TRUE
+			if(!handle_erp_kink_ui_action(user, action, params))
 				return FALSE
 		else
 			return FALSE

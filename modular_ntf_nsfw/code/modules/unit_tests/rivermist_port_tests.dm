@@ -37,7 +37,7 @@
 		return Fail("horny_mob_types did not accept HORNY_MOB_TYPE_BEASTS.")
 
 	// Unknown flag bits must be stripped by the sanitizer.
-	prefs.set_erp_pref(types_pref.type, 0xFFFF)
+	prefs.set_erp_pref(types_pref.type, HORNY_MOB_TYPE_ALL | (1 << 20))
 	prefs.sanitize_erp_preferences()
 	if(types_pref.get_value(prefs) != HORNY_MOB_TYPE_ALL)
 		return Fail("horny_mob_types did not sanitize to its allowed mask (got [types_pref.get_value(prefs)]).")

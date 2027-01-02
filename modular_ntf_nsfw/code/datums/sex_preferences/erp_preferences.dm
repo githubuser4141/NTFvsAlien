@@ -5,6 +5,7 @@
 //   .rivermist-ref/code/datums/sex/preferences/boolean/_base.dm
 //   .rivermist-ref/code/datums/sex/preferences/bitflag/_base.dm
 //   .rivermist-ref/code/datums/sex/preferences/boolean/misc.dm
+//   .rivermist-ref/code/datums/sex/preferences/boolean/antag_interactions.dm
 //   .rivermist-ref/code/datums/sex/preferences/bitflag/horny_mobs.dm
 //   .rivermist-ref/code/datums/sex/preferences/bitflag/horny_mob_types.dm
 
@@ -160,6 +161,12 @@ GLOBAL_LIST_INIT(erp_preference_types, build_erp_preference_types())
 
 // General preferences.
 
+/datum/erp_preference/boolean/allow_gender_bender
+	name = "Allow Gender Bender"
+	description = "Whether you're allowing others to change your sex using magic and other means"
+	default_value = FALSE
+	category = "General"
+
 /datum/erp_preference/boolean/allow_horny_leeches
 	name = "Horny Leeches"
 	description = "Enables the horny leeches interactions"
@@ -172,21 +179,51 @@ GLOBAL_LIST_INIT(erp_preference_types, build_erp_preference_types())
 	default_value = TRUE
 	category = "General"
 
+/datum/erp_preference/boolean/allow_fluid_potions
+	name = "Fluid Potions"
+	description = "If potions can boost, reduce, stop or swap the fluids your body makes"
+	default_value = TRUE
+	category = "General"
+
+/datum/erp_preference/boolean/allow_heat_cycles
+	name = "Heat Cycles"
+	description = "If your species or a curse can put you into heat or rut. The Heat Cycles quirk works either way"
+	default_value = TRUE
+	category = "General"
+
+/datum/erp_preference/boolean/allow_belly_inflation
+	name = "Belly Inflation"
+	description = "If fluids in your vagina or anus can visibly inflate your belly"
+	default_value = TRUE
+	category = "General"
+
+/datum/erp_preference/boolean/always_show_nsfw_flavor
+	name = "Always show nsfw flavor"
+	description = "If you want your nsfw flavor to be shown even when clothed"
+	default_value = FALSE
+	category = "General"
+
 /datum/erp_preference/boolean/allow_player_erp_when_disconnected
 	name = "Allow ERP While Disconnected"
 	description = "If other players can start and continue sex interactions with your character while you are disconnected"
 	default_value = FALSE
 	category = "General"
 
-/datum/erp_preference/boolean/auto_clench
-	name = "Auto-Clench In Combat Mode"
-	description = "Automatically resist sex actions performed on you while combat mode is on. Costs stamina each attempt."
-	default_value = FALSE
-	category = "General"
-
 /datum/erp_preference/boolean/allow_reach_under_armor
 	name = "Reach Under My Armor"
 	description = "If players, you included, can touch and use what your armor covers. Mobs always strip armor first"
+	default_value = FALSE
+	category = "General"
+
+/datum/erp_preference/boolean/panel_status_follows_examine
+	name = "Status Follows Examine"
+	description = "On: the panel's status lines list what examine shows. Off: they use the older rule, which only reads body coverage and underwear"
+	default_value = TRUE
+	category = "General"
+
+/datum/erp_preference/boolean/auto_clench
+	name = "Auto-Clench In Combat Mode"
+	description = "Automatically resist sex actions performed on you while combat mode is on. Costs stamina each attempt."
 	default_value = FALSE
 	category = "General"
 
@@ -236,10 +273,86 @@ GLOBAL_LIST_INIT(erp_preference_types, build_erp_preference_types())
 	default_value = HORNY_MOB_TYPE_ALL
 	category = "Mobs"
 	flags = list(
-		"Wild Beasts" = HORNY_MOB_TYPE_BEASTS,
+		"Humanoids" = HORNY_MOB_TYPE_HUMANOIDS,
+		"Spiders" = HORNY_MOB_TYPE_SPIDERS,
+		"Bog Bugs" = HORNY_MOB_TYPE_BOG_BUGS,
+		"Trolls" = HORNY_MOB_TYPE_TROLLS,
+		"Wild beasts" = HORNY_MOB_TYPE_BEASTS,
 		"Aquatic" = HORNY_MOB_TYPE_AQUATIC,
+		"Lamias" = HORNY_MOB_TYPE_LAMIAS,
+		"Minotaurs" = HORNY_MOB_TYPE_MINOTAURS,
+		"Lycans" = HORNY_MOB_TYPE_LYCANS,
+		"Lizards" = HORNY_MOB_TYPE_LIZARDS,
+		"Undead" = HORNY_MOB_TYPE_UNDEAD,
+		"Tentacles" = HORNY_MOB_TYPE_TENTACLES,
+		"Maneaters" = HORNY_MOB_TYPE_MANEATERS,
+		"Elementals" = HORNY_MOB_TYPE_ELEMENTALS,
+		"Infernals" = HORNY_MOB_TYPE_INFERNALS,
+		"Fae" = HORNY_MOB_TYPE_FAE,
+		"Abyssal" = HORNY_MOB_TYPE_ABYSSAL,
 	)
 	flag_descriptions = list(
-		"Wild Beasts" = "Horny wild beasts such as bears and goats may target you.",
+		"Humanoids" = "Humanlike horny NPCs such as orcs, goblins, bums, and other humanoid hostiles may target you.",
+		"Spiders" = "Horny spiders and mire spiders may target you.",
+		"Bog Bugs" = "Horny bog bugs may target you.",
+		"Trolls" = "Horny trolls and bog trolls may target you.",
+		"Wild beasts" = "Horny wild beasts such as wolves, bears, boars, sharks and giant rats may target you.",
 		"Aquatic" = "Horny aquatic creatures such as carp may target you.",
+		"Lamias" = "Horny lamias may target you.",
+		"Minotaurs" = "Horny minotaurs may target you.",
+		"Lycans" = "Horny lycans may target you.",
+		"Lizards" = "Horny lizards like gators may target you.",
+		"Undead" = "Horny undead, restless spirits and draggers may target you.",
+		"Tentacles" = "Horny tentacle creatures and kraken arms may target you.",
+		"Maneaters" = "Maneaters and the plant tendrils living inside them may target you.",
+		"Elementals" = "Earthen elementals, from crawlers to the great colossi, may target you.",
+		"Infernals" = "Fiends, imps and infernal watchers may target you.",
+		"Fae" = "Dryads, sylphs, sprites and glimmerwings may target you.",
+		"Abyssal" = "Deep ones, dream fiends and the Duke of the Deep may target you.",
 	)
+
+// Antagonist-interaction preferences. Opted-out characters read as "warded
+// souls" in-game; these prefs decide whether lewd-antagonist mechanics may
+// target the character.
+
+/datum/erp_preference/boolean/lust_magic_targetable
+	name = "Lust Magic Targetable"
+	description = "Whether lust magic (succubus and similar lewd antagonists, or someone else's Mage Hand) can target you"
+	default_value = TRUE
+	category = "Antagonists"
+
+/datum/erp_preference/boolean/enthrallable
+	name = "Can Be Enthralled"
+	description = "Whether lewd antagonists can bind your will to theirs"
+	default_value = TRUE
+	category = "Antagonists"
+
+/datum/erp_preference/boolean/antag_pregnancy
+	name = "Antagonist Pregnancy"
+	description = "Whether antagonists, such as a gnoll pack holding you captive, can impregnate you through their rites"
+	default_value = TRUE
+	category = "Antagonists"
+
+/datum/erp_preference/boolean/fatal_drain_ok
+	name = "Draining May Kill Me"
+	description = "Whether lewd antagonist draining effects are allowed to be lethal (fatal outcomes are always explicit opt-in)"
+	default_value = FALSE
+	category = "Antagonists"
+
+/datum/erp_preference/boolean/marked_by_gnolls
+	name = "Marked by Gnolls"
+	description = "Warning: gnoll packs will seek you out. When they pick a quarry to hunt, they pick you first, and gnolls can see your mark. Defeat rules apply when they catch you."
+	default_value = FALSE
+	category = "Antagonists"
+
+/datum/erp_preference/boolean/marked_by_werewolves
+	name = "Marked by Werewolves"
+	description = "Warning: werewolves will seek you out. They can sniff out where you are from the start of the round, and can see your mark. Defeat rules apply when they catch you."
+	default_value = FALSE
+	category = "Antagonists"
+
+/datum/erp_preference/boolean/marked_by_succubi
+	name = "Marked by Succubi"
+	description = "Warning: succubi will seek you out. Your name shows on their list of marked prey, and they can see your mark. Defeat rules apply when they catch you."
+	default_value = FALSE
+	category = "Antagonists"

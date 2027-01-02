@@ -8,12 +8,14 @@
 /datum/preferences
 	/// ERP preference values keyed by "[pref_type]" strings. Values are scalar
 	/// (boolean or integer) so savefile serialization never sees typepaths.
+	/// The "kinks" key holds the per-character kink preference list.
 	var/list/erp_preferences = list()
 	/// Bumped whenever an ERP preference changes; mob caches compare it.
 	var/erp_preferences_revision = 0
 
 /// Ensures every concrete ERP preference exists in storage, migrating any
 /// legacy typepath keys to canonical string keys and filling in defaults.
+/// Kink storage is preserved untouched; use ensure_kink_preferences() for it.
 /datum/preferences/proc/ensure_erp_preferences()
 	if(!islist(erp_preferences))
 		erp_preferences = list()
@@ -28,9 +30,10 @@
 			erp_preferences[key] = pref.get_default_value()
 	return erp_preferences
 
-/// Normalizes stored ERP preferences: only known concrete preference types are
-/// kept, keyed by "[type]" strings, with sanitized scalar values. Marks the
-/// cache revision dirty when anything actually changed.
+/// Normalizes stored ERP preferences and kink preferences: only known concrete
+/// preference types and available kinks are kept, keyed by canonical strings,
+/// with sanitized scalar values. Bumps the cache revision when anything
+/// actually changed.
 /datum/preferences/proc/sanitize_erp_preferences()
 	if(!islist(erp_preferences))
 		erp_preferences = list()
@@ -47,13 +50,48 @@
 		cleaned[key] = sanitized
 		if(!(key in erp_preferences) || erp_preferences[key] != sanitized)
 			changed = TRUE
+
+	// Kinks are stored alongside the scalar preferences under "kinks". They
+	// go through the same load/save path, so sanitize them here and never drop
+	// the "kinks" key when rebuilding the preference list.
+	var/list/raw_kinks = erp_preferences["kinks"]
+	var/list/cleaned_kinks = list()
+	if(!islist(raw_kinks))
+		raw_kinks = list()
+		changed = TRUE
+	if(islist(GLOB.available_kinks))
+		for(var/kink_name in GLOB.available_kinks)
+			var/datum/kink/kink = GLOB.available_kinks[kink_name]
+			if(!istype(kink))
+				continue
+			var/list/raw_data = raw_kinks[kink.name]
+			if(!islist(raw_data))
+				// Accept a reference KINK_* alias as the stored key and
+				// migrate it to the canonical kink name.
+				for(var/alias_name in kink.aliases)
+					if(islist(raw_kinks[alias_name]))
+						raw_data = raw_kinks[alias_name]
+						changed = TRUE
+						break
+			var/list/cleaned_data = get_default_kink_preference_data()
+			if(islist(raw_data))
+				var/raw_enabled = raw_data["enabled"]
+				var/raw_intensity = raw_data["intensity"]
+				var/raw_notes = raw_data["notes"]
+				cleaned_data["enabled"] = sanitize_kink_enabled(raw_enabled)
+				cleaned_data["intensity"] = sanitize_kink_intensity(raw_intensity)
+				cleaned_data["notes"] = sanitize_kink_notes(raw_notes)
+				if(length(raw_data) != length(cleaned_data) || cleaned_data["enabled"] != raw_enabled || cleaned_data["intensity"] != raw_intensity || cleaned_data["notes"] != raw_notes)
+					changed = TRUE
+			else
+				changed = TRUE
+			cleaned_kinks[kink.name] = cleaned_data
+	if(length(raw_kinks) != length(cleaned_kinks))
+		changed = TRUE
+	cleaned["kinks"] = cleaned_kinks
+
 	if(length(erp_preferences) != length(cleaned))
 		changed = TRUE
-	else
-		for(var/existing_key in erp_preferences)
-			if(!(existing_key in cleaned))
-				changed = TRUE
-				break
 	erp_preferences = cleaned
 	if(changed)
 		mark_erp_preferences_dirty()
@@ -99,7 +137,7 @@
 			categories[pref.category] = list()
 		categories[pref.category] += list(get_erp_preference_ui_entry(pref, lock_reason))
 	var/list/groups = list()
-	for(var/category in list("General", "Mobs"))
+	for(var/category in list("General", "Mobs", "Antagonists"))
 		if(categories[category])
 			groups += list(list("category" = category, "preferences" = categories[category]))
 			categories -= category
@@ -156,3 +194,149 @@
 		var/current_flag_value = bitflag_pref.get_value_from_list(ensure_erp_preferences())
 		return set_erp_pref(pref_type, current_flag_value ^ flag_bit)
 	return FALSE
+
+// --- Kink preferences ---------------------------------------------------------------------------
+
+/// Default storage for one kink entry. Reference parity: disabled, intensity 1.
+/datum/preferences/proc/get_default_kink_preference_data()
+	return list(
+		"enabled" = FALSE,
+		"intensity" = 1,
+		"notes" = "",
+	)
+
+/// Ensures erp_preferences["kinks"] exists and has an entry for every available
+/// kink (filling defaults for missing entries), then returns the kink list.
+/datum/preferences/proc/ensure_kink_preferences()
+	var/list/stored_preferences = ensure_erp_preferences()
+	var/list/kink_prefs = stored_preferences["kinks"]
+	if(!islist(kink_prefs))
+		kink_prefs = list()
+		stored_preferences["kinks"] = kink_prefs
+	if(islist(GLOB.available_kinks))
+		for(var/kink_name in GLOB.available_kinks)
+			var/datum/kink/kink = GLOB.available_kinks[kink_name]
+			if(!istype(kink))
+				continue
+			if(!islist(kink_prefs[kink.name]))
+				kink_prefs[kink.name] = get_default_kink_preference_data()
+	return kink_prefs
+
+/// Sets one kink from the panel or a caller; a null field keeps its stored
+/// value. Accepts a canonical kink name or a reference KINK_* alias. Returns
+/// FALSE for an unknown kink, otherwise TRUE (and bumps the ERP revision).
+/datum/preferences/proc/set_kink_preference(kink_name, enabled, intensity, notes)
+	var/resolved_name = resolve_kink_name(kink_name)
+	if(!resolved_name)
+		return FALSE
+	var/list/kink_prefs = ensure_kink_preferences()
+	var/list/kink_data = kink_prefs[resolved_name]
+	if(!islist(kink_data))
+		kink_data = get_default_kink_preference_data()
+		kink_prefs[resolved_name] = kink_data
+	if(!isnull(enabled))
+		kink_data["enabled"] = sanitize_kink_enabled(enabled)
+	if(!isnull(intensity))
+		var/level = isnum(intensity) ? intensity : (istext(intensity) ? text2num(intensity) : null)
+		// Reference parity: invalid intensity values are ignored instead of
+		// resetting the stored level. Valid values are rounded and clamped.
+		if(isnum(level))
+			kink_data["intensity"] = clamp(round(level), KINK_INTENSITY_MIN, KINK_INTENSITY_MAX)
+	if(!isnull(notes))
+		kink_data["notes"] = sanitize_kink_notes(notes)
+	mark_erp_preferences_dirty()
+	return TRUE
+
+/// Builds the TGUI payload for the Kinks tab: one group per kink category with
+/// name/description/enabled/intensity/notes for every available kink.
+/datum/preferences/proc/get_kink_preferences_ui_data()
+	var/list/kink_prefs = ensure_kink_preferences()
+	var/list/category_map = list()
+	if(islist(GLOB.available_kinks))
+		for(var/kink_name in GLOB.available_kinks)
+			var/datum/kink/kink = GLOB.available_kinks[kink_name]
+			if(!istype(kink))
+				continue
+			if(!category_map[kink.category])
+				category_map[kink.category] = list()
+			var/list/kink_data = kink_prefs[kink.name]
+			if(!islist(kink_data))
+				kink_data = get_default_kink_preference_data()
+			category_map[kink.category] += list(list(
+				"name" = kink.name,
+				"description" = kink.description,
+				"enabled" = sanitize_kink_enabled(kink_data["enabled"]),
+				"intensity" = sanitize_kink_intensity(kink_data["intensity"]),
+				"notes" = sanitize_kink_notes(kink_data["notes"]),
+			))
+	var/list/categories = list()
+	for(var/category in list("General", "Domination", "Submission", "Roleplay", "Fetish"))
+		if(category_map[category])
+			categories += list(list("name" = category, "kinks" = category_map[category]))
+			category_map -= category
+	for(var/category in category_map)
+		categories += list(list("name" = category, "kinks" = category_map[category]))
+	return categories
+
+/// Applies a kink toggle, intensity change, or notes update from the TGUI. Does
+/// not save; the caller snapshots storage, saves, and rolls back on failure.
+/datum/preferences/proc/handle_erp_kink_ui_action(mob/user, action, list/params)
+	if(!user || !parent || user.client != parent)
+		return FALSE
+	var/kink_name = params?["kink"]
+	if(!istext(kink_name))
+		kink_name = params?["kink_name"]
+	var/resolved_name = resolve_kink_name(kink_name)
+	if(!resolved_name)
+		return FALSE
+	var/list/kink_prefs = ensure_kink_preferences()
+	var/list/kink_data = kink_prefs[resolved_name]
+	if(!islist(kink_data))
+		kink_data = get_default_kink_preference_data()
+		kink_prefs[resolved_name] = kink_data
+	switch(action)
+		if(SEXPREF_ACTION_TOGGLE_KINK)
+			return set_kink_preference(resolved_name, !sanitize_kink_enabled(kink_data["enabled"]), null, null)
+		if(SEXPREF_ACTION_SET_KINK_INTENSITY)
+			var/raw_intensity = params?["intensity"]
+			var/level = isnum(raw_intensity) ? raw_intensity : (istext(raw_intensity) ? text2num(raw_intensity) : null)
+			if(!isnum(level))
+				return FALSE
+			return set_kink_preference(resolved_name, null, clamp(round(level), KINK_INTENSITY_MIN, KINK_INTENSITY_MAX), null)
+		if(SEXPREF_ACTION_SET_KINK_NOTES)
+			var/new_notes = params?["notes"]
+			if(!istext(new_notes))
+				return FALSE
+			return set_kink_preference(resolved_name, null, null, new_notes)
+	return FALSE
+
+/// NTF equivalent of the reference /datum/preferences/apply_character_kinks().
+/// Caches this preferences datum's ERP/kink list on the spawned character so
+/// mob.has_kink() works immediately (including clientless bodies and preview
+/// mannequins), then applies enabled kinks through apply_kink() for future
+/// kinks that define behaviour. NTF's 12 ported kinks are metadata-only and
+/// read their enabled/intensity/notes through has_kink(), so no per-character
+/// copy is required for them; the copies mirror the reference structure.
+/datum/preferences/proc/apply_character_kinks(mob/living/carbon/human/character)
+	if(QDELETED(character))
+		return FALSE
+	sanitize_erp_preferences()
+	var/list/stored_preferences = ensure_erp_preferences()
+	var/list/kink_prefs = stored_preferences["kinks"]
+	if(!islist(kink_prefs))
+		return FALSE
+	character.cache_erp_preferences_from_prefs(src)
+	for(var/kink_name in kink_prefs)
+		var/list/kink_data = kink_prefs[kink_name]
+		if(!islist(kink_data) || sanitize_kink_enabled(kink_data["enabled"]) != TRUE)
+			continue
+		var/datum/kink/kink = GLOB.available_kinks[kink_name]
+		if(!istype(kink))
+			continue
+		var/datum/kink/character_kink = new kink.type()
+		character_kink.enabled = TRUE
+		character_kink.intensity = sanitize_kink_intensity(kink_data["intensity"])
+		character_kink.notes = sanitize_kink_notes(kink_data["notes"])
+		LAZYADD(character_kink.tracked_mobs, character)
+		character_kink.apply_kink(character)
+	return TRUE

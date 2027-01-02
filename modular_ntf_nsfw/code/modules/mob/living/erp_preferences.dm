@@ -1,6 +1,7 @@
 // Cached ERP preference helpers for mobs, adapted from Rivermist-Hollow-Vanderlin.
 // Reference paths:
 //   .rivermist-ref/code/datums/sex/sex_procs.dm
+//   .rivermist-ref/code/datums/sex/preferences/boolean/antag_interactions.dm
 //   .rivermist-ref/code/modules/unit_tests/preferences_erp.dm
 
 /// Non-living mobs (ghosts, lobby players) have no cache; read their client's
@@ -29,6 +30,8 @@
 	var/tmp/cached_horny_mob_family_flags = NONE
 	/// Cached nonlethal handling preference; null until a cache is built.
 	var/tmp/cached_nonmatching_horny_mobs_are_nonlethal = null
+	/// Cached belly inflation preference; null until a cache is built.
+	var/tmp/cached_allow_belly_inflation = null
 
 /// Finds the preferences datum that owns this mob's ERP consent. Uses the live
 /// client first, then the current mind, then the owner recorded when the cache
@@ -54,6 +57,7 @@
 	cached_horny_mob_pref_flags = NONE
 	cached_horny_mob_family_flags = NONE
 	cached_nonmatching_horny_mobs_are_nonlethal = null
+	cached_allow_belly_inflation = null
 	if(!islist(cached_erp_preferences))
 		return
 	var/datum/erp_preference/bitflag/horny_mobs/mobs_pref = new
@@ -62,6 +66,8 @@
 	cached_horny_mob_family_flags = types_pref.get_value_from_list(cached_erp_preferences)
 	var/datum/erp_preference/boolean/nonmatching_horny_mobs_are_nonlethal/nonlethal_pref = new
 	cached_nonmatching_horny_mobs_are_nonlethal = nonlethal_pref.get_value_from_list(cached_erp_preferences)
+	var/datum/erp_preference/boolean/allow_belly_inflation/belly_pref = new
+	cached_allow_belly_inflation = belly_pref.get_value_from_list(cached_erp_preferences)
 
 /// Replaces the cached ERP preferences and rebuilds the shortcut fields.
 /mob/living/proc/set_cached_erp_preferences(list/preferences, revision = -1)
@@ -134,6 +140,122 @@
 /mob/living/proc/get_cached_nonmatching_horny_mobs_are_nonlethal()
 	refresh_erp_preference_cache()
 	return cached_nonmatching_horny_mobs_are_nonlethal == TRUE
+
+/// Reference-parity getter for /datum/erp_preference/boolean/allow_belly_inflation.
+/// Without a cached preference list this is FALSE (safe default for NPCs).
+/mob/living/proc/get_cached_allow_belly_inflation()
+	refresh_erp_preference_cache()
+	return cached_allow_belly_inflation == TRUE
+
+/// Reads an ERP preference using the preference's default when this mob has no
+/// cached preference list yet. Reference helpers such as allows_lust_magic()
+/// use this so clientless NPCs and bodies without stored preferences get the
+/// reference default; mapped player prefs always win once cached.
+/mob/living/proc/get_erp_pref_or_default(pref_type)
+	var/resolved = resolve_erp_preference_type(pref_type)
+	if(!resolved)
+		return FALSE
+	refresh_erp_preference_cache()
+	var/datum/erp_preference/pref = new resolved()
+	return pref.get_value_from_list(cached_erp_preferences)
+
+// Convenience getters for the ported ERP preferences, mirroring the reference
+// helper style. They are safe to call from future aptitude/antagonist/magic
+// code; the underlying preference mechanics are player-configurable now.
+
+/// Whether someone else's magic may change this mob's sex.
+/mob/living/proc/allows_gender_bender()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/allow_gender_bender) == TRUE
+
+/// Whether fluid potions may change the fluids this mob produces.
+/mob/living/proc/allows_fluid_potions()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/allow_fluid_potions) == TRUE
+
+/// Whether species/curse heat or rut cycles may affect this mob.
+/mob/living/proc/allows_heat_cycles()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/allow_heat_cycles) == TRUE
+
+/// Whether fluids may visibly inflate this mob's belly. Reference parity:
+/// this uses the cached shortcut, so uncached NPCs default to FALSE.
+/mob/living/proc/allows_belly_inflation()
+	return get_cached_allow_belly_inflation()
+
+/// Whether NSFW flavor text may be shown even while clothed.
+/mob/living/proc/always_shows_nsfw_flavor()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/always_show_nsfw_flavor) == TRUE
+
+/// Whether the interaction panel status lines follow examine text.
+/mob/living/proc/panel_status_follows_examine()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/panel_status_follows_examine) == TRUE
+
+/// Whether lust magic (succubus, Mage Hand, similar lewd antagonists) may
+/// target this mob. Reference parity: default TRUE when nothing is stored.
+/mob/living/proc/allows_lust_magic()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/lust_magic_targetable) == TRUE
+
+/// Whether lewd antagonists may bind this mob's will.
+/mob/living/proc/can_be_enthralled()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/enthrallable) == TRUE
+
+/// Whether antagonist rites (e.g. a gnoll pack) may impregnate this mob.
+/mob/living/proc/allows_antag_pregnancy()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/antag_pregnancy) == TRUE
+
+/// Whether lewd antagonist draining effects are allowed to be lethal.
+/mob/living/proc/allows_fatal_drain()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/fatal_drain_ok) == TRUE
+
+/// Whether gnoll packs are allowed to seek this mob out.
+/mob/living/proc/is_marked_by_gnolls()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/marked_by_gnolls) == TRUE
+
+/// Whether werewolves are allowed to seek this mob out.
+/mob/living/proc/is_marked_by_werewolves()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/marked_by_werewolves) == TRUE
+
+/// Whether succubi are allowed to seek this mob out.
+/mob/living/proc/is_marked_by_succubi()
+	return get_erp_pref_or_default(/datum/erp_preference/boolean/marked_by_succubi) == TRUE
+
+// Kink helpers. Kinks live in cached_erp_preferences["kinks"] as
+// kink_name -> list("enabled", "intensity", "notes"). Reference:
+// .rivermist-ref/code/datums/sex/sex_procs.dm (has_kink).
+
+/// Returns the cached kink data list for a canonical kink name or KINK_* alias,
+/// or null when the mob has no cached kinks or the kink is unknown.
+/mob/living/proc/get_kink_data(kink_name)
+	refresh_erp_preference_cache()
+	if(!islist(cached_erp_preferences))
+		return null
+	var/list/kink_prefs = cached_erp_preferences["kinks"]
+	if(!islist(kink_prefs))
+		return null
+	var/resolved_name = resolve_kink_name(kink_name)
+	if(!resolved_name)
+		return null
+	var/list/kink_data = kink_prefs[resolved_name]
+	if(!islist(kink_data))
+		return null
+	return kink_data
+
+/// TRUE when this mob's owner has the kink enabled. Unknown kinks and mobs with
+/// no cached preferences (NPCs) return FALSE, matching the reference has_kink().
+/mob/living/proc/has_kink(kink_name)
+	var/list/kink_data = get_kink_data(kink_name)
+	if(!islist(kink_data))
+		return FALSE
+	return sanitize_kink_enabled(kink_data["enabled"]) == TRUE
+
+/// Stored intensity for a kink (clamped 1-5), or the default intensity when the
+/// mob has no cached data or the kink is unknown.
+/mob/living/proc/get_kink_intensity(kink_name)
+	var/list/kink_data = get_kink_data(kink_name)
+	return sanitize_kink_intensity(islist(kink_data) ? kink_data["intensity"] : null)
+
+/// Stored private notes for a kink, or "" when missing/unknown.
+/mob/living/proc/get_kink_notes(kink_name)
+	var/list/kink_data = get_kink_data(kink_name)
+	return sanitize_kink_notes(islist(kink_data) ? kink_data["notes"] : null)
 
 /// Whether this body belongs to a player who is currently away (SSD, logged
 /// out, or ghosted while the body remains). Non-player mobs return FALSE.

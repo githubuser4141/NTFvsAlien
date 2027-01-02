@@ -325,12 +325,23 @@ described above.
   ported into `code/datums/sex_preferences/`, `code/modules/client/erp_preferences.dm`,
   and `code/modules/mob/living/erp_preferences.dm`.
 - The **Sex Preferences** window and the PlayerPreferences "Sex Preferences" tab
-  show an Adult Preferences area with controls for:
-  - General: Horny Leeches, Forced Lactation, Allow ERP While Disconnected,
-    Auto-Clench In Combat Mode, Reach Under My Armor.
+  show the full reference preference set plus a **Kinks** tab:
+  - General: Gender Bender, Horny Leeches, Forced Lactation, Fluid Potions,
+    Heat Cycles, Belly Inflation, Always Show NSFW Flavor, Allow ERP While
+    Disconnected, Reach Under My Armor, Status Follows Examine, and
+    Auto-Clench In Combat Mode.
   - Mobs: Allow mob oviposition, Hatchlings may hatch inside me, Allow mob
     breeding, Out-of-scope horny mobs disarm, Horny AI Preferences (allow
-    male/female mobs), and Horny Mob Types (Wild Beasts / Aquatic).
+    male/female mobs), and all 16 reference horny mob families plus NTF's
+    separate Aquatic family.
+  - Antagonists: Lust Magic Targetable, Enthrallable, Antag Pregnancy, Fatal
+    Drain, and the Gnoll/Werewolf/Succubus mark preferences.
+  - Kinks: all 12 reference kinks (Bondage, Domination, Gentle Touch,
+    Onomatopoeia, Praise, Public Risk, Roleplay, Rough Play, Sensory Play,
+    Submission, Teasing, Visual Effects) with enabled, intensity 1-5 and
+    private notes; per-character kinks are stored inside `erp_preferences`,
+    persist with the normal savefile, and are exposed through
+    `mob.has_kink()`/the kink metadata lookups used by actions.
 - Legacy `sex_pref_flags` and HUD icons still work unchanged. The reference
   edit-lock (lobby/grace/chapel) is not required on NTF; preferences can be
   changed at any time and are saved with the normal preferences savefile.

@@ -250,6 +250,7 @@
 		character.testicles_color_secondary = genitalia_testicles_color_secondary
 		character.testicles_emissive = genitalia_testicles_emissive ? genitalia_testicles_emissive.Copy() : list(FALSE, FALSE, FALSE)
 		character.update_genitals(FALSE)
+	apply_character_kinks(character)
 
 /datum/species/resurgentis/randomize_character_preferences(datum/preferences/prefs)
 	. = ..()

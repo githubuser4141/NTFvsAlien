@@ -12,6 +12,7 @@
 #include "..\modular_ntf_nsfw\code\_DEFINES\nsfw_types.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\sexcon_defines.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\erp_preferences.dm"
+#include "..\modular_ntf_nsfw\code\_DEFINES\kinks.dm"
 #include "..\modular_ntf_nsfw\code\_DEFINES\sexcon_rivermist.dm"
 
 #include "..\modular_ntf_nsfw\code\controllers\subsystem\atoms.dm"
@@ -28,6 +29,19 @@
 #include "..\modular_ntf_nsfw\code\datums\jobs\job\morale_officer.dm"
 #include "..\modular_ntf_nsfw\code\datums\outfits\erp.dm"
 #include "..\modular_ntf_nsfw\code\datums\sex_preferences\erp_preferences.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\_base.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\bondage.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\domination.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\gentle.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\onomatopoeia.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\praise.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\public_risk.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\roleplay.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\rough.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\sensory_play.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\submissive.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\teasing.dm"
+#include "..\modular_ntf_nsfw\code\datums\sex\kinks\visual_effects.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\item_helpers.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_action.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\candle\candle_body.dm"
@@ -201,6 +215,7 @@
 #ifdef UNIT_TESTS
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\facehugger_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\layer_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\prefs_kinks_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\rivermist_port_tests.dm"
 #endif
 

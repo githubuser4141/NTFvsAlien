@@ -224,6 +224,7 @@
 	continous = TRUE
 	perform_sound = FALSE
 	heal_sex = FALSE
+	replaced_by_base_action = TRUE
 
 /datum/sex_action/simple_interaction/kiss/on_start(mob/living/carbon/user, mob/living/carbon/target)
 	user.visible_message(span_warning("[user] leans in close to [target]..."))
@@ -252,6 +253,7 @@
 	user_arousal = 3
 	target_arousal = 3
 	heal_sex = FALSE
+	replaced_by_base_action = TRUE
 
 /datum/sex_action/simple_interaction/slap_ass
 	name = "Slap Ass"
@@ -260,6 +262,7 @@
 	user_arousal = 2
 	target_pain = 10
 	heal_sex = FALSE
+	replaced_by_base_action = TRUE
 
 /datum/sex_action/simple_interaction/handjob
 	name = "Handjob"
@@ -382,6 +385,7 @@
 	perform_sound = FALSE
 	perform_message = "%USER% strokes %TARGET%'s ears."
 	target_arousal = 1
+	replaced_by_base_action = TRUE
 
 /datum/sex_action/simple_interaction/ear_lick
 	name = "Ear Lick"
@@ -390,6 +394,7 @@
 	user_arousal = 2
 	target_arousal = 3
 	heal_sex = FALSE
+	replaced_by_base_action = TRUE
 
 /datum/sex_action/simple_interaction/facefuck_vagina
 	name = "Facefuck (Vagina)"

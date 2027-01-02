@@ -21,6 +21,12 @@
 /// /datum/preferences/handle_erp_preference_ui_action().
 #define SEXPREF_ACTION_TOGGLE_ERP_PREFERENCE "toggleErpPreference"
 #define SEXPREF_ACTION_TOGGLE_ERP_FLAG "toggleErpFlag"
+/// Kink-preference actions sent by the Kinks tab of SexPrefs.tsx and handled by
+/// /datum/preferences/handle_erp_kink_ui_action(). Each takes a "kink" parameter
+/// (canonical name or reference alias) plus "intensity" or "notes" as needed.
+#define SEXPREF_ACTION_TOGGLE_KINK "toggleKink"
+#define SEXPREF_ACTION_SET_KINK_INTENSITY "setKinkIntensity"
+#define SEXPREF_ACTION_SET_KINK_NOTES "setKinkNotes"
 
 GLOBAL_LIST_INIT(sex_actions, build_sex_actions())
 
