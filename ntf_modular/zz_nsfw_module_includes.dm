@@ -120,6 +120,7 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\scene\sex_scene.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\scene\scene_action_metadata.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\scene\scene_controller_hooks.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\self_oral_head.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_organ.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\nsfw_body.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\body\zone_access.dm"
@@ -253,6 +254,7 @@
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\tear_stockings_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\feather_tickling_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\custom_actions_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\self_oral_head_tests.dm"
 #endif
 
 #endif
