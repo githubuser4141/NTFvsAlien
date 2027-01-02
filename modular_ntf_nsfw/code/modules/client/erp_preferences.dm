@@ -90,6 +90,15 @@
 		changed = TRUE
 	cleaned["kinks"] = cleaned_kinks
 
+	// Player-authored custom actions share the ERP load/save path under
+	// "custom_actions". Preserve and sanitize them here so loading/saving kinks
+	// or scalar preferences never drops the player's action library.
+	var/list/raw_custom_actions = erp_preferences["custom_actions"]
+	var/list/cleaned_custom_actions = nsfw_custom_sanitize_storage(raw_custom_actions)
+	if(!islist(raw_custom_actions) || length(raw_custom_actions) != length(cleaned_custom_actions))
+		changed = TRUE
+	cleaned["custom_actions"] = cleaned_custom_actions
+
 	if(length(erp_preferences) != length(cleaned))
 		changed = TRUE
 	erp_preferences = cleaned

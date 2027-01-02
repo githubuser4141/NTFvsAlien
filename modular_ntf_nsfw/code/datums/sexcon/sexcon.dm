@@ -436,7 +436,7 @@
 /datum/sex_controller/proc/perform_sex_action(mob/living/action_target, arousal_amt, pain_amt, giving, orgasm_amt = null)
 	if(!action_target?.sexcon)
 		return
-	var/datum/sex_action/action = SEX_ACTION(current_action)
+	var/datum/sex_action/action = resolve_action(current_action)
 	if(action)
 		action.apply_kink_effects(user)
 	var/healing_amount = (action?.can_heal(user, target, action_target)) ? rand(1, 3) : 0
@@ -984,7 +984,7 @@
 /datum/sex_controller/ui_data(mob/ui_user)
 	var/current_action_name
 	if(current_action)
-		var/datum/sex_action/action = SEX_ACTION(current_action)
+		var/datum/sex_action/action = resolve_action(current_action)
 		current_action_name = action?.name
 	var/auto_clench_armed = (user.a_intent == INTENT_HARM) && (user.get_erp_pref(/datum/erp_preference/boolean/auto_clench) == TRUE)
 	var/list/data = list(
@@ -1039,6 +1039,32 @@
 			"disabledReason" = action_available_if_near ? "Move closer" : null,
 			"sortOrder" = action.menu_priority,
 		))
+	// Custom actions are appended from the acting user's saved list. They are
+	// never stored in GLOB.sex_actions; refs use the "custom:<id>" form and are
+	// resolved against this actor's own preferences.
+	var/list/saved_custom_actions = get_saved_custom_action_data()
+	for(var/custom_action_id in saved_custom_actions)
+		var/datum/nsfw_custom_action_data/custom_action_data = saved_custom_actions[custom_action_id]
+		if(!custom_action_data)
+			continue
+		var/datum/sex_action/nsfw_custom/custom_action = new(custom_action_data)
+		if(!custom_action.shows_on_menu(user, target))
+			continue
+		var/custom_action_ref = nsfw_custom_make_ref(custom_action_id)
+		var/custom_action_enabled = can_perform_action(custom_action_ref)
+		var/custom_action_available_if_near = custom_action_enabled || can_perform_action(custom_action_ref, FALSE)
+		if(!custom_action_enabled && current_action != custom_action_ref)
+			if(!custom_action_available_if_near && (!show_unavailable_part_actions || !custom_action.is_unavailable_due_to_parts(user, target)))
+				continue
+		data["actions"] += list(list(
+			"name" = custom_action.name,
+			"ref" = custom_action_ref,
+			"enabled" = custom_action_enabled,
+			"active" = current_action == custom_action_ref,
+			"color" = custom_action.menu_color,
+			"disabledReason" = custom_action_available_if_near ? "Move closer" : null,
+			"sortOrder" = custom_action.menu_priority,
+		))
 	return data
 
 /datum/sex_controller/ui_act(action, list/params)
@@ -1050,11 +1076,11 @@
 
 	switch(action)
 		if("action")
-			var/action_path = text2path(params["action_type"])
-			var/datum/sex_action/sex_action = SEX_ACTION(action_path)
+			var/action_ref = params["action_type"]
+			var/datum/sex_action/sex_action = resolve_action(action_ref)
 			if(!sex_action)
 				return TRUE
-			try_start_action(action_path)
+			try_start_action(action_ref)
 			return TRUE
 		if("stop")
 			try_stop_current_action()
@@ -1407,11 +1433,11 @@
 		return
 	switch(href_list["task"])
 		if("action")
-			var/action_path = text2path(href_list["action_type"])
-			var/datum/sex_action/action = SEX_ACTION(action_path)
+			var/action_ref = href_list["action_type"]
+			var/datum/sex_action/action = resolve_action(action_ref)
 			if(!action)
 				return
-			try_start_action(action_path)
+			try_start_action(action_ref)
 		if("stop")
 			try_stop_current_action()
 		if("speed_up")
@@ -1442,26 +1468,32 @@
 /datum/sex_controller/proc/stop_current_action()
 	if(!current_action)
 		return
-	var/datum/sex_action/action = SEX_ACTION(current_action)
-	action.on_finish(user, target)
+	var/datum/sex_action/action = resolve_action(current_action)
+	if(action)
+		action.on_finish(user, target)
 	desire_stop = FALSE
 	cycle_interrupted = FALSE
 	current_action = null
+	// A custom runtime instance only lives for this action; clear it after the
+	// finish callback so the next resolution starts from saved preferences.
+	if(istype(action, /datum/sex_action/nsfw_custom))
+		custom_runtime_action = null
 	// Unregister the runtime scene action only after the NTF action finished,
 	// and prune idle scene membership now that this actor owns no action.
 	if(scene_action)
 		stop_scene_action()
 
 /datum/sex_controller/proc/try_start_action(action_type)
-	if(action_type == current_action)
+	var/resolved_action_ref = canonicalize_action_ref(action_type)
+	if(!resolved_action_ref)
+		return
+	if(resolved_action_ref == current_action)
 		try_stop_current_action()
 		return
 	if(current_action != null)
 		try_stop_current_action()
 		return
-	if(!action_type)
-		return
-	if(!can_perform_action(action_type))
+	if(!can_perform_action(resolved_action_ref))
 		return
 	// Join/create the shared scene after validation. If no scene can form
 	// (self play, participant cap, ...), the action still runs standalone and
@@ -1470,8 +1502,13 @@
 	// Set vars
 	desire_stop = FALSE
 	cycle_interrupted = FALSE
-	current_action = action_type
-	var/datum/sex_action/action = SEX_ACTION(current_action)
+	current_action = resolved_action_ref
+	var/datum/sex_action/action = resolve_action(current_action)
+	if(!action)
+		current_action = null
+		return
+	if(istype(action, /datum/sex_action/nsfw_custom))
+		custom_runtime_action = action
 	// Register the runtime wrapper so the pattern engine sees this action, and
 	// receive_sex_action can apply focus/participant pleasure multipliers.
 	start_scene_action(action)
@@ -1483,7 +1520,10 @@
 /datum/sex_controller/proc/sex_action_loop()
 	// Do action loop
 	var/performed_action_type = current_action
-	var/datum/sex_action/action = SEX_ACTION(current_action)
+	var/datum/sex_action/action = resolve_action(current_action)
+	if(!action)
+		stop_current_action()
+		return
 	action.on_start(user, target)
 	while(TRUE)
 		if(user.getStaminaLoss() > 150)
@@ -1521,7 +1561,9 @@
 /datum/sex_controller/proc/can_perform_action(action_type, check_proximity = TRUE)
 	if(!action_type)
 		return FALSE
-	var/datum/sex_action/action = SEX_ACTION(action_type)
+	var/datum/sex_action/action = resolve_action(action_type)
+	if(!action)
+		return FALSE
 	if(!inherent_perform_check(action_type, check_proximity))
 		return FALSE
 	if(!action.can_perform(user, target))
@@ -1531,8 +1573,8 @@
 	return TRUE
 
 /datum/sex_controller/proc/inherent_perform_check(action_type, check_proximity = TRUE)
-	var/datum/sex_action/action = SEX_ACTION(action_type)
-	if(!target)
+	var/datum/sex_action/action = resolve_action(action_type)
+	if(!action || !target)
 		return FALSE
 	if(user.stat != CONSCIOUS)
 		return FALSE

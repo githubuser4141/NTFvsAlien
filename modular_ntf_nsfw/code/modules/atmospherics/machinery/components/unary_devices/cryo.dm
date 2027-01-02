@@ -199,7 +199,7 @@
 		return
 	var/mob/living/carbon/csauce = source
 	var/name_to_use = blame_mob.real_name
-	var/datum/sex_action/action = SEX_ACTION(blame_mob.sexcon.current_action)
+	var/datum/sex_action/action = blame_mob.sexcon.resolve_action(blame_mob.sexcon.current_action)
 	if(ishuman(blame_mob))
 		var/mob/living/carbon/human/bmob = blame_mob
 		if(bmob.wear_id)
@@ -214,7 +214,7 @@
 		return
 	var/mob/living/carbon/csauce = source
 	var/name_to_use = blame_mob.real_name
-	var/datum/sex_action/action = SEX_ACTION(blame_mob.sexcon.current_action)
+	var/datum/sex_action/action = blame_mob.sexcon.resolve_action(blame_mob.sexcon.current_action)
 	if(ishuman(blame_mob))
 		var/mob/living/carbon/human/bmob = blame_mob
 		if(bmob.wear_id)
@@ -229,7 +229,7 @@
 		return
 	var/mob/living/carbon/csauce = source
 	var/name_to_use = blame_mob.real_name
-	var/datum/sex_action/action = SEX_ACTION(blame_mob.sexcon.current_action)
+	var/datum/sex_action/action = blame_mob.sexcon.resolve_action(blame_mob.sexcon.current_action)
 	if(ishuman(blame_mob))
 		var/mob/living/carbon/human/bmob = blame_mob
 		if(bmob.wear_id)
@@ -244,7 +244,7 @@
 		return
 	var/mob/living/carbon/csauce = source
 	var/name_to_use = blame_mob.real_name
-	var/datum/sex_action/action = SEX_ACTION(blame_mob.sexcon.current_action)
+	var/datum/sex_action/action = blame_mob.sexcon.resolve_action(blame_mob.sexcon.current_action)
 	if(ishuman(blame_mob))
 		var/mob/living/carbon/human/bmob = blame_mob
 		if(bmob.wear_id)
@@ -259,7 +259,7 @@
 		return
 	var/mob/living/carbon/csauce = source
 	var/name_to_use = blame_mob.real_name
-	var/datum/sex_action/action = SEX_ACTION(blame_mob.sexcon.current_action)
+	var/datum/sex_action/action = blame_mob.sexcon.resolve_action(blame_mob.sexcon.current_action)
 	if(ishuman(blame_mob))
 		var/mob/living/carbon/human/bmob = blame_mob
 		if(bmob.wear_id)
@@ -274,7 +274,7 @@
 		return
 	var/mob/living/carbon/csauce = source
 	var/name_to_use = blame_mob.real_name
-	var/datum/sex_action/action = SEX_ACTION(blame_mob.sexcon.current_action)
+	var/datum/sex_action/action = blame_mob.sexcon.resolve_action(blame_mob.sexcon.current_action)
 	if(ishuman(blame_mob))
 		var/mob/living/carbon/human/bmob = blame_mob
 		if(bmob.wear_id)

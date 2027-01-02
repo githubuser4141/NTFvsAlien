@@ -8,6 +8,7 @@
 			"category" = option["category"],
 			"enabled" = !!(sex_pref_flags & option["flag"]),
 		))
+	var/list/custom_action_data = get_custom_actions_ui_data()
 	return list(
 		"preferences" = preferences,
 		"RolehudIcon" = sex_pref_role_hud_icon ? sex_pref_role_hud_icon : "None",
@@ -16,6 +17,10 @@
 		"FreeusehudIconOptions" = list("None", "freeuse"),
 		"erpGroups" = get_erp_preferences_ui_data(user),
 		"kinkCategories" = get_kink_preferences_ui_data(),
+		// "custom" is included as a reference-parity alias; SexPrefs.tsx reads
+		// customActions. Both point at the same editor payload.
+		"customActions" = custom_action_data,
+		"custom" = custom_action_data,
 	)
 
 /datum/preferences/proc/get_sex_preferences_ui_options()
@@ -76,7 +81,12 @@
 			if(!handle_erp_kink_ui_action(user, action, params))
 				return FALSE
 		else
-			return FALSE
+			// Custom-action editor actions are also stored in erp_preferences,
+			// so they share the ERP snapshot/save/rollback path below. Unknown
+			// actions are rejected by handle_custom_action_ui_action().
+			erp_action = TRUE
+			if(!handle_custom_action_ui_action(user, action, params))
+				return FALSE
 
 	if(!save_preferences())
 		sex_pref_flags = old_sex_pref_flags

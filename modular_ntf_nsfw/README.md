@@ -434,6 +434,39 @@ described above.
   layer, deep-empty pushes to the floor and costs stamina, and Collect fluids
   is self-only (the existing Forcibly milk actions cover partner collection).
 
+### Custom actions
+
+- `code/datums/sexcon/custom/` ports Rivermist's player-authored actions as
+  normal, sanitized roleplay actions under `nsfw_custom_*` typepaths:
+  `custom_actions.dm` (templates, data, sanitizers, persistence helpers),
+  `custom_action_editor.dm` (preferences draft/editor backend) and
+  `custom_action_runtime.dm` (runtime action and controller resolver).
+- The **Custom Actions** tab in SexPrefs lists seven templates (Partner
+  Action, Solo Action, Hand Play, Oral Play, Body Play, Penetration, Foot
+  Play) and lets a player create, edit, reset or delete up to 32 actions.
+  Fields cover scope, required user/target parts, timing/stamina, user and
+  target arousal/pain/orgasm, start/tick/finish/climax messages, sound kind
+  and climax locations. Actions are stored per preferences in
+  `erp_preferences["custom_actions"]` and persist through the normal prefs
+  load/save path.
+- Runtime refs use the form `custom:<id>` and are resolved by the controller
+  against the acting user's own saved actions; nothing is added to
+  `GLOB.sex_actions` and custom actions cannot collide with base action
+  typepaths. Saved actions appear in the Mob Interaction panel for their
+  owner, with the same enabled/active states as normal actions.
+- Safety/normal-content limits: names 64 chars, messages 400 chars, action
+  time 0.5–10 s, stamina and arousal/pain/orgasm values clamped 0–10; text is
+  HTML-decoded/stripped and re-encoded; sounds are limited to 13 named kinds
+  mapped to existing module/base clips; only whitelisted editor fields can be
+  set, only the owner can edit, and no arbitrary proc/asset paths are
+  accepted. Custom actions contribute oral/penetration scene metadata when
+  their parts match.
+- Limitations: custom climax messages and climax locations are stored and
+  editable but are not wired into NTF's climax presentation/fluid routing;
+  the gag flags are flavour-only (NTF has no mouth-lock system); the anus
+  part uses butt existence because NTF has no separate anus exposure model;
+  there is no text import/export UI.
+
 ### Horny (lewd) AI
 
 - `code/datums/horny_ai/` implements a consent-aware controller for existing
@@ -502,14 +535,31 @@ port modular and avoids rewriting TGMC surgery/anatomy. Kinks, scenes, a
 lightweight body/organ adapter and simplified item/fluid storage are covered
 without touching surgery.
 
+### Normal-content and conflict notes
+
+- New content is normal adult roleplay content: the horny AI remains strictly
+  consent-gated and nonlethal-sparing; custom actions are player-authored,
+  length/clamp-limited, HTML-stripped, sound-whitelisted and owner-only.
+  Weird or fantasy reference systems that do not fit NTF (dullahan severed
+  heads, mage-hand remote actions, non-NTF mob families, bellyriding harness
+  bondage, knot status effects and full oviposition pregnancy organs) were
+  deliberately left out rather than half-ported or forced in.
+- New typepaths are namespaced (`nsfw_custom_*`, `nsfw_*`, ported action
+  subtypes) and were checked against base/NTF definitions; no base typepaths
+  were repurposed. Custom action refs use `custom:<id>` and never enter
+  `GLOB.sex_actions`.
+- Outside `modular_ntf_nsfw/`, the only files changed by this work are the
+  bridge include list and the three empty `embryo.dm` message hooks; the
+  pre-existing mech working-tree edits were never touched or committed.
+
 ### Remaining reference-only systems
 
 These Rivermist features are deliberately not ported because NTF has no
 equivalent base system, asset or mob, or because they are cosmetic editor
 features beyond the module's scope:
 
-- The custom-action editor/runtime, remote contexts (mage hand, dullahan heads),
-  the stress/aftermath/notes/save-manager stack, and sex locks.
+- Remote contexts (mage hand, dullahan heads), the stress/aftermath/notes/
+  save-manager stack, and sex locks.
 - Bellyriding harnesses, held-mob actions, self-oral/dullahan head actions,
   knotting, spider-lap, oviposition NPC acts, and full pregnancy/oviposition
   organ systems.
@@ -558,8 +608,9 @@ Module tests live under `code/modules/unit_tests/` and compile only in
 `UNIT_TESTS` builds: `rivermist_port_tests.dm`, `prefs_kinks_tests.dm`,
 `scene_tests.dm`, `body_adapter_tests.dm`, `storage_tests.dm`,
 `horny_expansion_tests.dm`, `port_extra_actions_tests.dm`,
-`npc_extra_tests.dm`, `leech_extra_tests.dm`, `facehugger_tests.dm` and
-`layer_tests.dm`. They cover the ERP preference round-trip/cache and full
+`npc_extra_tests.dm`, `leech_extra_tests.dm`, `tear_stockings_tests.dm`,
+`feather_tickling_tests.dm`, `custom_actions_tests.dm`, `facehugger_tests.dm`
+and `layer_tests.dm`. They cover the ERP preference round-trip/cache and full
 reference preference set, kink storage/UI/helpers, scene patterns and
 supersession, body/organ mirroring and fluids, storage layers/actions/cleanup,
 horny AI profiles/consent/claims/pack support and act choices, foot/nipple/NPC
@@ -572,10 +623,11 @@ Verified state for this branch:
 - Normal module-on compile: 0 errors, 4 warnings (3 compile-option warnings and
   the pre-existing `aphro_data.dm` unused variable).
 - Module TGUI build: success (`node modular_ntf_nsfw/tgui/build.cjs`).
-- All 31 module unit tests run together under `-DCBT -DCIBUILDING`: PASS. The
-  test log also records two pre-existing base helmet `update_overlays` runtimes
-  at map init and teardown `get_reagent_amount` runtimes from test-body cleanup;
-  none involve the adult module code.
+- All 36 module unit tests run together under `-DCBT -DCIBUILDING`: PASS
+  (including the custom-action data/editor/runtime tests and the tear/feather
+  action tests). The test log also records two pre-existing base helmet
+  `update_overlays` runtimes at map init and teardown `get_reagent_amount`
+  runtimes from test-body cleanup; none involve the adult module code.
 - Base-off compile: same 30 pre-existing `som_vending.dm` adult-type errors as
   before this work; no new errors in the module hooks or the rest of the base.
 

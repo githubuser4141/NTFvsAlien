@@ -131,6 +131,9 @@
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\toy_actions.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sex_actions\ported\storage\collect_fluids.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\kink_effects.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\custom\custom_actions.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\custom\custom_action_editor.dm"
+#include "..\modular_ntf_nsfw\code\datums\sexcon\custom\custom_action_runtime.dm"
 #include "..\modular_ntf_nsfw\code\datums\sexcon\sexcon_helpers.dm"
 #include "..\modular_ntf_nsfw\code\datums\skills_erp.dm"
 #include "..\modular_ntf_nsfw\code\datums\skills_helpers.dm"
@@ -249,6 +252,7 @@
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\storage_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\tear_stockings_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\feather_tickling_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\custom_actions_tests.dm"
 #endif
 
 #endif

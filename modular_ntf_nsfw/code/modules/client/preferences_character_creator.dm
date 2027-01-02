@@ -206,7 +206,7 @@
 
 /datum/preferences/handle_character_creator_accessory_action(action, mob/user, list/params = list())
 
-	if(action in list("togglePreference", "setRoleHudIcon", "setFreeuseHudIcon", SEXPREF_ACTION_TOGGLE_ERP_PREFERENCE, SEXPREF_ACTION_TOGGLE_ERP_FLAG, SEXPREF_ACTION_TOGGLE_KINK, SEXPREF_ACTION_SET_KINK_INTENSITY, SEXPREF_ACTION_SET_KINK_NOTES))
+	if(action in list("togglePreference", "setRoleHudIcon", "setFreeuseHudIcon", SEXPREF_ACTION_TOGGLE_ERP_PREFERENCE, SEXPREF_ACTION_TOGGLE_ERP_FLAG, SEXPREF_ACTION_TOGGLE_KINK, SEXPREF_ACTION_SET_KINK_INTENSITY, SEXPREF_ACTION_SET_KINK_NOTES) || is_custom_actions_ui_action(action))
 		return handle_sex_preferences_ui_action(user, action, params)
 	if(action == "nsfwprofile_pic")
 		var/new_record = params["nsfwprofilePic"]
