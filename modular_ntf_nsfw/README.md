@@ -130,10 +130,12 @@ this module:
   items whose reagent/description values were patched, the vending-stock
   variants, and the leftover adult-named decals. The old
   `nsfw_map_content_data.dm` and `nsfw_map_injection.dm` files were removed.
-- All NSFW-only facehugger variants have `hugger_*` spawner pairs. The base
-  facehugger and combat hugger types remain safe in both builds; only the
-  explicit latching hugger hierarchy carries the adult attachment and
-  impregnation behavior.
+- All NSFW-only facehugger variants have `hugger_*` spawner pairs. With the
+  module on, ordinary facehuggers are the adult parent type: they can attach to
+  the face, underwear or shirt slot, leave embryos up to the round's larva
+  limit, and die. Latching huggers are children of that parent and stay
+  attached. The safe base facehugger in `code/` stays mask-only for the default
+  build.
 
 To add a new pair, add the safe base type, define a spawner subtype with a
 readable mapper name and `safe_type_path`, define the adult target and its
@@ -172,10 +174,10 @@ original name, description and behaviour intact.
   smoke selection, trap gas handling, panther/xenohybrid reagent selection,
   acid wells and their shrike image list, and the adult ammo/spit type lists.
 - Latching and advanced facehugger behaviour, adult facehugger attachment and
-  impregnation logic on the explicit latching hugger hierarchy, the adult
-  aphrotoxin facehugger caste/xeno/AI, the latching xeno facehugger defaults,
-  carrier/maw/AI spawner selection entries, and the related xeno actions and
-  global type lists.
+  impregnation logic on the parent facehugger type (with latching huggers as
+  their children), the adult aphrotoxin facehugger caste/xeno/AI, the latching
+  xeno facehugger defaults, carrier/maw/AI spawner selection entries, and the
+  related xeno actions and global type lists.
 - The former ERP "Pranksters" emergency-response event, its jobs, outfits, gear,
   radio key, skills, and supplies.
 - Adult clothing, fetish/BDSM clothing, underwear items, hypnogoggles, the
@@ -192,8 +194,11 @@ original name, description and behaviour intact.
   runtime before map atoms initialize so vendor inventories see them.
 - The latching lay-egg action branch, including the advanced-hugger toggle and
   the latching hugger choice, is restored in the module. The latching-hugger
-  mutation's adult trait handling and description are restored as well, along
-  with the defiler reagent-selector's adult reagent description.
+  mutation's adult trait handling, description and right-click toggle are
+  restored as well, along with the medihugger cargo crate and the defiler
+  reagent-selector's adult reagent description. The carrier's choose-hugger
+  button uses the adult action sheet for the tricordrazine and aphrotoxin
+  variants.
 - The adult targets for the base map-content spawners: adult-only map object
   types (stasis chairs, latching facehuggers, adult clothing, kink/BDSM
   furniture, decals, and items), the adult reagent/description variants of
@@ -394,16 +399,49 @@ port modular and avoids rewriting TGMC surgery/anatomy; reference-only systems
 that the port does not cover include multi-participant scene coordination, sex
 locks/kinks/custom actions, and full pregnancy/body-storage organs.
 
+### Follow-up bug fixes
+
+- **Underwear/genital layer mix-up**: commit `f8710e83589` refreshes the genital
+  overlay when underwear, shirts or bras change and when a human turns. It is in
+  `ntfdev` and this branch, but not in `feature/job-board` or `fix/port-menus`;
+  if one of those branches is deployed, it needs that commit. Residual
+  module-only fixes made here:
+  - Characters with only a penis now render their genital layer instead of
+    skipping it.
+  - Facehuggers worn in the underwear or shirt slot keep their own
+    `FACEHUGGER_LAYER` when facing north instead of being pushed under
+    uniforms/suits by the normal north clothing shift.
+  - The dancing pole uses `setDir()` instead of writing `dir` directly, so
+    directional clothing and genital layers refresh during the dance.
+- **Facehugger variants/abilities/special modes**:
+  - Ordinary facehuggers use the adult parent type again: they can attach to
+    the face, underwear or shirt slot, leave embryos up to
+    `GLOB.max_larva_count_per_mob`, and die; latching huggers are children that
+    stay on. This restores the normal three-slot/multi-larva behavior in
+    ordinary, Crash/Nuclear War and Secret of Life modes.
+  - The medihugger has its cargo supply crate again.
+  - Oviposition carriers get the right-click latching-egg toggle and matching
+    action icon; the carrier hugger selector uses the adult action sheet for
+    tricordrazine and aphrotoxin huggers.
+- **Known remaining gap**: pref-aware adult symptom/birth text (the reference
+  PR #632 `embryo.dm` hooks) is not restored because a clean fix requires base
+  `embryo.dm` hooks; the module stays self-contained. The base build with
+  `NTF_NSFW` off also has pre-existing adult-type references in
+  `som_vending.dm` that are unrelated to this branch.
+
 ### Tests
 
-`code/modules/unit_tests/rivermist_port_tests.dm` is compiled only in
-`UNIT_TESTS` builds and covers the ERP preference round-trip/cache, sexcon
-orgasm/clench mechanics, leech attachment/variants, and horny AI consent and
-action registration. While developing, temporarily set `focus = TRUE` on one
-test (or your own) and run the normal CI test flow; the committed state leaves
-all `focus = FALSE`. The current NTF tree has pre-existing unrelated issues in
-full CI (vendor references to adult types when `NTF_NSFW` is off, and unrelated
-mech/power-armor test compile errors), so validate with the module enabled.
+`code/modules/unit_tests/rivermist_port_tests.dm`,
+`facehugger_tests.dm` and `layer_tests.dm` are compiled only in `UNIT_TESTS`
+builds. They cover the ERP preference round-trip/cache, sexcon orgasm/clench
+mechanics, leech attachment/variants, horny AI consent and action registration,
+normal/latching facehugger behavior, hugger mappings and the medihugger crate,
+and underwear/genital overlay refresh and direction handling. While developing,
+temporarily set `focus = TRUE` on one test (or your own) and run the normal CI
+test flow; the committed state leaves all `focus = FALSE`. The current NTF tree
+has pre-existing unrelated issues in full CI (vendor references to adult types
+when `NTF_NSFW` is off, and unrelated mech/power-armor test compile errors), so
+validate with the module enabled.
 
 ## Quick verification checklist
 

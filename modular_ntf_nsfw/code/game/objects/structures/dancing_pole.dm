@@ -124,28 +124,28 @@
 	if(!QDELETED(src))
 		animate(user, pixel_x = -6, pixel_y = 0, time = 1 SECONDS)
 		sleep(2 SECONDS)
-		user.dir = 4
+		user.setDir(EAST)
 	if(!QDELETED(src))
 		animate(user, pixel_x = -6, pixel_y = 24, time = 1 SECONDS)
 		sleep(1.2 SECONDS)
 		src.layer = 4.01 //move the pole infront for now. better to move the pole, because the character moved behind people sitting above otherwise
 	if(!QDELETED(src))
 		animate(user, pixel_x = 6, pixel_y = 12, time = 0.5 SECONDS)
-		user.dir = 8
+		user.setDir(WEST)
 		sleep(0.6 SECONDS)
 	if(!QDELETED(src))
 		animate(user, pixel_x = -6, pixel_y = 4, time = 0.5 SECONDS)
-		user.dir = 4
+		user.setDir(EAST)
 		src.layer = 4 // move it back.
 		sleep(0.6 SECONDS)
 	if(!QDELETED(src))
-		user.dir = 1
+		user.setDir(NORTH)
 		animate(user, pixel_x = 0, pixel_y = 0, time = 0.3 SECONDS)
 		sleep(0.6 SECONDS)
 	if(!QDELETED(src))
 		user.do_jitter_animation()
 		sleep(0.6 SECONDS)
-		user.dir = 2
+		user.setDir(SOUTH)
 
 
 /obj/structure/stripper_pole/Destroy()

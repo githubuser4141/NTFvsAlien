@@ -384,7 +384,7 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 		remove_overlay(GENITAL_LAYER)
 	if(!species?.has_genital_selection)
 		return
-	if(!boobs && !belly && !ass && !vagina && !testicles)// && !penis)
+	if(!boobs && !belly && !ass && !vagina && !testicles && !cock)
 		if(save_character)
 			client?.prefs.save_character()
 		return
@@ -417,13 +417,28 @@ GLOBAL_LIST_EMPTY(human_genitals_cache)
 		update_genitals()
 		update_body_marking_emissives()
 
+// Keep an item's own worn_layer (for example a facehugger in the underwear or
+// undershirt slot) when facing NORTH; the north clothing demotion is for normal
+// clothing layers only and would otherwise bury the hugger under uniforms/suits.
 /mob/living/carbon/human/update_inv_underwear()
+	var/old_dir = dir
+	var/keep_custom_layer = dir == NORTH && w_underwear?.worn_layer
+	if(keep_custom_layer)
+		dir = SOUTH
 	. = ..()
+	if(keep_custom_layer)
+		dir = old_dir
 	if(!ntf_suppress_genital_refresh)
 		update_genitals(FALSE)
 
 /mob/living/carbon/human/update_inv_undershirt()
+	var/old_dir = dir
+	var/keep_custom_layer = dir == NORTH && w_undershirt?.worn_layer
+	if(keep_custom_layer)
+		dir = SOUTH
 	. = ..()
+	if(keep_custom_layer)
+		dir = old_dir
 	if(!ntf_suppress_genital_refresh)
 		update_genitals(FALSE)
 

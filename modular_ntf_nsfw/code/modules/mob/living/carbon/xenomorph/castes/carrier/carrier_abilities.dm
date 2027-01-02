@@ -83,3 +83,12 @@
 	else if(message)
 		to_chat(src, span_warning("We can't carry any more facehuggers!"))
 		return FALSE
+
+// Tricordrazine and aphrotoxin hugger icons live in the adult action sheet.
+/datum/action/ability/xeno_action/choose_hugger_type/update_button_icon()
+	var/hugger_type = xeno_owner?.selected_hugger_type
+	if(hugger_type == /obj/item/clothing/mask/facehugger/combat/chem_injector/tricordrazine || hugger_type == /obj/item/clothing/mask/facehugger/combat/chem_injector/aphrotoxin)
+		action_icon = 'ntf_modular/icons/Xeno/actions.dmi'
+	else
+		action_icon = 'icons/Xeno/actions/carrier.dmi'
+	return ..()

@@ -191,12 +191,15 @@
 #include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\clothing_packs.dm"
 #include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\cryo_supplypacks.dm"
 #include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\leech_packs.dm"
+#include "..\modular_ntf_nsfw\code\modules\reqs\supplypacks\medihugger_packs.dm"
 #include "..\modular_ntf_nsfw\code\modules\research_fab_fixes\fluid_research_fixes.dm"
 #include "..\modular_ntf_nsfw\code\modules\rnd\rnd_experiment_compat.dm"
 #include "..\modular_ntf_nsfw\code\modules\tgui\states\genital_menu.dm"
 #include "..\modular_ntf_nsfw\code\modules\xenomorph\trap.dm"
 
 #ifdef UNIT_TESTS
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\facehugger_tests.dm"
+#include "..\modular_ntf_nsfw\code\modules\unit_tests\layer_tests.dm"
 #include "..\modular_ntf_nsfw\code\modules\unit_tests\rivermist_port_tests.dm"
 #endif
 
