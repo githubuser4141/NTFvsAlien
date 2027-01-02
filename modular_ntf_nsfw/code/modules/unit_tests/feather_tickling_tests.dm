@@ -11,6 +11,8 @@
 	target.stat = CONSCIOUS
 	target.gender = FEMALE
 	target.vagina = "human"
+	target.cock = null
+	target.testicles = null
 	target.boobs = "pair"
 	target.boobs_size = 3
 
